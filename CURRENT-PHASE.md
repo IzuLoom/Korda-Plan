@@ -20,21 +20,39 @@ values or be reported as completed product implementation.
 - Linux-only research, experiments, implementation planning and acceptance.
 - Java public APIs consumable by Kotlin; no QML, ORM or other product work.
 
-The baseline under inspection is Microsoft MXC `v1.1.0`, full commit
+The fixed upstream baseline is Microsoft MXC `v1.1.0`, full commit
 `c66201839d63cae2239db5e92f1f1d6076cf5181`. Design's pinned source manifest is the
 authority for scope and version details. A newer upstream release requires an
 impact review; it does not automatically invalidate this baseline.
 
 ## Readiness
 
-The initial batch establishes the engineering system, complete work decomposition
-and explicit research/validation gates. Source inspection, API declarations and
-JVM/AOT experiments proceed in parallel. No claim of complete research is made
-until every public capability has a supported disposition and all critical
-design decisions have credible evidence.
+The graph and all 29 implementation packets pin actual merged Design `mxc`
+`596c6b714375291d5b00dc246b9ceea7882488b4` with state `integrated`. That revision
+contains all seven candidate contracts: C01/C03/C04/C07 revision 1 and
+C02/C05/C06 revision 2. The public catalog contains 86 Java types and 763 symbols;
+all 2,212 source API/Schema/ABI rows have exact dispositions and task/test links.
+The six-input binding has been generated and checked against immutable Git
+objects at that merged SHA, including reachability from fetched Design `mxc`.
+
+The engineering system, precise API, source research, JVM/AOT mechanism evidence,
+consumer compilation, distribution design and concrete implementation packets
+are maintained together. Local Plan document CI passed 57 real temporary-Git
+self-tests and all four checks; it remains separate from product testing.
+Independent review closed the PTY finalization and empty-JPMS bootstrap findings.
+
+The research-completion gate remains open. The current host refuses NETLINK_ROUTE
+during unchanged default Bubblewrap setup, so genuine successful isolation,
+paired security tests and isolated IO/PTY acceptance were not established here.
+Positive LXC, Ubuntu 24.04/glibc 2.39 release-floor and matching AArch64 execution,
+real sandbox performance, and complete future product acceptance are also open.
+The reviewed local VM alternative was blocked before boot by unavailable setup
+prerequisites; it does not replace these results. No limitation is converted into
+an accepted product capability or permission to weaken the requested isolation.
 
 Use [the handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) for actual merged
-SHAs, PRs, CI states, experimental results and unresolved items. Draft or blocked
-contracts must not be treated as accepted implementation inputs merely because a
-task packet exists. The current graph's Design integration state distinguishes an
-empty bootstrap anchor from a commit containing the referenced contracts.
+SHAs, PRs, CI states, experimental results and concrete next research lanes.
+`integrated` means the candidate inputs actually exist at the pinned Design
+commit; it does not mean research acceptance, product implementation or Maven
+publication is complete. Product tasks remain `planned_candidate` and all
+implementation/publication authority remains unchanged.

@@ -6,8 +6,8 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "mxc",
-    "state": "foundation_only",
-    "commit": "25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed",
+    "state": "integrated",
+    "commit": "596c6b714375291d5b00dc246b9ceea7882488b4",
     "contracts": [
       "MXC-C01",
       "MXC-C02",
@@ -42,7 +42,10 @@
         "modules/korda-mxc/src/main/java/module-info.java",
         "modules/korda-mxc-dev/src/main/java/module-info.java",
         "eng/build/toolchains.md",
-        "eng/build/check.py"
+        "eng/build/check.py",
+        "target/foundation-jpms/",
+        "mvnw",
+        ".mvn/"
       ],
       "validation": [
         "python3 eng/build/check.py"
@@ -93,8 +96,8 @@
       "write_scopes": [
         "eng/generate/abi/",
         "tests/abi/",
-        "modules/korda-mxc/target/generated-sources/",
-        "modules/korda-mxc/target/generated-native/",
+        "modules/korda-mxc/target/generated-sources/mxc-ffi/",
+        "target/generated-native/mxc-ffi/",
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/ffi/generated/"
       ],
       "validation": [
@@ -120,8 +123,10 @@
       "packet": "docs/mxc/tasks/MXC-NATIVE-BUILD.md",
       "write_scopes": [
         "eng/native/",
-        "modules/korda-mxc-runtime/native-manifest.json",
-        "tests/native-build/"
+        "modules/korda-mxc-runtime/target/native-runtime/",
+        "tests/native-build/",
+        "target/release/sbom/native-linux-x86_64.cdx.json",
+        "target/release/sbom/native-linux-aarch64.cdx.json"
       ],
       "validation": [
         "python3 eng/ci/run.py --check mxc-native-build"
@@ -148,6 +153,9 @@
       "packet": "docs/mxc/tasks/MXC-LOADER.md",
       "write_scopes": [
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/loading/",
+        "eng/generate/runtime/",
+        "modules/korda-mxc/target/generated-sources/runtime/",
+        "modules/korda-mxc/target/generated-resources/runtime/",
         "tests/loader/"
       ],
       "validation": [
@@ -174,6 +182,8 @@
         "eng/generate/schema/",
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/config/",
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/json/",
+        "modules/korda-mxc/target/generated-sources/mxc-schema/",
+        "modules/korda-mxc-dev/target/generated-sources/mxc-schema/",
         "tests/schema/"
       ],
       "validation": [
@@ -200,6 +210,7 @@
       "packet": "docs/mxc/tasks/MXC-API.md",
       "write_scopes": [
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/*.java",
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/spi/",
         "tests/api/"
       ],
       "validation": [
@@ -289,7 +300,7 @@
     },
     {
       "id": "MXC-CONTAINER",
-      "title": "Container and isolation-session lifecycle",
+      "title": "One-shot container ownership and exact lifecycle routing",
       "status": "planned_candidate",
       "track": "primary",
       "owner_role": "mxc-container-owner",
@@ -360,6 +371,7 @@
       ],
       "contracts": [
         "MXC-C01",
+        "MXC-C02",
         "MXC-C03"
       ],
       "packet": "docs/mxc/tasks/MXC-STREAMS.md",
@@ -718,7 +730,8 @@
       "write_scopes": [
         "modules/korda-mxc-runtime/src/main/resources/",
         "eng/package/",
-        "tests/consumer/package/"
+        "tests/consumer/package/",
+        "target/release/sbom/maven-cohort.cdx.json"
       ],
       "validation": [
         "python3 eng/ci/run.py --check mxc-packaging"

@@ -11,7 +11,7 @@ import unittest
 SOURCE = Path(__file__).resolve().parents[3]
 MXC_GRAPH = "docs/mxc/implementation-graph.json"
 MXC_SCHEMA = "schemas/independent-graph-v1.schema.json"
-MXC_CHECKS = ["mxc-graph-schema", "mxc-task-links"]
+MXC_CHECKS = ["mxc-graph-schema", "mxc-task-links", "mxc-version-bindings"]
 ALL_CHECKS = ["ci-self-test", *MXC_CHECKS]
 
 class DocumentCI(unittest.TestCase):
@@ -28,7 +28,7 @@ class DocumentCI(unittest.TestCase):
             "schema_version": "1.0.0", "direction": "Korda-Mxc-01", "task_prefix": "MXC-",
             "implementation_authorized": False,
             "design": {"repository": "IzuLoom/Korda-Design", "commit": "1" * 40,
-                       "branch": "mxc", "state": "integrated",
+                       "branch": "mxc", "state": "foundation_only",
                        "contracts": [f"MXC-C{i:02}" for i in range(1, 7)]},
             "nodes": [],
         }
@@ -44,7 +44,7 @@ class DocumentCI(unittest.TestCase):
             self.write(packet, f"# {task}: Fixture\n\nStatus: planned_candidate.\n")
         self.write(MXC_GRAPH, json.dumps(independent, indent=2) + "\n")
         (self.root / "eng/ci/tests").mkdir(parents=True)
-        for filename in ("run.py", "registry.py", "checks.py", "requirements.txt"):
+        for filename in ("run.py", "registry.py", "checks.py", "design_inputs.py", "requirements.txt"):
             shutil.copy2(SOURCE / "eng/ci" / filename, self.root / "eng/ci" / filename)
         # A fixture self-test writes a sentinel, avoiding recursive test discovery.
         (self.root / "eng/ci/tests/test_fixture.py").write_text(

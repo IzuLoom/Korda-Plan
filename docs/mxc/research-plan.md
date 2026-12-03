@@ -37,6 +37,14 @@ current results belong in Design and their status in the handoff. A blocked
 backend or unavailable tool must not stop unaffected source, API, CI or planning
 workstreams.
 
+The [handoff's workstream checkpoint](../../ledger/evidence/batches/Korda-Mxc-01/handoff.md#research-workstream-checkpoint)
+is the current R01-R13 status authority. The complete candidate contract/API set
+is now present at the graph's actual merged Design pin, and the six-input binding
+has been checked against its immutable Git objects. The remaining research work
+is matching-host validation and review of new evidence, not re-selection of the
+resolved ABI, API, owner, Schema, AOT or distribution architecture. Keep genuine
+backend/floor/CPU blockers separate from future unauthorized production tasks.
+
 ## Batches and synchronization
 
 1. Establish the fixed upstream baseline and complete engineering foundations.

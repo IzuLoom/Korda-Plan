@@ -1,32 +1,63 @@
-# MXC-CONTAINER: Container and isolation-session lifecycle
+# MXC-CONTAINER: One-shot container ownership and exact lifecycle routing
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Outcome
 
-Container and isolation-session lifecycle. Implement only this bounded component after separate product authorization.
+One-shot container ownership and exact lifecycle routing. Implement only this bounded component after separate product authorization.
 The paths below belong to the future product repository; no product source is created in Design or Plan.
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C01: architecture-api](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-CONTAINER`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Connect the common `ContainerRequest.containerId` and one-shot
+`LifecyclePolicy` behavior to C04's native routes. For Dev use
+`LifecyclePhase`, `LifecycleResponse` and `MxcDev.lifecycleJson*`,
+`runInContainer*`, `spawnInContainer*`, `spawnPtyInContainer*` via C01's qualified
+`DevGateway`; there is no new public persistent-container facade. All generic
+phase routes for local Bubblewrap/LXC remain native unsupported-phase or
+unsupported-containment outcomes. Test exact request/expected-phase/dry-run
+validation and refuse synthetic successful states. Real positive LXC cases
+cover one-shot name claims, documented persistence and handle teardown only;
+this does not imply provision/list/open/delete lifecycle support.
+
+The handleless `lifecycleJsonAsync` native call, including dry-run, uses C03's
+single platform control owner and shared client admission slot. Provide its
+exact native invocation/result-copy/destructor body to the ASYNC owner. Accepted
+pre-dispatch cancel skips entry; in-flight cancel detaches the observer without
+rollback, kill or arena destruction. Retain the call through eventual return and
+cleanup; client close tracks an overdue call. Process-returning Dev routes use
+the normal process/IO owners. Do not create a second generic executor or infer
+confirmed child death from a lifecycle failure.
 
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
-| `modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/container/` | Create/open/list/state/terminate/delete adapters for C01 container/session operations. |
-| `tests/container/` | Real lifecycle and state-transition tests by applicable Linux backend. |
+| `modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/container/` | One-shot native handle ownership, Dev lifecycle dispatch and explicit unsupported local phase outcomes. |
+| `tests/container/` | Real one-shot ownership and exact positive/unsupported transitions for this Linux baseline. |
 
 Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
@@ -39,7 +70,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 1. Implement every Linux-applicable lifecycle operation from the cross-language coverage matrix using the exact C ABI path.
 2. Serialize stable/dev configuration through its versioned codec and validate security-relevant input before acquiring native resources.
 3. Bind native handles to the C03 ownership graph and public state model. Preserve persistent versus transient lifetime distinctions from upstream.
-4. Handle create/open failure, duplicate/nonexistent identity, process children, shutdown and deletion according to upstream actual semantics.
+4. Handle native one-shot creation failure, LXC name claims, process children and shutdown according to upstream actual semantics. Test opaque-ID validation and local generic phase refusal without implementing synthetic open/list/delete success.
 5. Publish a resource only after successful initialization; unwind partial allocations in reverse ownership order on every failure.
 
 ## Behavior and edge cases
@@ -57,6 +88,28 @@ unsupported behavior instead.
 A missing contract decision is a Design defect, not permission to select a new architecture.
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
+
+### Linux-only routing preflight
+
+Before any state-aware native dispatch, including dry-run, reject excluded
+containment values and known nonlocal sandbox ID prefixes `iso`, `microvm`,
+`wsb`, `wslc` and `w365` (the text before the first `:`). Return
+UNSUPPORTED_CONTAINMENT with empty native detail and make zero native calls.
+Do not parse or reconstruct the rest of an opaque ID. The fixed native dispatch
+can actually route `w365` to a remote Windows service from Linux; platform
+compilation is not a local-isolation boundary. Unknown/malformed prefixes may
+reach native parsing for its exact error, since the fixed source has no external
+route for them. Test both explicit containment and ID routing, with dryRun true
+and false, and assert the gateway invocation count stays zero for every excluded
+case. No remote Windows probe or network request is authorized by these tests.
+
+Also reject any present top-level excluded backend block: `appContainer`,
+`macos_sandbox`, `processContainer`, `seatbelt`, `wslc`, `hyperlight`, `microvm`,
+`windowsSandbox`, `isolationSession` or `w365Agents`. This includes a mixed
+request whose containment is otherwise valid Bubblewrap/LXC. Check structural
+version/phase validation first, then Linux scope, then the separate UI policy
+refusal; never ignore an inapplicable policy block. Test each field and a legal
+Linux-containment/mixed-excluded-block request with zero native dispatch.
 
 ## Dependencies
 
@@ -84,6 +137,7 @@ The gate must run these observable cases and return nonzero on failure:
 - Close with active child processes follows C03 exactly under concurrent operations.
 - Wrong state, missing identifier and unsupported lifecycle operation produce the defined public errors.
 - A security prerequisite failure leaves no executable unisolated fallback.
+- Handleless lifecycle cancellation/close retains storage and the admission slot until native return and matching result destruction; before-entry cancellation makes zero native calls and late results cannot revive a cancelled observer.
 
 Record exact toolchain/engine versions and Linux prerequisites. If a required
 CPU/backend/privilege prerequisite is absent, report a blocked gate; do not count

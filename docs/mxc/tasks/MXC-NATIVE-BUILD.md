@@ -9,25 +9,48 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C02: abi-binding-loader](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C06: maven-distribution](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-NATIVE-BUILD`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Build MXC `v1.1.0` at the full upstream SHA in this packet with its locked
+Cargo inputs and production feature set. Verify the 48 required Linux exports,
+five structure sizes/alignments and 20 offsets against C02's target probe table.
+Produce separate matched-CPU outputs and C06 provenance for Ubuntu 24.04 LTS,
+glibc 2.39/OpenSSL 3, x86_64 and AArch64; a cross-build alone cannot close either
+execution gate. The research Debian 13/glibc 2.41 x86_64 debug build is evidence
+for its recorded mechanisms, never evidence of the release floor or optimized
+portable package. Inspect ELF dependency versions/RPATH and keep the upstream
+license and linked dependency inputs available to packaging.
 
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
 | `eng/native/` | Fixed-source fetch/verify/build and target prerequisite checks. |
-| `modules/korda-mxc-runtime/native-manifest.json` | Maintained product runtime source/target/license/checksum descriptor format. |
+| `modules/korda-mxc-runtime/target/native-runtime/` | Build output: complete classifier bundle files/manifests supplied before Java trust-constant generation. |
+| `target/release/sbom/native-linux-x86_64.cdx.json` | Native x86_64 production dependency SBOM generated from the exact build graph. |
+| `target/release/sbom/native-linux-aarch64.cdx.json` | Native AArch64 production dependency SBOM generated from its exact build graph. |
 | `tests/native-build/` | Export, dependency, architecture and engine version checks. |
 
 Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
@@ -58,10 +81,51 @@ A missing contract decision is a Design defect, not permission to select a new a
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
 
+## Selected release environment versus observed evidence
+
+The initial release target is Ubuntu 24.04 LTS, glibc >=2.39 and OpenSSL 3, with
+separate x86_64 and aarch64 GNU target artifacts. The research runs used Debian 13,
+glibc 2.41 and x86_64. Those runs do not validate the selected minimum distribution
+or aarch64 execution. Build and execute the actual release artifact on each target
+lane and inspect its ELF symbol/dependency floor before accepting distribution.
+
+## Manifest-before-Java build ordering
+
+Native target verification produces complete C06 runtime manifests and their
+exact native/notice bytes before SDK compilation. Stage each classifier bundle
+under `modules/korda-mxc-runtime/target/native-runtime/<classifier>/`, including
+`runtime.json`, `native/libmxc_ffi.so` and declared relative notices. Use the
+reviewed ABI source fingerprint and fixed SDK/cohort inputs; final ABI layout
+acceptance still checks these generated inputs against the native target.
+LOADER's `eng/generate/runtime/` consumes both complete manifests and generates
+compiled expectations/audit resources before Java compile. PACKAGING consumes
+these same verified bytes and places them under the exact JAR prefix; it must
+not rebuild a different native image after SDK trust digests were compiled.
+This artifact-production order is distinct from task acceptance order and
+creates no reverse Maven dependency from core to a partially built core.
+
+Generate one CycloneDX 1.6 JSON native SBOM per actual target using
+cargo-cyclonedx 0.5.10 at source commit
+`769fa7dc5d23ac39d58b3c198421f7bd48d2ef5f`. Use the same mxc_ffi manifest,
+production features, lockfile and target triple with `--describe binaries
+--format json --spec-version 1.6 --target <triple>`. Work from already resolved
+offline dependencies and verify the lockfile before/after generation. Select
+exactly the mxc_ffi cdylib subject; missing/duplicate subject or lock mutation
+fails. Do not enable all features or include development/unrelated workspace
+tools as shipped dependencies. Stage the exact named outputs above.
+
+Set timestamps from SOURCE_DATE_EPOCH, remove only the optional top-level
+serialNumber and serialize deterministically without dropping component identity,
+dependency, hash or license data. Validate the official fixed 1.6 Schema with
+local pinned references and compare the complete resolved production graph.
+System ELF DSOs still belong in runtime manifests; a Cargo SBOM does not replace
+that inspection or the manual license/notice review. These generator choices
+were source-reviewed during research, not executed release evidence.
+
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** The task-owned validation and reviewed input contracts..
+**Acceptance dependencies:** The task-owned validation and reviewed input contracts.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can

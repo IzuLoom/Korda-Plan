@@ -9,16 +9,41 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C01: architecture-api](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-POLICY`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Implement behavior behind `FilesystemPolicies.availableTools`, `userProfile`
+and `temporaryFiles`, each with an ambient overload and an explicit
+`List<EnvironmentEntry>` overload, plus `FilesystemPolicyFragment`. Public
+config declarations remain SCHEMA-owned; private helpers belong in
+`internal.policy`. Explicit lists must not consult ambient environment. Proposals
+are immutable values and never auto-grant paths or perform privileged changes.
+Preserve the schema's complete filesystem, egress/ingress/peer/port/proxy,
+environment, lifecycle and legacy fields without normalization that broadens
+access. An explicit UI block, including an empty/default one, fails Linux Java
+execution preflight with POLICY_VALIDATION and absent native detail because
+upstream Bubblewrap/LXC accept-and-ignore it. Exact JSON structural validation
+can still represent UI. Preserve documented LXC subtree/DHCP/IPv6 limitations,
+Unix-socket exposure and proxy responsibility; no weaker-backend retry exists.
 
 ## Files and ownership
 

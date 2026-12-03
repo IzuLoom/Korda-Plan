@@ -139,7 +139,10 @@ def independent_links(root: Path, key: str) -> None:
 if __name__ == "__main__":
     try:
         mode = sys.argv[1]
-        if mode in ("independent-schema", "independent-links"):
+        if mode == "design-inputs":
+            from design_inputs import validate_local
+            validate_local(Path.cwd())
+        elif mode in ("independent-schema", "independent-links"):
             {"independent-schema": independent_schema, "independent-links": independent_links}[mode](Path.cwd(), sys.argv[2])
         else:
             raise ValueError(f"Unknown check {mode!r}")

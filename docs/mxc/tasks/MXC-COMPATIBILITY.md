@@ -9,20 +9,49 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C01: architecture-api](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C02: abi-binding-loader](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06: maven-distribution](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-COMPATIBILITY`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Compare all exact public signatures, record components, sealed sets,
+constants/defaults/exception and ownership rules against the declaration catalog;
+compare all 2212 current source dispositions rather than only supported common
+methods. Verify ABI/header/layout/descriptor and exact Schema fingerprint drift
+plus Dev/main/native runtime cohort identity. A changed stable default or
+security behavior is a reviewed compatibility change even if Java compilation
+still succeeds. Unknown discovery wire values may round-trip, whereas unknown
+request versions/fields and unsupported execution routes remain refused.
+Regeneration must be byte-deterministic from the fixed source/tool inputs.
+
+Keep the three fingerprint recipes distinct: C01 hashes the version-sorted
+three-Schema original-byte-hash array; C02 hashes the complete canonically
+serialized ABI manifest; the loader hashes each runtime manifest's original
+bytes against its compiled expectation. Assert the C01 baseline Schema cohort
+`34ec6be35a4ceec032e8ed28f214cc415e760488b3af01e122a938152fd02809` and reject
+Dev/main disagreement before native dispatch. Whitespace-only runtime manifest
+changes intentionally change its trusted original-byte digest.
 
 ## Files and ownership
 

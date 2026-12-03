@@ -9,17 +9,51 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-PERFORMANCE`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Use C07's exact workloads: startup 10 warmups/50 measurements, binary
+1 MiB/64 MiB output 10/30, 64 KiB ping-pong and simultaneous 16 MiB input plus
+16 MiB on each output, concurrency 1/8/32/64, 100 iterations per cancellation
+race, 10000 fixture lifecycles and 1000 genuine launches for resource retention.
+Verify every byte/checksum and stream fairness before timing. Separate cold
+JVM/image startup, warmed client cost and equivalent native/backend baselines.
+Report p50/p95/p99 and peak heap/RSS/fds/owner threads with fixed host/load/tool
+conditions. Default 64 children permit 48 MiB endpoint queues, up to 2 GiB
+retained captures and explicitly requested 1 GiB input, plus copies/native
+memory/128 Java owner thread stacks. Each PTY adds two native bridge threads,
+so 64 concurrent PTYs may add another 128 native thread stacks; ordinary pipes
+do not have that bridge cost. Measure those separate populations and test
+constrained heaps and incremental allocation. Include short-lived PTY output
+larger than bridge capacity and stalled readers: the selected drain barrier must
+preserve bytes or report partial/error, never benchmark silently truncated output
+as higher throughput.
+Synchronous discovery/telemetry query leases create no SDK executor or process
+slot; their concurrency belongs to caller threads. Measure any query workload
+separately rather than misreporting the process-owner bound as a global thread
+limit for the entire application or native engine.
+Freeze a genuine production baseline before applying C07's reproducible >20%
+regression investigation rule. This research has no accepted sandbox benchmark.
 
 ## Files and ownership
 

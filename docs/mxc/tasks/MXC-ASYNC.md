@@ -9,17 +9,42 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C01: architecture-api](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C05-native-image.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-ASYNC`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Implement `MxcOperation<T>` completion/cancel/await/cleanup, process wait
+observers and owning start/capture cancellation with C03's explicit races.
+Cancel on an owning run/spawn/capture requests termination; cancel on wait only
+detaches that observer. A handleless lifecycle call has the separate no-rollback
+contract below. Completion and accepted cancellation have one synchronized winner.
+No synchronous native operation is made safe merely by wrapping it in a future.
+Use at most 1024 live wait registrations per process, an O(1) removable token
+and the same lock for registration/cancel/terminal publication. Remove private
+synchronous wait registrations on timeout/interruption; an explicitly retained
+operation survives await timeout. Dispatch completion through virtual
+notification tasks, never native owner threads or locks. Public stages cannot
+forge completion. Test 10000 repeated timed waits and resource-pressure/close
+interleavings, including one blocked control owner while another process moves.
 
 ## Files and ownership
 
@@ -57,6 +82,68 @@ C03; a successful future completion alone does not prove the native wait ended.
 A missing contract decision is a Design defect, not permission to select a new architecture.
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
+
+## Revision 1 scheduling and observer protocol
+
+Admission is fail-fast with 64 shared slots by default, including STARTING,
+cleanup-retained children and in-flight handleless Dev lifecycle calls. Each
+admitted process has one platform control owner and one platform IO owner;
+a handleless lifecycle invocation has only its platform control owner.
+Cancellation/termination/close are coalesced flags. Resize has a 64-entry bounded
+queue and must reject overflow explicitly.
+Native owners never run consumer code or a common-ForkJoinPool native task.
+
+The control cadence is 20 ms after spawn. A native try-wait call can still block;
+a stalled process must not prevent another process owner from progressing.
+Observation deadlines are monotonic and separate from native execution timeout.
+Accepted cancellation of an owned run/spawn/capture completes its observer and
+signals termination; it does not claim immediate native cleanup. Cancellation of
+an individual wait observer only removes that observer and never kills the child.
+
+Public `terminate()` uses the first-wait unclaimed-stdio transition because it
+observes terminal completion. Internal owning cancel/close flags only request
+their selected action and must not invoke that public transition or steal a
+capture's endpoints. Both forms preserve direct/capture ownership and the PTY
+drain barrier; cached `poll()` never assigns or closes endpoints.
+
+Use an explicitly removable waiter registry. Registration, cancellation and
+terminal publication share one lock; each registration has an O(1) removal token.
+Do not retain cancelled observers as CompletableFuture dependent nodes on a
+long-running process promise. Synchronous waitFor timeout/interruption must remove
+its private observer, while an explicit MxcOperation.await timeout preserves the
+caller-held operation. Test repeated cancelled/timed-out waits for stable retained
+observer count and exactly one terminal publication.
+
+After a PTY child is observed exited, start the Java drain deadline and keep
+native finalization queued until natural output EOF or explicit incomplete-output
+closure. Observation timeout/cancel only detaches the waiter; it must not bypass
+this barrier. Owning cancel/client close may force bounded cleanup only after
+recording the partial-output condition. A stalled direct reader must yield a
+drain failure rather than a successful full capture caused by the upstream
+bridge's own premature-finalization cutoff. Keep process terminal cause and
+stream cleanup failure separate under C03's precedence rules.
+
+## Handleless Dev lifecycle calls
+
+`lifecycleJsonAsync`, including dry-run, reserves the same client admission slot
+as process operations. Before dispatch, accepted cancellation prevents the call.
+After native entry, accepted cancellation only detaches/completes its public
+observer; it cannot roll back, kill or interrupt a handleless Rust operation.
+Keep the confined request/output storage alive until the control downcall returns,
+then copy or discard its result, invoke the matching result destructor and release
+the slot only when cleanup finishes. A result arriving after accepted cancellation
+must never be published as success. Client close signals the operation and tracks
+overdue completion in its aggregate cleanup stage within the same total budget.
+The synchronous convenience wrapper requests this same cancellation when
+interrupted. A failed lifecycle call does not establish child death or rollback.
+
+CONTAINER supplies the exact native invocation/result translation; ASYNC owns
+operation/admission scheduling and cancellation. No IO owner is created unless
+the operation actually produces a process handle; process-returning Dev routes
+use the existing process protocol instead. Test a blocked handleless fixture,
+cancel before/after native entry, late result/error, destructor counts, concurrent
+client close and slot retention/reuse. Keep fixture evidence separate from real
+native unsupported-phase outcomes for this Linux baseline.
 
 ## Dependencies
 

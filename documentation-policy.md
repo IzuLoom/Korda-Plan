@@ -7,10 +7,12 @@
 | `CURRENT-PHASE.md` | Scope, authorization and honest readiness |
 | `docs/mxc/research-plan.md` | Research workstreams, review gates and current status |
 | `docs/mxc/implementation-graph.json` | Independent task graph and one Design commit pin |
+| `docs/mxc/design-inputs.json` | Exact integrated Design catalog fingerprints and per-task public symbol ownership |
 | `docs/mxc/tasks/MXC-*.md` | Directly executable future product implementation packets |
 | `docs/mxc/parallel-work.md` | Module ownership and parallel integration rules |
 | `docs/mxc/test-and-acceptance-plan.md` | JVM, AOT, Linux, packaging and security acceptance |
 | `docs/mxc/product-ci-plan.md` | Future product CI; separate from documentation CI |
+| `docs/mxc/reviews/` | Independent implementation-plan and document-infrastructure reviews; not product acceptance |
 | `ledger/evidence/batches/Korda-Mxc-01/handoff.md` | The sole maintained continuation entrypoint |
 | `templates/` | Reusable authored document templates |
 | `schemas/`, `eng/ci/`, `.github/workflows/` | Necessary document validation infrastructure |

@@ -30,7 +30,7 @@ backend gate. Compilation and document CI never establish native behavior.
 | Stable/dev Schema | Every definition/field/enum and helper has a disposition | Omitted/null/empty/default distinctions, unknown field/value, invalid combination, stable/dev mismatch | SCHEMA, DEV |
 | Public API | Every declared type/signature compiles in independent Java/Kotlin use | Inaccessible internals, invalid typed input and unintended overload use fail as designed | API, CONSUMERS |
 | Native ownership | Handle lease and deterministic close cover every call | Use/close races, concurrent close, partial construction failure, callback after teardown, abandoned waits | OWNERSHIP |
-| Container/session | Applicable create/open/list/state/shutdown/delete operations | Missing identity, duplicate identity, wrong state, active children and cleanup failure | CONTAINER |
+| Container/session | Actual one-shot LXC name claims, persistence choices and teardown | All unsupported local generic phase routes, malformed/stale identity, duplicate claim and cleanup failure | CONTAINER |
 | Process | Arguments/environment/cwd, launch, state, exit, wait and terminate | Launch error, signal/nonzero exit, concurrent waits, terminate/exit/close races | PROCESS |
 | Async | Correct completion, bounded workers and deadline behavior | Cancel before/after start, timeout/completion/close races, native wait wakeup, interrupt handling | ASYNC |
 | IO | Simultaneous stdin/stdout/stderr, binary/text fidelity, bounded capture | Saturation/deadlock, slow consumers, partial IO, EOF/half-close, broken pipe, capture limit | STREAMS |
@@ -54,6 +54,12 @@ from MXC-C04 and the CPU/libc/system dependency matrix from MXC-C06. Do not trea
 all Linux hosts as equivalent. Record kernel, architecture, libc, namespace and
 capability restrictions, backend tools, Java/GraalVM, native engine commit and
 configuration for each real run.
+
+The selected release floor is Ubuntu 24.04 LTS/glibc 2.39/OpenSSL 3 on x86_64
+and AArch64, with JVM and Native Image in each. The research host was Debian
+13/glibc 2.41 x86_64. A working higher-libc mechanism does not establish the
+floor or the other CPU. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for JVM
+tests; executable consumer mains establish AOT behavior separately.
 
 The fixed upstream source establishes these actual Linux SDK boundaries:
 
@@ -103,6 +109,82 @@ write behind a future. Its accepted per-process scheduling/buffer limits must be
 tested directly. In particular, the process control worker and the combined
 stdin/stdout/stderr pump have separate progress obligations; one blocked direction
 must not hold the lock or worker needed to release another direction.
+
+Revision 1 uses two Java platform owners per admitted process. Defaults are
+64 shared admissions including starts/children, handleless Dev lifecycle calls
+and overdue cleanup, plus 256 KiB per present endpoint; their configurable ranges
+are fixed by the public catalog. The
+per-process limits are 1024 removable wait observers and 64 queued resizes, with
+a 64 KiB pump quantum and 20 ms polling cadence. Capture defaults to 16 MiB per
+output, FAIL, empty input
+and a two-second post-terminal drain deadline. Explicit finite input is capped
+at 16 MiB. Client close signals every child before waiting within one total
+five-second default budget. Exercise all bounds and retained-resource behavior,
+including 10000 repeated timed synchronous waits without leaked observers.
+
+Handleless Dev lifecycle/dry-run calls use one platform control owner and no IO
+owner. Test before-entry cancel skips native dispatch, in-flight cancel detaches
+the observer without rollback, and late results/errors are disposed with their
+matching native destructor. The shared slot and confined storage remain retained
+through physical completion, including concurrent client close and timeout.
+Process-returning routes use the normal two-owner protocol. A controlled blocked
+fixture proves lifetime ordering; actual Linux generic phase outcomes remain
+unsupported and must not be replaced with synthetic success.
+
+Synchronous native discovery/telemetry has a counted open-query lease separate
+from process/lifecycle admission. Race acquisition with close; preserve admitted
+call storage through its final destructor and include those leases in aggregate
+close completion. New queries after close fail CLOSED; cached runtimeInfo is the
+documented read-only exception. Caller-thread query concurrency creates no SDK
+executor and must not be confused with the bounded process-owner population.
+
+`poll()` observes cached state without claiming streams. First wait or public
+terminate drains unclaimed output by discard and closes unclaimed stdin; directly claimed streams
+remain the caller's responsibility and capture-owned streams are untouched.
+Internal operation-cancellation/termination flags do not perform that public
+observer transition. Full stdin close is deadline-bounded and
+reports incomplete delivery. Preexisting pending SIGPIPE must survive the IO
+write guard. PTY is merged output with no stderr and dimensions 1..32767.
+
+PTY native stdio is a pair of ordinary bridge pipes, not a terminal master.
+Keep EIO as a pipe error. The upstream bridge adds two native threads per PTY;
+the default 64-PTY bound can therefore mean 128 Java owner threads plus 128
+native bridge threads, before other engine threads. Record these costs separately.
+On terminal observation, start the configured Java output-drain deadline (two
+seconds by default) but defer native wait/free until natural output EOF, a
+recorded IO/drain failure, or explicitly selected endpoint closure/cancellation.
+The native bridge's shorter finalization cutoff can otherwise silently truncate
+backpressured output. Include a short-lived child emitting more than pipe
+capacity, a slow direct reader, capture/discard/TRUNCATE, deadline expiration and
+concurrent close. Successful full capture needs natural observable-transport EOF;
+Java cannot detect every native bridge reader failure hidden by that EOF.
+
+PTY input close asks the native bridge to send canonical VEOF. Raw-mode child
+protocols may need explicit termination; terminal half-close is not guaranteed.
+Flush only reaches the input bridge pipe, not the terminal or child application.
+Terminal settings can transform bytes, so raw binary equality tests must choose
+and verify the intended line discipline rather than assume a transparent channel.
+
+Every security deny assertion needs a working corresponding positive control.
+Implement C07's disposable file/listener, symlink/mount, DNS/port/CIDR/proxy,
+missing-tool/no-fallback sentinel, UI-refusal and LXC-limit cases as specified.
+Do not count upstream-ignored UI as enforced: Linux Java preflight refuses any
+present UI block and reports the intentional stricter behavior explicitly.
+
+Known state-aware sandbox ID prefixes `iso`, `microvm`, `wsb`, `wslc` and
+`w365`, plus excluded containment values, are refused before every native
+execution/dry-run dispatch with UNSUPPORTED_CONTAINMENT and absent native detail.
+Assert zero gateway calls; the native Linux client can otherwise reach the
+remote W365 service. Inspect only the prefix before `:`, not the opaque remainder.
+Unknown malformed IDs retain native error semantics without a fabricated Java ID.
+
+Also reject any present top-level excluded backend block: `appContainer`,
+`macos_sandbox`, `processContainer`, `seatbelt`, `wslc`, `hyperlight`, `microvm`,
+`windowsSandbox`, `isolationSession` or `w365Agents`. This includes a mixed
+request whose containment is otherwise valid Bubblewrap/LXC. Check structural
+version/phase validation first, then Linux scope, then the separate UI policy
+refusal; never ignore an inapplicable policy block. Test each field and a legal
+Linux-containment/mixed-excluded-block request with zero native dispatch.
 
 ## Performance interpretation
 

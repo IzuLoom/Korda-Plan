@@ -9,19 +9,61 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C01: architecture-api](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C02: abi-binding-loader](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-JVM-TESTS`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Compose all public symbol behaviors and source coverage families using
+JUnit BOM 6.1.3, Jupiter/Platform launcher and Surefire/Failsafe 3.5.4. Separate
+pure API/state tests, labeled native mechanism fixtures and real engine/backend
+integration. Real classpath and JPMS consumer execution uses verified packaged
+runtime resources, not an untracked local library override. Include all native
+status/detail cases, schema corpus, source-backed unsupported paths and C03
+race/stream contracts. Fail a required unavailable backend lane as blocked;
+the researched NETLINK_ROUTE launcher exit is not a positive isolated run.
+
+Compose the PTY terminal-observation/drain/finalization barrier with capture,
+direct readers, cancellation and close. A short-lived child must emit more than
+the bridge pipe capacity before exit; delayed readers prove natural EOF preserves
+bytes and an expired drain budget yields partial/error. Keep the native LivePty
+mechanism regression separate from genuine isolated PTY execution. Include
+ordinary-pipe EIO behavior for the transferred PTY endpoints, canonical VEOF vs
+raw-mode input closure, and two additional native bridge threads per PTY.
+
+Exercise shared admission and owner retention for handleless Dev lifecycle/dry-run
+calls. Controlled blocked-native fixtures must prove before-entry cancellation,
+in-flight observer detachment, late-result disposal, exactly-once result
+destruction and aggregate client-close behavior. Real Linux generic phases retain
+their unsupported results; no cancellation test may invent rollback or success.
+
+Race synchronous discovery/telemetry query leases with client close, native
+failure and copied-result translation failure. Admitted queries keep storage
+through finally destruction/release; later native queries fail CLOSED. They do
+not charge the shared process/lifecycle slot or create another executor. Cached
+runtimeInfo remains readable after close without a native entry. Test immutable
+numeric equality/hash at extreme BigDecimal scales and ExactRequest's original
+text/version equality separately from native execution.
 
 ## Files and ownership
 

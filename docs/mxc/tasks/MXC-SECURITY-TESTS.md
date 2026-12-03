@@ -9,19 +9,49 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C02: abi-binding-loader](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C06: maven-distribution](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-SECURITY-TESTS`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Implement C07's eight concrete security fixture groups with disposable
+files/roots and local listeners in the configured test namespace. Every denied
+case requires a corresponding working positive control so a broken host cannot
+fake enforcement. Cover readonly/readwrite/deny/missing-overlay paths,
+symlink/mount/concurrent replacement, deny-over-allow/CIDR/port/DNS, proxy direct
+bypass/provider exit and no-fallback host sentinels. Record Unix-socket exposure
+and LXC root/init subtree limits as limitations. Test present-UI Java preflight
+separately from upstream accept-and-ignore compatibility. Never disable host
+AppArmor, namespaces, seccomp or firewall protections to obtain passing tests.
+Security acceptance requires the genuine backend on each applicable JVM/AOT
+release lane; fixtures only isolate failure paths.
+
+Race PTY terminal exit with a full bridge pipe, cancellation and client close.
+Assert native handle wait/free cannot precede the IO owner's natural EOF or
+explicit endpoint-release/failure decision. After a Java-detected drain failure,
+the bridge's later native EOF cannot turn partial output into successful capture.
+Do not claim detection of native bridge read failures that the C ABI hides.
+This is a lifetime/integrity regression, separate from policy enforcement.
 
 ## Files and ownership
 
@@ -49,6 +79,28 @@ Use the exact input contract for defaults, nullability, errors, ownership and co
 A missing contract decision is a Design defect, not permission to select a new architecture.
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
+
+### Linux-only routing preflight
+
+Before any state-aware native dispatch, including dry-run, reject excluded
+containment values and known nonlocal sandbox ID prefixes `iso`, `microvm`,
+`wsb`, `wslc` and `w365` (the text before the first `:`). Return
+UNSUPPORTED_CONTAINMENT with empty native detail and make zero native calls.
+Do not parse or reconstruct the rest of an opaque ID. The fixed native dispatch
+can actually route `w365` to a remote Windows service from Linux; platform
+compilation is not a local-isolation boundary. Unknown/malformed prefixes may
+reach native parsing for its exact error, since the fixed source has no external
+route for them. Test both explicit containment and ID routing, with dryRun true
+and false, and assert the gateway invocation count stays zero for every excluded
+case. No remote Windows probe or network request is authorized by these tests.
+
+Also reject any present top-level excluded backend block: `appContainer`,
+`macos_sandbox`, `processContainer`, `seatbelt`, `wslc`, `hyperlight`, `microvm`,
+`windowsSandbox`, `isolationSession` or `w365Agents`. This includes a mixed
+request whose containment is otherwise valid Bubblewrap/LXC. Check structural
+version/phase validation first, then Linux scope, then the separate UI policy
+refusal; never ignore an inapplicable policy block. Test each field and a legal
+Linux-containment/mixed-excluded-block request with zero native dispatch.
 
 ## Dependencies
 

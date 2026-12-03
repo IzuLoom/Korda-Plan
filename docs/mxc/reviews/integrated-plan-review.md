@@ -1,0 +1,92 @@
+# Integrated Linux implementation-plan review
+
+## Scope and evidence boundary
+
+An independent reviewer examined the 29-node implementation graph, detailed
+packets, exclusive file ownership, start/acceptance dependencies, proposed
+product checks and the immutable Design-input validator. The reviewed direction
+is Linux, Java 25, FFM, Native Image and Maven. Every product task remains
+`planned_candidate`; `implementation_authorized` remains `false`.
+
+The exact final Design input is the full commit in
+[the graph](../implementation-graph.json), with the six-file fingerprint and
+per-task mapping in `docs/mxc/design-inputs.json` once integrated. This review
+does not authorize product implementation or publication and does not claim
+that future product command drivers already exist.
+
+## Checks actually performed
+
+- Ran `python3 eng/ci/run.py --all` against the reviewed Plan worktree: 57 real
+  temporary-Git self-tests and all four selected document checks passed. This
+  review execution still had the explicit `foundation_only` Design pin; it was
+  not a full real-catalog cross-repository check.
+- Inspected `eng/ci/design_inputs.py`: immutable `git show FULL_SHA:path` reads,
+  reachability from fetched `origin/mxc`, exact six input roles/hashes/counts,
+  complete source-key membership without duplicates, reciprocal source/symbol
+  origins, task/test-family membership and false implementation authorization.
+- Reviewed the negative fixtures for dirty-worktree irrelevance, unmerged pins,
+  missing/duplicate coverage, invented symbols/tasks, mismatched baselines and
+  missing integrated bindings. Fixture success establishes these checker
+  behaviors, not acceptance of an unpublished Design pin.
+- Verified the union of start and acceptance dependencies is acyclic for all
+  29 nodes. Shared Maven/JPMS and public declaration paths have one owner;
+  generated ABI, Schema and runtime expectation paths are separate. The narrow
+  release-review script ownership exception is explicit.
+- Read the updated PTY bridge barrier, handleless Dev lifecycle protocol,
+  counted client-query leases, exact equality semantics and tests against their
+  candidate Design inputs. Reviewed the staged file responsibilities and
+  `git diff --check`; no experiment source or raw evidence belongs to this batch.
+
+## Material finding and resolution
+
+**Finding:** FOUNDATION previously required Java 25 compilation of an empty
+reactor while the final `module-info.java` exported packages not yet implemented
+by API/SCHEMA/DEV. An independent real Java 25 fixture confirmed that
+`package-info.java` alone does not satisfy javac's package-existence requirement.
+The same isolated fixture compiled after a package-private anchor was added.
+These negative/positive compiler observations validate the bootstrap mechanism,
+not compilation of the future product.
+Leaving that gate in place would block foundation acceptance before its
+downstream tasks could start.
+
+**Selected correction:** FOUNDATION validates the real Maven reactor and fixed
+toolchain, then compiles the actual final descriptors in a disposable
+`target/foundation-jpms/` fixture containing package-private anchors. Those
+anchors never enter production source or published SDK artifacts. The fixture
+checks exact module dependencies/exports and the qualified Dev SPI boundary;
+it does not prove product implementation. Full SDK compilation and independent
+API consumers require the real packages after API/SCHEMA/DEV materialize them.
+The corrected task graph keeps foundation independently startable without
+introducing a reverse dependency or a production placeholder.
+
+The corresponding changes are in [FOUNDATION](../tasks/MXC-FOUNDATION.md),
+[parallel execution](../parallel-work.md) and [product CI](../product-ci-plan.md).
+The independent reviewer read the final task, graph, parallel-execution and CI
+wording and confirmed the correction. This finding is closed for candidate-plan
+integration; no production placeholder or unsupported API claim was introduced.
+
+## Final integration checks
+
+The Plan integrator subsequently pinned actual merged Design
+`596c6b714375291d5b00dc246b9ceea7882488b4`, generated the six-input binding and
+ran the deep `--design-root` comparison successfully. It checked the real 2,212
+source rows, 763 public symbols and 29 task/test bindings. The independent
+reviewer repeated that deep check and separately calculated the six immutable
+Git-object hashes/counts; all agreed (763/2212/1339/785/88/7 by registered role).
+Local document CI also passed all 57 tests and four checks with the integrated
+pin. A later pin update must repeat the actual immutable-input comparison;
+these results do not automatically validate a different Design commit.
+
+After a later Design amendment actually merges, the Plan integrator must advance every packet and
+the graph to that full SHA, generate the formal six-input binding from immutable
+Git objects, run the deep `--design-root` comparison and the same local document
+entrypoint, then observe the real mxc-targeted PR and merge-push CI. Record those
+actual results in [the sole handoff](../../../ledger/evidence/batches/Korda-Mxc-01/handoff.md).
+They must not be inferred from this earlier fixture-based review execution.
+
+The independent verdict is **approved for candidate-plan integration after the
+actual pin, deep binding check and local/remote CI pass**. The current pin's local
+and deep-input conditions are satisfied; its actual remote Plan checks remain
+the integrator's responsibility before/after merge. The genuine default-isolation, LXC,
+release-floor, AArch64 and product performance gates remain explicit. Passing
+document checks or the reviewed plan does not close any of those execution gates.

@@ -7,8 +7,9 @@ CI runs only documentation validation. It does not compile Java, run Rust native
 builds, execute isolation tests, build Native Image executables or publish jars.
 
 The product uses the same engineering principle: Python owns classification,
-dependency impact, Git event bounds and check execution. YAML owns environment,
-checkout and invocation. Test entrypoints are local-first and identical in CI.
+dependency impact, Git event bounds, prerequisite setup and check execution.
+YAML supplies event entry, checkout and one Python invocation on the declared
+runner. Test entrypoints are local-first and identical in CI.
 
 ## Product entrypoints
 
@@ -35,7 +36,7 @@ case as passed. MXC-CI owns registration; the component owner owns the script.
 
 | Check | Exact task entrypoint | Main acceptance surface |
 | --- | --- | --- |
-| `mxc-foundation` | `python3 eng/build/check.py` | Maven reactor, Java 25 toolchain and JPMS boundaries |
+| `mxc-foundation` | `python3 eng/build/check.py` | Real reactor validate, Java 25 toolchain and target-only JPMS descriptor fixture |
 | `mxc-ci` | `python3 -m unittest discover -s eng/ci/tests -v` | Real-Git product selection and gate scheduling |
 | `mxc-abi-generator` | `python3 tests/abi/check.py` | Regeneration, native layout/export proof and complete signature inventory |
 | `mxc-native-build` | `python3 eng/native/check.py` | Fixed upstream native builds and matching-host execution |
@@ -45,7 +46,7 @@ case as passed. MXC-CI owns registration; the component owner owns the script.
 | `mxc-errors` | `python3 tests/errors/check.py` | Native errors, buffer freeing and redaction |
 | `mxc-ownership` | `python3 tests/lifetime/check.py` | Lease/close/use races and native lifetime |
 | `mxc-platform` | `python3 tests/platform/check.py` | Actual backend prerequisite/capability semantics |
-| `mxc-container` | `python3 tests/container/check.py` | Container/session lifecycle |
+| `mxc-container` | `python3 tests/container/check.py` | One-shot LXC ownership and exact unsupported local phase outcomes |
 | `mxc-process` | `python3 tests/process/check.py` | Real launch, wait, termination and exit |
 | `mxc-streams` | `python3 tests/io/check.py` | Full-duplex IO, backpressure and bounded capture |
 | `mxc-async` | `python3 tests/async/check.py` | Native cancellation, deadlines and close races |
@@ -69,6 +70,13 @@ These are stable command contracts, not empty scripts to satisfy CI. Each packet
 defines what its command must observe. The review checker validates a maintained
 review record; an actual independent human/agent review remains required.
 
+FOUNDATION can run before public packages exist: it validates the actual Maven
+reactor and compiles the final main/Dev module descriptors in a target-only
+fixture containing package-private anchors. It does not compile or publish a
+fictional empty SDK. Full product compilation and API consumer checks require
+the real API/SCHEMA/DEV package sources; fixture classes never satisfy those
+checks and never enter production artifacts.
+
 ## Dependency impact
 
 | Changed input | Required affected consumers |
@@ -90,6 +98,14 @@ registry change must not hide a surviving consumer of a removed path/rule.
 
 ## Linux jobs and cost control
 
+Use JUnit BOM 6.1.3, Jupiter/Platform launcher and Surefire/Failsafe 3.5.4 for
+ordinary JVM suites. Native Image gates use deterministic executable consumer
+mains and exit assertions, without requiring reflection-based JUnit discovery.
+Java 25 and Kotlin 2.5.0 independent compilation are their own gates. The native
+release lanes target Ubuntu 24.04 LTS/glibc 2.39/OpenSSL 3 on x86_64 and AArch64;
+both lanes execute JVM and Native Image against the same inspected artifacts.
+Main/Dev/runtime/BOM identities and Schema/ABI fingerprints must match.
+
 Fast pure Java/API/Schema checks can run without privileged backend prerequisites.
 Real MXC JVM, Native Image, Linux isolation/security and matching-CPU native
 runtime execution are separate named lanes with explicit requirements. AOT and
@@ -101,6 +117,11 @@ Use parallel jobs for independent lanes, but keep each lane's requirements and
 acceptance state explicit. A successful unprivileged lane does not replace a
 blocked backend lane. Do not broaden routine checks to every expensive gate
 without a real dependency, and do not suppress a required gate to save time.
+
+Current research executed Debian 13/glibc 2.41 x86_64 mechanisms and packaged
+consumers. It did not establish the release-floor, AArch64 or genuine isolated
+process/security positive lanes. Keep those acceptance states separate from
+the existing JVM/AOT mechanism evidence.
 
 ## Publication boundary
 

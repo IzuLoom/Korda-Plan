@@ -13,6 +13,8 @@ GitHub Actions YAML contains no document classification or dependency logic.
 | `docs/mxc/implementation-graph.json` | Task nodes and task dependencies | Graph Schema and task links |
 | `docs/mxc/tasks/*.md` | Task packets and prose | Task links |
 | `schemas/independent-graph-v1.schema.json` | Graph Schema | Revalidate current graph and references |
+| `docs/mxc/design-inputs.json` | Integrated Design inputs | Full pin, source counts, file identities and task/test ownership references |
+| `schemas/design-inputs-v1.schema.json` | Design input Schema | Revalidate the maintained input index |
 | `eng/ci/*.py`, requirements, workflow | CI tooling | Self-tests and current structured checks |
 
 Patterns use Python `fnmatch`; `*` can match directory separators. Multiple rules
@@ -81,3 +83,47 @@ real affected types, implement its checker and add positive/negative real-Git
 tests. Do not edit the dispatcher or workflow for a new type. Preserve one check
 execution per selected name. Document validation remains separate from the
 future [product CI](../../docs/mxc/product-ci-plan.md).
+
+## Exact Design coverage verification
+
+`design-inputs.json` is a maintained Plan index, not a copy of Design research or
+experimental output. It records the same full Design SHA as the task graph,
+six catalog/contract paths and SHA-256 fingerprints, source-entry counts, and
+the precise public symbols/test families assigned to each of the 29 tasks.
+Once the graph enters `integrated`, deleting this index is an error. Foundation
+states explicitly make no complete Design binding claim.
+
+Normal document CI validates the index Schema, current graph pin/task set,
+source-to-coverage counts and registered product test family names. It performs
+no cross-repository checkout or network retrieval. This local consistency check
+does not prove that the remote commit exists or that its referenced content
+matches; the integrator performs the stronger check before publishing a new pin.
+
+In a checkout of the already-merged Design `mxc`, fetch that branch and run:
+
+```bash
+git -C "$MXC_DESIGN_CHECKOUT" fetch origin mxc
+python3 eng/ci/design_inputs.py --design-root "$MXC_DESIGN_CHECKOUT" --write
+python3 eng/ci/design_inputs.py --design-root "$MXC_DESIGN_CHECKOUT"
+```
+
+Set `MXC_DESIGN_CHECKOUT` to the local Design checkout path. `--write` updates only
+the formal Plan input index after the complete cross-reference check succeeds.
+The read-only second command verifies the maintained result. The checker reads
+`git show PIN:path`, never uncommitted Design working files, and requires the pin
+to be an ancestor of local `origin/mxc`. Fetching beforehand makes that local
+tracking ref an observed remote integration state.
+
+The stronger check requires every source API, Schema and ABI entry exactly once;
+resolves all Java symbol IDs; checks each source disposition and rationale; checks
+every implementation task and test-family name; and requires an explicit source
+origin or SDK-owned rationale for every Java symbol. No capability may be labeled
+`implemented`, and no implementation authorization is introduced. SDK-owned
+builders/constructors/operations need explicit ownership without a fabricated
+upstream source symbol.
+
+The self-tests use real independent Design Git repositories and prove that an
+unmerged task commit, changed working files, missing/duplicate source entries,
+invented symbols, unknown tasks/gates, inconsistent upstream pins, unauthorized
+claims and a deleted integrated binding cannot silently pass. Their source IDs
+are marked synthetic fixtures and make no native product claim.

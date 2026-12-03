@@ -9,17 +9,48 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-LINUX-TESTS`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Run genuine Bubblewrap and explicit LXC suites independently on Ubuntu
+24.04/glibc 2.39/OpenSSL 3 x86_64 and AArch64, with JVM and Native Image. Record
+actual kernel, bwrap/LXC/helper/libc/AppArmor/capability prerequisites. LXC
+unprivileged no-network and privileged network profiles prove different cases;
+never substitute one for another. Include inherited stdio only for Bubblewrap,
+LXC rejection, binary pipes, explicit PTY and forced termination/container stop.
+All local generic lifecycle routes remain unsupported. Hyperlight CLI, remote
+Windows W365 and non-Linux backends have explicit exclusion/refusal cases,
+never automatic fallback. Matching-CPU execution is mandatory even if an
+artifact can be cross-compiled.
+
+For each real PTY backend lane, exceed the output bridge's pipe capacity, let
+the child exit, and delay the Java reader. Assert the Java owner waits for
+natural output EOF before native finalization, or explicitly records partial
+output at the drain deadline/selected closure. Exercise raw/canonical terminal
+input separately; bridge-pipe flush is not application acknowledgement and input
+close is not a guaranteed raw-mode half-close. Compare observable output while
+preserving the native bridge's unreported-reader-error limitation. A successful
+standalone LivePty experiment cannot substitute for these isolated backend cases.
 
 ## Files and ownership
 
