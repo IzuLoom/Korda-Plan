@@ -70,6 +70,14 @@ def validate_local(root: Path) -> dict | None:
     require(len(by_role) == len(files) and set(by_role) == set(FILES), "Missing or duplicate Design input role")
     for role, (expected_path, _) in FILES.items():
         require(by_role[role]["path"] == expected_path, f"Wrong Design path for {role}")
+    contracts = data["contract_inputs"]
+    ids = [item["id"] for item in contracts]
+    require(len(ids) == len(set(ids)) and set(ids) == set(graph["design"]["contracts"]),
+            "Design contract input IDs must match the graph exactly")
+    require(len(contracts) == by_role["contracts"]["entry_count"], "Design contract input count differs from its source")
+    for item in contracts:
+        require(item["spec_path"].startswith("docs/mxc/contracts/" + item["id"] + "-"),
+                f"{item['id']}: Design contract input path must identify the same contract")
     source_count = sum(by_role[role]["entry_count"] for role in ("source_api", "source_schema", "native_abi"))
     require(by_role["coverage_links"]["entry_count"] == source_count,
             "Coverage link count must equal all source API, Schema and ABI entries")
@@ -137,7 +145,15 @@ def build_binding(root: Path, design_root: Path, integration_ref: str = "origin/
     require(links.get("public_api") == FILES["public_api"][0], "Coverage points at another public API catalog")
     symbols = unique_ids(catalog["symbols"], "Public API")
     contract_ids = unique_ids(documents["contracts"]["contracts"], "Contracts")
-    require(set(design["contracts"]) <= contract_ids, "Plan references a contract absent from pinned Design")
+    require(set(design["contracts"]) == contract_ids, "Plan contract inputs must match pinned Design exactly")
+    contract_inputs = []
+    for item in documents["contracts"]["contracts"]:
+        version, path = item.get("version"), item.get("spec_path")
+        require(type(version) is int and version > 0, f"{item['id']}: invalid Design contract revision")
+        require(isinstance(path, str) and re.fullmatch(
+            re.escape("docs/mxc/contracts/" + item["id"] + "-") + r"[a-z0-9-]+\.md", path) is not None,
+            f"{item['id']}: invalid Design contract specification path")
+        contract_inputs.append({"id": item["id"], "revision": version, "spec_path": path})
     tasks = {node["id"] for node in graph["nodes"]}
     known_gates = {gate(task) for task in tasks}
     aggregates = {task: {"symbols": set(), "families": set(), "coverage_entries": 0} for task in tasks}
@@ -204,6 +220,7 @@ def build_binding(root: Path, design_root: Path, integration_ref: str = "origin/
         "schema_version": 1, "implementation_authorized": False,
         "design": {key: design[key] for key in ("repository", "branch", "commit")},
         "upstream_commit": upstream, "files": descriptions,
+        "contract_inputs": sorted(contract_inputs, key=lambda item: item["id"]),
         "tasks": [{"task_id": task, "public_symbols": sorted(aggregates[task]["symbols"]),
                    "coverage_entries": aggregates[task]["coverage_entries"],
                    "test_families": sorted(aggregates[task]["families"])} for task in sorted(tasks)],

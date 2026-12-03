@@ -111,6 +111,13 @@ and cancellation are integrated before PTY/AOT integration acceptance. Real JVM,
 AOT and Linux tests precede security/performance/compatibility acceptance. Package
 consumers and independent review precede release-candidate readiness.
 
+Every task other than FOUNDATION and CI has an explicit MXC-CI acceptance edge.
+Those tasks may implement their owned command drivers in parallel, but acceptance
+requires the integrated runner, its reviewed registration and the real driver.
+FOUNDATION uses its direct bootstrap entrypoint; CI first executes its own
+self-tests directly and then proves that the new common runner invokes them.
+This makes the runner requirement schedulable without a foundation/CI cycle.
+
 The union of start and acceptance dependencies must remain acyclic. Review pairs
 do not create scheduling edges unless one result really gates another. A blocked
 backend lane does not prevent authoring unrelated typed models or CI tests, but

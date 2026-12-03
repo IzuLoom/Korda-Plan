@@ -34,6 +34,13 @@ required prerequisite. Each script resolves repository paths from the product
 root, uses pinned Maven/toolchain inputs and never reports a skipped required
 case as passed. MXC-CI owns registration; the component owner owns the script.
 
+All common-runner component gates have MXC-CI as an explicit acceptance
+dependency in the implementation graph. Their drivers can be written in
+parallel, but cannot be accepted before registration and real execution through
+the integrated runner. FOUNDATION is accepted through its direct bootstrap
+driver; CI runs its own self-tests directly before verifying its runner route.
+These two bootstrap tasks have no circular dependency on CI acceptance.
+
 | Check | Exact task entrypoint | Main acceptance surface |
 | --- | --- | --- |
 | `mxc-foundation` | `python3 eng/build/check.py` | Real reactor validate, Java 25 toolchain and target-only JPMS descriptor fixture |

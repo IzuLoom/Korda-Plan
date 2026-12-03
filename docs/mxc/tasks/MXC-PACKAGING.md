@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -146,7 +146,7 @@ not prove signing, license approval, backend execution or remote publication.
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** `MXC-NATIVE-BUILD`, `MXC-LOADER`, `MXC-AOT`, `MXC-CONSUMERS`.
+**Acceptance dependencies:** `MXC-NATIVE-BUILD`, `MXC-LOADER`, `MXC-AOT`, `MXC-CONSUMERS`, `MXC-CI`.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can
@@ -154,7 +154,8 @@ isolate a test but cannot satisfy a real engine, backend or AOT gate.
 
 ## Validation
 
-Run from the future product root after MXC-CI registers the task-owned gate:
+Run from the future product root after MXC-CI is accepted and has registered
+this task-owned command driver:
 
 ```bash
 python3 eng/ci/run.py --check mxc-packaging

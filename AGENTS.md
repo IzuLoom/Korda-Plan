@@ -57,6 +57,9 @@ freshly fetched Design checkout. The check reads the pinned Git commit, requires
 its reachability from `origin/mxc`, and verifies source/API/task/test mappings and
 file fingerprints. Normal document CI validates local binding consistency; it
 must not be represented as the cross-repository or native-behavior check.
+An integrated task packet must repeat the graph's exact Design pin, assigned
+contract revisions/paths and start/acceptance dependencies. Update these together
+when advancing a pin; the packet consumer checks reject inconsistent instructions.
 
 ## CI and local verification
 

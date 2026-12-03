@@ -4,14 +4,14 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "mxc",
-    "commit": "596c6b714375291d5b00dc246b9ceea7882488b4"
+    "commit": "8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6"
   },
   "upstream_commit": "c66201839d63cae2239db5e92f1f1d6076cf5181",
   "files": [
     {
       "role": "public_api",
       "path": "docs/mxc/api/public-api.json",
-      "sha256": "f1ab22b9ad6fdee8541b13b93153070066875f54d67d00ea7db4d1505dbb8e5c",
+      "sha256": "430500163c3b083f3ac8542c191a155ee60abae249802d0bed4942e41a4869e6",
       "entry_count": 763
     },
     {
@@ -41,8 +41,45 @@
     {
       "role": "contracts",
       "path": "docs/mxc/contracts/index.json",
-      "sha256": "c6b14850d6cb44c4e0a7f17967f4d1cb6f751d2c668069bd4e4cd452fcd3a526",
+      "sha256": "9f6dfb067534f5b5abd011ae40921183a4aa11dedfdaced1d8584fe9e1028142",
       "entry_count": 7
+    }
+  ],
+  "contract_inputs": [
+    {
+      "id": "MXC-C01",
+      "revision": 1,
+      "spec_path": "docs/mxc/contracts/MXC-C01-architecture-api.md"
+    },
+    {
+      "id": "MXC-C02",
+      "revision": 2,
+      "spec_path": "docs/mxc/contracts/MXC-C02-abi-binding-loader.md"
+    },
+    {
+      "id": "MXC-C03",
+      "revision": 1,
+      "spec_path": "docs/mxc/contracts/MXC-C03-ownership-async-io.md"
+    },
+    {
+      "id": "MXC-C04",
+      "revision": 2,
+      "spec_path": "docs/mxc/contracts/MXC-C04-schema-security-linux.md"
+    },
+    {
+      "id": "MXC-C05",
+      "revision": 2,
+      "spec_path": "docs/mxc/contracts/MXC-C05-native-image.md"
+    },
+    {
+      "id": "MXC-C06",
+      "revision": 2,
+      "spec_path": "docs/mxc/contracts/MXC-C06-maven-distribution.md"
+    },
+    {
+      "id": "MXC-C07",
+      "revision": 1,
+      "spec_path": "docs/mxc/contracts/MXC-C07-testing-product-ci.md"
     }
   ],
   "tasks": [

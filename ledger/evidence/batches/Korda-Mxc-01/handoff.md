@@ -27,9 +27,9 @@ or any remote storage service.
 ## Integration checkpoint
 
 The graph and all 29 packets now pin the actual merged Design `mxc` commit
-[`596c6b714375291d5b00dc246b9ceea7882488b4`](https://github.com/IzuLoom/Korda-Design/tree/596c6b714375291d5b00dc246b9ceea7882488b4)
+[`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`](https://github.com/IzuLoom/Korda-Design/tree/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6)
 with integration state `integrated`. Its tree is
-`5efa2a505b1190500881bdc1f0756149562e6067`. The integrated pin contains all seven
+`173d6f360b0cf837669a395556ebb6184a0db36e`. The integrated pin contains all seven
 contracts, exact API/source coverage, consumer guide, mechanism research and
 independent reviews; it is no longer a foundation-only contract placeholder.
 
@@ -39,6 +39,7 @@ independent reviews; it is no longer a foundation-only contract placeholder.
 | [Source research PR #2](https://github.com/IzuLoom/Korda-Design/pull/2) | `7873da74dd286bd4a196887371fb79a9081ad81e` | `47120893105` / `47121638202`, passed |
 | [FFM/AOT/distribution PR #3](https://github.com/IzuLoom/Korda-Design/pull/3) | `38f2af7e01f324269b136f66d318dcc02382cd9f` | `47128541785` / `47132493445`, passed |
 | [API/execution/integrated contracts PR #4](https://github.com/IzuLoom/Korda-Design/pull/4) | `596c6b714375291d5b00dc246b9ceea7882488b4` | `47138904631` / `47139604779`, passed |
+| [Recovery/contract/environment review PR #5](https://github.com/IzuLoom/Korda-Design/pull/5) | `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6` | `47144316024` / `47144490307`, passed |
 
 Every actual Design PR base was verified as `mxc` before creation and merge.
 PR #4's reviewed head was `99e8a0a16eca9dd5ed0b849afcc6b83b8b3462c4`;
@@ -52,21 +53,30 @@ The previous integrated Plan checkpoint is
 PR document CI `47120699941` and push CI `47120902934` passed. That foundation
 passed 37 real-Git tests and deliberately pinned only Design's earlier foundation.
 
-This Plan candidate is `task/mxc-integrated-plan-01`, based on that actual Plan
-merge. It advances the pin, bindings and packets together and has passed local
-checks and the real immutable Design comparison below. Its containing remote
-commit identifies this handoff revision; no self-referential future SHA is
-invented. The integrator will publish the candidate through an mxc-targeted PR,
-observe PR/merge-push CI and record those actual Plan events in one bounded
-handoff follow-up. No not-yet-created PR, merge SHA or CI result is claimed here.
+This Plan candidate was published as
+[PR #2](https://github.com/IzuLoom/Korda-Plan/pull/2) from
+`task/mxc-integrated-plan-01`, based on that actual Plan merge. At continuation,
+its actual base was verified as `mxc`, its published head was
+`9866f964a0979179534ebe6c97be40feb69f2096` and PR document CI `47140924331`
+had passed. The recovered local candidate and that remote commit had identical
+trees. The PR was still open, so this is a recoverable publication checkpoint,
+not a claimed Plan merge.
 
-A narrow Design recovery-document amendment is being prepared to enumerate the
-historical 191-case static-Schema reproduction recipe. It changes no current
-contract/API decision and does not invalidate the observed mechanism result.
-This checkpoint continues to use the actual merged input above; after that
-amendment is really merged, a new Plan task branch must advance the pin/binding
-and record this candidate's actual Plan merge/CI together. No future Design SHA
-is substituted for the valid current pin.
+The continuation batch corrects explicit CI acceptance prerequisites and checks
+packet pins/contract inputs/dependency text before integration. Its exact current
+head and CI result must be re-observed after publication; the earlier green run
+does not validate later edits. The containing remote commit identifies this
+handoff revision; no self-referential future SHA or merge-push result is invented.
+
+The Design continuation amendment is now actually merged through PR #5 at the
+current pin above. Its reviewed head was `682842b4c81db1f041f4c3b66a166db7babefec2`;
+PR and merge-push document CI both passed. It fixes the complete 191-case Schema
+corpus reconstruction recipe, clarifies C04 revision 2's distinct request and
+generic-JSON budgets, and records the five environment gates. The 86 public
+types/763 signatures and their previously verified declaration identity are
+unchanged. No earlier native/JVM/AOT experiment is represented as rerun by that
+documentation amendment. This Plan batch advances all packets and the immutable
+binding to that real integrated input.
 
 ## Current contracts and implementation tasks
 
@@ -77,7 +87,7 @@ All seven contracts are present at the fixed Design pin and remain `candidate`:
 | MXC-C01 | 1 | Architecture and complete public API |
 | MXC-C02 | 2 | ABI, FFM binding and native loading |
 | MXC-C03 | 1 | Ownership, async, cancellation, IO and PTY |
-| MXC-C04 | 1 | Schema, exact security semantics and Linux capabilities |
+| MXC-C04 | 2 | Schema, exact security semantics and Linux capabilities |
 | MXC-C05 | 2 | Native Image support and automatic configuration |
 | MXC-C06 | 2 | Maven modules/runtime distribution/licenses/release process |
 | MXC-C07 | 1 | Testing, resource/performance protocol and future product CI |
@@ -113,12 +123,20 @@ source/Java references and rejects unknown task/gate references. Routine documen
 CI checks the maintained binding without fetching another repository. A missing
 binding at integrated state fails; no foundation state claims complete coverage.
 
+The binding now also retains all seven contract IDs/revisions/specification
+paths. Every integrated packet is checked against its full Design pin, all 106
+assigned contract references, precise contract links and both dependency lists.
+There are 27 explicit MXC-CI acceptance edges; FOUNDATION and CI use direct
+bootstrap validation without a scheduling cycle. Ordinary packet edits select
+only the links check, while binding changes revalidate those packet consumers.
+
 The final integrated-pin `python3 eng/ci/run.py --all` passed all four selected
-document checks, including 57 real temporary-Git self-tests. The separate
+document checks, including 68 real temporary-Git self-tests. The separate
 `python3 eng/ci/design_inputs.py --design-root "$MXC_DESIGN_CHECKOUT"` also passed
 against the actual merged Design Git objects, after `--write` generated the
 reviewed binding. It checked all 2,212 source keys, 763 public symbols and 29
-exact task/test bindings, as well as six original-file hashes and contract IDs.
+exact task/test bindings, as well as six original-file hashes and all seven
+contract revision/path inputs at `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`.
 The Design SHA was verified reachable from fetched `origin/mxc`. This is actual
 cross-repository document validation, distinct from the checker's synthetic Git
 fixtures and from product behavior.
@@ -131,6 +149,12 @@ compile/consumer gates require real API/SCHEMA/DEV packages. No product placehol
 or reverse foundation dependency was introduced. The final input pin/deep check
 has now been executed; remote Plan PR/push verification remains the integrator's
 next publication step.
+
+The follow-up independent review inspected the new packet checks and confirmed
+the 11 additional tests pass. The final integrator run repeated all 68 tests and
+all four checks at the new actual Design pin. These checks close the plan-input
+consistency and executable-prerequisite findings; they do not establish any
+additional engine, JVM/AOT, sandbox or release behavior.
 
 ## Research and experiment state
 
@@ -275,6 +299,18 @@ execution; no missing host result is relabeled passed. Source-reviewed ancillary
 release tools are not claimed as an executed SBOM/signing/publication rehearsal.
 No product node may leave `planned_candidate` or change implementation authority.
 
+The user's continuation instruction treats sandbox permissions and unavailable
+host capabilities as recorded evidence restrictions. Keep the exact blocked
+cases and required prerequisites here, continue all unaffected design/planning
+work, and retry an environment gate only after its prerequisites materially
+change. Do not repeat permission requests or weaken isolation to remove a block.
+
+The authoritative environment cases are [E01-E05 in the pinned Design record](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/research/environment-gates.md):
+E01 genuine Bubblewrap execution, E02 positive LXC profiles, E03 matching AArch64
+execution, E04 the selected distribution floor, and E05 genuine sandbox resource
+and performance measurements. The recorded permission denial and missing host
+prerequisites were not retried in this continuation.
+
 ## Reproduction commands
 
 From a clean Plan checkout on the task branch or `mxc`:
@@ -304,10 +340,11 @@ or raw logs having survived.
 
 ## Next independent work
 
-1. Integrator: publish this already-validated Plan candidate through a PR whose
-   actual base is `mxc`; observe PR CI, self-merge, observe push CI and record the
-   actual Plan event IDs in one bounded handoff follow-up. This is documentation
-   integration, not production authorization.
+1. Integrator: update existing Plan PR #2 with this synchronized candidate,
+   recheck its actual base is `mxc`, observe the new head's PR CI, self-merge and
+   observe push CI. Record those actual Plan event IDs in one bounded handoff
+   follow-up; the earlier PR-head success is not a substitute for those checks.
+   This is documentation integration, not production authorization.
 2. Linux Bubblewrap researcher (MXC-R07/R06): use a provisioned host permitting
    the unchanged default user/network-namespace policy. Re-run the exact ignored
    real-echo command and C ABI diagnostic in pinned Design
@@ -338,7 +375,14 @@ and fixed source versions. First verify formal work was pushed; then delete only
 obsolete project-owned local worktrees/research/build caches. Do not delete active
 work or another project and do not rerun still-valid completed experiments.
 
-The continuation integrator verified pushed formal foundations/source batches
+The earlier continuation integrator verified pushed formal foundations/source batches
 and active ownership, then removed eight obsolete prior-session project
 directories (about 40.6 MiB). User uploads and current active worktrees were
 preserved. No formal outcome relies on those removed local directories.
+
+In this continuation the integrator verified the old formal files against their
+published Git blobs and completed the formal recovery recipe before removing
+the previous project's repository/worktree/research directories. This reclaimed
+approximately 7.334 GiB. The clean remote-derived checkouts and active worktrees
+were preserved. No experiment source, raw log or binary was moved to another
+repository or remote storage, and no formal result depends on the removed files.

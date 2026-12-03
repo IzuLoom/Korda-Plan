@@ -45,6 +45,22 @@ is matching-host validation and review of new evidence, not re-selection of the
 resolved ABI, API, owner, Schema, AOT or distribution architecture. Keep genuine
 backend/floor/CPU blockers separate from future unauthorized production tasks.
 
+The continuation binds Design `mxc` commit
+`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`. C04 revision 2 clarifies the existing
+request/generic-JSON budgets without changing any public signature. The fixed
+191-case Schema research corpus can now be reconstructed from Design's formal
+recipe, so prior mechanism evidence no longer depends on retained temporary files.
+Plan's integrated packet checks bind contract revisions/paths and both dependency
+declarations, in addition to full Design pins and source/API coverage.
+
+Design's [environment-gate record](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/research/environment-gates.md)
+keeps E01 Bubblewrap, E02 LXC, E03 matching AArch64, E04 distribution-floor and
+E05 genuine sandbox performance evidence explicit. Under the user's continuation
+instruction, record these restrictions and continue unaffected work; do not
+repeat an unchanged permission denial or wait for it before integrating coherent
+design/plan corrections. Resume an affected lane only when its actual authorized
+prerequisites change. Future required product acceptance is not waived.
+
 ## Batches and synchronization
 
 1. Establish the fixed upstream baseline and complete engineering foundations.

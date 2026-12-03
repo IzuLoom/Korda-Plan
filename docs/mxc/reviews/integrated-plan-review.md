@@ -90,3 +90,46 @@ and deep-input conditions are satisfied; its actual remote Plan checks remain
 the integrator's responsibility before/after merge. The genuine default-isolation, LXC,
 release-floor, AArch64 and product performance gates remain explicit. Passing
 document checks or the reviewed plan does not close any of those execution gates.
+
+## Continuation audit: executable prerequisites and packet input consistency
+
+The continuation audit inspected the actual 29 packets and found their existing
+Design pins and dependency declarations mutually consistent, but identified two
+maintenance gaps before final integration:
+
+1. Component acceptance commands required the common runner even though MXC-CI
+   was not an explicit acceptance dependency for most component tasks. All 27
+   non-bootstrap tasks now name that dependency. FOUNDATION retains direct
+   bootstrap acceptance; CI directly runs its own tests and then proves its
+   newly implemented runner route. The combined dependency graph remains acyclic.
+2. The existing packet check validated file membership and headings, but did not
+   reject a stale packet pin, wrong contract revision/link or dependency text
+   after a graph update. The maintained immutable binding now carries exact
+   contract revision/path inputs. Integrated packet checks compare those inputs,
+   all Design URLs, authority and both dependency declarations with the graph.
+   Binding changes select their packet consumers; a packet-only edit still uses
+   the lightweight links check without a cross-repository fetch.
+
+The corrective document-CI tests used real temporary Git repositories. All 68
+tests passed, including new negative cases for stale/moving pins, contract
+revision/path/membership drift, omitted/duplicate dependencies, unauthorized
+packet claims, missing CI acceptance edges and binding-change propagation.
+Separate real Design Git fixtures establish that contract metadata comes from
+the pinned committed index, ignoring uncommitted working-file changes. None of
+these fixtures establishes native product behavior.
+
+The actual merged Design input is still the full SHA in the graph. A subsequent
+Design amendment must advance every packet and regenerate the six-file binding
+and contract metadata together, followed by the deep immutable-input check and
+local/remote document CI. The integrator records the resulting actual PR/CI
+events in the handoff; this audit does not invent future integration results.
+
+The continuation subsequently integrated Design PR #5 into `mxc` at
+`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`. This Plan now binds that full commit
+through all 29 packets, 106 contract references and six immutable input-file
+hashes. C04 is revision 2; the other six revisions are unchanged. The real deep
+input comparison and final `python3 eng/ci/run.py --all` both passed: 68
+self-tests and four document checks. A separate follow-up reviewer inspected the
+new validator changes and independently ran the 11 added tests successfully.
+The Plan amendment's actual remote-head and merge-push checks still belong to
+the integrator; no prior green run accepts an unpublished edit.

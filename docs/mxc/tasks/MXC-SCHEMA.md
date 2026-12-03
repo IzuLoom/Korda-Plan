@@ -9,13 +9,13 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `596c6b714375291d5b00dc246b9ceea7882488b4`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/api/public-api.json)
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C04 revision 1: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/596c6b714375291d5b00dc246b9ceea7882488b4/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -52,12 +52,25 @@ composition and conditionals; fail unknown assertions during generation.
 
 Preserve absence/empty/false/zero/null distinctions. `timeoutMillis()` is
 `Optional<Long>` with 0..4294967295; `timeout(Duration)` rejects any fractional
-millisecond or overflow instead of rounding. Requests cap encoded UTF-8 at
-1 MiB; native envelopes cap at 4 MiB; depth 64, decoded string 1 MiB of UTF-8 bytes and number lexeme
-1024. Reject duplicate keys, malformed UTF-16, leading BOM, trailing roots,
+millisecond or overflow instead of rounding. C04 revision 2 fixes distinct
+complete encoded-UTF-8 document budgets: typed request serialization and
+`ExactRequest.of` cap at 1 MiB; generic `JsonValue.parse` and native envelopes cap
+at 4 MiB. All share depth 64, a decoded-string cap of 1 MiB of UTF-8 bytes and
+a number-lexeme cap of 1024 characters. Request serialization must reapply its
+1 MiB aggregate bound when embedding an already parsed or constructed JsonValue;
+the larger generic budget does not authorize a larger request. Count syntax,
+escaping and whitespace as part of each complete document.
+Reject duplicate keys, malformed UTF-16, leading BOM, trailing roots,
 unknown fields/versions and forbidden NUL; arbitrary `_comment` JSON may contain
 escaped NUL. Exact decimals never pass through double. Validate all 785 source
 rows and every exact version's positive/negative corpus.
+
+Test the inclusive total limits and one-byte-over failures for each entrypoint,
+with individual strings/numbers/depth still inside their separate limits. A
+generic array/object larger than 1 MiB and no larger than 4 MiB can parse, while
+that value's embedding in an oversized request must fail. Keep these prospective
+product assertions separate from the recovered 191-case Schema research corpus;
+the corpus reconstruction itself is not new JVM/AOT behavior evidence.
 
 `JsonValue.NumberValue` uses mathematical decimal equality
 (`BigDecimal.compareTo` equals zero), not scale-sensitive BigDecimal.equals.
@@ -107,7 +120,7 @@ continue independent work with valid inputs.
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** The task-owned validation and reviewed input contracts.
+**Acceptance dependencies:** `MXC-CI`.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can
@@ -115,7 +128,8 @@ isolate a test but cannot satisfy a real engine, backend or AOT gate.
 
 ## Validation
 
-Run from the future product root after MXC-CI registers the task-owned gate:
+Run from the future product root after MXC-CI is accepted and has registered
+this task-owned command driver:
 
 ```bash
 python3 eng/ci/run.py --check mxc-schema

@@ -53,7 +53,9 @@ class DesignInputBindings(unittest.TestCase):
                         for path in self.sources],
         })
         self.write(self.design, checks.FILES["contracts"][0], {
-            "schema_version": 1, "implementation_authorized": False, "contracts": [{"id": "MXC-C01"}],
+            "schema_version": 1, "implementation_authorized": False,
+            "contracts": [{"id": "MXC-C01", "version": 1,
+                           "spec_path": "docs/mxc/contracts/MXC-C01-fixture.md"}],
         })
         pin = self.commit()
         self.graph = {
@@ -101,6 +103,27 @@ class DesignInputBindings(unittest.TestCase):
         api = next(row for row in data["tasks"] if row["task_id"] == "MXC-API")
         self.assertEqual(api["coverage_entries"], 3)
         self.assertEqual(api["public_symbols"], ["Fixture"])
+        self.assertEqual(data["contract_inputs"], [{"id": "MXC-C01", "revision": 1,
+                                                  "spec_path": "docs/mxc/contracts/MXC-C01-fixture.md"}])
+
+    def test_contract_revision_comes_from_the_pinned_design_commit(self):
+        before = self.binding()
+        self.mutate("contracts", lambda data: data["contracts"][0].update(version=2), commit=False)
+        self.assertEqual(self.binding(), before)
+        self.graph["design"]["commit"] = self.commit()
+        self.write(self.root, checks.GRAPH, self.graph)
+        after = self.binding()
+        self.assertEqual(after["contract_inputs"][0]["revision"], 2)
+        self.assertNotEqual(after["files"], before["files"])
+
+    def test_missing_or_misidentified_contract_inputs_are_rejected(self):
+        self.mutate("contracts", lambda data: data["contracts"][0].pop("version"))
+        with self.assertRaisesRegex(ValueError, "contract revision"):
+            self.binding()
+        self.mutate("contracts", lambda data: data["contracts"][0].update(
+            version=1, spec_path="docs/mxc/contracts/MXC-C02-wrong-contract.md"))
+        with self.assertRaisesRegex(ValueError, "specification path"):
+            self.binding()
 
     def test_working_tree_changes_do_not_change_pinned_git_inputs(self):
         before = self.binding()

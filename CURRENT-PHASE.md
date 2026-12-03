@@ -28,18 +28,24 @@ impact review; it does not automatically invalidate this baseline.
 ## Readiness
 
 The graph and all 29 implementation packets pin actual merged Design `mxc`
-`596c6b714375291d5b00dc246b9ceea7882488b4` with state `integrated`. That revision
-contains all seven candidate contracts: C01/C03/C04/C07 revision 1 and
-C02/C05/C06 revision 2. The public catalog contains 86 Java types and 763 symbols;
+`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6` with state `integrated`. That revision
+contains all seven candidate contracts: C01/C03/C07 revision 1 and
+C02/C04/C05/C06 revision 2. The public catalog contains 86 Java types and 763 symbols;
 all 2,212 source API/Schema/ABI rows have exact dispositions and task/test links.
-The six-input binding has been generated and checked against immutable Git
-objects at that merged SHA, including reachability from fetched Design `mxc`.
+The six-input binding and seven exact contract revision/path entries have been
+generated and checked against immutable Git objects at that merged SHA,
+including reachability from fetched Design `mxc`. All 106 packet contract
+references and both dependency declarations agree with those maintained inputs.
 
 The engineering system, precise API, source research, JVM/AOT mechanism evidence,
 consumer compilation, distribution design and concrete implementation packets
-are maintained together. Local Plan document CI passed 57 real temporary-Git
+are maintained together. Local Plan document CI passed 68 real temporary-Git
 self-tests and all four checks; it remains separate from product testing.
 Independent review closed the PTY finalization and empty-JPMS bootstrap findings.
+The continuation also fixed explicit CI acceptance prerequisites and automated
+packet-pin/contract/dependency consistency. Design PR #5 and its merge-push CI
+passed; the current Plan amendment still requires its actual PR-head CI before
+self-merge and its merge-push observation afterward.
 
 The research-completion gate remains open. The current host refuses NETLINK_ROUTE
 during unchanged default Bubblewrap setup, so genuine successful isolation,
@@ -49,6 +55,12 @@ real sandbox performance, and complete future product acceptance are also open.
 The reviewed local VM alternative was blocked before boot by unavailable setup
 prerequisites; it does not replace these results. No limitation is converted into
 an accepted product capability or permission to weaken the requested isolation.
+
+The five environment restrictions are recorded as E01-E05 in the pinned Design
+`docs/mxc/research/environment-gates.md`. Under the user's continuation instruction,
+they do not prevent coherent candidate design/plan integration and are not retried
+until their actual authorized prerequisites change. Future product acceptance
+still requires the applicable execution evidence.
 
 Use [the handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) for actual merged
 SHAs, PRs, CI states, experimental results and concrete next research lanes.

@@ -47,6 +47,14 @@ named cases covering every entry in the pinned manifests and declaration catalog
 Counts alone are not completion criteria: every row needs an explicit expected
 behavior, evidence class and observable result.
 
+C04 revision 2's JSON budget cases distinguish complete 1 MiB typed/exact
+requests from complete 4 MiB generic `JsonValue.parse`/native envelopes. Keep
+the shared depth/string/number limits separate. Test the inclusive limits and
+one-byte-over failures with valid per-token limits; embedding a previously
+parsed generic value must reapply the smaller aggregate request bound. The
+recovered 191-case source-Schema corpus is finite research evidence, not the
+complete product resource-limit or diagnostic acceptance suite.
+
 ## Linux environment lanes
 
 Linux is the entire authorized OS scope. Use the exact supported backend matrix
@@ -88,6 +96,12 @@ Backend-specific privilege or kernel requirements must be satisfied by the test
 host under an authorized runner configuration. If they are absent, fail the
 required acceptance lane as blocked and continue other independent work. Never
 relax the requested isolation policy to obtain a green test.
+
+During this restricted continuation, use Design's pinned
+`docs/mxc/research/environment-gates.md` as the exact E01-E05 research restriction
+record. Do not repeatedly retry an unchanged denial or recreate an unavailable
+host setup. This instruction permits unaffected research/planning integration;
+it does not mark any required future product lane passed.
 
 ## Race and resource protocol
 

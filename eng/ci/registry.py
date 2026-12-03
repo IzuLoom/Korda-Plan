@@ -76,5 +76,7 @@ for graph in INDEPENDENT_GRAPHS:
         Registration((graph.packet_directory + "/*.md",), (packets_type,)),
         Registration((graph.schema,), (schema_type,)),
     )
+    binding = TYPES["design-inputs"]
+    TYPES["design-inputs"] = DocumentType(binding.checks, binding.affects + (links_type,))
     tooling = TYPES["ci-tooling"]
     TYPES["ci-tooling"] = DocumentType(tooling.checks, tooling.affects + (nodes_type,))
