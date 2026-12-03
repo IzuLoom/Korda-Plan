@@ -44,8 +44,10 @@ self-tests and all four checks; it remains separate from product testing.
 Independent review closed the PTY finalization and empty-JPMS bootstrap findings.
 The continuation also fixed explicit CI acceptance prerequisites and automated
 packet-pin/contract/dependency consistency. Design PR #5 and its merge-push CI
-passed; the current Plan amendment still requires its actual PR-head CI before
-self-merge and its merge-push observation afterward.
+passed. The synchronized Plan PR #2 is merged into `mxc` as
+`e50d00344e03acd3f3d5acdd16e166adb103db0e`; its reviewed head's PR document CI
+`47145772971` and merge-push CI `47145994893` both passed. The handoff records
+those actual integration events; this phase update changes no task or contract.
 
 The research-completion gate remains open. The current host refuses NETLINK_ROUTE
 during unchanged default Bubblewrap setup, so genuine successful isolation,
