@@ -46,27 +46,37 @@ PR #4's reviewed head was `99e8a0a16eca9dd5ed0b849afcc6b83b8b3462c4`;
 its exact reviewed/uploaded/merged tree agrees. The final Design local result was
 48 real temporary-Git self-tests and all eight document checks passed.
 
-The previous integrated Plan checkpoint is
+The foundation Plan checkpoint is
 [PR #1](https://github.com/IzuLoom/Korda-Plan/pull/1), merged into `mxc` as
 `4c319e9cd976e3d319a86ee9260002e4b3058677` from task head
 `921de814d579e1de8192ad9f2d64b3ec80524606`. Its actual base was `mxc`;
 PR document CI `47120699941` and push CI `47120902934` passed. That foundation
 passed 37 real-Git tests and deliberately pinned only Design's earlier foundation.
 
-This Plan candidate was published as
-[PR #2](https://github.com/IzuLoom/Korda-Plan/pull/2) from
-`task/mxc-integrated-plan-01`, based on that actual Plan merge. At continuation,
-its actual base was verified as `mxc`, its published head was
-`9866f964a0979179534ebe6c97be40feb69f2096` and PR document CI `47140924331`
-had passed. The recovered local candidate and that remote commit had identical
-trees. The PR was still open, so this is a recoverable publication checkpoint,
-not a claimed Plan merge.
+The complete technical Plan is now integrated through
+[PR #2](https://github.com/IzuLoom/Korda-Plan/pull/2), merged into `mxc` as
+`e50d00344e03acd3f3d5acdd16e166adb103db0e` from reviewed head
+`8f31e840f490a79bda2d5f79bc70db3b76fdf608`. Its reviewed, uploaded and merged
+Git tree is `d5de66af9a452d5bcf34adb64b2848fc456ff4ed`. The actual PR base was
+verified as `mxc` immediately before merging. The new head's
+[PR document CI 47145772971](https://github.com/IzuLoom/Korda-Plan/actions/runs/47145772971)
+and the actual merge's
+[push document CI 47145994893](https://github.com/IzuLoom/Korda-Plan/actions/runs/47145994893)
+both completed successfully. The technical plan's publication step is complete.
 
-The continuation batch corrects explicit CI acceptance prerequisites and checks
-packet pins/contract inputs/dependency text before integration. Its exact current
-head and CI result must be re-observed after publication; the earlier green run
-does not validate later edits. The containing remote commit identifies this
-handoff revision; no self-referential future SHA or merge-push result is invented.
+At recovery, PR #2 had already published head
+`9866f964a0979179534ebe6c97be40feb69f2096`, whose PR CI `47140924331` passed.
+Its content exactly matched the recovered local candidate. The continuation
+added a normal child commit, fixed CI acceptance dependencies and packet-input
+consistency, and advanced all Design inputs before the new CI and merge above.
+No published history was rewritten and the earlier green run was not used to
+accept later edits.
+
+This handoff-only follow-up records those observed events and changes no
+contract, task, immutable input binding or implementation authority. Its
+containing remote commit and associated PR/push checks identify the record
+revision. Do not invent its own future merge SHA or create an endless chain of
+follow-ups merely to make a file name its own containing commit.
 
 The Design continuation amendment is now actually merged through PR #5 at the
 current pin above. Its reviewed head was `682842b4c81db1f041f4c3b66a166db7babefec2`;
@@ -147,8 +157,8 @@ when package-info.java exists. FOUNDATION now validates the real reactor and
 uses target-only descriptor fixtures with package-private anchors; actual SDK
 compile/consumer gates require real API/SCHEMA/DEV packages. No product placeholder
 or reverse foundation dependency was introduced. The final input pin/deep check
-has now been executed; remote Plan PR/push verification remains the integrator's
-next publication step.
+has now been executed, and the actual Plan PR-head and merge-push document
+checks passed as recorded in the integration checkpoint above.
 
 The follow-up independent review inspected the new packet checks and confirmed
 the 11 additional tests pass. The final integrator run repeated all 68 tests and
@@ -225,7 +235,7 @@ These are research/evidence states, not product task completion states.
 | MXC-R10 Maven/runtime | Four-module/classifier/BOM packaged consumers; trust, license and fixed release tooling design | Ubuntu floor/AArch64, complete release SBOM/signing tools and artifact acceptance not executed |
 | MXC-R11 tests/resource costs | Exact test/resource/performance protocol and native-bridge thread cost accounted | No accepted real sandbox performance baseline on this host |
 | MXC-R12 engineering/planning | Both document systems, 29 concrete packets, ownership and six-input immutable binding | Product implementation and publication remain unauthorized |
-| MXC-R13 independent review | Source/FFM/API/architecture/plan reviews closed material findings; exact Design integration checked | Plan remote publication checks must be observed; required environment gates remain open |
+| MXC-R13 independent review | Source/FFM/API/architecture/plan reviews closed material findings; exact Design/Plan integration and their PR/push checks passed | Required environment gates remain open; review any genuinely new evidence or changed contracts |
 
 ## Settled technical direction and open evidence gates
 
@@ -340,11 +350,12 @@ or raw logs having survived.
 
 ## Next independent work
 
-1. Integrator: update existing Plan PR #2 with this synchronized candidate,
-   recheck its actual base is `mxc`, observe the new head's PR CI, self-merge and
-   observe push CI. Record those actual Plan event IDs in one bounded handoff
-   follow-up; the earlier PR-head success is not a substitute for those checks.
-   This is documentation integration, not production authorization.
+1. Continuation integrator: inspect the two actual remote `mxc` tips, associated
+   task PRs and current document checks. The technical Design/Plan integration
+   above is complete. Resume only a newly discovered document/design defect or
+   an environment lane whose authorized prerequisites have actually changed;
+   do not repeat the completed experiments, prior denied setup or PR #2
+   publication. Product implementation remains unauthorized.
 2. Linux Bubblewrap researcher (MXC-R07/R06): use a provisioned host permitting
    the unchanged default user/network-namespace policy. Re-run the exact ignored
    real-echo command and C ABI diagnostic in pinned Design
