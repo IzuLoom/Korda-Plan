@@ -6,8 +6,8 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "mxc",
-    "state": "foundation_only",
-    "commit": "25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed",
+    "state": "integrated",
+    "commit": "8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6",
     "contracts": [
       "MXC-C01",
       "MXC-C02",
@@ -42,7 +42,10 @@
         "modules/korda-mxc/src/main/java/module-info.java",
         "modules/korda-mxc-dev/src/main/java/module-info.java",
         "eng/build/toolchains.md",
-        "eng/build/check.py"
+        "eng/build/check.py",
+        "target/foundation-jpms/",
+        "mvnw",
+        ".mvn/"
       ],
       "validation": [
         "python3 eng/build/check.py"
@@ -83,7 +86,8 @@
         "MXC-FOUNDATION"
       ],
       "acceptance_dependencies": [
-        "MXC-NATIVE-BUILD"
+        "MXC-NATIVE-BUILD",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C02",
@@ -93,8 +97,8 @@
       "write_scopes": [
         "eng/generate/abi/",
         "tests/abi/",
-        "modules/korda-mxc/target/generated-sources/",
-        "modules/korda-mxc/target/generated-native/",
+        "modules/korda-mxc/target/generated-sources/mxc-ffi/",
+        "target/generated-native/mxc-ffi/",
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/ffi/generated/"
       ],
       "validation": [
@@ -110,7 +114,9 @@
       "start_dependencies": [
         "MXC-FOUNDATION"
       ],
-      "acceptance_dependencies": [],
+      "acceptance_dependencies": [
+        "MXC-CI"
+      ],
       "contracts": [
         "MXC-C02",
         "MXC-C04",
@@ -120,8 +126,10 @@
       "packet": "docs/mxc/tasks/MXC-NATIVE-BUILD.md",
       "write_scopes": [
         "eng/native/",
-        "modules/korda-mxc-runtime/native-manifest.json",
-        "tests/native-build/"
+        "modules/korda-mxc-runtime/target/native-runtime/",
+        "tests/native-build/",
+        "target/release/sbom/native-linux-x86_64.cdx.json",
+        "target/release/sbom/native-linux-aarch64.cdx.json"
       ],
       "validation": [
         "python3 eng/ci/run.py --check mxc-native-build"
@@ -138,7 +146,8 @@
       ],
       "acceptance_dependencies": [
         "MXC-NATIVE-BUILD",
-        "MXC-ABI-GENERATOR"
+        "MXC-ABI-GENERATOR",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C02",
@@ -148,6 +157,9 @@
       "packet": "docs/mxc/tasks/MXC-LOADER.md",
       "write_scopes": [
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/loading/",
+        "eng/generate/runtime/",
+        "modules/korda-mxc/target/generated-sources/runtime/",
+        "modules/korda-mxc/target/generated-resources/runtime/",
         "tests/loader/"
       ],
       "validation": [
@@ -163,7 +175,9 @@
       "start_dependencies": [
         "MXC-FOUNDATION"
       ],
-      "acceptance_dependencies": [],
+      "acceptance_dependencies": [
+        "MXC-CI"
+      ],
       "contracts": [
         "MXC-C01",
         "MXC-C04",
@@ -174,6 +188,8 @@
         "eng/generate/schema/",
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/config/",
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/json/",
+        "modules/korda-mxc/target/generated-sources/mxc-schema/",
+        "modules/korda-mxc-dev/target/generated-sources/mxc-schema/",
         "tests/schema/"
       ],
       "validation": [
@@ -190,7 +206,8 @@
         "MXC-FOUNDATION"
       ],
       "acceptance_dependencies": [
-        "MXC-SCHEMA"
+        "MXC-SCHEMA",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -200,6 +217,7 @@
       "packet": "docs/mxc/tasks/MXC-API.md",
       "write_scopes": [
         "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/*.java",
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/spi/",
         "tests/api/"
       ],
       "validation": [
@@ -217,7 +235,8 @@
       ],
       "acceptance_dependencies": [
         "MXC-ABI-GENERATOR",
-        "MXC-API"
+        "MXC-API",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -245,7 +264,8 @@
       ],
       "acceptance_dependencies": [
         "MXC-ABI-GENERATOR",
-        "MXC-LOADER"
+        "MXC-LOADER",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C02",
@@ -272,7 +292,8 @@
       ],
       "acceptance_dependencies": [
         "MXC-LOADER",
-        "MXC-ERRORS"
+        "MXC-ERRORS",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -289,7 +310,7 @@
     },
     {
       "id": "MXC-CONTAINER",
-      "title": "Container and isolation-session lifecycle",
+      "title": "One-shot container ownership and exact lifecycle routing",
       "status": "planned_candidate",
       "track": "primary",
       "owner_role": "mxc-container-owner",
@@ -301,7 +322,8 @@
         "MXC-OWNERSHIP",
         "MXC-SCHEMA",
         "MXC-PLATFORM",
-        "MXC-ERRORS"
+        "MXC-ERRORS",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -329,7 +351,8 @@
       "acceptance_dependencies": [
         "MXC-CONTAINER",
         "MXC-OWNERSHIP",
-        "MXC-ERRORS"
+        "MXC-ERRORS",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -356,10 +379,12 @@
       ],
       "acceptance_dependencies": [
         "MXC-PROCESS",
-        "MXC-OWNERSHIP"
+        "MXC-OWNERSHIP",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
+        "MXC-C02",
         "MXC-C03"
       ],
       "packet": "docs/mxc/tasks/MXC-STREAMS.md",
@@ -383,7 +408,8 @@
       "acceptance_dependencies": [
         "MXC-PROCESS",
         "MXC-STREAMS",
-        "MXC-OWNERSHIP"
+        "MXC-OWNERSHIP",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -411,7 +437,8 @@
       "acceptance_dependencies": [
         "MXC-PROCESS",
         "MXC-STREAMS",
-        "MXC-ASYNC"
+        "MXC-ASYNC",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -439,7 +466,8 @@
       "acceptance_dependencies": [
         "MXC-SCHEMA",
         "MXC-CONTAINER",
-        "MXC-PLATFORM"
+        "MXC-PLATFORM",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -466,7 +494,8 @@
       "acceptance_dependencies": [
         "MXC-ABI-GENERATOR",
         "MXC-OWNERSHIP",
-        "MXC-ERRORS"
+        "MXC-ERRORS",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -495,7 +524,8 @@
       "acceptance_dependencies": [
         "MXC-API",
         "MXC-SCHEMA",
-        "MXC-CONTAINER"
+        "MXC-CONTAINER",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -527,7 +557,8 @@
         "MXC-ASYNC",
         "MXC-PTY",
         "MXC-TELEMETRY",
-        "MXC-DEV"
+        "MXC-DEV",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C02",
@@ -557,7 +588,8 @@
       "acceptance_dependencies": [
         "MXC-API",
         "MXC-SCHEMA",
-        "MXC-DEV"
+        "MXC-DEV",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -592,7 +624,8 @@
         "MXC-PTY",
         "MXC-POLICY",
         "MXC-TELEMETRY",
-        "MXC-DEV"
+        "MXC-DEV",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -622,7 +655,8 @@
       "acceptance_dependencies": [
         "MXC-JVM-TESTS",
         "MXC-POLICY",
-        "MXC-AOT"
+        "MXC-AOT",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C04",
@@ -650,7 +684,8 @@
       "acceptance_dependencies": [
         "MXC-LINUX-TESTS",
         "MXC-POLICY",
-        "MXC-LOADER"
+        "MXC-LOADER",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C02",
@@ -678,7 +713,8 @@
       ],
       "acceptance_dependencies": [
         "MXC-LINUX-TESTS",
-        "MXC-AOT"
+        "MXC-AOT",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C03",
@@ -706,7 +742,8 @@
         "MXC-NATIVE-BUILD",
         "MXC-LOADER",
         "MXC-AOT",
-        "MXC-CONSUMERS"
+        "MXC-CONSUMERS",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C02",
@@ -718,7 +755,8 @@
       "write_scopes": [
         "modules/korda-mxc-runtime/src/main/resources/",
         "eng/package/",
-        "tests/consumer/package/"
+        "tests/consumer/package/",
+        "target/release/sbom/maven-cohort.cdx.json"
       ],
       "validation": [
         "python3 eng/ci/run.py --check mxc-packaging"
@@ -737,7 +775,8 @@
         "MXC-ABI-GENERATOR",
         "MXC-SCHEMA",
         "MXC-DEV",
-        "MXC-PACKAGING"
+        "MXC-PACKAGING",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -769,7 +808,8 @@
         "MXC-API",
         "MXC-CONSUMERS",
         "MXC-PACKAGING",
-        "MXC-DEV"
+        "MXC-DEV",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",
@@ -801,7 +841,8 @@
         "MXC-SECURITY-TESTS",
         "MXC-PERFORMANCE",
         "MXC-COMPATIBILITY",
-        "MXC-CONSUMER-DOCS"
+        "MXC-CONSUMER-DOCS",
+        "MXC-CI"
       ],
       "contracts": [
         "MXC-C01",

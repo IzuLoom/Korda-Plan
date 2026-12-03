@@ -9,15 +9,36 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-CI`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Consume all 29 task IDs and the exact check-to-handler table in
+`docs/mxc/product-ci-plan.md`; no dynamically inferred task name may create a
+successful empty gate. Each coverage row's `test_families` names one of these
+registered gates. Each handler maintains the concrete case IDs that exercise
+its mapped symbols/source rows. Keep source selection, real Git event bounds,
+changed dependency propagation, prerequisite setup and execution in Python;
+YAML is the checkout/event/invocation entry. Required unavailable environments
+produce a nonzero blocked result. Product checks are separate from Design/Plan
+checks and never publish artifacts during this research.
 
 ## Files and ownership
 
@@ -54,7 +75,7 @@ continue independent work with valid inputs.
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** The task-owned validation and reviewed input contracts..
+**Acceptance dependencies:** The task-owned validation and reviewed input contracts.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can
@@ -62,7 +83,15 @@ isolate a test but cannot satisfy a real engine, backend or AOT gate.
 
 ## Validation
 
-Run from the future product root after MXC-CI registers the task-owned gate:
+Run the task-owned self-tests directly from the future product root, then verify
+that this task's new runner and registration execute the same real test entrypoint:
+
+```bash
+python3 -m unittest discover -s eng/ci/tests -v
+```
+
+The following must also pass before accepting MXC-CI; it is this task's own
+deliverable rather than a dependency on a separately accepted copy of itself:
 
 ```bash
 python3 eng/ci/run.py --check mxc-ci

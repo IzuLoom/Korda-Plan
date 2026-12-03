@@ -9,24 +9,49 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C02: abi-binding-loader](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-ABI-GENERATOR`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Consume the complete `native-abi.json` and C02, including 55 inventoried
+functions (50 production across platforms, 48 Linux exports, five test-support
+functions excluded from production), 23 constants, five C layouts, four opaque
+types and the consent callback. Pin cbindgen 0.29.4 and OpenJDK jextract
+25-jextract+2-4. The Rust authority is `src/ffi/mxc_ffi/src/` with `lib.rs`,
+`error_detail.rs`, `streaming.rs`, `pty.rs` and `state_aware.rs`; do not use a
+convenience generated header as independent authority. Normalize only the exact
+reviewed library-lookup/visibility/tracing/unused-arena shapes, checking their
+expected counts and failing if the generator shape drifts. Keep generated
+classes package-private in `internal.ffi.generated`; the handwritten gateway
+shares that package. Derive all foreign metadata signatures from this same
+inventory, including C03's POSIX descriptors/options. Generated Java/C files are
+under target directories and are never maintained public declarations.
 
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
 | `eng/generate/abi/` | Pinned header acquisition/verification and deterministic binding generation driver. |
-| `modules/korda-mxc/target/generated-sources/` | Build-generated package-private FFM declarations in internal.ffi.generated; not committed source. |
-| `modules/korda-mxc/target/generated-native/` | Build-generated headers and normalized ABI inputs; not committed source. |
+| `modules/korda-mxc/target/generated-sources/mxc-ffi/` | Build-generated package-private FFM declarations in internal.ffi.generated; not committed source. |
+| `target/generated-native/mxc-ffi/` | Product-root build-generated headers and normalized ABI inputs; not committed source. |
 | `modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/ffi/generated/` | Hand-written narrow gateway in the same package as package-private generated bindings. |
 | `tests/abi/` | Native sizeof/alignof/offsetof and export-set comparison fixtures. |
 
@@ -68,7 +93,7 @@ continue independent work with valid inputs.
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** `MXC-NATIVE-BUILD`.
+**Acceptance dependencies:** `MXC-NATIVE-BUILD`, `MXC-CI`.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can
@@ -76,7 +101,8 @@ isolate a test but cannot satisfy a real engine, backend or AOT gate.
 
 ## Validation
 
-Run from the future product root after MXC-CI registers the task-owned gate:
+Run from the future product root after MXC-CI is accepted and has registered
+this task-owned command driver:
 
 ```bash
 python3 eng/ci/run.py --check mxc-abi-generator

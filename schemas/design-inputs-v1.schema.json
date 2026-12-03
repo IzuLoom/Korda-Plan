@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plan bindings to an integrated Design commit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "implementation_authorized",
+    "design",
+    "upstream_commit",
+    "files",
+    "tasks",
+    "contract_inputs"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "implementation_authorized": {
+      "const": false
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "branch",
+        "commit"
+      ],
+      "properties": {
+        "repository": {
+          "const": "IzuLoom/Korda-Design"
+        },
+        "branch": {
+          "const": "mxc"
+        },
+        "commit": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    },
+    "upstream_commit": {
+      "$ref": "#/$defs/sha"
+    },
+    "files": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "path",
+          "sha256",
+          "entry_count"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "public_api",
+              "coverage_links",
+              "source_api",
+              "source_schema",
+              "native_abi",
+              "contracts"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^docs/mxc/[A-Za-z0-9_./-]+\\.json$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "entry_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "task_id",
+          "public_symbols",
+          "coverage_entries",
+          "test_families"
+        ],
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "pattern": "^MXC-[A-Z0-9]+(?:-[A-Z0-9]+)*$"
+          },
+          "public_symbols": {
+            "$ref": "#/$defs/references"
+          },
+          "coverage_entries": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "test_families": {
+            "$ref": "#/$defs/references"
+          }
+        }
+      }
+    },
+    "contract_inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "revision",
+          "spec_path"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^MXC-C[0-9]{2,}$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "spec_path": {
+            "type": "string",
+            "pattern": "^docs/mxc/contracts/MXC-C[0-9]{2,}-[a-z0-9-]+\\.md$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "references": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

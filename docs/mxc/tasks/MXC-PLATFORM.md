@@ -9,16 +9,47 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C01: architecture-api](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C04: schema-security-linux](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-PLATFORM`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Implement `Mxc.platformSupport()` and `availableBackends()` as fresh native
+queries returning `PlatformSupport`, `AvailableBackend`, `BackendId`,
+`BackendCapability`, `IsolationTier`, `ProxyEnforcement` and
+`BubblewrapNetworkSupport`. Unknown discovered wire values remain typed values;
+they do not become executable containment choices. Intersect native discovery
+with the actual SDK route table: process means Bubblewrap; explicit LXC exists;
+Hyperlight's CLI presence does not create a streaming SDK path. Retain missing
+tool/namespace/AppArmor/firewall diagnostics. Discovery is advisory and must not
+run sudo, install prerequisites or weaken host controls. Match the selected
+CPU/libc release floor and never treat all Linux hosts as equivalent.
+
+## Client query lifetime
+
+Every synchronous native discovery method enters through the client's counted
+open-query lease. It uses caller-confined storage, always copies/frees native
+results and releases the lease in finally. It consumes no process/lifecycle slot
+and creates no executor. Race query admission with close: an admitted query is
+retained through completion, later native queries fail CLOSED, and cached
+runtimeInfo remains readable without a native call or query lease.
 
 ## Files and ownership
 
@@ -56,10 +87,32 @@ A missing contract decision is a Design defect, not permission to select a new a
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
 
+### Linux-only routing preflight
+
+Before any state-aware native dispatch, including dry-run, reject excluded
+containment values and known nonlocal sandbox ID prefixes `iso`, `microvm`,
+`wsb`, `wslc` and `w365` (the text before the first `:`). Return
+UNSUPPORTED_CONTAINMENT with empty native detail and make zero native calls.
+Do not parse or reconstruct the rest of an opaque ID. The fixed native dispatch
+can actually route `w365` to a remote Windows service from Linux; platform
+compilation is not a local-isolation boundary. Unknown/malformed prefixes may
+reach native parsing for its exact error, since the fixed source has no external
+route for them. Test both explicit containment and ID routing, with dryRun true
+and false, and assert the gateway invocation count stays zero for every excluded
+case. No remote Windows probe or network request is authorized by these tests.
+
+Also reject any present top-level excluded backend block: `appContainer`,
+`macos_sandbox`, `processContainer`, `seatbelt`, `wslc`, `hyperlight`, `microvm`,
+`windowsSandbox`, `isolationSession` or `w365Agents`. This includes a mixed
+request whose containment is otherwise valid Bubblewrap/LXC. Check structural
+version/phase validation first, then Linux scope, then the separate UI policy
+refusal; never ignore an inapplicable policy block. Test each field and a legal
+Linux-containment/mixed-excluded-block request with zero native dispatch.
+
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** `MXC-LOADER`, `MXC-ERRORS`.
+**Acceptance dependencies:** `MXC-LOADER`, `MXC-ERRORS`, `MXC-CI`.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can
@@ -67,7 +120,8 @@ isolate a test but cannot satisfy a real engine, backend or AOT gate.
 
 ## Validation
 
-Run from the future product root after MXC-CI registers the task-owned gate:
+Run from the future product root after MXC-CI is accepted and has registered
+this task-owned command driver:
 
 ```bash
 python3 eng/ci/run.py --check mxc-platform

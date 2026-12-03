@@ -36,15 +36,21 @@ INDEPENDENT_GRAPHS = (
 )
 
 CHECKS = {
+    "mxc-version-bindings": Check(("python3", "eng/ci/checks.py", "design-inputs"),
+                                  ("jsonschema==4.23.0",)),
     "ci-self-test": Check(("python3", "-m", "unittest", "discover", "-s", "eng/ci/tests", "-v"),
                          ("jsonschema==4.23.0",)),
 }
 TYPES = {
     "prose": DocumentType(),
     "repository-metadata": DocumentType(),
+    "design-inputs": DocumentType(("mxc-version-bindings",)),
+    "design-input-schema": DocumentType((), ("design-inputs",)),
     "ci-tooling": DocumentType(("ci-self-test",)),
 }
 REGISTRATIONS = (
+    Registration(("docs/mxc/design-inputs.json",), ("design-inputs",)),
+    Registration(("schemas/design-inputs-v1.schema.json",), ("design-input-schema",)),
     Registration(("README.md", "AGENTS.md", "CURRENT-PHASE.md", "documentation-policy.md", "docs/*.md",
                   "ledger/*.md", "templates/*.md", "eng/ci/*.md"), ("prose",)),
     Registration(("LICENSE", ".gitignore", ".gitattributes"), ("repository-metadata",)),
@@ -61,7 +67,7 @@ for graph in INDEPENDENT_GRAPHS:
     CHECKS[schema_check] = Check(("python3", "eng/ci/checks.py", "independent-schema", graph.key),
                                 ("jsonschema==4.23.0",))
     CHECKS[links_check] = Check(("python3", "eng/ci/checks.py", "independent-links", graph.key))
-    TYPES[nodes_type] = DocumentType((schema_check,), (links_type,))
+    TYPES[nodes_type] = DocumentType((schema_check,), (links_type, "design-inputs"))
     TYPES[links_type] = DocumentType((links_check,))
     TYPES[packets_type] = DocumentType((), (links_type,))
     TYPES[schema_type] = DocumentType((), (nodes_type,))
@@ -70,5 +76,7 @@ for graph in INDEPENDENT_GRAPHS:
         Registration((graph.packet_directory + "/*.md",), (packets_type,)),
         Registration((graph.schema,), (schema_type,)),
     )
+    binding = TYPES["design-inputs"]
+    TYPES["design-inputs"] = DocumentType(binding.checks, binding.affects + (links_type,))
     tooling = TYPES["ci-tooling"]
     TYPES["ci-tooling"] = DocumentType(tooling.checks, tooling.affects + (nodes_type,))

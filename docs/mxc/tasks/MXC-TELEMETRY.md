@@ -10,19 +10,55 @@ This packet describes future product work, not an implemented SDK.
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed` and contracts
-MXC-C01, MXC-C02, MXC-C03 and MXC-C05 at
-`docs/mxc/contracts/MXC-C01-architecture-api.md`,
-`docs/mxc/contracts/MXC-C02-abi-binding-loader.md`,
-`docs/mxc/contracts/MXC-C03-ownership-async-io.md` and
-`docs/mxc/contracts/MXC-C05-native-image.md`.
-The current graph state is `foundation_only`: these are intended contract inputs
-until the corresponding actual Design technical commit is merged and pinned.
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-Use Microsoft MXC `v1.1.0` at
-`c66201839d63cae2239db5e92f1f1d6076cf5181`, especially
-`src/ffi/mxc_ffi/src/lib.rs` telemetry functions and the native/API coverage
-manifests. Source facts and the Java facade must agree.
+- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
+
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
+Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
+and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+For telemetry source details, read `src/ffi/mxc_ffi/src/lib.rs` and the native/API
+coverage manifests. Source facts and the Java facade must agree.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-TELEMETRY`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Expose exactly `Telemetry` and its six controls through `Mxc.telemetry()`;
+use `ConsentState`, `ConsentStatusReason`, `ConsentDecision`,
+`ConsentActionResult`, `TelemetryPolicy`, `ConsentMessage`, `ConsentPrompt`,
+`ConsentStatus`, `ConsentActionOutcome` and `ConsentPresenter`. Linux native
+controls return not-applicable, and the presenter's callback count is zero.
+The consent request nevertheless passes a valid non-null internal trampoline;
+passing null is native status 100, not successful not-applicable behavior.
+Preserve `not-applicable` versus action `notApplicable` spellings and the
+asymmetric NOT_APPLICABLE collection predicates. Keep the policy from the same
+status response; never manufacture consent state or a Linux telemetry service.
+Test Throwable containment/native-thread upcalls only in an explicitly labeled
+mechanism fixture; it does not establish an actual Linux consent callback.
+
+## Client query lifetime
+
+Native telemetry queries use C03's counted client query lease acquired atomically
+with the close gate. Retain caller-confined inputs/results through native return,
+destroy matching result storage and release the lease in finally. No process
+admission slot or query executor is created. Client close observes active leases;
+new native queries after close fail CLOSED. Include close racing consent-policy
+inspection, native failure and result translation, without claiming a Linux
+native presenter callback that the fixed engine never invokes.
 
 ## Files and ownership
 
@@ -77,7 +113,7 @@ never free uninitialized memory or free the same owned string twice.
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** `MXC-ABI-GENERATOR`, `MXC-OWNERSHIP`, `MXC-ERRORS`.
+**Acceptance dependencies:** `MXC-ABI-GENERATOR`, `MXC-OWNERSHIP`, `MXC-ERRORS`, `MXC-CI`.
 
 Work against reviewed signatures in parallel, then integrate the actual bindings,
 lifetime and error paths. Actual Native Image metadata is accepted by MXC-AOT.

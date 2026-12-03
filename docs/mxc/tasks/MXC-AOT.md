@@ -9,18 +9,54 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+and these exact candidate contract revisions:
 
-- [MXC-C02: abi-binding-loader](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06: maven-distribution](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
 
-The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
-identities, not a claim that the anchor contains them. An `integrated` pin must point
-to the actual merged Design contracts before this packet is considered an implementation input.
+The graph is the authoritative pin. This full commit is already merged into
+Design `mxc`; the listed contract versions are fixed by that immutable input.
+Integrated design inputs remain candidates and do not authorize implementation
+or close the explicitly unverified backend/release evidence gates.
 Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
 and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Exact declaration and source inputs
+
+Read this task's exact symbol IDs, source coverage count and test families in `docs/mxc/design-inputs.json` (`task_id: MXC-AOT`).
+The bound Design `public-api.json` is the complete signature/Javadoc authority;
+`coverage-links.json` gives every original source row and rationale. These are
+implementation inputs, not proof that a product symbol is implemented. A shared
+behavior mapping does not override the exclusive file ownership below.
+
+Consume the ABI generator's complete finite downcall/upcall descriptors,
+POSIX call-state/variadic options and C05's runtime-initialization set. Package
+metadata/resources inside the SDK/runtime JARs; consumers supply only their
+classpath or JPMS native-access option, never external descriptors, tracing-agent
+output or reflection configuration. Do not combine ALL-UNNAMED and the named
+module inside dependency native-image properties. Use the pinned GraalVM 25
+cohort, default optimization and `-march=compatibility` for the release lane.
+Do not adopt the research shared-arena fallback-compilation workaround: the
+product uses the independently executed confined-owner mechanism. Build and
+execute separate classpath and JPMS consumers against locally packaged real MXC,
+then full genuine process/IO/security lanes; symbol-only success is not backend
+acceptance.
+
+The PTY suite must execute the same drain-before-finalize ordering in the native
+executable: output larger than bridge pipe capacity, short-lived child, slow
+reader, natural EOF, explicit drain failure and cancel/close. Keep a standalone
+unmodified-native-bridge mechanism fixture separately labeled; it cannot replace
+genuine isolated PTY acceptance. Register only the actual ordinary pipe
+descriptors exposed to Java, not a fictitious terminal-master path.
+
+Execute the handleless Dev lifecycle owner/cancellation path in AOT with a
+separately labeled controlled blocked-call fixture and actual Linux unsupported
+native phase outcomes. Verify inputs/results survive observer cancellation and
+client-close timeout until native return/destruction, without claiming rollback.
 
 ## Files and ownership
 
@@ -42,7 +78,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 2. Generate automatic configuration from the same complete native signature registry as the JVM binding. Include dynamic symbol lookup, upcalls, loader resources and required initialization policy.
 3. Keep native resource extraction and environment-sensitive platform decisions at the correct runtime phase; avoid baking the research machine path or capability result into the executable.
 4. Use static codecs and direct known declarations so ordinary consumers need no hand-written reflection configuration for SDK-owned types.
-5. Build and execute independent packaged consumers that run real downcalls, callbacks, process/IO/PTy/cancellation and errors. Verify unsupported Native Image configurations fail with actionable diagnostics.
+5. Build and execute independent packaged consumers that run real downcalls, applicable callbacks, process/IO/PTY/cancellation and errors. Keep Linux's zero native consent callbacks distinct from controlled callback mechanism fixtures. Verify unsupported Native Image configurations fail with actionable diagnostics.
 
 ## Behavior and edge cases
 
@@ -70,7 +106,7 @@ continue independent work with valid inputs.
 ## Dependencies
 
 **Start dependencies:** `MXC-FOUNDATION`.
-**Acceptance dependencies:** `MXC-LOADER`, `MXC-ABI-GENERATOR`, `MXC-SCHEMA`, `MXC-ASYNC`, `MXC-PTY`, `MXC-TELEMETRY`, `MXC-DEV`.
+**Acceptance dependencies:** `MXC-LOADER`, `MXC-ABI-GENERATOR`, `MXC-SCHEMA`, `MXC-ASYNC`, `MXC-PTY`, `MXC-TELEMETRY`, `MXC-DEV`, `MXC-CI`.
 
 Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
 must be integrated and exercised as real components before acceptance. A local stub can
@@ -78,7 +114,8 @@ isolate a test but cannot satisfy a real engine, backend or AOT gate.
 
 ## Validation
 
-Run from the future product root after MXC-CI registers the task-owned gate:
+Run from the future product root after MXC-CI is accepted and has registered
+this task-owned command driver:
 
 ```bash
 python3 eng/ci/run.py --check mxc-aot

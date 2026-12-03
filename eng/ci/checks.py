@@ -7,6 +7,44 @@ import re
 import sys
 from registry import INDEPENDENT_GRAPHS, IndependentGraph
 
+
+def packet_inputs(task: str, node: dict, design: dict, text: str,
+                  contract_inputs: dict[str, dict]) -> None:
+    """Keep executable task instructions consistent with their structured inputs."""
+    revision = design["commit"]
+    pins = re.findall(r"^Read Design commit `([0-9a-f]{40})`", text, re.MULTILINE)
+    if pins != [revision]:
+        raise ValueError(f"{task}: packet Design commit must match the graph pin exactly once")
+    if re.findall(r"^Status: (.+)$", text, re.MULTILINE) != [
+            "`planned_candidate`; `implementation_authorized: false`."]:
+        raise ValueError(f"{task}: packet status and implementation authority must match the research phase")
+    base = "https://github.com/IzuLoom/Korda-Design/blob/" + revision + "/"
+    linked_refs = re.findall(r"https://github\.com/IzuLoom/Korda-Design/(?:blob|tree)/([^/\s)]+)", text)
+    if any(ref != revision for ref in linked_refs):
+        raise ValueError(f"{task}: every packet Design link must use the graph's full pin")
+    public_api = base + "docs/mxc/api/public-api.json"
+    if text.count("(" + public_api + ")") != 1:
+        raise ValueError(f"{task}: packet needs one exact public API input link")
+    inputs = re.findall(r"^## Inputs\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
+    if len(inputs) != 1:
+        raise ValueError(f"{task}: packet must contain one Inputs section")
+    declarations = re.findall(r"^- \[(MXC-C\d{2,}) revision ([1-9]\d*): [^\]\n]+\]\(([^)\s]+)\)\.$",
+                              inputs[0], re.MULTILINE)
+    ids = [row[0] for row in declarations]
+    if len(ids) != len(set(ids)) or set(ids) != set(node["contracts"]):
+        raise ValueError(f"{task}: packet contract references must match its graph contracts exactly")
+    for contract, version, link in declarations:
+        expected = contract_inputs[contract]
+        if int(version) != expected["revision"] or link != base + expected["spec_path"]:
+            raise ValueError(f"{task}: packet contract revision/link differs from bound Design input {contract}")
+    for label, field in (("Start", "start_dependencies"), ("Acceptance", "acceptance_dependencies")):
+        lines = re.findall(r"^\*\*" + label + r" dependencies:\*\* (.*)$", text, re.MULTILINE)
+        if len(lines) != 1:
+            raise ValueError(f"{task}: packet requires exactly one {label.lower()} dependency declaration")
+        references = re.findall(r"\bMXC-[A-Z0-9]+(?:-[A-Z0-9]+)*\b", lines[0])
+        if len(references) != len(set(references)) or set(references) != set(node[field]):
+            raise ValueError(f"{task}: packet {field} differ from the graph")
+
 def independent_graph(root: Path, key: str) -> tuple[IndependentGraph, dict]:
     matches = [item for item in INDEPENDENT_GRAPHS if item.key == key]
     if len(matches) != 1:
@@ -81,6 +119,23 @@ def independent_links(root: Path, key: str) -> None:
             raise ValueError(f"{task}: implementation is not authorized; status must be planned_candidate")
         nodes[task] = node
 
+    contract_inputs = None
+    if design["state"] == "integrated":
+        # Packet-only edits must also validate their precise inputs without
+        # fetching Design or installing the Schema validator for plain links.
+        binding_path = root / "docs/mxc/design-inputs.json"
+        if not binding_path.is_file():
+            raise ValueError("Integrated task packets require docs/mxc/design-inputs.json")
+        binding = json.loads(binding_path.read_text())
+        if binding.get("design") != {key: design[key] for key in ("repository", "branch", "commit")}:
+            raise ValueError("Task packet input binding does not match the graph Design pin")
+        items = binding.get("contract_inputs", [])
+        contract_inputs = {item["id"]: item for item in items}
+        if len(items) != len(contract_inputs) or set(contract_inputs) != set(contracts):
+            raise ValueError("Task packet contract input IDs do not match the graph")
+        if "MXC-CI" not in nodes:
+            raise ValueError("Integrated product acceptance requires the MXC-CI task")
+
     edges: dict[str, set[str]] = {}
     packets: set[str] = set()
     packet_root = (root / registration.packet_directory).resolve()
@@ -106,10 +161,15 @@ def independent_links(root: Path, key: str) -> None:
         path = (root / packet).resolve()
         if not path.is_relative_to(root.resolve()) or not path.is_relative_to(packet_root) or not path.is_file():
             raise ValueError(f"{task}: missing/unsafe task packet {packet!r}")
-        lines = path.read_text().splitlines()
+        text = path.read_text()
+        lines = text.splitlines()
         heading = re.match(r"^#\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)(?=\s|:|$)", lines[0]) if lines else None
         if heading is None or heading[1] != task:
             raise ValueError(f"{task}: task packet first heading must identify {task}")
+        if contract_inputs is not None:
+            if task not in ("MXC-FOUNDATION", "MXC-CI") and "MXC-CI" not in node["acceptance_dependencies"]:
+                raise ValueError(f"{task}: common-runner acceptance requires MXC-CI as an acceptance dependency")
+            packet_inputs(task, node, design, text, contract_inputs)
         packets.add(packet)
 
     visited: set[str] = set()
@@ -139,7 +199,10 @@ def independent_links(root: Path, key: str) -> None:
 if __name__ == "__main__":
     try:
         mode = sys.argv[1]
-        if mode in ("independent-schema", "independent-links"):
+        if mode == "design-inputs":
+            from design_inputs import validate_local
+            validate_local(Path.cwd())
+        elif mode in ("independent-schema", "independent-links"):
             {"independent-schema": independent_schema, "independent-links": independent_links}[mode](Path.cwd(), sys.argv[2])
         else:
             raise ValueError(f"Unknown check {mode!r}")

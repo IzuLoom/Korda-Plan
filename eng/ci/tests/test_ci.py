@@ -11,7 +11,7 @@ import unittest
 SOURCE = Path(__file__).resolve().parents[3]
 MXC_GRAPH = "docs/mxc/implementation-graph.json"
 MXC_SCHEMA = "schemas/independent-graph-v1.schema.json"
-MXC_CHECKS = ["mxc-graph-schema", "mxc-task-links"]
+MXC_CHECKS = ["mxc-graph-schema", "mxc-task-links", "mxc-version-bindings"]
 ALL_CHECKS = ["ci-self-test", *MXC_CHECKS]
 
 class DocumentCI(unittest.TestCase):
@@ -28,7 +28,7 @@ class DocumentCI(unittest.TestCase):
             "schema_version": "1.0.0", "direction": "Korda-Mxc-01", "task_prefix": "MXC-",
             "implementation_authorized": False,
             "design": {"repository": "IzuLoom/Korda-Design", "commit": "1" * 40,
-                       "branch": "mxc", "state": "integrated",
+                       "branch": "mxc", "state": "foundation_only",
                        "contracts": [f"MXC-C{i:02}" for i in range(1, 7)]},
             "nodes": [],
         }
@@ -44,7 +44,7 @@ class DocumentCI(unittest.TestCase):
             self.write(packet, f"# {task}: Fixture\n\nStatus: planned_candidate.\n")
         self.write(MXC_GRAPH, json.dumps(independent, indent=2) + "\n")
         (self.root / "eng/ci/tests").mkdir(parents=True)
-        for filename in ("run.py", "registry.py", "checks.py", "requirements.txt"):
+        for filename in ("run.py", "registry.py", "checks.py", "design_inputs.py", "requirements.txt"):
             shutil.copy2(SOURCE / "eng/ci" / filename, self.root / "eng/ci" / filename)
         # A fixture self-test writes a sentinel, avoiding recursive test discovery.
         (self.root / "eng/ci/tests/test_fixture.py").write_text(
@@ -111,6 +111,146 @@ class DocumentCI(unittest.TestCase):
         path = Path(self.temp.name) / "event.json"
         path.write_text(json.dumps(payload))
         return {"GITHUB_EVENT_NAME": kind, "GITHUB_EVENT_PATH": str(path)}
+
+
+    def integrated_fixture(self):
+        """An explicit synthetic binding tests packet routing in real Git commits."""
+        graph = json.loads((self.root / MXC_GRAPH).read_text())
+        graph["design"]["state"] = "integrated"
+        graph["nodes"][1]["acceptance_dependencies"].append("MXC-CI")
+        ci = dict(graph["nodes"][0], id="MXC-CI", title="CI fixture",
+                  packet="docs/mxc/tasks/MXC-CI.md", start_dependencies=["MXC-FOUNDATION"])
+        graph["nodes"].append(ci)
+        contracts = [{"id": name, "revision": 1, "spec_path": f"docs/mxc/contracts/{name}-fixture.md"}
+                     for name in graph["design"]["contracts"]]
+        file_counts = (("public_api", "docs/mxc/api/public-api.json", 1),
+                       ("coverage_links", "docs/mxc/api/coverage-links.json", 3),
+                       ("source_api", "docs/mxc/manifests/api-coverage.json", 1),
+                       ("source_schema", "docs/mxc/manifests/schema-coverage.json", 1),
+                       ("native_abi", "docs/mxc/manifests/native-abi.json", 1),
+                       ("contracts", "docs/mxc/contracts/index.json", len(contracts)))
+        binding = {
+            "schema_version": 1, "implementation_authorized": False,
+            "design": {key: graph["design"][key] for key in ("repository", "branch", "commit")},
+            "upstream_commit": "a" * 40, "contract_inputs": contracts,
+            "files": [{"role": role, "path": path, "sha256": "0" * 64, "entry_count": count}
+                      for role, path, count in file_counts],
+            "tasks": [{"task_id": node["id"], "public_symbols": [], "coverage_entries": 0,
+                       "test_families": []} for node in graph["nodes"]],
+        }
+        prefix = "https://github.com/IzuLoom/Korda-Design/blob/" + graph["design"]["commit"] + "/"
+        for node in graph["nodes"]:
+            declarations = "\n".join(
+                f"- [{name} revision 1: Fixture]({prefix}docs/mxc/contracts/{name}-fixture.md)."
+                for name in node["contracts"])
+            dependencies = lambda key: ", ".join(f"`{name}`" for name in node[key]) or "None"
+            self.write(node["packet"], f"# {node['id']}: Fixture\n\n"
+                       "Status: `planned_candidate`; `implementation_authorized: false`.\n\n"
+                       f"## Inputs\n\nRead Design commit `{graph['design']['commit']}`, the\n"
+                       f"[complete public declaration catalog]({prefix}docs/mxc/api/public-api.json)\n\n"
+                       f"{declarations}\n\n## Dependencies\n\n"
+                       f"**Start dependencies:** {dependencies('start_dependencies')}.\n"
+                       f"**Acceptance dependencies:** {dependencies('acceptance_dependencies')}.\n")
+        self.write(MXC_GRAPH, json.dumps(graph, indent=2) + "\n")
+        self.write("docs/mxc/design-inputs.json", json.dumps(binding, indent=2) + "\n")
+        self.base = self.commit("integrated synthetic packet inputs")
+
+
+    def test_integrated_packet_only_change_checks_inputs_without_network(self):
+        self.integrated_fixture()
+        with (self.root / "docs/mxc/tasks/MXC-TYPES.md").open("a") as stream:
+            stream.write("\nClarified maintained task instructions.\n")
+        self.commit("packet prose refinement")
+        self.assertEqual(self.selected()["checks"], ["mxc-task-links"])
+        self.execute(extra=("--install-dependencies",))
+
+
+    def test_integrated_packet_stale_or_missing_design_pin_is_rejected(self):
+        self.integrated_fixture()
+        packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
+        original = packet.read_text()
+        for text in (original.replace("Read Design commit `" + "1" * 40, "Read Design commit `" + "2" * 40),
+                     original.replace("Read Design commit", "Missing authoritative input")):
+            with self.subTest(text=text[:80]):
+                self.git("reset", "--hard", self.base)
+                packet.write_text(text)
+                self.commit("invalid packet Design pin")
+                self.assertIn("packet Design commit", self.execute(expected=1).stderr)
+
+
+    def test_integrated_packet_design_links_cannot_follow_a_branch(self):
+        self.integrated_fixture()
+        packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
+        packet.write_text(packet.read_text().replace("/blob/" + "1" * 40 + "/", "/blob/mxc/"))
+        self.commit("moving Design link")
+        self.assertIn("every packet Design link", self.execute(expected=1).stderr)
+
+
+    def test_integrated_packet_contract_revision_and_path_are_exact(self):
+        self.integrated_fixture()
+        packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
+        original = packet.read_text()
+        for text in (original.replace("MXC-C01 revision 1", "MXC-C01 revision 2"),
+                     original.replace("MXC-C01-fixture.md", "MXC-C01-wrong.md")):
+            with self.subTest(text=text[-100:]):
+                self.git("reset", "--hard", self.base)
+                packet.write_text(text)
+                self.commit("contract input drift")
+                self.assertIn("contract revision/link", self.execute(expected=1).stderr)
+
+
+    def test_integrated_packet_missing_or_extra_contract_is_rejected(self):
+        self.integrated_fixture()
+        packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
+        original = packet.read_text()
+        for text in (original.replace("- [MXC-C01 revision", "Removed [MXC-C01 revision"),
+                     original.replace("MXC-C01", "MXC-C02")):
+            with self.subTest(text=text[-100:]):
+                self.git("reset", "--hard", self.base)
+                packet.write_text(text)
+                self.commit("packet contract membership drift")
+                self.assertIn("contract references", self.execute(expected=1).stderr)
+
+
+    def test_integrated_packet_both_dependency_declarations_match_graph(self):
+        self.integrated_fixture()
+        packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
+        original = packet.read_text()
+        for label, before, after in (
+            ("start_dependencies", "**Start dependencies:** `MXC-FOUNDATION`.", "**Start dependencies:** None."),
+            ("acceptance_dependencies", "**Acceptance dependencies:** `MXC-FOUNDATION`, `MXC-CI`.",
+             "**Acceptance dependencies:** `MXC-FOUNDATION`."),
+            ("start_dependencies", "**Start dependencies:** `MXC-FOUNDATION`.",
+             "**Start dependencies:** `MXC-FOUNDATION`, `MXC-FOUNDATION`."),
+        ):
+            with self.subTest(label=label, after=after):
+                self.git("reset", "--hard", self.base)
+                packet.write_text(original.replace(before, after))
+                self.commit("packet dependency drift")
+                self.assertIn(label, self.execute(expected=1).stderr)
+
+
+    def test_integrated_packet_cannot_claim_product_authorization(self):
+        self.integrated_fixture()
+        packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
+        packet.write_text(packet.read_text().replace("implementation_authorized: false", "implementation_authorized: true"))
+        self.commit("unauthorized packet claim")
+        self.assertIn("packet status and implementation authority", self.execute(expected=1).stderr)
+
+
+    def test_integrated_common_runner_has_an_explicit_acceptance_dependency(self):
+        self.integrated_fixture()
+        self.mutate(MXC_GRAPH, lambda data: data["nodes"][1]["acceptance_dependencies"].remove("MXC-CI"))
+        self.commit("remove required CI acceptance input")
+        self.assertIn("common-runner acceptance requires MXC-CI", self.execute(expected=1).stderr)
+
+
+    def test_integrated_binding_revision_change_revalidates_packet_consumers(self):
+        self.integrated_fixture()
+        self.mutate("docs/mxc/design-inputs.json", lambda data: data["contract_inputs"][0].update(revision=2))
+        self.commit("change bound contract revision without packets")
+        self.assertEqual(self.selected()["checks"], ["mxc-task-links", "mxc-version-bindings"])
+        self.assertIn("contract revision/link", self.execute(expected=1).stderr)
 
 
     def test_plain_directory_article_selects_zero_and_installs_nothing(self):
