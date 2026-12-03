@@ -1,0 +1,88 @@
+# MXC-PERFORMANCE: Measured latency, throughput and resource-cost acceptance
+
+Status: `planned_candidate`; `implementation_authorized: false`.
+
+## Outcome
+
+Measured latency, throughput and resource-cost acceptance. Implement only this bounded component after separate product authorization.
+The paths below belong to the future product repository; no product source is created in Design or Plan.
+
+## Inputs
+
+Read Design commit `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed`, the complete public declaration catalog and these normative contracts:
+
+- [MXC-C03: ownership-async-io](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05: native-image](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C07: testing-product-ci](https://github.com/IzuLoom/Korda-Design/blob/25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+
+The graph is the authoritative pin. During `bootstrap_empty` or `foundation_only`, these are intended contract
+identities, not a claim that the anchor contains them. An `integrated` pin must point
+to the actual merged Design contracts before this packet is considered an implementation input.
+Source-dependent work uses MXC `v1.1.0` at `c66201839d63cae2239db5e92f1f1d6076cf5181`
+and the source/ABI/API/Schema manifests carried by the pinned Design commit.
+
+## Files and ownership
+
+| Product path | Ownership and contents |
+| --- | --- |
+| `tests/performance/` | Reproducible real engine workloads and compact result summarization tools. |
+
+Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+Product check registrations have one owner, MXC-CI. Submit bounded integration
+changes to those owners instead of editing their shared files concurrently.
+Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
+dev-only types to MXC-DEV. Preserve those boundaries.
+
+## Implementation steps
+
+1. Use the C07 measurement protocol with equivalent upstream and Java workloads, fixed native engine/backend, warmup, repetitions and recorded machine conditions.
+2. Separate process/backend cost, FFM crossing, Java allocation/GC, buffering, wait scheduling and native memory/descriptor usage.
+3. Measure JVM cold/warm behavior and Native Image startup/steady state separately, including streaming, PTY, concurrent waits, cancellation and teardown.
+4. Use accepted resource bounds as correctness gates and report observed performance without inventing a universal parity target unsupported by evidence.
+5. Keep raw samples local; retain concise reviewed aggregate conclusions, exact conditions and reproduction commands in the authorized product reporting location.
+
+## Behavior and edge cases
+
+Use the exact input contract for defaults, nullability, errors, ownership and concurrency. Do not replace an unavailable native capability with a successful stub, weaken isolation or invent a competing core mechanism.
+A missing contract decision is a Design defect, not permission to select a new architecture.
+If discovered, stop the affected implementation path and request a reviewed Design amendment;
+continue independent work with valid inputs.
+
+## Dependencies
+
+**Start dependencies:** `MXC-FOUNDATION`.
+**Acceptance dependencies:** `MXC-LINUX-TESTS`, `MXC-AOT`.
+
+Start dependencies permit work against reviewed contract fixtures. Acceptance dependencies
+must be integrated and exercised as real components before acceptance. A local stub can
+isolate a test but cannot satisfy a real engine, backend or AOT gate.
+
+## Validation
+
+Run from the future product root after MXC-CI registers the task-owned gate:
+
+```bash
+python3 eng/ci/run.py --check mxc-performance
+```
+
+Create the task-owned command driver listed in `docs/mxc/product-ci-plan.md`. It must execute the real build/test assertions below; an empty successful script is not acceptance. Register it through MXC-CI.
+
+The gate must run these observable cases and return nonzero on failure:
+
+- Repeated runs produce distributions and resource counts for each required workload.
+- Backpressure and concurrent waits stay within documented configured bounds.
+- Long repeated lifecycle stress has no unbounded handles, descriptors or buffers.
+- Comparisons use equal isolation/backend semantics and identify confidence/variance limits.
+- No compiler, mock or document-CI duration is presented as product performance.
+
+Record exact toolchain/engine versions and Linux prerequisites. If a required
+CPU/backend/privilege prerequisite is absent, report a blocked gate; do not count
+it as a successful skip. Keep raw logs, binaries and experiment material local.
+
+## Acceptance and stopping condition
+
+The owned implementation matches every referenced contract, required positive and
+negative cases pass, acceptance dependencies are integrated, public coverage is
+traceable, and independent review finds no unresolved critical defect. Retain a
+concise reproducible outcome rather than raw logs. Stop at the authorized product
+integration boundary; do not publish Maven packages or change another product.
