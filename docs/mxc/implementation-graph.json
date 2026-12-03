@@ -1,0 +1,857 @@
+{
+  "schema_version": "1.0.0",
+  "direction": "Korda-Mxc-01",
+  "task_prefix": "MXC-",
+  "implementation_authorized": false,
+  "design": {
+    "repository": "IzuLoom/Korda-Design",
+    "branch": "mxc",
+    "state": "foundation_only",
+    "commit": "25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed",
+    "contracts": [
+      "MXC-C01",
+      "MXC-C02",
+      "MXC-C03",
+      "MXC-C04",
+      "MXC-C05",
+      "MXC-C06",
+      "MXC-C07"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "MXC-FOUNDATION",
+      "title": "Java 25 Maven reactor and module boundaries",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-foundation-owner",
+      "start_dependencies": [],
+      "acceptance_dependencies": [],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-FOUNDATION.md",
+      "write_scopes": [
+        "pom.xml",
+        "modules/korda-mxc/pom.xml",
+        "modules/korda-mxc-dev/pom.xml",
+        "modules/korda-mxc-runtime/pom.xml",
+        "modules/korda-mxc-bom/pom.xml",
+        "modules/korda-mxc/src/main/java/module-info.java",
+        "modules/korda-mxc-dev/src/main/java/module-info.java",
+        "eng/build/toolchains.md",
+        "eng/build/check.py"
+      ],
+      "validation": [
+        "python3 eng/build/check.py"
+      ]
+    },
+    {
+      "id": "MXC-CI",
+      "title": "Dependency-aware product validation entrypoint",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-ci-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [],
+      "contracts": [
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-CI.md",
+      "write_scopes": [
+        "eng/ci/registry.py",
+        "eng/ci/run.py",
+        "eng/ci/checks.py",
+        "eng/ci/tests/",
+        ".github/workflows/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-ci"
+      ]
+    },
+    {
+      "id": "MXC-ABI-GENERATOR",
+      "title": "Deterministic private FFM bindings from the pinned C ABI",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-abi-generator-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-NATIVE-BUILD"
+      ],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C05"
+      ],
+      "packet": "docs/mxc/tasks/MXC-ABI-GENERATOR.md",
+      "write_scopes": [
+        "eng/generate/abi/",
+        "tests/abi/",
+        "modules/korda-mxc/target/generated-sources/",
+        "modules/korda-mxc/target/generated-native/",
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/ffi/generated/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-abi-generator"
+      ]
+    },
+    {
+      "id": "MXC-NATIVE-BUILD",
+      "title": "Reproducible unmodified MXC engine builds for Linux",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-native-build-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C04",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-NATIVE-BUILD.md",
+      "write_scopes": [
+        "eng/native/",
+        "modules/korda-mxc-runtime/native-manifest.json",
+        "tests/native-build/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-native-build"
+      ]
+    },
+    {
+      "id": "MXC-LOADER",
+      "title": "Verified runtime selection and process-lifetime native loading",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-loader-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-NATIVE-BUILD",
+        "MXC-ABI-GENERATOR"
+      ],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C05",
+        "MXC-C06"
+      ],
+      "packet": "docs/mxc/tasks/MXC-LOADER.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/loading/",
+        "tests/loader/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-loader"
+      ]
+    },
+    {
+      "id": "MXC-SCHEMA",
+      "title": "Complete stable typed configuration and static JSON codecs",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-schema-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C04",
+        "MXC-C05"
+      ],
+      "packet": "docs/mxc/tasks/MXC-SCHEMA.md",
+      "write_scopes": [
+        "eng/generate/schema/",
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/config/",
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/json/",
+        "tests/schema/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-schema"
+      ]
+    },
+    {
+      "id": "MXC-API",
+      "title": "Complete Java public facade and documented behavior",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-api-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-SCHEMA"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-API.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/*.java",
+        "tests/api/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-api"
+      ]
+    },
+    {
+      "id": "MXC-ERRORS",
+      "title": "Lossless native error translation and diagnostics",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-errors-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-ABI-GENERATOR",
+        "MXC-API"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-ERRORS.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/errors/",
+        "tests/errors/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-errors"
+      ]
+    },
+    {
+      "id": "MXC-OWNERSHIP",
+      "title": "Linearizable handle and arena lifetime management",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-ownership-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-ABI-GENERATOR",
+        "MXC-LOADER"
+      ],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C05"
+      ],
+      "packet": "docs/mxc/tasks/MXC-OWNERSHIP.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/lifetime/",
+        "tests/lifetime/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-ownership"
+      ]
+    },
+    {
+      "id": "MXC-PLATFORM",
+      "title": "Linux backend capability and prerequisite reporting",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-platform-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-LOADER",
+        "MXC-ERRORS"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-PLATFORM.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/platform/",
+        "tests/platform/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-platform"
+      ]
+    },
+    {
+      "id": "MXC-CONTAINER",
+      "title": "Container and isolation-session lifecycle",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-container-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-API",
+        "MXC-OWNERSHIP",
+        "MXC-SCHEMA",
+        "MXC-PLATFORM",
+        "MXC-ERRORS"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-CONTAINER.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/container/",
+        "tests/container/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-container"
+      ]
+    },
+    {
+      "id": "MXC-PROCESS",
+      "title": "Process execution, waiting and termination semantics",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-process-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-CONTAINER",
+        "MXC-OWNERSHIP",
+        "MXC-ERRORS"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-PROCESS.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/process/",
+        "tests/process/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-process"
+      ]
+    },
+    {
+      "id": "MXC-STREAMS",
+      "title": "Bounded full-duplex process IO and backpressure",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-streams-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-PROCESS",
+        "MXC-OWNERSHIP"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03"
+      ],
+      "packet": "docs/mxc/tasks/MXC-STREAMS.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/io/",
+        "tests/io/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-streams"
+      ]
+    },
+    {
+      "id": "MXC-ASYNC",
+      "title": "Cancellable asynchronous operation protocol",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-async-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-PROCESS",
+        "MXC-STREAMS",
+        "MXC-OWNERSHIP"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03",
+        "MXC-C05"
+      ],
+      "packet": "docs/mxc/tasks/MXC-ASYNC.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/async/",
+        "tests/async/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-async"
+      ]
+    },
+    {
+      "id": "MXC-PTY",
+      "title": "Real terminal IO, resize and session shutdown",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-pty-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-PROCESS",
+        "MXC-STREAMS",
+        "MXC-ASYNC"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-PTY.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/pty/",
+        "tests/pty/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-pty"
+      ]
+    },
+    {
+      "id": "MXC-POLICY",
+      "title": "Exact filesystem, network and isolation policy enforcement",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-policy-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-SCHEMA",
+        "MXC-CONTAINER",
+        "MXC-PLATFORM"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C04"
+      ],
+      "packet": "docs/mxc/tasks/MXC-POLICY.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/policy/",
+        "tests/policy/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-policy"
+      ]
+    },
+    {
+      "id": "MXC-TELEMETRY",
+      "title": "Telemetry controls and the Linux consent trampoline boundary",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-telemetry-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-ABI-GENERATOR",
+        "MXC-OWNERSHIP",
+        "MXC-ERRORS"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C05"
+      ],
+      "packet": "docs/mxc/tasks/MXC-TELEMETRY.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/diagnostics/",
+        "tests/diagnostics/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-telemetry"
+      ]
+    },
+    {
+      "id": "MXC-DEV",
+      "title": "Explicit dev API and Schema evolution boundary",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-dev-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-API",
+        "MXC-SCHEMA",
+        "MXC-CONTAINER"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C04",
+        "MXC-C05"
+      ],
+      "packet": "docs/mxc/tasks/MXC-DEV.md",
+      "write_scopes": [
+        "modules/korda-mxc-dev/src/main/java/",
+        "tests/dev/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-dev"
+      ]
+    },
+    {
+      "id": "MXC-AOT",
+      "title": "Automatic GraalVM Native Image FFM integration",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-aot-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-LOADER",
+        "MXC-ABI-GENERATOR",
+        "MXC-SCHEMA",
+        "MXC-ASYNC",
+        "MXC-PTY",
+        "MXC-TELEMETRY",
+        "MXC-DEV"
+      ],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C05",
+        "MXC-C06"
+      ],
+      "packet": "docs/mxc/tasks/MXC-AOT.md",
+      "write_scopes": [
+        "modules/korda-mxc/src/main/resources/META-INF/native-image/",
+        "eng/generate/native-image/",
+        "tests/native-image/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-aot"
+      ]
+    },
+    {
+      "id": "MXC-CONSUMERS",
+      "title": "Independent Java and Kotlin API compilation",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-consumers-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-API",
+        "MXC-SCHEMA",
+        "MXC-DEV"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C04",
+        "MXC-C05",
+        "MXC-C06"
+      ],
+      "packet": "docs/mxc/tasks/MXC-CONSUMERS.md",
+      "write_scopes": [
+        "tests/consumer/java/",
+        "tests/consumer/kotlin/",
+        "tests/consumer/negative/",
+        "tests/consumer/check.py"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-consumers"
+      ]
+    },
+    {
+      "id": "MXC-JVM-TESTS",
+      "title": "Complete ordinary JVM behavioral and fault matrix",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-jvm-tests-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-PROCESS",
+        "MXC-STREAMS",
+        "MXC-ASYNC",
+        "MXC-PTY",
+        "MXC-POLICY",
+        "MXC-TELEMETRY",
+        "MXC-DEV"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C04",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-JVM-TESTS.md",
+      "write_scopes": [
+        "tests/jvm/",
+        "tests/integration/jvm/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-jvm-tests"
+      ]
+    },
+    {
+      "id": "MXC-LINUX-TESTS",
+      "title": "Actual Linux backend parity and prerequisite matrix",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-linux-tests-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-JVM-TESTS",
+        "MXC-POLICY",
+        "MXC-AOT"
+      ],
+      "contracts": [
+        "MXC-C04",
+        "MXC-C05",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-LINUX-TESTS.md",
+      "write_scopes": [
+        "tests/integration/linux/",
+        "tests/integration/parity/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-linux-tests"
+      ]
+    },
+    {
+      "id": "MXC-SECURITY-TESTS",
+      "title": "No-fallback and isolation regression acceptance",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-security-tests-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-LINUX-TESTS",
+        "MXC-POLICY",
+        "MXC-LOADER"
+      ],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C04",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-SECURITY-TESTS.md",
+      "write_scopes": [
+        "tests/security/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-security-tests"
+      ]
+    },
+    {
+      "id": "MXC-PERFORMANCE",
+      "title": "Measured latency, throughput and resource-cost acceptance",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-performance-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-LINUX-TESTS",
+        "MXC-AOT"
+      ],
+      "contracts": [
+        "MXC-C03",
+        "MXC-C05",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-PERFORMANCE.md",
+      "write_scopes": [
+        "tests/performance/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-performance"
+      ]
+    },
+    {
+      "id": "MXC-PACKAGING",
+      "title": "Maven jars, runtime classifiers and clean package consumption",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-packaging-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-NATIVE-BUILD",
+        "MXC-LOADER",
+        "MXC-AOT",
+        "MXC-CONSUMERS"
+      ],
+      "contracts": [
+        "MXC-C02",
+        "MXC-C05",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-PACKAGING.md",
+      "write_scopes": [
+        "modules/korda-mxc-runtime/src/main/resources/",
+        "eng/package/",
+        "tests/consumer/package/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-packaging"
+      ]
+    },
+    {
+      "id": "MXC-COMPATIBILITY",
+      "title": "ABI, Schema, API and release-cohort compatibility guards",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-compatibility-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-ABI-GENERATOR",
+        "MXC-SCHEMA",
+        "MXC-DEV",
+        "MXC-PACKAGING"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C02",
+        "MXC-C04",
+        "MXC-C05",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-COMPATIBILITY.md",
+      "write_scopes": [
+        "tests/compatibility/",
+        "eng/compatibility/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-compatibility"
+      ]
+    },
+    {
+      "id": "MXC-CONSUMER-DOCS",
+      "title": "Verified consumer guides and complete API documentation",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-consumer-docs-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-API",
+        "MXC-CONSUMERS",
+        "MXC-PACKAGING",
+        "MXC-DEV"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C03",
+        "MXC-C04",
+        "MXC-C05",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-CONSUMER-DOCS.md",
+      "write_scopes": [
+        "docs/consumers/",
+        "tests/consumer/documentation/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-consumer-docs"
+      ]
+    },
+    {
+      "id": "MXC-REVIEW",
+      "title": "Independent full product contract and coverage review",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-review-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-SECURITY-TESTS",
+        "MXC-PERFORMANCE",
+        "MXC-COMPATIBILITY",
+        "MXC-CONSUMER-DOCS"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C04",
+        "MXC-C05",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-REVIEW.md",
+      "write_scopes": [
+        "docs/reviews/",
+        "eng/release/check-review.py"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-review"
+      ]
+    },
+    {
+      "id": "MXC-RELEASE-ACCEPTANCE",
+      "title": "Complete local release candidate and publication readiness",
+      "status": "planned_candidate",
+      "track": "primary",
+      "owner_role": "mxc-release-acceptance-owner",
+      "start_dependencies": [
+        "MXC-FOUNDATION"
+      ],
+      "acceptance_dependencies": [
+        "MXC-REVIEW",
+        "MXC-PACKAGING",
+        "MXC-CI"
+      ],
+      "contracts": [
+        "MXC-C01",
+        "MXC-C02",
+        "MXC-C03",
+        "MXC-C04",
+        "MXC-C05",
+        "MXC-C06",
+        "MXC-C07"
+      ],
+      "packet": "docs/mxc/tasks/MXC-RELEASE-ACCEPTANCE.md",
+      "write_scopes": [
+        "eng/release/",
+        "docs/releases/"
+      ],
+      "validation": [
+        "python3 eng/ci/run.py --check mxc-release-acceptance"
+      ]
+    }
+  ]
+}
