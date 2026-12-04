@@ -1,4 +1,4 @@
-# Current phase: Korda-Mxc-01 Linux Task-01 implementation
+# Current phase: Korda-Mxc-01 Linux Task-01 accepted on mxc
 
 ## Authority
 
@@ -63,9 +63,21 @@ The independently reviewed first-stage CI suite passed 69 tests. The corrected
 cache-poisoning finding is closed, and the exact metadata-only Java configuration
 is classified as retired after an actual no-source extraction result. Java
 analysis is not recorded as passed; all active security checks remain required.
-The remaining B migration has now started from the verified merge. Full SDK
-and consumer acceptance remain pending their actual components. The handoff
-owns the run evidence, draft Plan PR #10 and remaining integration status.
+The remaining B migration was independently reviewed and merged through
+[Korda PR #9](https://github.com/IzuLoom/Korda/pull/9) as
+`acbfd182715784b21981238c736f035de30fbe55`, based on that verified first merge.
+Its canonical direct/common-runner suites each passed 103
+tests, and all 54 legacy-adapter tests passed. Actual committed PR/push routing
+selects only the foundation and CI lanes while explicitly retaining unavailable
+component checks as `not_run`. All seven planned second-PR jobs and
+`CI / Verification` passed, including real F01–F08 and the 103-test common suite.
+The second merge's six required jobs and branch verification passed on the first
+attempt. Bounded Task-01 product integration is complete on `mxc`. Full SDK,
+matching AArch64, backend, JVM/AOT, artifact-cohort and signing acceptance remain
+pending their actual component owners and execution evidence. No runtime-platform
+capability or next-task authorization follows from this completed control work.
+The handoff owns the exact candidate, routing and merged-commit evidence;
+Plan PR #10 owns this documentation amendment's integration record.
 
 The graph and all 29 implementation packets pin actual merged Design `mxc`
 `302002758edd3a49a0dff7180820f0382f74d96f` with state `integrated`. That revision
