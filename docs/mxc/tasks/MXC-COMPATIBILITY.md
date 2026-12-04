@@ -9,16 +9,16 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C01 revision 2: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -39,7 +39,7 @@ Compare all exact public signatures, record components, sealed sets,
 constants/defaults/exception and ownership rules against the declaration catalog;
 compare all 2212 current source dispositions rather than only supported common
 methods. Verify ABI/header/layout/descriptor and exact Schema fingerprint drift
-plus Dev/main/native runtime cohort identity. A changed stable default or
+plus the one product/embedded-native compiled cohort identity. A changed stable default or
 security behavior is a reviewed compatibility change even if Java compilation
 still succeeds. Unknown discovery wire values may round-trip, whereas unknown
 request versions/fields and unsupported execution routes remain refused.
@@ -50,8 +50,35 @@ three-Schema original-byte-hash array; C02 hashes the complete canonically
 serialized ABI manifest; the loader hashes each runtime manifest's original
 bytes against its compiled expectation. Assert the C01 baseline Schema cohort
 `34ec6be35a4ceec032e8ed28f214cc415e760488b3af01e122a938152fd02809` and reject
-Dev/main disagreement before native dispatch. Whitespace-only runtime manifest
+compiled SDK/embedded-native disagreement before native dispatch. Whitespace-only runtime manifest
 changes intentionally change its trusted original-byte digest.
+
+## Existing release and proposed SDK migration
+
+The actual `0.1.0` coordinate already contains the Hello bootstrap, including
+`io.github.izuloom.korda.mxc.HelloWorld.greeting()` and its `main(String[])`.
+It contains no MXC native runtime. Preserve its published bytes and release tag;
+never overwrite, republish or relabel it as the complete SDK. The first complete
+SDK is proposed as `0.2.0` under the same sole product coordinate and explicitly
+removes HelloWorld as a documented breaking 0.x migration. It retains the
+already established Java 25 baseline for the complete SDK. Do not add a phantom
+compatibility claim or an unplanned compatibility artifact.
+
+Create one old consumer that resolves the immutable Hello release and one new
+consumer using the proposed SDK. Old Hello code must fail against the new JAR
+for the intended missing-type diagnostic, while all current SDK declarations
+compile under their required toolchains. `RuntimeInfo.runtimeId()` replaces the
+unreleased `classifier()` declaration; the old accessor negative case must fail
+for that intended symbol difference. The current 86-type/763-symbol declaration
+identity is `17aa1f6c4191d237b67a6669e843d0f7e22c6d0dcab8347708d314b7c380261e`.
+Do not treat the historical earlier-catalog full compilation as this result.
+
+Check the published/effective product POM has no parent or old product
+BOM/runtime/Dev dependency. Stable and Dev behavior, compiled Schema identity,
+private extraction and native validation remain explicit within one versioned
+product. No user-selected native dependency classifier participates in version
+alignment. A future platform must retain the same GAV and pass a newly reviewed
+platform acceptance matrix; current evidence remains Linux only.
 
 ## Files and ownership
 
@@ -60,7 +87,8 @@ changes intentionally change its trusted original-byte digest.
 | `tests/compatibility/` | Version boundary, symbol drift, wire contract and public signature comparisons. |
 | `eng/compatibility/` | Reviewed baseline readers and explicit upgrade-impact reports. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -105,7 +133,7 @@ The gate must run these observable cases and return nonzero on failure:
 
 - Added/missing exports, layout drift and changed callback descriptors are detected.
 - Removed public members and changed stable wire semantics fail without an approved version policy.
-- Incompatible jar/runtime/BOM combinations fail before unsafe native calls.
+- Tampered or incompatible embedded runtime/manifest/SDK identities fail before unsafe native calls; unsupported or missing selected runtime IDs never fall back to another family.
 - A supported unchanged cohort passes both package and AOT consumers.
 
 Record exact toolchain/engine versions and Linux prerequisites. If a required

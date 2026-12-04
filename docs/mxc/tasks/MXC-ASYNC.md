@@ -9,13 +9,13 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C01 revision 2: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -50,10 +50,11 @@ interleavings, including one blocked control owner while another process moves.
 
 | Product path | Ownership and contents |
 | --- | --- |
-| `modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/async/` | Operation state, scheduler, deadlines, cancellation registration and completion dispatch. |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/internal/async/` | Operation state, scheduler, deadlines, cancellation registration and completion dispatch. |
 | `tests/async/` | Deterministic cancellation/deadline/close race and bounded-worker integration tests. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;

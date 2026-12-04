@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -43,17 +43,31 @@ for its recorded mechanisms, never evidence of the release floor or optimized
 portable package. Inspect ELF dependency versions/RPATH and keep the upstream
 license and linked dependency inputs available to packaging.
 
+The native target outputs are private build inputs to one product JAR. They are
+not independently published artifacts or Maven classifiers. Every release
+candidate includes both accepted Linux runtime families; the same complete
+main-JAR digest is exercised on both matching CPU lanes. A future target adds
+an internal resource family under the same product coordinate after its own
+acceptance, without altering current Linux-only authority.
+
+Consume the effective product POM version. Development remains 0-SNAPSHOT; a
+chosen release candidate is stamped once in a disposable checkout before this
+build creates either runtime manifest. Both runtime manifests and Java trust
+constants must carry that same sdkVersion. Do not hard-code the proposed 0.2.0,
+use the catalog's 0.2.0-design identity as a runtime version or stamp after hashing.
+
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
 | `eng/native/` | Fixed-source fetch/verify/build and target prerequisite checks. |
-| `modules/korda-mxc-runtime/target/native-runtime/` | Build output: complete classifier bundle files/manifests supplied before Java trust-constant generation. |
+| `modules/mxc/target/native-runtime/` | Build output: complete runtimeId bundle files/manifests supplied before Java trust-constant generation. |
 | `target/release/sbom/native-linux-x86_64.cdx.json` | Native x86_64 production dependency SBOM generated from the exact build graph. |
 | `target/release/sbom/native-linux-aarch64.cdx.json` | Native AArch64 production dependency SBOM generated from its exact build graph. |
 | `tests/native-build/` | Export, dependency, architecture and engine version checks. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -64,7 +78,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 1. Build the pinned upstream Rust engine using its authoritative Cargo lockfile/build steps and required system dependencies. Keep an upstream patch policy explicit; do not invent a replacement engine.
 2. Build the declared Linux x86_64 and aarch64 artifacts in their C06 target environments. Cross-compilation success is not a substitute for the matching architecture execution lane.
 3. Inspect ELF machine, dynamic dependencies, libc floor and symbol exports. Record actual host requirements separately from backend runtime prerequisites.
-4. Generate exact SHA-256 and license/provenance inputs for the runtime classifier artifacts. Exclude build caches, test roots and unrelated upstream platform assets from the published native jar.
+4. Generate exact SHA-256 and license/provenance inputs for the internal runtime bundles. Exclude build caches, test roots and unrelated upstream platform assets from the sole published product JAR.
 5. Run a real engine initialization/platform/version smoke and deterministic error path before handing artifacts to LOADER and PACKAGING.
 
 ## Behavior and edge cases
@@ -73,7 +87,7 @@ Build `mxc_ffi` without `test-support` and unnecessary `dotnetsdk` features. The
 selected Linux SDK executes the engine in-process and needs no `lxc-exec` CLI
 sidecar. Inspect the actual release ELF dependency/symbol-version floor; the local
 debug build's OpenSSL 3/libgcc/libc dependencies do not establish portability to
-an older target distribution. Both GNU target classifiers require matching real
+an older target distribution. Both GNU target runtime IDs require matching real
 execution; musl is outside this selected binary format until separately accepted.
 
 This task owns native production builds after authorization. During research, equivalent builds are local experiments only. Do not label an unexecuted CPU lane supported solely because Cargo produced a file.
@@ -92,8 +106,8 @@ lane and inspect its ELF symbol/dependency floor before accepting distribution.
 ## Manifest-before-Java build ordering
 
 Native target verification produces complete C06 runtime manifests and their
-exact native/notice bytes before SDK compilation. Stage each classifier bundle
-under `modules/korda-mxc-runtime/target/native-runtime/<classifier>/`, including
+exact native/notice bytes before SDK compilation. Stage each runtimeId bundle
+under `modules/mxc/target/native-runtime/<runtimeId>/`, including
 `runtime.json`, `native/libmxc_ffi.so` and declared relative notices. Use the
 reviewed ABI source fingerprint and fixed SDK/cohort inputs; final ABI layout
 acceptance still checks these generated inputs against the native target.

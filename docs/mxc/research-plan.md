@@ -27,7 +27,7 @@ historical graphs, raw evidence or unrelated task IDs.
 | MXC-R07 | Linux backend and security | Feature applicability, prerequisites, filesystem/network policy semantics, denial behavior and explicit unsupported outcomes | Linux researcher |
 | MXC-R08 | Schema and stable/dev separation | Exhaustive field disposition, typed mapping/default/null/unknown behavior and compatibility; deterministic generation | Schema researcher |
 | MXC-R09 | Native Image | Supported FFM configuration, automatic metadata, downcalls/upcalls/foreign threads, resource packaging and genuine native executables | AOT researcher |
-| MXC-R10 | Maven and native runtime | Modules, classifiers, CPU/libc/system dependencies, licenses, checksums and package-only consumers | Packaging researcher |
+| MXC-R10 | Maven and native runtime | One product GAV/JAR, automatic embedded runtime selection, CPU/libc/system dependencies, licenses, checksums and independent consumers | Packaging researcher |
 | MXC-R11 | Testing and cost model | Functional parity, fault cases, safety tests, reproducible resource/performance protocol and explicit unverified limits | Validation researcher |
 | MXC-R12 | Engineering and implementation plan | Repo policies, schemas, modular document CI, independent task packets, ownership, product CI and recoverable handoff | Plan/CI owner |
 | MXC-R13 | Independent integration review | Cross-contract consistency, exhaustive coverage, evidence claims, task executability and real PR/CI verification | Independent reviewer |
@@ -45,15 +45,31 @@ is matching-host validation and review of new evidence, not re-selection of the
 resolved ABI, API, owner, Schema, AOT or distribution architecture. Keep genuine
 backend/floor/CPU blockers separate from future unauthorized production tasks.
 
-The continuation binds Design `mxc` commit
-`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`. C04 revision 2 clarifies the existing
-request/generic-JSON budgets without changing any public signature. The fixed
-191-case Schema research corpus can now be reconstructed from Design's formal
-recipe, so prior mechanism evidence no longer depends on retained temporary files.
-Plan's integrated packet checks bind contract revisions/paths and both dependency
-declarations, in addition to full Design pins and source/API coverage.
+The single-product continuation pins actual merged Design
+`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`. It retains the fixed upstream engine and resolves
+consumer distribution to `io.github.izuloom.korda:mxc`, one parent-free POM/main
+JAR and one Java module. Both Linux native families and automatic AOT metadata
+are embedded; Dev is an explicit operation choice inside the same artifact.
+C03's owner/IO semantics are unchanged. RuntimeInfo.runtimeId() replaces the
+unreleased classifier accessor, so historical complete consumer compilation
+must retain its old-catalog identity instead of being relabeled current evidence.
 
-Design's [environment-gate record](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/research/environment-gates.md)
+Read Design's [single-artifact publication research](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/single-artifact-distribution.md) for the actual
+existing product/release inspection and bounded JDK 21 marker-resource experiment.
+The immutable 0.1.0 release is a Hello bootstrap without native resources. The
+proposed complete SDK 0.2.0 removes Hello but retains the actual Java 25 baseline.
+The committed product version remains 0-SNAPSHOT; release stamping comes before
+native manifests/trust generation. The plan now covers migration of the existing
+Hello-driven CI/public verifier to canonical eng/ci and independent consumer
+JVM/AOT checks, without parallel registries or publication in this phase.
+
+The single-JAR mechanism probe does not prove Java 25, real MXC, Native Image,
+AArch64 or a fresh Maven package. Its cold-cache Maven plugin lookup failed JVM
+DNS; record that condition and resume only after the prerequisite changes. The
+recovered 191-case Schema corpus and unchanged engine mechanisms retain their
+existing evidence. Do not rerun them merely because the packaging plan changed.
+
+Design's [environment-gate record](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/environment-gates.md)
 keeps E01 Bubblewrap, E02 LXC, E03 matching AArch64, E04 distribution-floor and
 E05 genuine sandbox performance evidence explicit. Under the user's continuation
 instruction, record these restrictions and continue unaffected work; do not

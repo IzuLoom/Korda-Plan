@@ -9,13 +9,13 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -34,7 +34,7 @@ behavior mapping does not override the exclusive file ownership below.
 
 Implement the engine behind `Mxc.create(ClientOptions)` and `RuntimeInfo`
 using C02/C06 runtime manifests. `RuntimeInfo` exposes SDK/native versions,
-upstream commit, ABI fingerprint, classifier, target triple, absolute library
+upstream commit, ABI fingerprint, runtimeId, target triple, absolute library
 path and Native Image mode; it never exposes a pointer. The explicit override
 is `ClientOptions.runtimeDirectory(): Optional<Path>`, not an arbitrary library
 search path. Load only the verified absolute selected file through
@@ -45,17 +45,26 @@ resources, secure extraction races, classloader cohort conflict, missing native
 access and descriptor/platform rejection without a system lookup fallback or
 runtime downloader.
 
+No separate runtime dependency, public native classifier or product BOM
+participates in selection. `RuntimeInfo.runtimeId()` reports the internal target
+identity. All supported bundles ship in the same product JAR, and both Linux
+acceptance hosts must consume the exact same main-JAR digest. Unsupported OS/CPU,
+a missing selected family or invalid manifest fails before loading; do not
+substitute another target or fetch a runtime from the network. Future Windows
+resources retain the same product coordinate after separate acceptance.
+
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
-| `modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/loading/` | NativeLibrary, RuntimeLocator, RuntimeManifest and extraction/verification helpers. |
-| `eng/generate/runtime/` | Generate exact compiled runtime expectations and audit catalog from final manifests. |
-| `modules/korda-mxc/target/generated-sources/runtime/` | Build output: package-private RuntimeExpectations constants. |
-| `modules/korda-mxc/target/generated-resources/runtime/` | Build output: expected-runtimes audit JSON. |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/internal/loading/` | NativeLibrary, RuntimeLocator, RuntimeManifest and extraction/verification helpers. |
+| `eng/generate/runtime/` | Hash final native manifests, generate compiled expectations/audit metadata and copy the verified native resource trees. |
+| `modules/mxc/target/generated-sources/runtime/` | Build output: package-private RuntimeExpectations constants. |
+| `modules/mxc/target/generated-resources/runtime/` | Build output: both complete `META-INF/korda-mxc/<runtimeId>/` native/notice/manifest trees plus `META-INF/korda-mxc/expected-runtimes.json` audit metadata. |
 | `tests/loader/` | Concurrent extraction, tamper, architecture, symbol and native-access fixtures. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -64,7 +73,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 ## Implementation steps
 
 1. Implement exactly the C02/C06 runtime selection order and version-cohort checks. Detect Linux architecture/libc/system prerequisites before loading a mismatching library.
-2. Resolve the resource-only runtime classifier, verify its manifest and checksum, and extract to the reviewed private location using collision-resistant atomic creation. Never trust an existing same-named file without verification.
+2. Select the OS/CPU-compatible runtimeId embedded in the sole product JAR, verify its manifest and checksum, and extract only that family to the reviewed private location using collision-resistant atomic creation. Never trust an existing same-named file without verification.
 3. Load through the chosen FFM symbol lookup and keep the library lifetime compatible with all downcalls/upcalls. Do not unload while any operation, handle or callback can still reach the library.
 4. Resolve the complete required symbol set before publishing the runtime singleton. Distinguish unsupported platform, missing runtime, failed extraction, incompatible ABI and denied native access.
 5. Make concurrent first use idempotent and failure publication deterministic. Apply the C02 override policy without searching the current working directory or silently loading another engine.
@@ -92,7 +101,7 @@ continue independent work with valid inputs.
 ## Trusted runtime generation and process claim
 
 Generate `RuntimeExpectations` under
-`modules/korda-mxc/target/generated-sources/runtime/` from the two complete
+`modules/mxc/target/generated-sources/runtime/` from the two complete
 native runtime manifests. The package-private compiled constants are the loader
 trust anchor. The matching generated `META-INF/korda-mxc/expected-runtimes.json`
 is an audit resource, never a shadowable replacement authority. Hash the exact
@@ -106,8 +115,19 @@ compact separators, ensure_ascii=True, allow_nan=False; preserve array order;
 UTF-8 without BOM or final newline. Runtime-manifest digests instead use their
 original bytes. No manually edited expected digest is a production input.
 
+The same generator owns the resource-copy step. First consume both final
+`modules/mxc/target/native-runtime/<runtimeId>/` trees from NATIVE-BUILD,
+including native binaries, target notices and each completed `runtime.json`.
+Hash their exact original manifest bytes, then copy those verified complete trees
+into `modules/mxc/target/generated-resources/runtime/META-INF/korda-mxc/<runtimeId>/`
+and generate the compiled constants and audit JSON. Register this generated
+resource root through FOUNDATION with `filtering=false`. Recheck manifest and
+file digests inside the final main JAR; copied bytes must be identical to the
+hash inputs. PACKAGING consumes these results without rewriting them. Both
+families must be complete before Java compilation or packaging proceeds.
+
 The managed cache uses absolute XDG_CACHE_HOME, otherwise absolute
-user.home/.cache, then `izuloom/korda-mxc/v1/<sdkVersion>/<classifier>/<digest>`.
+user.home/.cache, then `izuloom/korda-mxc/v1/<sdkVersion>/<runtimeId>/<digest>`.
 Ignore relative XDG; never fall back to cwd. Validate single path segments and
 no-follow ownership. Managed directories are 0700; lock/staged files begin 0600;
 final library/notice/manifest files use 0400 and helpers 0500. Use FileChannel locking,
@@ -118,7 +138,7 @@ runtimeDirectory is an already expanded bundle, not a cache-root override.
 
 Immediately before the first MXC load attempt, atomically claim the reserved
 System Properties key `io.github.izuloom.korda.mxc.loader.claim.v1` under that
-shared object's lock, using only `v1:<ownerUUID>:<classifier>:<manifestSHA>`.
+shared object's lock, using only `v1:<ownerUUID>:<runtimeId>:<manifestSHA>`.
 Same definition/cohort reuses it; another defining SDK classloader, malformed
 value, non-string value or changed cohort fails before load. Once loading was
 attempted, both claim and first load failure are sticky until process exit.

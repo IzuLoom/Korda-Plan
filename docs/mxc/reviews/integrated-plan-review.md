@@ -1,5 +1,9 @@
 # Integrated Linux implementation-plan review
 
+Earlier sections retain their actual historical review scope, including the
+superseded module topology. The current single-product review is recorded in the
+last section; prior compilation or document checks are not relabeled new evidence.
+
 ## Scope and evidence boundary
 
 An independent reviewer examined the 29-node implementation graph, detailed
@@ -133,3 +137,55 @@ self-tests and four document checks. A separate follow-up reviewer inspected the
 new validator changes and independently ran the 11 added tests successfully.
 The Plan amendment's actual remote-head and merge-push checks still belong to
 the integrator; no prior green run accepts an unpublished edit.
+
+## Single-product distribution and existing pipeline review
+
+An independent read-only reviewer examined the amended 29 packets, graph,
+parallel ownership, product CI and acceptance plan against the single-product
+Design candidate. The review checked one parent-free modules/mxc POM, one JPMS
+module, Stable/Dev packages with unexported internal SPI, the runtimeId accessor,
+two private native staging trees, manifest-before-trust-before-Java ordering,
+all-resource AOT inclusion and both CPU lanes' same-main-JAR requirement.
+It also read the actual Hello product migration requirements and existing release
+helper/workflow paths supplied by the read-only publication audit.
+
+The reviewer independently calculated 29 planned_candidate nodes, false
+implementation authority, 29 exact task handlers, 27 explicit CI acceptance
+edges and 106 packet contract references. Packet dependency declarations matched
+the graph; the union was acyclic. Every task handler fell within its declared
+write scope. No changed production source, temporary experiment material or
+AGENTS rewrite belongs to this amendment.
+
+The review found and closed these concrete defects before candidate integration:
+
+- The former stable-only classpath assertion incorrectly hid Dev classes after
+  merging their package into the same JAR. Both surfaces now resolve, while
+  execution remains explicit. JPMS rejects the unexported SPI; classpath access
+  to Java-public internal helpers is unsupported rather than falsely prohibited.
+- LOADER's resource table did not explicitly own copying both complete final
+  native/notice/manifest trees after hashing. The task now owns that generation,
+  and PACKAGING consumes the exact bytes without a second copy implementation.
+- The migration initially described Java 25 as a newly raised baseline. The
+  actual 0.1.0 product already uses Java 25; the packets now preserve that fact.
+- The existing docs/releasing.md and Hello metadata were missing from migration
+  ownership. RELEASE-ACCEPTANCE now owns the guide, FOUNDATION owns bootstrap
+  source/test removal plus POM/package/module description updates, and CI alone
+  owns products.json, canonical helpers and legacy thin command adapters.
+
+The independent verdict is **approved for candidate-plan integration, subject
+to the actual merged Design pin, regenerated immutable binding and applicable
+local/remote document checks**. The old pin was deliberately retained while
+Design was still under review, and was not treated as a final input. This review
+did not run or claim new engine, Maven, Java 25, Kotlin or AOT product acceptance.
+The bounded JDK 21 marker probe and DNS-blocked Maven attempt retain their exact
+limits. The integrator records actual new-pin/deep/document results and PR/push
+states in the sole handoff after observing them; no future SHA or CI success is
+inferred from this review.
+
+After that review, the integrator bound actual merged Design
+`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, regenerated the six-file binding and
+passed the separate immutable-object/deep comparison. The final local shared
+runner passed four checks, including 68 real-Git self-tests. The actual Design
+PR and merge-push document checks passed as recorded in the handoff. These
+observed local/pin conditions satisfy that part of the review verdict; the
+containing Plan PR's checks and integration remain distinct observed events.

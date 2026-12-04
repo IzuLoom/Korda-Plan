@@ -3,7 +3,11 @@
 This repository contains the Linux research program and future implementation
 plan for a Java 25 MXC SDK with FFM, GraalVM Native Image and Maven distribution.
 Java owns the library, runtime, native binding and public API. Kotlin is a normal
-consumer; future Kotlin DSL products are outside this research.
+consumer; future Kotlin DSL products are outside this research. The sole product
+coordinate is `io.github.izuloom.korda:mxc`: one parent-free POM and main JAR
+contain Stable/Dev packages, automatic AOT metadata and every supported Linux
+native runtime. Selection is internal; no separate product BOM, Dev/runtime
+artifact or native classifier is required.
 
 All current work integrates into **`mxc`**. No PR or push may target `main`.
 Product implementation and publication are not authorized.
@@ -26,9 +30,16 @@ Architecture and normative contracts live in
 The implementation graph pins one actual full Design commit. Read that commit
 when implementing; the moving branch is only an entrypoint for ongoing research.
 The current candidate pins merged Design
-`596c6b714375291d5b00dc246b9ceea7882488b4`. Its 29 task packets preserve the exact
+`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`. Its 29 task packets preserve the exact
 contract revisions and API/source/test bindings. Required host-dependent research
 and future product acceptance remain open, as the handoff records explicitly.
+
+The existing immutable Central 0.1.0 release is a Hello bootstrap. The proposed
+first complete SDK is 0.2.0, with documented Hello removal and the existing Java
+25 baseline retained. Development POMs remain 0-SNAPSHOT; the candidate version is
+stamped only in a disposable release/rehearsal checkout before native manifest
+and trust generation. The actual product repository and release were inspected
+read-only; this Plan neither implements nor publishes the SDK.
 
 ## Documentation checks
 

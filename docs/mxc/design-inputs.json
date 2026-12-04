@@ -4,14 +4,14 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "mxc",
-    "commit": "8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6"
+    "commit": "a9bc752ae6461ff6bde5a46846f5fab0504c1e4b"
   },
   "upstream_commit": "c66201839d63cae2239db5e92f1f1d6076cf5181",
   "files": [
     {
       "role": "public_api",
       "path": "docs/mxc/api/public-api.json",
-      "sha256": "430500163c3b083f3ac8542c191a155ee60abae249802d0bed4942e41a4869e6",
+      "sha256": "94617d2c3ba03fb569a57b36ecc6f4945f468eae7c5d197d8e3c87cb127c320f",
       "entry_count": 763
     },
     {
@@ -41,19 +41,19 @@
     {
       "role": "contracts",
       "path": "docs/mxc/contracts/index.json",
-      "sha256": "9f6dfb067534f5b5abd011ae40921183a4aa11dedfdaced1d8584fe9e1028142",
+      "sha256": "33ca25a3832cbcfde804fd75af57d9b96de2eab397def8c940b2e9a47903449b",
       "entry_count": 7
     }
   ],
   "contract_inputs": [
     {
       "id": "MXC-C01",
-      "revision": 1,
+      "revision": 2,
       "spec_path": "docs/mxc/contracts/MXC-C01-architecture-api.md"
     },
     {
       "id": "MXC-C02",
-      "revision": 2,
+      "revision": 3,
       "spec_path": "docs/mxc/contracts/MXC-C02-abi-binding-loader.md"
     },
     {
@@ -63,22 +63,22 @@
     },
     {
       "id": "MXC-C04",
-      "revision": 2,
+      "revision": 3,
       "spec_path": "docs/mxc/contracts/MXC-C04-schema-security-linux.md"
     },
     {
       "id": "MXC-C05",
-      "revision": 2,
+      "revision": 3,
       "spec_path": "docs/mxc/contracts/MXC-C05-native-image.md"
     },
     {
       "id": "MXC-C06",
-      "revision": 2,
+      "revision": 3,
       "spec_path": "docs/mxc/contracts/MXC-C06-maven-distribution.md"
     },
     {
       "id": "MXC-C07",
-      "revision": 1,
+      "revision": 2,
       "spec_path": "docs/mxc/contracts/MXC-C07-testing-product-ci.md"
     }
   ],
@@ -513,12 +513,12 @@
         "io.github.izuloom.korda.mxc.RuntimeInfo",
         "io.github.izuloom.korda.mxc.RuntimeInfo#RuntimeInfo(String,String,String,String,String,String,Path,boolean)",
         "io.github.izuloom.korda.mxc.RuntimeInfo#abiFingerprint()",
-        "io.github.izuloom.korda.mxc.RuntimeInfo#classifier()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#equals(@Nullable Object)",
         "io.github.izuloom.korda.mxc.RuntimeInfo#hashCode()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#libraryPath()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#nativeImage()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#nativeVersion()",
+        "io.github.izuloom.korda.mxc.RuntimeInfo#runtimeId()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#sdkVersion()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#targetTriple()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#toString()",
@@ -909,12 +909,12 @@
         "io.github.izuloom.korda.mxc.RuntimeInfo",
         "io.github.izuloom.korda.mxc.RuntimeInfo#RuntimeInfo(String,String,String,String,String,String,Path,boolean)",
         "io.github.izuloom.korda.mxc.RuntimeInfo#abiFingerprint()",
-        "io.github.izuloom.korda.mxc.RuntimeInfo#classifier()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#equals(@Nullable Object)",
         "io.github.izuloom.korda.mxc.RuntimeInfo#hashCode()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#libraryPath()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#nativeImage()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#nativeVersion()",
+        "io.github.izuloom.korda.mxc.RuntimeInfo#runtimeId()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#sdkVersion()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#targetTriple()",
         "io.github.izuloom.korda.mxc.RuntimeInfo#toString()",

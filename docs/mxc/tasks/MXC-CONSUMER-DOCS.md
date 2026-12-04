@@ -9,16 +9,16 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C01 revision 2: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -35,7 +35,7 @@ The bound Design `public-api.json` is the complete signature/Javadoc authority;
 implementation inputs, not proof that a product symbol is implemented. A shared
 behavior mapping does not override the exclusive file ownership below.
 
-Document `Mxc`/ContainerRequest entrypoints, Maven BOM/runtime classifier
+Document `Mxc`/ContainerRequest entrypoints, the single Maven product dependency and automatic embedded-runtime
 selection, the one mode-specific native-access flag, normal JVM and packaged
 Native Image execution, and explicit environment/prerequisites. Demonstrate
 try-with-resources plus eventual cleanup on deadline, capture budgets and
@@ -47,6 +47,15 @@ LXC boundaries and host Unix-socket implications precisely. Every executable
 snippet is extracted into the independent consumer checks and appropriate real
 integration gate; do not publish an example claiming an unexecuted guarantee.
 
+The dependency example is `io.github.izuloom.korda:mxc:0.2.0` for the proposed
+complete SDK, with no product BOM, Dev artifact or native classifier. Explain
+normal third-party transitive dependencies, standard source/Javadoc attachments,
+and native system prerequisites without exposing a packaging choice to callers.
+Document the immutable `0.1.0` Hello bootstrap and the explicitly breaking new
+0.x migration: `HelloWorld` is removed, and new users follow the complete SDK
+entrypoints. Do not call the proposal a published release. Future Windows support
+keeps the same product coordinate but is outside current Linux acceptance.
+
 ## Files and ownership
 
 | Product path | Ownership and contents |
@@ -54,7 +63,8 @@ integration gate; do not publish an example claiming an unexecuted guarantee.
 | `docs/consumers/` | Installation, JVM/AOT, lifecycle/async/IO/PTY/security and troubleshooting guides. |
 | `tests/consumer/documentation/` | Compilation/execution extraction for the maintained guide examples. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -62,7 +72,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 
 ## Implementation steps
 
-1. Document the exact Maven coordinates/classifiers, Java/GraalVM prerequisites, JVM native-access setup and supported Linux requirements from C05/C06.
+1. Document the sole Maven coordinate and internally selected runtime IDs, Java/GraalVM prerequisites, JVM native-access setup and supported Linux requirements from C05/C06.
 2. Explain ordinary typed configuration and deterministic resource scope without requiring Rust, FFM or pointer knowledge.
 3. Provide complete examples for execution, capture/streaming, PTY, cancellation/deadlines, backend capability checks, security policy and diagnostics.
 4. Mark stable/dev boundaries, backend restrictions and known limitations where they affect an actual consumer decision.

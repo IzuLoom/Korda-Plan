@@ -27,9 +27,9 @@ or any remote storage service.
 ## Integration checkpoint
 
 The graph and all 29 packets now pin the actual merged Design `mxc` commit
-[`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`](https://github.com/IzuLoom/Korda-Design/tree/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6)
+[`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`](https://github.com/IzuLoom/Korda-Design/tree/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b)
 with integration state `integrated`. Its tree is
-`173d6f360b0cf837669a395556ebb6184a0db36e`. The integrated pin contains all seven
+`6b8704d8b1ae33daf264730b592bca8118805d47`. The integrated pin contains all seven
 contracts, exact API/source coverage, consumer guide, mechanism research and
 independent reviews; it is no longer a foundation-only contract placeholder.
 
@@ -40,6 +40,7 @@ independent reviews; it is no longer a foundation-only contract placeholder.
 | [FFM/AOT/distribution PR #3](https://github.com/IzuLoom/Korda-Design/pull/3) | `38f2af7e01f324269b136f66d318dcc02382cd9f` | `47128541785` / `47132493445`, passed |
 | [API/execution/integrated contracts PR #4](https://github.com/IzuLoom/Korda-Design/pull/4) | `596c6b714375291d5b00dc246b9ceea7882488b4` | `47138904631` / `47139604779`, passed |
 | [Recovery/contract/environment review PR #5](https://github.com/IzuLoom/Korda-Design/pull/5) | `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6` | `47144316024` / `47144490307`, passed |
+| [Single-product distribution PR #7](https://github.com/IzuLoom/Korda-Design/pull/7) | `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b` | `47298895550` / `47299038457`, passed |
 
 Every actual Design PR base was verified as `mxc` before creation and merge.
 PR #4's reviewed head was `99e8a0a16eca9dd5ed0b849afcc6b83b8b3462c4`;
@@ -53,7 +54,7 @@ The foundation Plan checkpoint is
 PR document CI `47120699941` and push CI `47120902934` passed. That foundation
 passed 37 real-Git tests and deliberately pinned only Design's earlier foundation.
 
-The complete technical Plan is now integrated through
+The prior complete technical Plan was integrated through
 [PR #2](https://github.com/IzuLoom/Korda-Plan/pull/2), merged into `mxc` as
 `e50d00344e03acd3f3d5acdd16e166adb103db0e` from reviewed head
 `8f31e840f490a79bda2d5f79bc70db3b76fdf608`. Its reviewed, uploaded and merged
@@ -62,7 +63,7 @@ verified as `mxc` immediately before merging. The new head's
 [PR document CI 47145772971](https://github.com/IzuLoom/Korda-Plan/actions/runs/47145772971)
 and the actual merge's
 [push document CI 47145994893](https://github.com/IzuLoom/Korda-Plan/actions/runs/47145994893)
-both completed successfully. The technical plan's publication step is complete.
+both completed successfully. That technical-plan publication step completed before the single-product amendment.
 
 At recovery, PR #2 had already published head
 `9866f964a0979179534ebe6c97be40feb69f2096`, whose PR CI `47140924331` passed.
@@ -72,21 +73,30 @@ consistency, and advanced all Design inputs before the new CI and merge above.
 No published history was rewritten and the earlier green run was not used to
 accept later edits.
 
-This handoff-only follow-up records those observed events and changes no
-contract, task, immutable input binding or implementation authority. Its
-containing remote commit and associated PR/push checks identify the record
-revision. Do not invent its own future merge SHA or create an endless chain of
-follow-ups merely to make a file name its own containing commit.
+The later handoff-only record was integrated as
+`3dd51fc3d50177e0502a59fc5f1ad8744da226fd`; generic mechanism guidance followed
+at Plan `0ab64c9aebfe9e22d24b789eb06c09e130da83c1`. The single-product task starts
+from that actual remote tip and leaves AGENTS unchanged. Its containing remote
+commit and associated PR/push checks identify the eventual record revision;
+never invent a future self-containing merge SHA or endlessly append self-references.
 
-The Design continuation amendment is now actually merged through PR #5 at the
-current pin above. Its reviewed head was `682842b4c81db1f041f4c3b66a166db7babefec2`;
+The previous Design continuation amendment merged through PR #5 at
+`8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`. Its reviewed head was `682842b4c81db1f041f4c3b66a166db7babefec2`;
 PR and merge-push document CI both passed. It fixes the complete 191-case Schema
 corpus reconstruction recipe, clarifies C04 revision 2's distinct request and
 generic-JSON budgets, and records the five environment gates. The 86 public
 types/763 signatures and their previously verified declaration identity are
 unchanged. No earlier native/JVM/AOT experiment is represented as rerun by that
-documentation amendment. This Plan batch advances all packets and the immutable
-binding to that real integrated input.
+documentation amendment. That Plan batch advanced all packets and the immutable
+binding to the then-current integrated input.
+
+The single-product Design amendment actually merged through PR #7 at the
+current pin. Reviewed head `a44d7e7dfff9fa344536ece64b055f10aa09fe95` and merged
+tree `6b8704d8b1ae33daf264730b592bca8118805d47` agree. Its local eight document
+checks including 48 real-Git self-tests passed; actual PR document CI
+47298895550 passed the five applicable checks. Actual merge-push document CI
+47299038457 also completed successfully. The Plan amendment advances every task input and the six-file
+binding to this immutable Design commit, while keeping all product work planned.
 
 ## Current contracts and implementation tasks
 
@@ -94,19 +104,37 @@ All seven contracts are present at the fixed Design pin and remain `candidate`:
 
 | ID | Revision | Normative responsibility |
 | --- | ---: | --- |
-| MXC-C01 | 1 | Architecture and complete public API |
-| MXC-C02 | 2 | ABI, FFM binding and native loading |
+| MXC-C01 | 2 | Architecture and complete public API |
+| MXC-C02 | 3 | ABI, FFM binding and native loading |
 | MXC-C03 | 1 | Ownership, async, cancellation, IO and PTY |
-| MXC-C04 | 2 | Schema, exact security semantics and Linux capabilities |
-| MXC-C05 | 2 | Native Image support and automatic configuration |
-| MXC-C06 | 2 | Maven modules/runtime distribution/licenses/release process |
-| MXC-C07 | 1 | Testing, resource/performance protocol and future product CI |
+| MXC-C04 | 3 | Schema, exact security semantics and Linux capabilities |
+| MXC-C05 | 3 | Native Image support and automatic configuration |
+| MXC-C06 | 3 | Sole Maven product, embedded native distribution, licenses and release process |
+| MXC-C07 | 2 | Testing, resource/performance protocol and future product CI |
 
-The independent graph contains **29** concrete implementation packets. It records
-separate start/acceptance dependencies and explicit write ownership. The four
-planned published modules are `korda-mxc`, `korda-mxc-dev`, `korda-mxc-runtime` and
-`korda-mxc-bom` under group `io.github.izuloom`. Runtime classifier identities are
-`linux-x86_64` and `linux-aarch64`; execution evidence remains architecture-specific.
+The independent graph contains **29** concrete implementation packets, with
+separate start/acceptance dependencies and explicit write ownership. The sole
+public product coordinate is `io.github.izuloom.korda:mxc`, built by the existing
+parent-free `modules/mxc/pom.xml`. The root reactor stays unpublished. One JPMS
+module includes Stable/config/Dev packages and unexported internal SPI; one main
+JAR includes `linux-x86_64` and `linux-aarch64` internal runtime families plus
+automatic AOT metadata. No public product BOM, Dev/runtime artifact, parent or
+native classifier is required. Future platforms retain this same coordinate,
+without implying current Windows support or acceptance.
+
+The proposed first complete SDK is 0.2.0. Existing Central 0.1.0 remains the
+immutable Hello bootstrap; the complete SDK deliberately removes Hello and its
+Main-Class while retaining the existing Java 25 baseline. Source POMs remain
+0-SNAPSHOT. A disposable release/rehearsal checkout stamps the chosen candidate
+once before native manifests and compiled trust; effective product POM version
+is the sole sdkVersion. Declaration api_version 0.2.0-design is not a runtime
+version. RuntimeInfo.runtimeId() replaces the unreleased classifier accessor.
+
+Both native trees are completed and inspected before exact manifest-byte hashing,
+RuntimeExpectations and generated resource copying, followed by Java compilation
+and packaging. Both real Linux CPU lanes must consume the same main-JAR digest.
+AOT includes all bundled runtime resources and extracts/loads only the selected
+family; the size tradeoff is explicit and no target-pruning Feature is planned.
 
 ## Completed work and precise input binding
 
@@ -117,10 +145,10 @@ PR/push diff bounds, including real-Git multi-commit/delete/rename/dependency
 self-tests. It never uploads artifacts or runs product tests.
 
 This revision refines all 29 packets against the exact public type families and
-the contract revisions listed above. It fixes four-module ownership, the qualified
-Dev SPI, one Schema generator with separate main/Dev target outputs, bounded
-native ownership/IO/cancellation, release-floor requirements and exact consumer,
-security and performance protocols. Shared behavior mappings never authorize
+the contract revisions listed above. It fixes single-product ownership, the
+unexported same-module Dev SPI, one Schema generator with two disjoint generated
+roots, bounded native ownership/IO/cancellation, release-floor requirements and
+exact consumer, security and performance protocols. Shared behavior mappings never authorize
 concurrent edits to public facade/config declaration files.
 
 `eng/ci/design_inputs.py` validates a six-input immutable Design binding: public
@@ -140,7 +168,7 @@ There are 27 explicit MXC-CI acceptance edges; FOUNDATION and CI use direct
 bootstrap validation without a scheduling cycle. Ordinary packet edits select
 only the links check, while binding changes revalidate those packet consumers.
 
-The final integrated-pin `python3 eng/ci/run.py --all` passed all four selected
+The previous integrated-pin `python3 eng/ci/run.py --all` passed all four selected
 document checks, including 68 real temporary-Git self-tests. The separate
 `python3 eng/ci/design_inputs.py --design-root "$MXC_DESIGN_CHECKOUT"` also passed
 against the actual merged Design Git objects, after `--write` generated the
@@ -156,15 +184,35 @@ closed a real bootstrap problem: Java 25 rejects exports of empty packages even
 when package-info.java exists. FOUNDATION now validates the real reactor and
 uses target-only descriptor fixtures with package-private anchors; actual SDK
 compile/consumer gates require real API/SCHEMA/DEV packages. No product placeholder
-or reverse foundation dependency was introduced. The final input pin/deep check
-has now been executed, and the actual Plan PR-head and merge-push document
-checks passed as recorded in the integration checkpoint above.
+or reverse foundation dependency was introduced. The preceding batch
+executed its deep pin check and the actual PR-head/merge-push document checks
+recorded above. Those results do not accept a later changed Design input.
 
 The follow-up independent review inspected the new packet checks and confirmed
 the 11 additional tests pass. The final integrator run repeated all 68 tests and
 all four checks at the new actual Design pin. These checks close the plan-input
 consistency and executable-prerequisite findings; they do not establish any
 additional engine, JVM/AOT, sandbox or release behavior.
+
+### Single-product amendment verification
+
+After Design PR #7 merged, this Plan regenerated the six-input binding from
+`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b` using `design_inputs.py --write`, then
+ran the separate deep immutable-Git comparison successfully. The commit is
+reachable from fetched origin/mxc and its tree matches the reviewed Design tree.
+The actual comparison verified all six recorded hashes, 2,212 source keys, 763
+public symbols, 29 task/test bindings and seven exact contract revision/path
+inputs. All 106 packet contract references use the same full pin.
+
+The final local `python3 eng/ci/run.py --all` passed all four document checks,
+including 68 real temporary-Git self-tests. The independent read-only reviewer
+also verified 29 exact task handlers within their write scopes, 27 CI acceptance
+edges and an acyclic union of start/acceptance dependencies, with no unresolved
+finding after the documented corrections. `git diff --check` passed; only 39
+formal Plan documents/bindings changed, with AGENTS and document CI code untouched.
+These results accept plan consistency, not new SDK execution. This record names
+only observed Design PR/CI results; the containing Plan task PR and remote commit
+supply its own actual integration events without a fabricated future SHA.
 
 ## Research and experiment state
 
@@ -189,24 +237,31 @@ with their exact conditions and commands in the integrated Design records:
 | POSIX FFM | Nonblocking 262144-byte binary round-trip, EAGAIN/backpressure, poll cancellation, owner close and SIGPIPE passed on JVM/default-O2 AOT. A fixture does not prove sandbox security. |
 | PTY bridge correction | Six real comparison cases across Rust, Java FFM and portable default-O2 AOT used unmodified LivePty. Early native finalization under a 4,096-byte output-pipe bound returned only 4,095 of the expected 16,401 bytes after about one second; natural EOF before finalization retained all bytes/marker in all three modes. The local wrapper is a transport fixture, not a product ABI or successful isolated PTY execution. |
 | Shared-arena research fixture | A separate generic stress fixture hit an optimizer failure requiring fallback compilation. The selected confined-owner product path passed without that flag; it is not a global product workaround. |
-| Maven consumer mechanism | Maven 3.10.2 reactor/classified resource JARs/BOM import; independent SDK/runtime dependencies without explicit versions; classpath and JPMS JVM/Native Image packaged consumers passed. Embedded foreign/resource/runtime-init metadata worked. |
+| Historical Maven consumer mechanism | Under the superseded four-artifact design, Maven 3.10.2 classified resource JARs/BOM import and independent SDK/runtime classpath/JPMS JVM/AOT consumers passed. This establishes the recorded mechanisms, not the new single-JAR package or current catalog. |
 | Native-access permission | Application supplies one classpath or named-module native-access option. Combining both inside dependency image properties fails the classpath build and is rejected. |
 | JSON mechanism | Jackson Core 3.3.0 streaming Unicode, exact unsigned values, null, duplicate/depth limits executed in AOT. Full generated-schema equivalence remains a product gate. |
 | Static Schema mechanism | 1,108 static predicate nodes from the three unmodified schemas; all 191 independent Draft 7 oracle cases (70 accepted, 121 rejected), duplicate-key and trailing-root assertions passed on JVM and portable-target AOT. Generated-node count is not branch coverage; full production model/diagnostic acceptance remains open. |
 | Runtime trust and loader claim | Compiled manifest-byte trust anchors loaded the approved bundle on JVM and portable-target AOT. Three tampering/resource-shadow cases rejected before load on JVM; a concurrent guarded two-classloader experiment allowed one native-load owner. These are bounded mechanisms, not the complete future loader acceptance suite. |
-| Exact public declarations | Independent Java 25/Kotlin 2.5.0 whole-shape and expected-negative compilation is maintained in Design's consumer record. Declaration compilation is not production behavior. |
+| Historical exact public declarations | Independent Java 25/Kotlin 2.5.0 whole-shape and expected-negative compilation passed for the previous catalog with classifier(). Its unchanged record is historical, not proof of the revised runtimeId() API. |
+| Actual existing product/release | Read-only product source and Central 0.1.0 inspection established the existing parent-free sole coordinate, 5,110-byte Hello JAR without natives and successful release/public readback run 47172259086. This is bootstrap evidence, not MXC SDK acceptance. |
+| Bounded single-JAR mechanism | JDK 21.0.13.1 classpath/JPMS consumers passed Stable/Dev same-module access, current RuntimeInfo.runtimeId() and Linux marker selection. Unsupported OS/CPU and absent selected marker failed without fallback; the old classifier() consumer failed compilation. No real MXC/FFM/AOT/AArch64 execution or Java 25 full-catalog acceptance was performed. |
+| Fresh-cache Maven attempt | Maven 3.10.2 was downloaded and verified, but JVM DNS failure while resolving a plugin blocked new Maven package execution. Recorded once; no new cold-cache Maven success is claimed. |
 
-The completed declaration experiment covers 763 symbols across 86 public types
+The historical completed declaration experiment covers 763 symbols across 86 public types
 and passed all 14 compiler/JAR/negative/Javadoc cases. Its declaration-only
 identity is `44c0bb8c9a326a08c914e69fa66c4609f90ec2c364d103554afc2e04d058cec7`.
 See Design `docs/mxc/api/consumer-compilation.md` for the exact identity recipe,
 actual compiler versions and reproduction steps. The catalogs have 313
 upstream-mapped symbols and 450 explicitly SDK-owned symbols; source dispositions
-and signatures remain prospective product inputs, not implemented methods.
+and signatures remain prospective product inputs, not implemented methods. The
+revised 86-type/763-symbol catalog has declaration identity
+`17aa1f6c4191d237b67a6669e843d0f7e22c6d0dcab8347708d314b7c380261e`.
+Its changed accessor and distribution shape are covered only by the bounded
+later mechanism described above until the future complete consumer gates run.
 
 Actual research ran Linux x86_64 on Debian 13/glibc 2.41. The selected first
 release target is Ubuntu 24.04 LTS/glibc 2.39/OpenSSL 3, with x86_64 and AArch64
-runtime classifiers. The release floor and AArch64 were not executed here.
+embedded runtime families. The release floor and AArch64 were not executed here.
 Native Image mechanism and package success do not fill those environment gates.
 No accepted real sandbox performance benchmark exists on this restricted host.
 
@@ -217,6 +272,23 @@ host security or network configuration was changed. This is blocked environment
 setup, not a failed guest isolation test or proof that emulation is unsuitable.
 See Design's native experiment record for conditions and the safe resume path.
 
+The existing product was inspected at `e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150`;
+release tag `mxc/v0.1.0` resolves to
+`26191a0c92f611b55055d427abee7ccc61aa5a7e`. Their difference is generic AGENTS
+content only. The publication audit and reproduction details are maintained in
+Design's [single-artifact publication research](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/single-artifact-distribution.md), not in copied product
+source, binaries or raw logs.
+
+The actual bootstrap's build/public verifier executes Hello directly from the
+SDK JAR and uses smoke metadata to select AOT. The amended future packets replace
+that with independent consumer mains and registry-selected JVM/AOT gates.
+MXC-CI alone owns products.json, canonical eng/ci modules, retained thin scripts/ci
+adapters, migrated tests and workflows; release tasks consume these helpers.
+The CI / Verification identity remains, with new required lane results and trusted
+release-control checkout including eng/ci. Read-only legacy replay is restricted
+to exact audited 0.1.0/source/publication fingerprints; arbitrary tags or empty
+smoke metadata cannot bypass complete-SDK verification.
+
 ## Research workstream checkpoint
 
 These are research/evidence states, not product task completion states.
@@ -225,14 +297,14 @@ These are research/evidence states, not product task completion states.
 | --- | --- | --- |
 | MXC-R01 source baseline | Fixed full source commit and 2,496-path index with explicit deep-audit scope | No claim that indexing deeply reviewed every file |
 | MXC-R02 ABI/public coverage | 48 actual Linux exports, five layouts/20 offsets, all 2,212 API/Schema/ABI dispositions linked | All future implemented behaviors still need product tests |
-| MXC-R03 public API/consumers | 86 types/763 symbols, exact Javadoc/defaults/ownership, 14 Java/Kotlin/compiler cases and consumer guide | Declaration/guide compilation is not native behavior |
+| MXC-R03 public API/consumers | Current 86 types/763 symbols and runtimeId accessor; historical 14 full Java/Kotlin cases and new bounded JDK 21 record/accessor probe | Current whole-catalog Java 25/Kotlin package compilation remains required; no native behavior claim |
 | MXC-R04 binding/loading | cbindgen/jextract, real FFM layouts/handles, trusted package/classloader mechanisms | Complete production loader tamper/cache suite remains planned |
 | MXC-R05 lifecycle/concurrency | Fixed owner, cancellation, query-lease and handleless-call contracts; local native/FFM mechanisms | Full implemented race matrix remains planned |
 | MXC-R06 streams/PTY | Binary POSIX JVM/AOT mechanisms; six real LivePty ordering comparisons and corrected drain barrier | Genuine isolated IO/PTY and all production interleavings remain open |
 | MXC-R07 Linux/security | Exact source-supported/refused capabilities and no-fallback preflight fixed | Default isolation is blocked by host NETLINK_ROUTE; positive LXC/security lanes not run |
 | MXC-R08 Schema/stable-dev | Exhaustive field mapping, static generation with 191 independent JVM/AOT oracle cases | Complete product codec/diagnostic corpus remains planned |
 | MXC-R09 Native Image | Actual default-O2 and portable-target FFM/package/Schema/PTY executables | Shared-arena compiler limitation recorded; full product and second-CPU execution open |
-| MXC-R10 Maven/runtime | Four-module/classifier/BOM packaged consumers; trust, license and fixed release tooling design | Ubuntu floor/AArch64, complete release SBOM/signing tools and artifact acceptance not executed |
+| MXC-R10 Maven/runtime | Sole coordinate and existing Hello publication audited; one-JAR marker probe; historical multi-artifact FFM/AOT mechanisms retained with limits; concrete pipeline migration plan | New fresh-cache Maven blocked by DNS; single-JAR AOT/native integration, Ubuntu floor/AArch64, complete SBOM/signing and artifact acceptance remain open |
 | MXC-R11 tests/resource costs | Exact test/resource/performance protocol and native-bridge thread cost accounted | No accepted real sandbox performance baseline on this host |
 | MXC-R12 engineering/planning | Both document systems, 29 concrete packets, ownership and six-input immutable binding | Product implementation and publication remain unauthorized |
 | MXC-R13 independent review | Source/FFM/API/architecture/plan reviews closed material findings; exact Design/Plan integration and their PR/push checks passed | Required environment gates remain open; review any genuinely new evidence or changed contracts |
@@ -303,7 +375,8 @@ Remaining environment-specific evidence is explicit:
 - Complete implemented-product behavior and local release candidate acceptance,
   which are future unauthorized tasks rather than results of this research.
 
-The complete candidate design/packet set is now pinned and locally validated.
+The complete candidate design/packet set is pinned and locally validated at the
+graph's actual merged Design input; the verification above records those checks.
 The research-completion gate remains open for required environment-specific
 execution; no missing host result is relabeled passed. Source-reviewed ancillary
 release tools are not claimed as an executed SBOM/signing/publication rehearsal.
@@ -315,7 +388,7 @@ cases and required prerequisites here, continue all unaffected design/planning
 work, and retry an environment gate only after its prerequisites materially
 change. Do not repeat permission requests or weaken isolation to remove a block.
 
-The authoritative environment cases are [E01-E05 in the pinned Design record](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/research/environment-gates.md):
+The authoritative environment cases are [E01-E05 in the pinned Design record](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/environment-gates.md):
 E01 genuine Bubblewrap execution, E02 positive LXC profiles, E03 matching AArch64
 execution, E04 the selected distribution floor, and E05 genuine sandbox resource
 and performance measurements. The recorded permission denial and missing host
@@ -352,8 +425,9 @@ or raw logs having survived.
 
 1. Continuation integrator: inspect the two actual remote `mxc` tips, associated
    task PRs and current document checks. The technical Design/Plan integration
-   above is complete. Resume only a newly discovered document/design defect or
-   an environment lane whose authorized prerequisites have actually changed;
+   above and the containing single-product task PR are the recovery authority.
+   Resume only a newly discovered document/design defect or an environment lane
+   whose authorized prerequisites have actually changed;
    do not repeat the completed experiments, prior denied setup or PR #2
    publication. Product implementation remains unauthorized.
 2. Linux Bubblewrap researcher (MXC-R07/R06): use a provisioned host permitting
@@ -370,7 +444,11 @@ or raw logs having survived.
 4. Distribution/AOT researcher (MXC-R09/R10): execute fixed-source native layout,
    version, packaged JVM and Native Image mechanisms on Ubuntu 24.04/glibc 2.39
    x86_64 and matching AArch64 hosts. A cross-build, an emulated guest or this
-   Debian higher-libc run does not establish both native release lanes.
+   Debian higher-libc run does not establish both native release lanes. On a
+   prerequisite-capable host, reconstruct the single-JAR research probe and
+   complete its previously DNS-blocked fresh-cache Maven mechanism, then record
+   only the genuinely observed result. The JDK 21 marker experiment cannot
+   substitute for the future complete Java 25/FFM/AOT/native product gates.
 5. Validation/review owners (MXC-R11/R13): after genuine backend lanes are usable,
    apply C07's existing fixed resource/performance protocol to the authorized
    research scope and review only new evidence or changed contracts. Keep future

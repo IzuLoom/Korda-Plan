@@ -3,42 +3,49 @@
 This is a future product execution plan. The current research phase does not
 authorize implementing these tasks. All product nodes remain `planned_candidate`.
 
-## Four published modules
+## One published product and one Java module
 
 | Product directory | Maven role | Package/module boundary |
 | --- | --- | --- |
-| `modules/korda-mxc` | Stable SDK, private FFM/loading/runtime/static codecs | JPMS `io.github.izuloom.korda.mxc` |
-| `modules/korda-mxc-dev` | Explicit dev API and versioned dev models | JPMS `io.github.izuloom.korda.mxc.dev` |
-| `modules/korda-mxc-runtime` | Resource-only native jars with `linux-x86_64` and `linux-aarch64` classifiers | No public native-management API |
-| `modules/korda-mxc-bom` | One aligned dependency-management cohort | Group `io.github.izuloom` |
+| Root `pom.xml` | Private reactor aggregator; install and deploy skipped | No consumer parent and no published product artifact |
+| `modules/mxc` | Self-contained, parent-free `io.github.izuloom.korda:mxc` JAR | One JPMS module `io.github.izuloom.korda.mxc`; stable, config and Dev packages |
+| `modules/mxc/target/native-runtime/<runtimeId>/` | Private build staging for both Linux native resource families | No runtime artifact or user-selected classifier |
+
+The same main JAR contains the public SDK, private FFM/loading/runtime/static
+codecs and all supported Linux runtime resources. The loader selects the matching
+runtime internally and fails closed if it is absent or unsupported. A future
+platform extends this product's resource set; it does not add a public coordinate.
+Sources and Javadoc remain normal attachments of the same GAV. Third-party
+transitive dependencies remain normal Maven dependencies.
 
 `tests/consumer`, `tests/integration`, `eng/generate` and `eng/ci` are development
-infrastructure, not additional published API modules. The stable Java package
-prefix is `io.github.izuloom.korda.mxc`. The single stable module contains private
-implementation packages so users do not assemble a graph of native helper jars.
+infrastructure, not published SDK products. Consumers declare one product dependency
+and do not import a product BOM or select a separate Dev/runtime dependency.
 
 ## Exclusive ownership
 
 | Shared or specialized area | Sole owner | Other owners' integration rule |
 | --- | --- | --- |
-| Root/module POMs, wrapper/toolchains, `module-info.java` | MXC-FOUNDATION | Supply a bounded patch proposal; do not independently edit shared files |
-| Public facade declarations directly under the stable package and qualified `internal/spi/` declarations/accessor | MXC-API | Implement internal services; request exact reviewed declaration amendments |
-| Stable `config/` declarations, all Schema generation and both modules' generated validators/codecs | MXC-SCHEMA | Use fixed models and one generator; POLICY proposes helper behavior, DEV owns only handwritten Dev adapters |
-| Dev module public types and adapters | MXC-DEV | Consume its explicit stable/dev seam |
+| Root aggregator and sole product POM, wrapper/toolchains, sole `module-info.java` | MXC-FOUNDATION | Supply a bounded patch proposal; do not independently edit shared files |
+| Existing HelloWorld source/test removal and initial root package-info migration | MXC-FOUNDATION | Bootstrap-only ownership; API begins after FOUNDATION and owns later stable package declarations |
+| Public facade declarations directly under the stable package and unexported same-module `internal/spi/` declarations/accessor | MXC-API | Implement internal services; request exact reviewed declaration amendments |
+| Stable `config/` declarations, all Schema generation and both generated codec roots inside the same product | MXC-SCHEMA | Use fixed models and one generator; POLICY proposes helper behavior, DEV owns only handwritten Dev adapters |
+| Dev package public types and adapters | MXC-DEV | Consume the unexported same-module seam; retain explicit Dev execution permission |
 | ABI generator, target-generated declarations and hand-written `internal/ffi/generated/` gateway | MXC-ABI-GENERATOR | Never hand-edit generated output; propose input/generator changes |
 | Private `internal/loading/`, `eng/generate/runtime/` and generated RuntimeExpectations/audit resources | MXC-LOADER | Depend on compiled trusted manifest digests, verified bundles and the process defining-loader claim |
 | Private `internal/lifetime/` | MXC-OWNERSHIP | Acquire operation leases; do not invent per-module close protocols |
 | Private `internal/errors/` | MXC-ERRORS | Use one translation and native-error cleanup path |
 | Private `internal/platform/` and `internal/policy/` | MXC-PLATFORM / MXC-POLICY, respectively | Keep capability reporting and policy enforcement separate |
 | Private `internal/container/`, `process/`, `io/`, `async/`, `pty/`, `diagnostics/` | Corresponding task | Keep each state machine behind its C01/C03 seam |
-| Native build, complete target/native-runtime classifier bundles/manifests and provenance | MXC-NATIVE-BUILD | Loader generation and packaging consume the same final bytes; no post-hash rebuild |
+| Native build, complete internal target/native-runtime bundles/manifests and target notices/provenance | MXC-NATIVE-BUILD | Loader generation and packaging consume the same final bytes; no post-hash rebuild |
 | Native Image metadata generation/resources | MXC-AOT | Consume the finite ABI signature inventory; do not duplicate descriptors |
-| Runtime jar assembly and package checks | MXC-PACKAGING | Request POM changes from FOUNDATION; consume native-build outputs |
-| `target/release/sbom/maven-cohort.cdx.json` | MXC-PACKAGING | RELEASE-ACCEPTANCE consumes and verifies the fixed sidecar |
+| Sole product JAR assembly, SDK LICENSE/NOTICE/licenses resources and package checks | MXC-PACKAGING | Request POM changes from FOUNDATION; consume native-build outputs |
+| `target/release/sbom/maven-product.cdx.json` | MXC-PACKAGING | RELEASE-ACCEPTANCE consumes and verifies the fixed sidecar |
 | Native CPU sidecars under `target/release/sbom/native-linux-*.cdx.json` | MXC-NATIVE-BUILD | PACKAGING/release consumers preserve the separate target identities and exact bytes |
-| `eng/ci` check names, dependency edges and workflows | MXC-CI | Supply the task-owned check entrypoint and required consumers |
+| `products.json`, canonical `eng/ci/`, legacy `scripts/ci/` adapters and workflows | MXC-CI | Supply task-owned entrypoints or bounded release-helper amendments; one planner/registry/verifier, no duplicate implementations |
 | Consumer docs and example extraction | MXC-CONSUMER-DOCS | Use the exact packaged API and tested examples |
 | `eng/release/check-review.py` | MXC-REVIEW | A narrow ownership exception inside RELEASE-ACCEPTANCE's release directory |
+| Existing `docs/releasing.md` and candidate records under `docs/releases/` | MXC-RELEASE-ACCEPTANCE | Migrate Hello commands to independent SDK consumers and preserve immutable release history |
 
 Each task owns the tests under its declared paths. A test that composes several
 components belongs to its named integration task, not to whichever module happened
@@ -54,22 +61,30 @@ API-owned even when PROCESS, ASYNC, STREAMS, PTY or TELEMETRY implement them.
 The exact per-task symbol/source/test bindings are maintained in
 `docs/mxc/design-inputs.json` once the Design pin is integrated.
 
-SCHEMA's one generator writes the main stable 1.0.0 codecs/validators to
-`modules/korda-mxc/target/generated-sources/mxc-schema` and the Dev three-version
-exact validators to `modules/korda-mxc-dev/target/generated-sources/mxc-schema`.
-The Dev output is private to Dev. No generated file is hand-maintained, no
-stable-to-Dev dependency is introduced, and the qualified SPI is not expanded
-to expose a general JSON serializer.
+SCHEMA's one generator writes stable 1.0.0 codecs/validators to
+`modules/mxc/target/generated-sources/mxc-schema/` and the Dev three-version
+exact validators to `modules/mxc/target/generated-sources/mxc-schema-dev/`.
+Both roots are implementation details of the single Java module and use disjoint
+FQCNs. Dev public signatures do not enter stable signatures. The internal SPI is
+unexported and is not expanded into a general JSON serializer or public native seam.
 
-Generated outputs also have disjoint owners: ABI uses main-module-local
-`target/generated-sources/mxc-ffi` and product-root
-`target/generated-native/mxc-ffi`; Schema uses each applicable module's
-`target/generated-sources/mxc-schema`; LOADER uses main-module-local
-`target/generated-sources/runtime` plus `target/generated-resources/runtime`.
-Native bundle assembly precedes original-byte manifest hashing and generated
-compiled expectations, which precede SDK compilation. PACKAGING then consumes
-that exact cohort. Task acceptance dependencies do not authorize reordering
-these build artifacts or introducing a Maven module cycle.
+Generated outputs have disjoint owners: ABI uses product-module-local
+`target/generated-sources/mxc-ffi/` and product-root
+`target/generated-native/mxc-ffi/`; SCHEMA owns the two schema roots above;
+LOADER owns `modules/mxc/target/generated-sources/runtime/` and
+`modules/mxc/target/generated-resources/runtime/`. AOT owns only its
+`META-INF/native-image/io.github.izuloom.korda/mxc/` resources. PACKAGING's source
+resource ownership is limited to `META-INF/LICENSE`, `META-INF/NOTICE` and
+`META-INF/licenses/`; it does not overlap native-image metadata or generated
+native resources. NATIVE-BUILD owns target-specific native notices and manifests.
+
+For both target runtime families, native builds and ELF inspection produce the
+complete final `modules/mxc/target/native-runtime/<runtimeId>/` bundles first.
+Original-byte manifest hashing then generates compiled RuntimeExpectations and
+copies the verified resources. Java compilation and the single main-JAR package
+follow. Independent consumers use that exact JAR. No post-hash rebuild, second
+runtime module, or target-specific replacement main JAR is permitted. Task
+acceptance dependencies do not reorder these build-artifact prerequisites.
 
 ## Start and acceptance dependencies
 
@@ -92,9 +107,9 @@ replace the real acceptance dependency.
 API acceptance proves declarations, Javadoc, immutable-value rules and facade
 binding to the specified private seams. Concrete native behavior is accepted by
 its named component tasks and the composed JVM/AOT/Linux gates. Consumer
-compilation can use the real locally installed API/Dev modules before complete
-package acceptance; fresh-runtime, classifier and full packaged execution remain
-PACKAGING/AOT acceptance. These are distinct acceptance scopes, not permission
+compilation can use the real locally installed product declarations before complete
+package acceptance; fresh-cache resolution, embedded runtime selection and full
+packaged execution remain PACKAGING/AOT acceptance. These are distinct acceptance scopes, not permission
 to retain successful product stubs or create a circular dependency on release.
 
 After FOUNDATION, the following can start concurrently against the fixed Design:
