@@ -73,12 +73,29 @@ consistency, and advanced all Design inputs before the new CI and merge above.
 No published history was rewritten and the earlier green run was not used to
 accept later edits.
 
-The later handoff-only record was integrated as
+The earlier handoff-only record was integrated as
 `3dd51fc3d50177e0502a59fc5f1ad8744da226fd`; generic mechanism guidance followed
-at Plan `0ab64c9aebfe9e22d24b789eb06c09e130da83c1`. The single-product task starts
-from that actual remote tip and leaves AGENTS unchanged. Its containing remote
-commit and associated PR/push checks identify the eventual record revision;
-never invent a future self-containing merge SHA or endlessly append self-references.
+at Plan `0ab64c9aebfe9e22d24b789eb06c09e130da83c1`. The single-product task started
+from that actual remote tip and left AGENTS unchanged.
+
+The current technical Plan was integrated through
+[PR #5](https://github.com/IzuLoom/Korda-Plan/pull/5), merged into `mxc` as
+`c463339879ea345a466cd4581a0be8ef4fdfac82` from reviewed task head
+`1d2159d16514ddd5002e7b2eb2d9b46b485b0424`. The reviewed, uploaded and merged
+Git tree is `4d9a29edd401d283c5f314055cc114116227cab7`. The actual PR base was
+checked as `mxc` before creation and again immediately before merging.
+[PR document CI 47299669305](https://github.com/IzuLoom/Korda-Plan/actions/runs/47299669305)
+and [merge-push CI 47299780764](https://github.com/IzuLoom/Korda-Plan/actions/runs/47299780764)
+both completed successfully. The actual PR diff selected and passed three
+applicable checks locally; the full local suite separately passed four checks
+and 68 real-Git self-tests. The root integrator independently reran the deep
+immutable-Design comparison against the actual merged `a9bc752` full pin above.
+
+This subsequent handoff-only checkpoint records those completed integration
+events without changing Design inputs, task status or implementation authority.
+Its containing Git commit and associated PR/push events identify the record
+revision itself; never invent a future self-containing merge SHA or recursively
+add another checkpoint solely to name the checkpoint.
 
 The previous Design continuation amendment merged through PR #5 at
 `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`. Its reviewed head was `682842b4c81db1f041f4c3b66a166db7babefec2`;
@@ -210,9 +227,9 @@ also verified 29 exact task handlers within their write scopes, 27 CI acceptance
 edges and an acyclic union of start/acceptance dependencies, with no unresolved
 finding after the documented corrections. `git diff --check` passed; only 39
 formal Plan documents/bindings changed, with AGENTS and document CI code untouched.
-These results accept plan consistency, not new SDK execution. This record names
-only observed Design PR/CI results; the containing Plan task PR and remote commit
-supply its own actual integration events without a fabricated future SHA.
+These results accept plan consistency, not new SDK execution. Actual Design
+and technical Plan PR/merge-push results are recorded above. The handoff-only
+follow-up retains those immutable inputs and does not imply another product run.
 
 ## Research and experiment state
 
