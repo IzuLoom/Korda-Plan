@@ -1,35 +1,31 @@
-# Current phase: Korda-Mxc-01 Linux Task-01 accepted on mxc
+# Current phase: Korda-Mxc-01 Linux SDK implementation
 
 ## Authority
 
-The user's 2026-12-04 Task-01 instruction authorizes production work in Korda for
-MXC-FOUNDATION and the staged MXC-CI migration. This supersedes the earlier
-research-only authorization for that bounded package. Java 25 FFM, the existing
-`modules/mxc` layout and sole `io.github.izuloom.korda:mxc` product remain fixed.
+The user's current Linux MXC Java binding task authorizes implementation of the
+remaining 27 MXC nodes after FOUNDATION and CI, using their exact write scopes,
+acceptance dependencies and real tests. Components, consumers and test drivers
+may be developed in parallel. Completion requires integrated dependencies,
+independent review, every planned PR check and `CI / Verification`, followed by
+merge-commit CI. PR bases and integration targets remain `mxc` in all repositories.
 
-Complete FOUNDATION's direct local `python3 eng/build/check.py` acceptance before
-starting CI implementation. The first product PR combines the accepted local
-foundation with removal of Hello smoke/executable-JAR steps and selection of
-real Maven validate, JPMS and required safety checks. Independent review, every
-planned PR check and `CI / Verification` must pass before merging into `mxc`.
-Verify the merge commit's CI and record its SHA before completing the remaining
-MXC-CI migration. Full SDK builds, package rehearsals and real JVM/AOT consumer
-acceptance wait for their actual component inputs.
+The user clarified on 2026-12-04 that Ubuntu is an example and Linux is the
+acceptance platform. Design C06 revision 4/C07 revision 3 remove the distribution-
+name and additional minimum-image gates. Record actual distribution, kernel, CPU,
+libc, dynamic dependencies and backend capabilities. Matching AArch64 execution,
+real backend behavior and the same two-runtime main JAR remain required.
 
-Work and PR bases remain `mxc` in all three repositories. Maven work is limited
-to local builds, installation and consumption tests. Preserve release settings
-and credentials; do not create release tags, publish packages, target `main` or
-perform promotion. Other implementation packets are not started by Task-01.
+All remote repository reads, writes, PR and CI work uses the GitHub connector;
+browser features and browser handoff are prohibited. Maven work covers builds,
+installation, independent consumption and the specified local publication
+rehearsal only. Preserve existing credentials/configuration. Publication, tags,
+`main` PRs and promotion await separate authorization.
 
-The user selected the existing pinned graph and packets as the implementation
-specification. Their `implementation_authorized: false` and `planned_candidate`
-fields, associated schemas and immutable Design bindings retain the historical
-research baseline. They continue to validate exact dependencies, ownership and
-contract inputs; they are not the current execution-status ledger. This phase
-record owns current authority and the
-[Task-01 handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#task-01-execution-checkpoint)
-owns actual implementation, acceptance and integration status. Research success
-does not supply missing product acceptance.
+The graph and packet `planned_candidate` / `implementation_authorized: false`
+fields preserve the historical specification, not the current execution status.
+The [canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) records
+actual implementation, tests, PRs, merge SHAs, blockers and resumption conditions.
+Its earlier Task-01 checkpoint remains historical accepted evidence.
 
 ## Direction
 
@@ -139,7 +135,7 @@ compilation, product-release and documentation evidence.
 The research-completion gate remains open. The current host refuses NETLINK_ROUTE
 during unchanged default Bubblewrap setup, so genuine successful isolation,
 paired security tests and isolated IO/PTY acceptance were not established here.
-Positive LXC, Ubuntu 24.04/glibc 2.39 release-floor and matching AArch64 execution,
+Positive LXC and matching AArch64 execution,
 real sandbox performance, and complete future product acceptance are also open.
 The reviewed local VM alternative was blocked before boot by unavailable setup
 prerequisites; it does not replace these results. No limitation is converted into

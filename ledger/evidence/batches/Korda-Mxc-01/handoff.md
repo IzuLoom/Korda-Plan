@@ -2,27 +2,50 @@
 
 ## Scope and authority
 
-Linux-only research, design and authorized Task-01 implementation for Korda.Mxc:
-Java 25, direct MXC Rust/C ABI reuse through FFM, ordinary JVM and GraalVM Native
-Image, Maven distribution. QML, ORM and other products/OSes are outside scope.
-The user's 2026-12-04 instruction authorizes the bounded FOUNDATION and staged
-CI task package in Korda, superseding the earlier research-only authority for
-those tasks. Maven work is limited to local builds, installation and consumer
-tests. Preserve release configuration and credentials; publication, release tags
-and promotion to `main` are not authorized.
+The current user task authorizes all remaining Linux MXC SDK implementation
+nodes after accepted FOUNDATION/CI: Java 25 FFM, ordinary JVM and Native Image,
+Stable/Dev in `modules/mxc`, and one `io.github.izuloom.korda:mxc` main JAR with
+both Linux runtime families. QML, ORM, other operating systems and products are
+outside scope. Development and test-driver work may proceed in parallel within
+the packet write scopes. Acceptance requires integrated dependencies and actual
+product evidence; unavailable required cases remain pending with a reason.
 
-The pinned graph, packets, schemas and Design-input binding retain their
-historical `planned_candidate` / `implementation_authorized: false` fields.
-They remain the dependency, ownership and acceptance specification; the current
-execution checkpoint below owns Task-01 status. It does not start all 29 tasks
-or turn unexecuted product gates into passes. [The current phase](../../../../CURRENT-PHASE.md)
-records the same bounded authority.
+All remote repository/PR/CI actions use the GitHub connector. Browser features,
+login and user browser handoff are prohibited. Every PR targets `mxc` and may be
+self-merged after independent review and required successful checks, followed by
+merge-commit CI verification. Do not target `main`, create release tags or publish.
+Keep temporary source experiments, caches, raw logs, generated output and binaries
+local. Current scope includes the specified local package rehearsal, not Central
+credentials or publication.
 
-Every product or Design/Plan task PR targets the corresponding repository's
-`mxc` and may be self-merged after independent review and required checks.
-`main` must never be modified. No temporary experiments, raw logs,
-generated bindings, binaries or Actions artifacts belong in either repository
-or any remote storage service.
+The historical graph/packet candidate flags do not grant authority or report
+execution status. The current user instruction provides implementation authority;
+this record owns actual completion. Earlier Task-01 records below remain valid
+within their bounded scope.
+
+## Linux SDK execution checkpoint
+
+Started from Korda `acbfd182715784b21981238c736f035de30fbe55`, Plan
+`ce87ed6fbd4827c7be944231dff9e55be0e7ec93`, and Design
+`302002758edd3a49a0dff7180820f0382f74d96f`. All three remote trees and commit
+identities were read through the GitHub connector and verified locally.
+
+The user clarified that Ubuntu is an example and any compatible Linux host is
+eligible. Design [PR #10](https://github.com/IzuLoom/Korda-Design/pull/10),
+independently reviewed, advanced C06 to revision 4 and C07 to revision 3 and
+merged as `5b55507403c5e32da17297d1091e66e4185b5b49`. Both planned document checks
+and `CI / Verification` passed in
+[PR run 47363491797](https://github.com/IzuLoom/Korda-Design/actions/runs/47363491797);
+merged-commit document checks and branch verification passed in
+[push run 47363628746](https://github.com/IzuLoom/Korda-Design/actions/runs/47363628746).
+The graph, task inputs and immutable Design binding advance to that actual merge.
+No additional Ubuntu/minimum-image gate applies. Actual ELF/libc dependency
+checks, matching CPUs and real backend capabilities remain required.
+
+Implementation is in progress in separate native/ABI, Schema/API/Dev, runtime
+ownership/process/IO, and loader/integration write scopes. No remaining MXC node
+is accepted by this policy amendment. Subsequent checkpoints record exact
+product PRs, SHAs, CI, measured outcomes and outstanding gates.
 
 ## Task-01 execution checkpoint
 
