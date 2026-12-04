@@ -4,7 +4,7 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "mxc",
-    "commit": "302002758edd3a49a0dff7180820f0382f74d96f"
+    "commit": "5b55507403c5e32da17297d1091e66e4185b5b49"
   },
   "upstream_commit": "c66201839d63cae2239db5e92f1f1d6076cf5181",
   "files": [
@@ -41,7 +41,7 @@
     {
       "role": "contracts",
       "path": "docs/mxc/contracts/index.json",
-      "sha256": "641343aa0777241f430cdd35ee136a50e08b6ce09f355320a438b2131234501a",
+      "sha256": "e57994d6f254dd55a0896828aad1325e9af74b54050f009e20e29480f8c9f383",
       "entry_count": 7
     }
   ],
@@ -73,12 +73,12 @@
     },
     {
       "id": "MXC-C06",
-      "revision": 3,
+      "revision": 4,
       "spec_path": "docs/mxc/contracts/MXC-C06-maven-distribution.md"
     },
     {
       "id": "MXC-C07",
-      "revision": 2,
+      "revision": 3,
       "spec_path": "docs/mxc/contracts/MXC-C07-testing-product-ci.md"
     }
   ],

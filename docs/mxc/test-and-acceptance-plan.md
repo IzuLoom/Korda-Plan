@@ -120,10 +120,10 @@ all Linux hosts as equivalent. Record kernel, architecture, libc, namespace and
 capability restrictions, backend tools, Java/GraalVM, native engine commit and
 configuration for each real run.
 
-The selected release floor is Ubuntu 24.04 LTS/glibc 2.39/OpenSSL 3 on x86_64
-and AArch64, with JVM and Native Image in each. The research host was Debian
-13/glibc 2.41 x86_64. A working higher-libc mechanism does not establish the
-floor or the other CPU. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for JVM
+Required execution is on compatible Linux x86_64 and AArch64 hosts, with JVM
+and Native Image in each. The user clarified on 2026-12-04 that Ubuntu is an
+example. Debian 13/glibc 2.41 is eligible; record actual host and binary dependency
+versions. Execution on one CPU does not establish the other CPU. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for JVM
 tests; executable consumer mains establish AOT behavior separately.
 
 The fixed upstream source establishes these actual Linux SDK boundaries:

@@ -9,13 +9,13 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `302002758edd3a49a0dff7180820f0382f74d96f`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/api/public-api.json)
+Read Design commit `5b55507403c5e32da17297d1091e66e4185b5b49`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 4: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 4: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C07 revision 3: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -32,8 +32,9 @@ The bound Design `public-api.json` is the complete signature/Javadoc authority;
 implementation inputs, not proof that a product symbol is implemented. A shared
 behavior mapping does not override the exclusive file ownership below.
 
-Run genuine Bubblewrap and explicit LXC suites independently on Ubuntu
-24.04/glibc 2.39/OpenSSL 3 x86_64 and AArch64, with JVM and Native Image. Record
+Run genuine Bubblewrap and explicit LXC suites independently on compatible
+Linux x86_64 and AArch64 hosts, with JVM and Native Image. Ubuntu is an example
+runner; no distribution-name or additional minimum-image gate applies. Record
 actual kernel, bwrap/LXC/helper/libc/AppArmor/capability prerequisites. LXC
 unprivileged no-network and privileged network profiles prove different cases;
 never substitute one for another. Include inherited stdio only for Bubblewrap,

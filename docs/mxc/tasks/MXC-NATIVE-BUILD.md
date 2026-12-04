@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `302002758edd3a49a0dff7180820f0382f74d96f`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/api/public-api.json)
+Read Design commit `5b55507403c5e32da17297d1091e66e4185b5b49`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C06 revision 4: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 3: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -36,11 +36,11 @@ behavior mapping does not override the exclusive file ownership below.
 Build MXC `v1.1.0` at the full upstream SHA in this packet with its locked
 Cargo inputs and production feature set. Verify the 48 required Linux exports,
 five structure sizes/alignments and 20 offsets against C02's target probe table.
-Produce separate matched-CPU outputs and C06 provenance for Ubuntu 24.04 LTS,
-glibc 2.39/OpenSSL 3, x86_64 and AArch64; a cross-build alone cannot close either
-execution gate. The research Debian 13/glibc 2.41 x86_64 debug build is evidence
-for its recorded mechanisms, never evidence of the release floor or optimized
-portable package. Inspect ELF dependency versions/RPATH and keep the upstream
+Produce separate x86_64 and AArch64 outputs and C06 provenance on compatible
+Linux hosts. Record actual distribution, kernel, CPU, libc and dynamic dependencies;
+Ubuntu is an example rather than a required distribution. A cross-build alone
+cannot close the matching-CPU execution gate. Historical debug probes do not
+replace execution of the actual optimized product library. Inspect ELF dependency versions/RPATH and keep the upstream
 license and linked dependency inputs available to packaging.
 
 The native target outputs are private build inputs to one product JAR. They are
@@ -97,11 +97,11 @@ continue independent work with valid inputs.
 
 ## Selected release environment versus observed evidence
 
-The initial release target is Ubuntu 24.04 LTS, glibc >=2.39 and OpenSSL 3, with
-separate x86_64 and aarch64 GNU target artifacts. The research runs used Debian 13,
-glibc 2.41 and x86_64. Those runs do not validate the selected minimum distribution
-or aarch64 execution. Build and execute the actual release artifact on each target
-lane and inspect its ELF symbol/dependency floor before accepting distribution.
+Acceptance requires Linux with separate x86_64 and AArch64 GNU target artifacts.
+Any Linux distribution satisfying the actual produced binary and backend
+prerequisites is eligible, including Debian 13/glibc 2.41. Inspect and record
+the measured ELF symbol/dependency requirements and execute the actual artifact
+on each matching CPU. There is no additional Ubuntu or minimum-image gate.
 
 ## Manifest-before-Java build ordering
 

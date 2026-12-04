@@ -145,7 +145,8 @@ Use JUnit BOM 6.1.3, Jupiter/Platform launcher and Surefire/Failsafe 3.5.4 for
 ordinary JVM suites. Native Image gates use deterministic executable consumer
 mains and exit assertions, without requiring reflection-based JUnit discovery.
 Java 25 and Kotlin 2.5.0 independent compilation are their own gates. The native
-release lanes target Ubuntu 24.04 LTS/glibc 2.39/OpenSSL 3 on x86_64 and AArch64;
+release lanes target compatible Linux x86_64 and AArch64 hosts, recording actual
+distribution/kernel/libc/OpenSSL and ELF requirements; Ubuntu is an example;
 both lanes execute JVM and Native Image against the exact same inspected main-JAR
 SHA-256, whose POM has the sole product GAV. Java/Dev/embedded native identities
 and Schema/ABI fingerprints must match. Do not rebuild a CPU-specific replacement
