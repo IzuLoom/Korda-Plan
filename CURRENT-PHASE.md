@@ -52,15 +52,20 @@ readback confirmed that scope. Task source branches can now carry PR changes;
 the Task-01 integration target remains `mxc`, with `CI / Verification` required
 before merge. The [handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#documentation-ci-merge-gate)
 links the historical rollout and current scope. [Korda PR #8](https://github.com/IzuLoom/Korda/pull/8)
-contains the first-stage product changes at head
-`e01d8339db38b3b472d97e5a68ff4489b506e583`. FOUNDATION passed F01–F08 locally
-and on Ubuntu CI, and the independently reviewed local CI suite passed 59 tests.
-The cache-poisoning finding was corrected, but the first PR is not merged:
-actual Java CodeQL extraction found no analyzable code in the remaining module
-descriptor/package annotation and exited 32. A narrowly proven retirement rule
-for that obsolete configuration is under implementation and independent review;
-it must preserve success for all active security jobs and record Java analysis
-as not run. The handoff owns the run evidence and remaining acceptance.
+merged into `mxc` as `166ed55a0afb0ce1420f70c300a159bd4936feaa` after independent
+review, all seven active planned jobs and `CI / Verification` passed. The merge
+commit's CI passed on its failed-jobs retry, including real cold-cache F01–F08
+and branch verification. The first quiet Maven download failure's cause was
+not captured; an HTTP/download/checksum investigation and the successful retry
+are recorded in the handoff without inventing a cause.
+
+The independently reviewed first-stage CI suite passed 69 tests. The corrected
+cache-poisoning finding is closed, and the exact metadata-only Java configuration
+is classified as retired after an actual no-source extraction result. Java
+analysis is not recorded as passed; all active security checks remain required.
+The remaining B migration has now started from the verified merge. Full SDK
+and consumer acceptance remain pending their actual components. The handoff
+owns the run evidence, draft Plan PR #10 and remaining integration status.
 
 The graph and all 29 implementation packets pin actual merged Design `mxc`
 `302002758edd3a49a0dff7180820f0382f74d96f` with state `integrated`. That revision
@@ -112,11 +117,12 @@ These bounded results do not establish the full 763-symbol Java/Kotlin catalog,
 AArch64 execution, complete loader hardening or successful Linux isolation.
 
 The current merged-pin deep comparison and all four local document checks
-passed, including 68 real temporary-Git tests. Design PR #8 merged at the full
-pin above; actual PR/push checks 47304531098/47304646670 both passed. The previous
-Design PR #7 remains a historical checkpoint. Plan's containing task PR establishes
-its own remote integration state. The handoff preserves those actual results
-separately from earlier compilation, product-release and documentation evidence.
+passed, including 68 real temporary-Git tests. The earlier Design PR #8 mechanism
+amendment passed actual PR/push checks 47304531098/47304646670; Design PR #9
+established the current full pin above. Design PR #7 remains a historical
+checkpoint. Plan's containing task PR establishes its own remote integration
+state. The handoff preserves those actual results separately from earlier
+compilation, product-release and documentation evidence.
 
 The research-completion gate remains open. The current host refuses NETLINK_ROUTE
 during unchanged default Bubblewrap setup, so genuine successful isolation,
