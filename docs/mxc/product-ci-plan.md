@@ -106,9 +106,10 @@ Retain the external `CI / Verification` check identity and derive its required
 jobs from the new lane plan rather than stale Build/Rehearse/CodeQL assumptions.
 A required missing, cancelled, failed or skipped job fails final verification.
 Sparse release-control checkout includes canonical eng/ci and uses trusted
-triggering-revision controls. Component drivers missing during staged implementation
-are visibly unavailable; a successful scheduler fixture does not pass their
-product acceptance. No final-product gate is added to the documentation runner.
+triggering-revision controls. The stage rules below distinguish a future component
+with no committed inputs from an actual component whose required driver is missing.
+Neither disposition is product acceptance. A successful scheduler fixture does
+not pass a product gate. No final-product gate is added to the documentation runner.
 
 Public readback compares the expected POM/main/source/Javadoc files and launches
 an independent consumer against the downloaded SDK. The sole legacy Hello path
@@ -138,6 +139,96 @@ version supplies every runtime sdkVersion. The proposed 0.2.0 and declaration
 Rules are additive. One selected check runs once even when several inputs or
 dependency paths reach it. Deletion and both sides of renames participate. A
 registry change must not hide a surviving consumer of a removed path/rule.
+
+## Integration selection and formal acceptance stages
+
+The complete impact graph and the required jobs for an ordinary integration
+event are separate outputs of the same canonical planner. Keep all 29 check
+registrations, dependency edges and task-owned command contracts. First resolve
+the real immutable before/base and after/head trees and compute additive impact
+using both revisions' path rules and dependency graphs. Preserve every impacted
+check and the reason it was reached in the emitted plan; stage selection must
+not rewrite the impact graph or the task graph's acceptance dependencies.
+
+An ordinary PR or branch push requires the directly changed component owners
+and every impacted actual consumer. A component is actual when any owned
+production input, executable test/fixture input or exact registered driver exists
+in either compared committed tree. The registry owns the explicit path/type
+evidence for that decision. A handler's absence, a local checkout, an untracked
+file or a caller-provided status cannot prove that a component is future work.
+Changing the registry cannot erase old ownership or a surviving consumer.
+Emit the matched owned-input paths from each immutable tree and their registry
+provenance alongside the required, absent-future or deferred-formal disposition.
+
+Only a future component with no such inputs in either immutable tree may be
+reported as `not_run` for ordinary integration. Record the component, compared
+commit IDs, absent owned-input evidence and the reason that no current consumer
+exists. This is an absence disposition, never a successful check, accepted task
+or waiver of later acceptance. Adding that component's first source, fixture or
+driver makes its affected gate required immediately. A deleted or renamed actual
+component remains required through its old-tree evidence; a missing, deleted,
+renamed or broken handler for any actual component fails closed. An unknown
+non-document input must retain conservative affected checks; uncertain ownership
+must not manufacture an absence proof. Ordinary prose remains subject to the
+existing executable-snippet and genuine-dependency rules.
+
+| Invocation or stage | Required execution and disposition |
+| --- | --- |
+| Ordinary PR/push integration | Changed component owners, all impacted consumers actual in either tree, and applicable CI/security checks. An absent future component remains visible as `not_run`. |
+| Changed review/release controls | CI self-tests exercise the changed selectors, review records, version/signing/readback controls and failure paths without publication credentials. Their actual ordinary consumers still run. |
+| Explicit `mxc-review` | Formal independent review after the task's acceptance dependencies are integrated and their exact-cohort evidence exists. Missing dispositions or evidence block acceptance. |
+| Explicit `mxc-release-acceptance` | Formal local candidate acceptance after the reviewed integrated cohort and its dependencies exist; publication remains disabled and separate authorization is still required for any later promotion. |
+| `--check ID` or `--all` | Execute the exact named full command or all 29 commands without the ordinary-event absence/stage filter. Missing drivers, prerequisites, required CPU/backend evidence or formal review/signing inputs remain nonzero blocked/failed results. |
+
+Only `mxc-review` and `mxc-release-acceptance` are post-integration formal stages.
+They remain impacted and visibly deferred in ordinary event plans, including
+PRs changing their own controls; their completed acceptance cannot be a
+precondition for integrating those controls. This changes scheduling, not their
+acceptance criteria or independent-review requirement. No ordinary component
+gate can be relabeled as a formal stage to avoid execution. After its required
+checks pass, an integration PR may merge within current authorization, but its
+merge alone never certifies the later formal review or release acceptance.
+
+All required actual-consumer machine/backend lanes retain their existing
+requirements. Native, JVM, AOT, packaging, security and performance evidence must
+still identify the real matching CPU/backend and the same candidate JAR where
+specified. A required unavailable environment is blocked, not a successful skip.
+Consequently a complete SDK change whose actual backend or matching-CPU gates
+are blocked cannot become mergeable merely by separating formal stages.
+`CI / Verification` independently recomputes this plan from the immutable event
+inputs and requires every scheduled job to succeed. It must reject forged
+absence/stage dispositions and missing, failed, cancelled or skipped required
+jobs; unselected future/formal work is never counted as passed evidence.
+
+Preserve the narrowly reviewed metadata-only Java analysis applicability proof.
+It examines the complete tracked Java/Kotlin footprint (`.java`, `.kt`, `.kts`),
+not the repository's unrelated native or Python source. The only eligible
+footprint is the exact two original paths below, both regular Git blobs with mode
+`100644`, at the approved SHA-256 values recorded in the
+[accepted bootstrap registry](https://github.com/IzuLoom/Korda/blob/acbfd182715784b21981238c736f035de30fbe55/eng/ci/registry.py).
+
+| Exact Java input path | Approved SHA-256 |
+| --- | --- |
+| `modules/mxc/src/main/java/module-info.java` | `46296687f41c7047f5ac1d13ce87cf6966eb2b5dc9a789ac097451a8c95d342f` |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/package-info.java` | `ef6d0a475ec0ea1d187ab2a6508eb9de5d0aba9e9cd0fc977c55236c3d2eb05f` |
+
+Adding, changing, moving or deleting any Java/Kotlin input, including a metadata
+path, mode or byte change, restores normal Java analysis. A native/Python-only
+component does not by itself invalidate this exact Java-footprint proof. Keep
+the independently verified event attribution and narrow provider-result checks;
+staged implementation is not a broader exemption. Neither an empty successful
+scan nor a generic neutral/failed security verdict is accepted. All other active
+security jobs remain required.
+
+Real temporary-Git self-tests must cover both trees, a first component beside
+absent future consumers, first source/fixture/driver introduction, deletion and
+both rename paths, removed ownership/dependency rules, unknown non-document
+inputs, forged absence evidence, and direct/full invocation of absent handlers.
+They must also prove that changed formal-stage controls select their safety
+tests without requesting signing credentials; explicit formal commands still
+reject incomplete evidence; added Java restores analysis; and the final verifier
+matches the actual PR/push job inventory. The observed PR and merge jobs must
+be checked against the committed event plan before integration is recorded.
 
 ## Linux jobs and cost control
 
@@ -192,6 +283,11 @@ these bounded probes.
 
 Normal PR/push CI produces and verifies local candidates. Release credentials
 must never be required for document checks, ordinary product tests or research
-experiments. The future publication workflow requires separate authorization,
+experiments. Ordinary source integration tests release controls through their
+deterministic safety/self-tests; it does not invoke the post-integration signed
+release-acceptance stage merely because a dependency edge reaches that node.
+An explicitly requested formal local rehearsal retains all of its own artifact,
+signing and evidence requirements and cannot be accepted from those self-tests.
+The future publication workflow requires separate authorization,
 an exact reviewed commit and verified artifact cohort. This research does not
 enable that workflow or publish any Maven artifact.

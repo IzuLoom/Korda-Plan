@@ -65,7 +65,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 
 1. Implement the exact check IDs used by this graph: one mxc-<lowercase task suffix> per task, except MXC-CI whose self-check is mxc-ci. Register native/header/Schema/generator consumers explicitly.
 2. Support python3 eng/ci/run.py --check ID for an exact named gate, --all for the complete declared suite, and normal PR/push event bounds. These are future product commands, separate from the documentation runner in this Plan repository.
-3. Classify paths additively, take the dependency closure and deduplicate actions. A Schema change reaches generation, API, JVM/AOT consumers and package gates; a prose-only change selects no product build.
+3. Classify paths additively, retain the complete old/new dependency impact closure and deduplicate actions. Apply the integration/formal-stage rules in `docs/mxc/product-ci-plan.md` only after computing that impact. A Schema change requires every actual generation/API/JVM/AOT/package consumer present in either committed tree; a prose-only change selects no product build unless an executable snippet or real dependency is affected.
 4. Use the actual PR merge base and complete push before/after range; route deleted and both renamed paths. Test registry edits removing a dependency against surviving current users.
 5. Declare machine prerequisites and supported Linux CPU/libc lanes per C06/C07. Missing privileged backend support is an explicit blocked required job, never a successful skipped isolation acceptance.
 6. Make each gate return nonzero on required test failure or incomplete required evidence. Keep publication behind separate explicit authorization and never upload temporary experimental artifacts from Design or Plan.
@@ -98,8 +98,10 @@ Hello without replacing this rule would silently remove AOT coverage.
    event/checkout/runner adapters. Their plan outputs must derive from the shared
    registry. Select independent consumer JVM and AOT gates from true dependency
    impact, never from a nonempty Hello smoke field. SDK main-JAR invocation is
-   replaced by the designated test consumer main. Missing real drivers remain
-   visibly blocked until their owning tasks integrate.
+   replaced by the designated test consumer main. Only future components with
+   no owned production/test/driver inputs in both committed trees may remain
+   visibly `not_run` in ordinary integration. Missing handlers for actual
+   components fail closed; explicit named/full commands do not use this filter.
 5. Retain the external `CI / Verification` check identity and migrate its
    hardcoded Build/Rehearse/CodeQL job expectations to the new declared lane
    plan. Validate required jobs against actual planned and observed results;
@@ -123,6 +125,19 @@ controlled command outcomes; it does not claim unfinished engine drivers passed.
 RELEASE-ACCEPTANCE and other component tasks later exercise the real consumers
 and full candidate with this same runner and canonical helpers. They supply
 changes to CI-owned shared files through this owner, preserving one writer.
+
+Keep `mxc-review` and `mxc-release-acceptance` as explicit post-integration
+formal gates, rather than prerequisites for integrating their own control
+sources. Ordinary changes to those controls require CI safety/self-tests and
+their actual affected consumers, without release signing credentials. Their
+impact and deferred formal disposition remain visible. All 29 registrations,
+full `--check`/`--all` behavior, integrated acceptance dependencies, matching-CPU
+and real-backend requirements are unchanged. A staged absence proof cannot
+hide source/driver deletion or a surviving old-tree consumer. Preserve the
+exact reviewed two-file metadata-only proof for the complete tracked Java/Kotlin
+footprint: paths, modes and hashes must match. Any Java/Kotlin addition, change,
+move or deletion restores normal Java analysis; unrelated native/Python changes
+do not invalidate that exact Java proof.
 
 ## Behavior and edge cases
 
@@ -164,6 +179,10 @@ The gate must run these observable cases and return nonzero on failure:
 - ABI generator changes select all real binding consumers once.
 - Two overlapping changed paths invoke a shared check once.
 - Multi-commit push, divergent PR, deleted module, renamed input and removed rule are evaluated using real Git fixtures.
+- An absent future consumer is explicitly `not_run` only after both immutable trees prove the absence of all owned production/test/driver inputs; its first input immediately requires its gate, and any surviving/deleted actual component or missing handler stays required.
+- Complete old/new impact remains visible after stage selection; forged absence proofs, unknown non-document inputs and dependency/ownership removal cannot hide required checks.
+- Review/release source changes select their safety tests without signing credentials, while explicit formal `--check` and complete `--all` calls still fail closed on missing integrated evidence or required inputs.
+- The complete Java/Kotlin footprint retains its original bounded disposition only for the exact two reviewed paths, modes and hashes; any Java/Kotlin addition, change, move or deletion restores normal analysis, while native/Python-only work does not invalidate the Java proof.
 - A missing Linux prerequisite is reported distinctly from a test assertion failure and cannot become release success.
 - Removing the Hello smoke entry does not remove required JVM/AOT consumer gates; all legacy named CLI adapters use the same canonical planner and verifier.
 - Required job omission/cancellation/skip, stale hardcoded job names and incomplete sparse release-control checkout fail the final verification gate.
