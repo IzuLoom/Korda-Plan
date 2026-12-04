@@ -9,11 +9,11 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -47,10 +47,15 @@ checks and never publish artifacts during this research.
 | `eng/ci/registry.py` | Product source/module/check registry and actual consumer dependencies. |
 | `eng/ci/run.py` | One local/Actions selector with --check, --all and event-bound diff modes. |
 | `eng/ci/checks.py` | Bounded handlers invoking Maven, native build, ABI and Linux acceptance commands. |
-| `eng/ci/tests/` | Real temporary-Git dispatcher and dependency tests, without product behavior claims. |
+| `eng/ci/tests/` | Real temporary-Git dispatcher/dependency tests plus migrated existing release/verification safety tests. |
+| `products.json` | Sole product ownership metadata; retain `packages: [mxc]`, remove the SDK Hello smoke expectation. |
+| `eng/ci/products.py`, `plan.py`, `verification.py` | Canonical product lookup, planning and final verification behind the shared registry. |
+| `eng/ci/check_release_pom.py`, `product_release.py`, `release_tag.py`, `release_notes.py`, `sync_product_choices.py` | Canonical migrated existing release/version/inventory helpers; release tasks submit bounded amendments to this owner. |
+| `scripts/ci/` | Existing named CLI files retained only as thin compatibility adapters; no second planner, registry, checker or verifier. |
 | `.github/workflows/` | Thin checkout/environment/runner entrypoints and explicitly gated release workflow. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -64,6 +69,60 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 4. Use the actual PR merge base and complete push before/after range; route deleted and both renamed paths. Test registry edits removing a dependency against surviving current users.
 5. Declare machine prerequisites and supported Linux CPU/libc lanes per C06/C07. Missing privileged backend support is an explicit blocked required job, never a successful skipped isolation acceptance.
 6. Make each gate return nonzero on required test failure or incomplete required evidence. Keep publication behind separate explicit authorization and never upload temporary experimental artifacts from Design or Plan.
+
+## Migrate the actual bootstrap pipeline
+
+Read the pinned single-artifact research record and the existing product paths
+before changing them. The actual build currently uses `products.json` smoke
+entries to decide both `java -jar` and `native-image -jar` execution; removing
+Hello without replacing this rule would silently remove AOT coverage.
+
+1. Keep `products.json` as the sole product ownership declaration and keep the
+   product package list `[mxc]`. Remove the SDK Hello smoke value. Put source-to-
+   check dependencies in the one canonical `eng/ci/registry.py`; do not copy a
+   separate product list into another planner or workflow.
+2. Migrate the actual `scripts/ci` implementations into canonical same-stem
+   `eng/ci` modules. Preserve existing CLI/environment contracts through thin
+   adapters: `products.py product --tree HEAD`; `plan.py [base] [head] --full`;
+   `verification.py` with NEEDS/GitHub environment; `check_release_pom.py product
+   version`; `set-release-version.sh` forwarding those arguments; `product_release.py
+   collect|status|bundle|publish|verify product version candidate`; `release_tag.py
+   prepare|check`; `release_notes.py product tag`; `sync_product_choices.py --check`.
+   No adapter reimplements selection, version validation, signing or verification.
+3. Migrate `test_plan`, `test_verification`, `test_release_pom`,
+   `test_product_release`, `test_release_tag` and `test_release_notes` into
+   `eng/ci/tests/`, preserving their real-Git and release-safety assertions.
+   Add adapter parity and single-registry ownership tests. Old tests may forward
+   to canonical tests if compatibility requires their path; they must not fork.
+4. Update `.github/workflows/{ci,build,release,release-tag,security}.yml` as thin
+   event/checkout/runner adapters. Their plan outputs must derive from the shared
+   registry. Select independent consumer JVM and AOT gates from true dependency
+   impact, never from a nonempty Hello smoke field. SDK main-JAR invocation is
+   replaced by the designated test consumer main. Missing real drivers remain
+   visibly blocked until their owning tasks integrate.
+5. Retain the external `CI / Verification` check identity and migrate its
+   hardcoded Build/Rehearse/CodeQL job expectations to the new declared lane
+   plan. Validate required jobs against actual planned and observed results;
+   missing, cancelled or required skipped jobs cannot pass. Recheck sparse
+   checkout and release-control path lists to include canonical `eng/ci` files
+   and use trusted triggering revision controls for release decisions.
+6. Public-readback verification compares the exact product POM/main/source/
+   Javadoc files, then launches the independent consumer against the downloaded
+   SDK and resolved dependencies. It never invokes the new library as a JAR main.
+   A legacy Hello verifier is allowed only for read-only replay of the exact
+   audited published `0.1.0` at source
+   `26191a0c92f611b55055d427abee7ccc61aa5a7e`. Arbitrary tagged smoke metadata,
+   an unknown older version or a failed SDK gate must not select that verifier.
+7. Preserve committed 0-SNAPSHOT development POMs. The release-version adapter
+   stamps a chosen candidate in a disposable checkout before native manifests,
+   hashes and Java expectations. Effective product POM version is the only
+   runtime sdkVersion input; declaration api_version is not one.
+
+Bootstrap CI acceptance validates scheduling, adapter parity and failures using
+controlled command outcomes; it does not claim unfinished engine drivers passed.
+RELEASE-ACCEPTANCE and other component tasks later exercise the real consumers
+and full candidate with this same runner and canonical helpers. They supply
+changes to CI-owned shared files through this owner, preserving one writer.
 
 ## Behavior and edge cases
 
@@ -106,6 +165,10 @@ The gate must run these observable cases and return nonzero on failure:
 - Two overlapping changed paths invoke a shared check once.
 - Multi-commit push, divergent PR, deleted module, renamed input and removed rule are evaluated using real Git fixtures.
 - A missing Linux prerequisite is reported distinctly from a test assertion failure and cannot become release success.
+- Removing the Hello smoke entry does not remove required JVM/AOT consumer gates; all legacy named CLI adapters use the same canonical planner and verifier.
+- Required job omission/cancellation/skip, stale hardcoded job names and incomplete sparse release-control checkout fail the final verification gate.
+- Public-readback routes SDK candidates to independent consumers; only the exact audited immutable Hello release can select read-only legacy verification.
+- Candidate stamping preserves the committed 0-SNAPSHOT source and precedes native manifest/trust generation; inconsistent versions and unknown downgrade attempts fail.
 
 Record exact toolchain/engine versions and Linux prerequisites. If a required
 CPU/backend/privilege prerequisite is absent, report a blocked gate; do not count

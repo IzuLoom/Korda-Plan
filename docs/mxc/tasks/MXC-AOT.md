@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -35,7 +35,7 @@ behavior mapping does not override the exclusive file ownership below.
 
 Consume the ABI generator's complete finite downcall/upcall descriptors,
 POSIX call-state/variadic options and C05's runtime-initialization set. Package
-metadata/resources inside the SDK/runtime JARs; consumers supply only their
+metadata/resources inside the sole product JAR; consumers supply only their
 classpath or JPMS native-access option, never external descriptors, tracing-agent
 output or reflection configuration. Do not combine ALL-UNNAMED and the named
 module inside dependency native-image properties. Use the pinned GraalVM 25
@@ -58,15 +58,25 @@ separately labeled controlled blocked-call fixture and actual Linux unsupported
 native phase outcomes. Verify inputs/results survive observer cancellation and
 client-close timeout until native return/destruction, without claiming rollback.
 
+Include all bundled native runtime resources unconditionally in the AOT
+resource configuration. The ordinary runtime selector extracts and loads only
+the matching runtimeId; do not add a custom Graal Feature or claim target pruning.
+Record the resulting executable-size cost and per-runtime resource totals.
+Native executables still require target-specific builds/execution. Both Linux
+CPU lanes start from the same reviewed main-JAR digest and select their matching
+embedded native family. The consumer declares one product dependency, and the
+new coordinate owns the metadata resource namespace.
+
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
-| `modules/korda-mxc/src/main/resources/META-INF/native-image/` | C05 metadata and build arguments required by the finite FFM surface. |
+| `modules/mxc/src/main/resources/META-INF/native-image/` | C05 metadata and build arguments required by the finite FFM surface. |
 | `eng/generate/native-image/` | Deterministic metadata generation from the same binding signature inventory. |
 | `tests/native-image/` | Independent native executables exercising all signature/loader/callback families. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -83,7 +93,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 ## Behavior and edge cases
 
 Generate `native-image.properties` and `reachability-metadata.json` under
-`META-INF/native-image/io.github.izuloom/korda-mxc/`. The 48 MXC Linux functions
+`META-INF/native-image/io.github.izuloom.korda/mxc/`. The 48 MXC Linux functions
 currently collapse to 15 downcall descriptor identities; compare each member,
 not only the count. Add C05's POSIX descriptors with capture-call-state and
 variadic options included in descriptor identity. Register the internal consent

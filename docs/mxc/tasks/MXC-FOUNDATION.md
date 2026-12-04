@@ -1,21 +1,21 @@
-# MXC-FOUNDATION: Java 25 Maven reactor and module boundaries
+# MXC-FOUNDATION: Single product Maven module and non-published root aggregator
 
 Status: `planned_candidate`; `implementation_authorized: false`.
 
 ## Outcome
 
-Java 25 Maven reactor and module boundaries. Implement only this bounded component after separate product authorization.
+Single product Maven module and non-published root aggregator. Implement only this bounded component after separate product authorization.
 The paths below belong to the future product repository; no product source is created in Design or Plan.
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C01 revision 2: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -32,107 +32,136 @@ The bound Design `public-api.json` is the complete signature/Javadoc authority;
 implementation inputs, not proof that a product symbol is implemented. A shared
 behavior mapping does not override the exclusive file ownership below.
 
-Read C01's four-module table and C06's complete Maven identity. Create only
-`korda-mxc`, `korda-mxc-dev`, `korda-mxc-runtime` and `korda-mxc-bom`; public
-packages are `io.github.izuloom.korda.mxc`, `.config`, and Dev `.dev`. The sole
-qualified export is main `internal.spi` to the Dev module. Package-info files
-carry JSpecify 1.0.0 `@NullMarked`; source/Javadoc generation must preserve the
-catalog's exact public shapes. Configure Jackson Core 3.3.0 without Databind,
-JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4. Product Java/Kotlin consumers use
-Java 25 and Kotlin 2.5.0 as fixed by the catalog. Shared POM edits from AOT,
-packaging and Dev owners remain bounded proposals to this task.
+Implement exactly one published product coordinate:
+`io.github.izuloom.korda:mxc`, with proposed first complete SDK version `0.2.0`.
+The existing `0.1.0` Hello bootstrap remains immutable; its existence is not
+proof of a complete SDK. Keep the existing product source layout
+`modules/mxc/`. Its POM is self-contained and has no `<parent>` element. The
+root `pom.xml` only aggregates modules and skips install/deploy; no reactor,
+parent, Dev, native-runtime or product dependency-management BOM coordinate is
+part of consumer resolution. Ordinary third-party dependencies remain ordinary
+transitive Maven dependencies, not additional product artifacts.
+
+Use one JPMS module, `io.github.izuloom.korda.mxc`, containing the stable,
+configuration and explicitly selected Dev API packages. Keep `internal.spi` and
+all other implementation packages unexported; there is no qualified export to
+a second Dev module. Package-info files retain JSpecify 1.0.0 `@NullMarked`.
+Keep Java 25, Kotlin 2.5.0 consumers, Jackson Core 3.3.0 without Databind, JUnit
+BOM 6.1.3 and Surefire/Failsafe 3.5.4 as specified by C01/C06. The third-party
+JUnit test BOM is unrelated to the removed product BOM.
 
 ## Files and ownership
 
 | Product path | Ownership and contents |
 | --- | --- |
-| `pom.xml` | One reactor parent and central plugin/dependency/version management; sole owner of root Maven files. |
-| `mvnw` | Linux Maven Wrapper entrypoint at C06's fixed wrapper version. |
+| `pom.xml` | Non-published root aggregator; install/deploy skip and no product publication execution. |
+| `modules/mxc/pom.xml` | Sole parent-free published JAR POM, explicit product GAV/version and complete effective plugin/dependency configuration. |
+| `mvnw`, `mvnw.cmd` | Preserve existing Maven Wrapper scripts at C06's fixed version; this acceptance runs the Linux entrypoint. |
 | `.mvn/` | Fixed wrapper distribution/configuration and toolchain bootstrap settings; no downloaded tool archives committed. |
-| `modules/korda-mxc/pom.xml` | Published stable Java API plus private binding/runtime/codec implementation. |
-| `modules/korda-mxc-dev/pom.xml` | Explicit opt-in dev surface depending on the stable module. |
-| `modules/korda-mxc-runtime/pom.xml` | Resource-only Linux native runtime classifier packaging. |
-| `modules/korda-mxc-bom/pom.xml` | Aligned dependency-management BOM for the release cohort. |
-| `modules/korda-mxc/src/main/java/module-info.java` | Stable JPMS module io.github.izuloom.korda.mxc; export only C01 public packages. |
-| `modules/korda-mxc-dev/src/main/java/module-info.java` | Dev JPMS module io.github.izuloom.korda.mxc.dev. |
-| `eng/build/check.py` | Task-owned toolchain/reactor/JPMS acceptance entrypoint. |
-| `eng/build/toolchains.md` | Pinned reproducible Java/GraalVM/Maven/Linux toolchain requirements and version checks. |
-| `target/foundation-jpms/` | Disposable bootstrap fixture: copied final module descriptors and package-private anchors; never a published SDK artifact or maintained product placeholder. |
+| `modules/mxc/src/main/java/module-info.java` | One module descriptor; public stable/config/Dev exports, no exported internal SPI. |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/HelloWorld.java` | Delete the existing production Hello entrypoint in the documented 0.x migration. |
+| `modules/mxc/src/test/java/io/github/izuloom/korda/mxc/HelloWorldTest.java` | Remove the old greeting-only unit test; real SDK/consumer tasks supply their own acceptance tests. |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/package-info.java` | Replace bootstrap Hello wording with SDK package documentation and nullness setup. |
+| `eng/build/check.py` | Task-owned toolchain/root-aggregator/product-POM/JPMS acceptance entrypoint. |
+| `eng/build/toolchains.md` | Pinned Java/GraalVM/Maven/Linux requirements and version checks. |
+| `target/foundation-jpms/` | Disposable copy of the final single descriptor with package-private anchors; never a published implementation placeholder. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
-Product check registrations have one owner, MXC-CI. Submit bounded integration
-changes to those owners instead of editing their shared files concurrently.
-Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
-dev-only types to MXC-DEV. Preserve those boundaries.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION. MXC-CI owns check registrations. Other owners
+supply bounded integration proposals. Public stable facade files are API-owned,
+config declarations are SCHEMA-owned and public Dev declarations are DEV-owned.
+FOUNDATION alone performs the initial existing Hello source/test removal and
+root package-info migration shown above; API begins after FOUNDATION and owns
+later stable package declarations/documentation. This sequencing is an explicit
+bootstrap exception, not overlapping parallel permission.
 
 ## Implementation steps
 
-1. Create exactly the four published modules above under groupId io.github.izuloom; set the Java release to 25. Keep tests/consumer, tests/integration, eng/generate and eng/ci outside the published API.
-2. Apply the exact release/plugin versions from C06. Pin wrapper distribution checksums and compiler/test plugin versions; reject an older JDK instead of silently choosing another bytecode target.
-3. Keep FFM, native loading and static Schema codecs private inside korda-mxc. Do not create a public FFM artifact, a JNI bridge or an unnecessary additional runtime framework.
-4. Create JPMS exports and service/resource declarations from C01/C05. Tests may use controlled module opens without shipping those opens to consumers.
-5. Provide normal test and integration-test phases with separate native-image and real Linux prerequisites. A skipped native integration phase must be reported explicitly and cannot satisfy its acceptance gate.
-6. Allow other owners to propose bounded edits to root/module POMs and module-info.java; integrate those edits centrally so parallel tasks cannot overwrite reactor definitions.
-7. Bootstrap with Maven validate against the real reactor and a target-only JPMS fixture for final descriptors. Do not require compilation of final exports before API/SCHEMA/DEV create the exported packages, and do not add production placeholder classes to make an empty package appear implemented.
+1. Preserve the root aggregator and sole `modules/mxc` product shape, including committed `0-SNAPSHOT` development versions. A disposable release/rehearsal checkout may stamp a chosen candidate such as the proposed `0.2.0`; never overwrite or republish immutable Hello `0.1.0`.
+2. Put every required product compiler, dependency, generator, test, resource and attachment setting in the product POM itself. Root pluginManagement is not inherited by a parent-free module. Validate the effective product POM independently from the reactor.
+3. Configure one descriptor and its stable/config/Dev exports. Keep the internal bridge unexported and use one loader, owner system and compiled SDK/native/Schema identity.
+4. Wire disjoint ABI, stable Schema, Dev Schema, runtime-expectation and resource generation roots under the same product module. Native bundles/manifests must be final before trust constants and SDK compilation; no Maven artifact/module cycle is permitted.
+5. Keep Java/JVM, Native Image and real backend acceptance lanes separate. Missing required execution prerequisites remain blocked rather than becoming successful skips.
+6. Integrate reviewed packaging, AOT, license and release-profile changes as sole POM/descriptor owner. Ordinary build/validate/test/install must not publish, sign or install backends implicitly.
+7. Accept FOUNDATION through real root/product Maven validate and a target-only single-descriptor fixture. Do not require unfinished public packages to compile or place anchor classes in production source.
 
 ## Behavior and edge cases
 
-Pin Maven 3.10.2 and the exact C06 wrapper/plugins/toolchains. The stable module
-has one qualified export of `internal.spi` to `io.github.izuloom.korda.mxc.dev`;
-other internal packages stay unexported. That seam reuses the one loader and
-lifetime implementation. The data-only runtime classifier jar may be supplied on
-the classpath alongside named SDK/application modules, as tested by C06; do not
-invent an architecture-specific public Java module.
+The root aggregator retains install/deploy skip. Its identity is not a consumer
+parent and must not be present in the product POM's published dependency chain.
+Run both root-reactor and direct `modules/mxc/pom.xml` validation. A clean-cache
+consumer must resolve the product without that aggregator or an internal parent
+POM. Release/plugin executions belong only to the sole product module.
+
+The library has no `Main-Class` and is not an executable Hello application.
+Remove the inherited bootstrap's Hello production entrypoint and jar-plugin
+mainClass configuration as the explicit 0.x migration. Update the existing POM
+name/description and module-info Javadoc from Hello/CLI wording to the SDK
+library; do not leave public metadata advertising a removed entrypoint. Independent examples
+belong to CONSUMERS-owned test applications. Ask CI to remove the old Hello smoke
+expectation from the single product metadata and to select JVM/AOT engine gates
+independently of whether a smoke field is present. Do not disable SDK acceptance
+because the library is no longer runnable with `java -jar`.
+
+Development stays at `0-SNAPSHOT`. The existing release-version command, retained
+as a thin compatibility adapter by CI, stamps the chosen candidate once in a
+disposable checkout before native build manifests and RuntimeExpectations.
+`effective-pom` version is the sole sdkVersion input for Java, both native
+manifests and generated trust constants. `0.2.0-design` identifies the declaration
+catalog only; it is never a runtime version or Maven release. Never stamp a version
+after hashing manifests, and do not hard-code 0.2.0 into loader/runtime source.
 
 An exported package containing only package-info.java does not satisfy javac's
-module export check on the fixed Java 25 compiler. FOUNDATION must therefore
-pass independently through real reactor `mvn -B -ntp validate`, toolchain/version
-checks and a disposable `target/foundation-jpms/` compilation fixture. Copy the
-actual final main/Dev descriptors there, supply package-private anchor classes
-only for fixture package existence, and compile with the actual required module
-dependencies. Inspect resulting module descriptors for the exact exports,
-requires and qualified Dev SPI boundary. This verifies descriptor/build wiring,
-not public API behavior. Never install/publish the fixture as an SDK artifact or
-retain anchors under modules/*/src. Full product compilation and independent API
-consumers run once API/SCHEMA/DEV have materialized real packages; their composed
-gates cannot be satisfied by these bootstrap anchors.
-Bootstrap checks inspect effective reactor/plugin declarations and the fixture's
-fixed external module dependencies without assuming unpublished product-module
-JARs are already installed. Full dependency-tree and `verify` execution belong
-to the real-package integration gates after those sources exist.
+package-existence check. FOUNDATION copies the actual single final descriptor
+into `target/foundation-jpms/`, adds package-private anchors for the exported
+stable/config/Dev packages there and compiles with the actual external module
+dependencies. Inspect exact exports/requires and the absence of internal exports.
+This checks descriptor/build wiring, not the public API or native behavior.
+Never install the fixture or retain anchors under product source. Full product
+compilation begins after API/SCHEMA/DEV materialize the real packages; those
+integration gates cannot be satisfied by bootstrap anchors.
 
-This task creates product build infrastructure only after product implementation is separately authorized. It owns shared Maven and JPMS files throughout all later tasks.
-A missing contract decision is a Design defect, not permission to select a new architecture.
-If discovered, stop the affected implementation path and request a reviewed Design amendment;
+Native runtime IDs identify internal resource families, not Maven classifiers.
+The main product JAR contains every supported runtime and selects a matching
+resource internally. A future operating-system addition keeps the same product
+coordinate, but requires its own design and execution acceptance; current scope
+remains Linux. Source/Javadoc attachments share the product GAV and are standard
+publication metadata, not additional consumable Dev/runtime/BOM products.
+
+A missing contract decision is a Design defect, not permission to choose a new
+architecture. Stop only the affected path and request a reviewed Design amendment;
 continue independent work with valid inputs.
 
-## Verified Maven producer inputs
+## Fixed Maven and publication inputs
 
-C06's local producer has validated Maven 3.10.2 with compiler plugin 3.16.0,
-jar plugin 3.5.1, resources plugin 3.5.0 and install plugin 3.2.0. Keep those exact
-accepted versions in parent plugin management. The runtime module uses packaging
-pom and attaches resource-only classifier jars with the standard jar goal; it
-does not invent a Java runtime module or custom Maven lifecycle.
+Retain C06's pinned Maven 3.10.2, compiler plugin 3.16.0, jar plugin 3.5.1,
+resources plugin 3.5.0 and install plugin 3.2.0. Declare required management in
+the parent-free product POM; do not rely on the root aggregator for inheritance.
+Existing earlier producer experiments establish tool mechanisms under their
+recorded conditions; they do not establish this changed SDK artifact's acceptance.
 
-The BOM needs separate type=jar dependency-management entries for both runtime
-classifiers as well as the SDK/Dev coordinates. An unclassified runtime entry is
-not a substitute for classifier-specific keys. Independent consumers import the
-BOM and declare SDK/runtime dependencies without their own version elements.
-
-Use Maven Wrapper 3.3.4 `only-script`, generated by the exact
-`org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper` goal with
-`-Dmaven=3.10.2 -Dtype=only-script`. Pin the Maven 3.10.2 bin.zip distribution URL
-from C06, verify its official SHA-512, compute/store distributionSha256Sum and
-require unzip. Do not apply a zip digest to a tar.gz fallback. The Linux wrapper
-and `.mvn/wrapper/maven-wrapper.properties` are this task's maintained files;
-downloaded distributions remain build cache only.
+Retain the existing Maven Wrapper 3.3.4 `only-script` scripts and checksum.
+The inspected source currently uses Apache's closer URL, not the final selected
+Central URL. Mechanically normalize distributionUrl to
+`https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.2/apache-maven-3.10.2-bin.zip`,
+retaining `distributionSha256Sum=7d69999d218e025cf1c14691ba748a09706e47999bd505009403cef9d757c2df`.
+Do not regenerate a working wrapper as though the repository were empty. If
+regeneration is necessary, use
+`org.apache.maven.plugins:maven-wrapper-plugin:3.3.4:wrapper` with
+`-Dmaven=3.10.2 -Dtype=only-script`, then verify the same URL/checksum. Require
+unzip so a tar.gz fallback cannot receive the ZIP checksum. Downloaded distributions
+remain in build cache; the audit's successful download is not this task's Maven
+package acceptance.
 
 Pin Source Plugin 3.4.0 (`jar-no-fork`), Javadoc Plugin 3.12.0 (`jar`), Toolchains
-Plugin 3.3.0, Clean Plugin 3.5.0 and GPG Plugin 3.2.8. Source/Javadoc attachments
-belong to the two real Java modules and use strict doclint. PACKAGING supplies
-the reviewed CycloneDX Maven Plugin 2.9.3 configuration; RELEASE-ACCEPTANCE
-supplies the BC signing/local Central Portal profile. Integrate those bounded
-POM proposals as sole POM owner; do not run signing/publication during bootstrap.
+Plugin 3.3.0, Clean Plugin 3.5.0 and GPG Plugin 3.2.8. Attach sources/Javadoc only
+to the product. Exclude `META-INF/korda-mxc/**` and `META-INF/native-image/**`
+from source resources; compiled native resources belong only to the main JAR.
+Main resource copying uses `filtering=false` to preserve trusted bytes.
+PACKAGING supplies CycloneDX Maven Plugin 2.9.3 `makeBom` configuration for the
+sole product; RELEASE-ACCEPTANCE supplies the upload-disabled signing/bundle
+profile and reviews the existing publication pipeline before any future change.
+No root reactor or parent artifact is installed/deployed as a side effect.
 
 ## Dependencies
 
@@ -163,11 +192,12 @@ Create the task-owned command driver listed in `docs/mxc/product-ci-plan.md`. It
 
 The gate must run these observable cases and return nonzero on failure:
 
-- Java 25 validates the real coherent reactor; Java below 25 fails at the toolchain gate.
-- The target-only fixture compiles the actual final main/Dev descriptors with package-private anchors and verifies exact requires/exports, including the qualified SPI. An empty-export negative case fails without an anchor, so descriptor fixtures cannot be confused with product compilation.
+- Java 25 validates both the root aggregator and direct parent-free product POM; Java below 25 fails the proposed SDK toolchain gate.
+- The target-only fixture compiles the one final descriptor with package-private anchors and verifies exact requires/exports and the absence of internal SPI exports. An empty-export negative case fails without an anchor, so descriptor fixtures cannot be confused with product compilation.
 - No placeholder type or fixture class is installed under production source or published SDK artifacts; actual classpath/module-path API consumers remain the API/SCHEMA/DEV/CONSUMERS integration gates after real packages exist.
 - Effective production dependency declarations and fixture dependency metadata contain no JNI/C++ bridge, accidental test dependencies or production Kotlin requirement; full product resolution is checked again after real packages exist.
-- All four published module coordinates and BOM versions agree.
+- Only io.github.izuloom.korda:mxc is a published product; its effective/published POM has no parent, product BOM or Dev/runtime artifact dependency, and the root aggregator remains non-published.
+- The library manifest has no Main-Class and development POMs remain 0-SNAPSHOT; candidate stamping precedes native manifest/trust generation and all generated sdkVersion values equal the effective product POM version.
 - The configured default lifecycle contains no unrelated backend-install or publication action; full `verify` execution is checked after the real API/SCHEMA/DEV packages exist.
 
 Record exact toolchain/engine versions and Linux prerequisites. If a required

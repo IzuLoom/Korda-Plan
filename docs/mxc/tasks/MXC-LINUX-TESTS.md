@@ -9,13 +9,13 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C07 revision 1: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -41,7 +41,11 @@ LXC rejection, binary pipes, explicit PTY and forced termination/container stop.
 All local generic lifecycle routes remain unsupported. Hyperlight CLI, remote
 Windows W365 and non-Linux backends have explicit exclusion/refusal cases,
 never automatic fallback. Matching-CPU execution is mandatory even if an
-artifact can be cross-compiled.
+artifact can be cross-compiled. Both matching CPU lanes must consume the exact
+same reviewed main-JAR SHA-256 containing both internal runtime families. Assert
+RuntimeInfo.runtimeId() matches the host and only that family is extracted/loaded.
+Build the target-specific AOT consumer from that same JAR with all bundled
+resources retained; do not replace it with a CPU-specific main JAR.
 
 For each real PTY backend lane, exceed the output bridge's pipe capacity, let
 the child exit, and delay the Java reader. Assert the Java owner waits for
@@ -59,7 +63,8 @@ standalone LivePty experiment cannot substitute for these isolated backend cases
 | `tests/integration/linux/` | Per-backend real integration suites and explicit host prerequisite probes. |
 | `tests/integration/parity/` | Shared scenario definitions against upstream and Java SDK paths. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -105,7 +110,7 @@ The gate must run these observable cases and return nonzero on failure:
 - Each declared Linux backend completes its required lifecycle/process/IO/security scenarios.
 - Same-scenario Java and upstream observations match the accepted contract.
 - Missing privilege, kernel support or backend executable blocks that lane instead of producing a pass.
-- At least one real ordinary JVM lane and one actual Native Image lane use the same engine policy corpus.
+- Both matching Linux CPU lanes execute ordinary JVM and actual Native Image consumers from the same main-JAR digest against the same engine policy corpus; selected-only runtime extraction is asserted.
 - Failure cleanup leaves no stray isolated children or temporary resources.
 
 Record exact toolchain/engine versions and Linux prerequisites. If a required

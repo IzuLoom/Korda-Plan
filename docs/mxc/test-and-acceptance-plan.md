@@ -16,7 +16,7 @@ exist or passed. Actual research outcomes are in the pinned Design and the
 | MXC JVM | Real MXC engine on ordinary JVM | The tested SDK/native behavior works |
 | MXC AOT | Build and execute an actual Native Image binary with real MXC | The tested native executable and packaged FFM metadata work |
 | Linux isolation | Real declared backend and allowed/denied actions | The observed policy is enforced on that host/backend |
-| Package | Fresh Maven consumers of produced jars/classifiers/BOM | The exact release cohort is independently consumable |
+| Package | Fresh independent Maven consumers of one parent-free product POM/main JAR | The exact single product, embedded runtimes and standard attachments are consumable without extra product coordinates |
 
 Mock/fixture results can isolate error and race behavior but never satisfy a real
 backend gate. Compilation and document CI never establish native behavior.
@@ -26,7 +26,7 @@ backend gate. Compilation and document CI never establish native behavior.
 | Area | Required positive cases | Required negative/race cases | Owners |
 | --- | --- | --- | --- |
 | ABI | Every applicable function/layout/constant/callback maps correctly | Missing export, signature/layout/width drift, unsupported ABI shape | ABI-GENERATOR, NATIVE-BUILD |
-| Loading | Classpath/JPMS and JVM/AOT resolve the verified runtime | Wrong CPU/libc, version mismatch, tamper, noexec/read-only extraction, concurrent first load | LOADER, PACKAGING |
+| Loading | The same product JAR on classpath/JPMS and JVM/AOT selects and extracts only its matching runtime | Unsupported OS/CPU/libc, missing selected family, version mismatch, tamper, noexec/read-only extraction, concurrent first load and no other-family fallback | LOADER, PACKAGING |
 | Stable/dev Schema | Every definition/field/enum and helper has a disposition | Omitted/null/empty/default distinctions, unknown field/value, invalid combination, stable/dev mismatch | SCHEMA, DEV |
 | Public API | Every declared type/signature compiles in independent Java/Kotlin use | Inaccessible internals, invalid typed input and unintended overload use fail as designed | API, CONSUMERS |
 | Native ownership | Handle lease and deterministic close cover every call | Use/close races, concurrent close, partial construction failure, callback after teardown, abandoned waits | OWNERSHIP |
@@ -38,22 +38,49 @@ backend gate. Compilation and document CI never establish native behavior.
 | Security | Allowed operations under exact requested policy | Denied filesystem/network action, unsatisfiable policy, missing backend, no-isolation fallback sentinel | POLICY, SECURITY-TESTS |
 | Diagnostics | Exact Linux telemetry/not-applicable actions and SDK-owned diagnostics | Null presenter, zero real Linux callback count, controlled native-thread callback fixture, redaction and teardown | ERRORS, TELEMETRY |
 | AOT | Every finite FFM signature family, codec, resource and callback executes | Missing metadata/configuration, unsupported version, build-host state accidentally frozen | AOT |
-| Resource cost | Startup, operation latency, throughput and steady resource use | Long concurrent wait/IO/close stress, descriptor/handle/buffer growth and limit enforcement | PERFORMANCE |
-| Compatibility | Supported ABI/Schema/Java/runtime release cohorts | Drift, removed symbols, mismatched BOM/runtime and changed policy defaults | COMPATIBILITY |
-| Maven | Jars/classifiers/BOM/source/Javadoc/license/provenance match | Missing runtime, wrong classifier, stale local cache, absent metadata and checkout-only assumptions | PACKAGING |
+| Resource cost | Startup, operation latency, throughput, main-JAR/per-runtime/cache bytes and all-resource AOT size | Long concurrent wait/IO/close stress, descriptor/handle/buffer growth, limit enforcement and unintended extraction of another family | PERFORMANCE |
+| Compatibility | Same-product API/ABI/Schema/native cohort and explicitly documented 0.1.0 to proposed 0.2.0 migration | Drift, unexpected removed symbols, mismatched embedded runtime, old classifier accessor, stale Hello entrypoint and changed policy defaults | COMPATIBILITY |
+| Maven | Sole product POM/main JAR, standard source/Javadoc attachments, both runtime resources and license/provenance match | Product parent/BOM/Dev/runtime dependency, missing runtime family, source attachment native payload, stale local cache, absent metadata and checkout-only assumptions | PACKAGING |
 
 The task names above have the `MXC-` prefix in the graph. Each family expands to
 named cases covering every entry in the pinned manifests and declaration catalog.
 Counts alone are not completion criteria: every row needs an explicit expected
 behavior, evidence class and observable result.
 
-C04 revision 2's JSON budget cases distinguish complete 1 MiB typed/exact
+C04's JSON budget cases distinguish complete 1 MiB typed/exact
 requests from complete 4 MiB generic `JsonValue.parse`/native envelopes. Keep
 the shared depth/string/number limits separate. Test the inclusive limits and
 one-byte-over failures with valid per-token limits; embedding a previously
 parsed generic value must reapply the smaller aggregate request bound. The
 recovered 191-case source-Schema corpus is finite research evidence, not the
 complete product resource-limit or diagnostic acceptance suite.
+
+## Single-product migration and evidence
+
+Consumers declare only `io.github.izuloom.korda:mxc` at the selected SDK version.
+Test the parent-free published POM from a fresh Maven cache without installing
+the root aggregator. Stable and Dev packages are both visible through one JPMS
+module; selecting an experimental operation still requires the specified API
+permission. Verify the unexported internal SPI is inaccessible on the module path.
+No published product parent, BOM, Dev artifact or native classifier is required.
+
+The existing 0.1.0 Hello release is immutable and already uses Java 25. The
+proposed first complete SDK is 0.2.0 and intentionally removes HelloWorld and the
+library Main-Class. Keep the development version 0-SNAPSHOT; stamp a chosen
+candidate version only in a disposable release/rehearsal checkout before native
+manifests and trusted expectations are generated. Runtime sdkVersion comes from
+that effective POM, not from the declaration catalog's design version. Test the
+old Hello consumer against immutable 0.1.0 and its documented failure against
+the complete SDK. Public readback must invoke an independent SDK consumer,
+not `java -jar` on the library.
+
+The historical complete Java 25/Kotlin catalog compilation predates runtimeId()
+and the single-module package. The bounded later JDK 21.0.13.1 marker-resource
+probe tested new RuntimeInfo, classpath/JPMS and same-product Stable/Dev behavior,
+plus unsupported OS/CPU and missing selected-resource rejection. It did not
+execute real MXC, Java 25, Maven packaging, Native Image or AArch64. A cold-cache
+Maven plugin lookup failed JVM DNS and remains unverified. Preserve these evidence
+boundaries and run the full new catalog and package gates in future implementation.
 
 ## Linux environment lanes
 
@@ -86,11 +113,14 @@ the exact source references and backend limitations. LXC's PID1/firewall model,
 DHCP renewal interval and IPv6 limitations must remain visible in security
 expectations; Java must not claim a stronger network boundary than upstream.
 
-The distribution design includes `linux-x86_64` and `linux-aarch64` classifier
-identities. A successful cross-build is not evidence that the second architecture
-executed correctly. Each declared supported classifier needs a matching real
-execution lane before future product release acceptance. Research must honestly
-identify any architecture/backends not yet executed.
+The single main JAR contains `linux-x86_64` and `linux-aarch64` internal runtime
+families. A successful cross-build is not evidence that the second architecture
+executed correctly. Each declared runtime needs a matching real execution lane
+before release acceptance. Record the same main-JAR digest in both lanes and
+prove the selected family's extraction and failure behavior without another-family
+fallback. Build target-specific Native Image consumers from that same JAR, with
+all bundled resource families retained. Research must honestly identify any
+architecture/backends not yet executed.
 
 Backend-specific privilege or kernel requirements must be satisfied by the test
 host under an authorized runner configuration. If they are absent, fail the
@@ -206,7 +236,11 @@ Follow C07's fixed workload, warmup, repetition, measurement and resource sampli
 protocol. Compare equivalent isolation/backend/native engine semantics. Separate
 JVM startup, JVM steady state, Native Image startup and native-backend overhead.
 Retain distributions and uncertainty in concise conclusions. Do not invent a
-parity guarantee or zero-allocation claim from a single short run.
+parity guarantee or zero-allocation claim from a single short run. Record total
+main-JAR bytes, each runtime family's compressed/uncompressed resource and native
+bytes, and selected-only cache extraction. Report AOT executable size with all
+runtime resources included; no pruning Feature or target-specific resource
+elimination is claimed. Compare both CPU lanes using the same input JAR digest.
 
 Raw logs/samples/binaries remain local and are reproducible. Formal Design/Plan
 retain source/tool versions, conditions, commands, concise outcomes and limits.

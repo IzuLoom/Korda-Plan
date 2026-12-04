@@ -9,12 +9,12 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 2: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -50,12 +50,13 @@ under target directories and are never maintained public declarations.
 | Product path | Ownership and contents |
 | --- | --- |
 | `eng/generate/abi/` | Pinned header acquisition/verification and deterministic binding generation driver. |
-| `modules/korda-mxc/target/generated-sources/mxc-ffi/` | Build-generated package-private FFM declarations in internal.ffi.generated; not committed source. |
+| `modules/mxc/target/generated-sources/mxc-ffi/` | Build-generated package-private FFM declarations in internal.ffi.generated; not committed source. |
 | `target/generated-native/mxc-ffi/` | Product-root build-generated headers and normalized ABI inputs; not committed source. |
-| `modules/korda-mxc/src/main/java/io/github/izuloom/korda/mxc/internal/ffi/generated/` | Hand-written narrow gateway in the same package as package-private generated bindings. |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/internal/ffi/generated/` | Hand-written narrow gateway in the same package as package-private generated bindings. |
 | `tests/abi/` | Native sizeof/alignof/offsetof and export-set comparison fixtures. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;

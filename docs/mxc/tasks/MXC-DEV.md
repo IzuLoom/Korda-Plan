@@ -9,13 +9,13 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C01 revision 2: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -34,15 +34,16 @@ behavior mapping does not override the exclusive file ownership below.
 
 Implement seven Dev public types: `JsonOptions`, `TestFeature`,
 `DevContainerRequest`, `ExactRequest`, `LifecyclePhase`, `LifecycleResponse`
-and `MxcDev`. `MxcDev.attach(Mxc)` borrows the parent and compares exact SDK,
-upstream, ABI and sorted Schema fingerprints before scheduling/loading. It
+and `MxcDev`. `MxcDev.attach(Mxc)` borrows the parent and validates the same compiled SDK,
+upstream, ABI and sorted Schema cohort before scheduling/loading. There is no
+independently versioned Dev artifact or second Maven dependency to compare. It
 cannot own/close a hidden second client. `ExactRequest.of` validates registered
 0.9.0-alpha/1.0.0/1.1.0-alpha structure while retaining the original valid JSON
 text; explicit `JsonOptions.experimental` controls permission and defaults false.
 Typed Dev requests combine the stable common request and the exact TestFeature.
 Consume SCHEMA's single generator for Dev-private validators; do not access
-main-module private codecs via reflection or widen SPI exports. Implement
-C01's exact `DevGateway`, `DevAccess` and immutable invocation seam jointly with
+stable private codecs via reflection or export the internal SPI. Implement
+C01's exact unexported same-module `DevGateway`, `DevAccess` and immutable invocation seam jointly with
 API's facade hook; no stable public signature refers to a Dev type. Every
 unsupported Linux/remote route keeps its precise refusal disposition.
 
@@ -75,10 +76,11 @@ version texts. Exact text preservation remains independent from typed
 
 | Product path | Ownership and contents |
 | --- | --- |
-| `modules/korda-mxc-dev/src/main/java/` | Only C01/C04 dev declarations, typed dev models and private adapters. |
+| `modules/mxc/src/main/java/io/github/izuloom/korda/mxc/dev/` | Only C01/C04 dev declarations, typed dev models and private adapters. |
 | `tests/dev/` | Stable/dev separation, wire version and dev compatibility fixtures. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -86,11 +88,11 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 
 ## Implementation steps
 
-1. Consume the complete dev Schema and SDK coverage disposition without adding dev members to the stable module.
-2. Reuse core native lifetime/loading/error mechanisms through the exact supported internal/module seam from C01; do not duplicate the engine or expose FFM to dev consumers.
+1. Consume the complete dev Schema and SDK coverage disposition without adding Dev types to stable-package signatures; place the Dev surface in its explicit public package within the single product module.
+2. Reuse core native lifetime/loading/error mechanisms through the exact supported unexported same-module seam from C01; do not duplicate the engine or expose FFM to dev consumers.
 3. Hand-maintain the exact seven Dev public types from the declaration catalog. Consume the shared generator's Dev-private validators/codecs with explicit version identity; do not generate a competing public API from Schema names.
 4. Implement the dev lifecycle/helper differences that the C ABI can support and surface explicit limitations where upstream only offers another language-layer helper.
-5. Keep version alignment and compatibility rules visible in Maven and API docs; no accidental dev dependency enters stable-only consumers.
+5. Keep stable/Dev API and wire-version rules explicit in consumer docs. Both surfaces arrive in one product dependency; using that dependency never opts a call into experimental execution.
 
 ## Behavior and edge cases
 
@@ -143,10 +145,10 @@ Create the task-owned command driver listed in `docs/mxc/product-ci-plan.md`. It
 
 The gate must run these observable cases and return nonzero on failure:
 
-- A stable-only classpath cannot resolve dev APIs and has no transitive dev artifact.
+- Stable and Dev public packages resolve from the same product JAR. Stable calls do not implicitly authorize experimental behavior. JPMS consumers cannot access the unexported internal SPI; classpath use of internals remains unsupported. No second product dependency is required.
 - Every dev Schema field and public helper has a traceable disposition/test.
 - Wrong stable/dev wire version is detected without silently reinterpreting configuration.
-- A consumer can deliberately opt into dev with matching BOM/runtime versions on JVM and AOT.
+- A consumer declares only the one product dependency and deliberately selects Dev API calls on JVM and AOT; explicit experimental permission still defaults false.
 
 Record exact toolchain/engine versions and Linux prerequisites. If a required
 CPU/backend/privilege prerequisite is absent, report a blocked gate; do not count

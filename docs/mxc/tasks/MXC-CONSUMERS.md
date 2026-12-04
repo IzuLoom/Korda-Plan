@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/api/public-api.json)
+Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C01 revision 1: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C01-architecture-api.md).
-- [MXC-C04 revision 2: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
-- [MXC-C05 revision 2: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 2: Maven modules, runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C01 revision 2: Architecture and public Java API](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C01-architecture-api.md).
+- [MXC-C04 revision 3: Exact Schema mapping and Linux security](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C04-schema-security-linux.md).
+- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -41,10 +41,28 @@ borrowed Dev usage. Compile both classpath and JPMS Java variants; Kotlin uses
 ordinary Java interoperability without a production Kotlin dependency. Expected
 negative compilation includes sealed-subtype violations, forbidden internals
 and wrong typed inputs. JSpecify-aware nullness tooling/negative runtime tests
-must distinguish compiler guarantees from annotations alone. Verify BOM import
-with no SDK/runtime dependency version and both classifier identities. Compile
+must distinguish compiler guarantees from annotations alone. Declare exactly `io.github.izuloom.korda:mxc` with the effective candidate version
+(`0.2.0` is the proposed first complete SDK),
+without a product BOM, Dev/runtime dependency or native classifier. Resolve the
+parent-free POM from an isolated local repository without the root aggregator.
+Verify stable and explicit Dev usage from the same JAR and single JPMS module. Compile
 examples from maintained consumer documentation instead of copying drift-prone
 unverified snippets.
+
+Consumer applications own their JVM entrypoints. Keep the SDK JAR free of a
+Main-Class and never use `java -jar` on it as an engine test. Provide explicit
+consumer main classes that the JVM/AOT/package/release gates can build against
+installed or publicly read-back product bytes. AOT consumers depend on automatic
+SDK metadata; no consumer-owned FFM configuration is permitted. The consumer
+command accepts the resolved candidate version/digest rather than assuming a
+fixed 0.2.0 runtime. Execution belongs to the real JVM/AOT/package tasks, so
+compilation-only acceptance cannot accidentally stand in for those gates.
+
+The unchanged historical full Java 25/Kotlin declaration experiment does not
+prove the revised `RuntimeInfo.runtimeId()` spelling or single-module packaged
+boundary. Require the current complete catalog and all consumer variants here.
+The bounded JDK 21 single-JAR probe is recorded separately as a mechanism, not
+this complete Java 25/Kotlin/Maven/JVM/AOT acceptance gate.
 
 ## Files and ownership
 
@@ -55,7 +73,8 @@ unverified snippets.
 | `tests/consumer/kotlin/` | Independent Kotlin consumers using the supported compiler baseline. |
 | `tests/consumer/negative/` | Expected compilation failures for inaccessible/incorrect API use. |
 
-Root/module POMs and `module-info.java` have one owner, MXC-FOUNDATION.
+The non-published root aggregator, sole product POM and `module-info.java`
+have one owner, MXC-FOUNDATION.
 Product check registrations have one owner, MXC-CI. Submit bounded integration
 changes to those owners instead of editing their shared files concurrently.
 Public facade declarations belong to MXC-API; stable config types to MXC-SCHEMA;
@@ -66,7 +85,7 @@ dev-only types to MXC-DEV. Preserve those boundaries.
 1. Compile from separate consumer roots against built jars, never by including product source or bypassing module exports.
 2. Cover every public type/signature through representative exhaustive declaration-use fixtures, with real examples for lifecycle, configuration, process, async, streams, PTY and diagnostics.
 3. Exercise Kotlin nullability, overload resolution, Java records/builders, functional interfaces and async consumption according to C01.
-4. Verify stable-only and opt-in dev consumers independently; exercise classpath and JPMS boundaries.
+4. Verify stable-only call sites and explicitly selected Dev call sites independently against the same product dependency; exercise the single-module classpath/JPMS boundaries.
 5. Add negative compile cases for internal FFM access, wrong typed configuration, unsupported overloads and cross-version assumptions.
 
 ## Behavior and edge cases
