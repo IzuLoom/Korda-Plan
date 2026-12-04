@@ -33,6 +33,23 @@ with integration state `integrated`. Its tree is
 contracts, exact API/source coverage, consumer guide, mechanism research and
 independent reviews; it is no longer a foundation-only contract placeholder.
 
+The current technical Plan was integrated through
+[PR #7](https://github.com/IzuLoom/Korda-Plan/pull/7), merged into `mxc` as
+`67b5cd0eab14ce1d8d820d85a6bccd19d28a529f` from reviewed head
+`85f48c874e51ea97b031897e43261d4f51863a88`. Its reviewed, uploaded and merged
+tree is `affcc74e12e1af0fa9dd1b54ba010d26a5c2a793`. The actual base was checked
+as `mxc` before PR creation and immediately before merging.
+[PR document CI 47305332330](https://github.com/IzuLoom/Korda-Plan/actions/runs/47305332330)
+and [merge-push CI 47305418651](https://github.com/IzuLoom/Korda-Plan/actions/runs/47305418651)
+both completed successfully. The actual PR diff selected and passed three local
+checks; the full local run separately passed four checks and 68 real-Git tests.
+The separate deep Design comparison and independent review are recorded below.
+
+This subsequent handoff-only record adds those completed integration identities.
+It changes no Design input, task authority or experiment result. Its own containing
+commit and associated PR/push events identify the record revision; no future
+self-containing commit or recursively added checkpoint is invented.
+
 | Design batch | Actual mxc merge | PR CI / merge-push CI |
 | --- | --- | --- |
 | [Foundation PR #1](https://github.com/IzuLoom/Korda-Design/pull/1) | `25d79c5cdb7afc981c4cf28fec9ad3ebf5e4bbed` | `47118129842` / `47118515145`, passed |
@@ -250,8 +267,8 @@ self-tests. A separate read-only reviewer independently recomputed all six
 immutable Git-object hashes and checked the 29 packets, 106 contract references,
 16 C05 revision-4 consumers, unchanged task authority, AOT/packaging regression
 obligations and historical evidence boundaries; no blocking finding remains.
-Actual Plan PR/head and merge-push checks belong to its containing integration
-event and must be observed before reporting that event as complete.
+Actual Plan PR/head and merge-push checks also passed; their exact identities
+and the technical Plan merge are recorded in the integration checkpoint above.
 
 The user explicitly requested another Maven attempt and actual AOT execution.
 Per-invocation Maven proxy settings and the already installed system Java CA
