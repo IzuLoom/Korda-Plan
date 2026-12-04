@@ -75,12 +75,42 @@ the complete SDK. Public readback must invoke an independent SDK consumer,
 not `java -jar` on the library.
 
 The historical complete Java 25/Kotlin catalog compilation predates runtimeId()
-and the single-module package. The bounded later JDK 21.0.13.1 marker-resource
-probe tested new RuntimeInfo, classpath/JPMS and same-product Stable/Dev behavior,
-plus unsupported OS/CPU and missing selected-resource rejection. It did not
-execute real MXC, Java 25, Maven packaging, Native Image or AArch64. A cold-cache
-Maven plugin lookup failed JVM DNS and remains unverified. Preserve these evidence
-boundaries and run the full new catalog and package gates in future implementation.
+and the single-module package. E-SINGLE-01 is the later JDK 21.0.13.1
+marker-resource probe: new RuntimeInfo, classpath/JPMS, same-product Stable/Dev
+behavior, unsupported OS/CPU and missing selected-resource rejection. It did not
+execute real MXC, Java 25, Maven packaging, Native Image or AArch64; its failed
+cold-cache JVM DNS lookup remains part of that historical record.
+
+[E-SINGLE-02](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-jvm-aot.md)
+is a separate Java 25/GraalVM retry using standard Maven proxy configuration and
+the environment's existing Java CA store, with certificate verification retained.
+The real-MXC producer and independent consumer each began with an empty Maven
+cache and completed packaging. The consumer declared only
+`io.github.izuloom.korda:mxc:0.2.0-probe`; its main JAR and parent-free POM came
+from a disposable local file repository, while third-party dependencies and
+plugins resolved remotely. The initial main JAR executed on JVM
+classpath and JPMS with 48 native handles, 15 descriptor shapes, v1.1.0 native
+identity/JSON/telemetry paths and 64 error cleanups. A static presenter upcall
+stub was created and passed to the real engine; Linux invoked it zero times.
+The AArch64 marker stayed available and only the x86_64 SO was extracted.
+
+The initial classpath/Maven-plugin Native Image built and executed successfully.
+The initial JPMS/CLI image compiled, then failed at execution because its manifest
+was unavailable through unqualified resource metadata. The corrected JAR pairs
+every exact resource path with unqualified and module-qualified entries. That
+same corrected JAR passed fresh-cache producer/consumer packaging, both JVM modes
+and both actual AOT builds/executable runs with the listed native/resource
+assertions. Design retains distinct hashes for the initial and corrected JARs.
+The correction requires ordinary packaged metadata, not a hosted Feature or
+consumer tracing configuration. The application still grants native access.
+
+Keep both resource registrations and actual classpath/JPMS executable runs in
+the future AOT acceptance gate; compilation alone missed the original defect.
+The bounded pass does not accept every native function or Java symbol. Preserve
+the full current 763-symbol catalog compilation, Kotlin consumer,
+hardened loader/cache failures, matching AArch64,
+release-floor and paired isolation/security gates. This local probe is not a
+published SDK, release rehearsal or full production acceptance result.
 
 ## Linux environment lanes
 

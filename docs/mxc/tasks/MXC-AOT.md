@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
+Read Design commit `be8171fd0d93b615cf684a3532bef6d15ba5afb8`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
-- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C03 revision 1: Ownership, async cancellation and bounded IO](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C03-ownership-async-io.md).
+- [MXC-C05 revision 4: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C06-maven-distribution.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -61,6 +61,11 @@ client-close timeout until native return/destruction, without claiming rollback.
 Include all bundled native runtime resources unconditionally in the AOT
 resource configuration. The ordinary runtime selector extracts and loads only
 the matching runtimeId; do not add a custom Graal Feature or claim target pruning.
+For each exact resource path emit both an unqualified entry and an entry with
+module `io.github.izuloom.korda.mxc` in the same metadata file. Deduplicate on
+`(module-or-unnamed, resource-path)`, preserving both entries. C05 revision 4
+records why an unqualified glob alone works on classpath but omits the named
+module's bytes. No custom Feature or consumer resource configuration is needed.
 Record the resulting executable-size cost and per-runtime resource totals.
 Native executables still require target-specific builds/execution. Both Linux
 CPU lanes start from the same reviewed main-JAR digest and select their matching
@@ -135,7 +140,9 @@ Create the task-owned command driver listed in `docs/mxc/product-ci-plan.md`. It
 
 The gate must run these observable cases and return nonzero on failure:
 
-- A clean consumer with only documented Maven dependencies builds a real native executable.
+- Clean classpath and JPMS consumers each build and execute against the same candidate product JAR, with only the documented native-access argument and standard application build options.
+- Every packaged resource path has both unnamed and named registrations. Inspect the module-aware embedded resource inventory and run real manifest/native digest assertions through the defining SDK class in both executables; no native extraction occurs while building.
+- A controlled dynamic-resource-lookup fixture matching E-SINGLE-02, with the named registrations removed, must compile and then fail its JPMS resource lookup. Keep the runtime-selected resource path nonconstant so automatic constant-resource discovery cannot conceal the missing metadata. The intact product must pass both execution modes; the malformed fixture is not an accepted distribution.
 - Every downcall family executes in native code; controlled fixtures exercise upcall mechanics, while real Linux MXC consent explicitly verifies its zero-invocation contract.
 - Real engine loading, callback threads, cancellation, concurrent close and static codecs work in the executable.
 - No developer checkout path or build-machine native handle is frozen into the binary.

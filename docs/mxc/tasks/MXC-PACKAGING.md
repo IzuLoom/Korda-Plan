@@ -9,14 +9,14 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/api/public-api.json)
+Read Design commit `be8171fd0d93b615cf684a3532bef6d15ba5afb8`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C05 revision 3: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C05-native-image.md).
-- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C06-maven-distribution.md).
-- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C05 revision 4: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C06 revision 3: Single Maven artifact, internal runtime bundles and release acceptance](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C06-maven-distribution.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -103,8 +103,12 @@ Both JVM and AOT consume the same product-owned foreign/resource/runtime-init
 metadata. The AOT rule includes all bundled runtime families unconditionally;
 this accepts larger native executables in exchange for a simple deterministic
 resource set. Runtime selection still extracts/loads only the current matching
-family. Do not add a custom Graal Feature for pruning. Native Image executables
-remain target-specific; one multi-runtime JAR does not make them portable across
+family. Inspect C05 revision 4's paired resource registrations for every exact
+path: one unnamed and one for `io.github.izuloom.korda.mxc`, preserved by any
+metadata deduplication. Execute both classpath and JPMS images against the same
+candidate JAR; successful image compilation without resource-backed native
+execution does not pass this gate. Do not add a custom Graal Feature for pruning.
+Native Image executables remain target-specific; one multi-runtime JAR does not make them portable across
 CPUs or operating systems. Application native-access permission remains one
 mode-specific argument, not two conflicting dependency-owned arguments.
 

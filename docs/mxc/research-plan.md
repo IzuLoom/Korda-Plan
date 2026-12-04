@@ -46,7 +46,7 @@ resolved ABI, API, owner, Schema, AOT or distribution architecture. Keep genuine
 backend/floor/CPU blockers separate from future unauthorized production tasks.
 
 The single-product continuation pins actual merged Design
-`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`. It retains the fixed upstream engine and resolves
+`be8171fd0d93b615cf684a3532bef6d15ba5afb8`. It retains the fixed upstream engine and resolves
 consumer distribution to `io.github.izuloom.korda:mxc`, one parent-free POM/main
 JAR and one Java module. Both Linux native families and automatic AOT metadata
 are embedded; Dev is an explicit operation choice inside the same artifact.
@@ -54,7 +54,7 @@ C03's owner/IO semantics are unchanged. RuntimeInfo.runtimeId() replaces the
 unreleased classifier accessor, so historical complete consumer compilation
 must retain its old-catalog identity instead of being relabeled current evidence.
 
-Read Design's [single-artifact publication research](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/single-artifact-distribution.md) for the actual
+Read Design's [single-artifact publication research](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-distribution.md) for the actual
 existing product/release inspection and bounded JDK 21 marker-resource experiment.
 The immutable 0.1.0 release is a Hello bootstrap without native resources. The
 proposed complete SDK 0.2.0 removes Hello but retains the actual Java 25 baseline.
@@ -63,13 +63,40 @@ native manifests/trust generation. The plan now covers migration of the existing
 Hello-driven CI/public verifier to canonical eng/ci and independent consumer
 JVM/AOT checks, without parallel registries or publication in this phase.
 
-The single-JAR mechanism probe does not prove Java 25, real MXC, Native Image,
-AArch64 or a fresh Maven package. Its cold-cache Maven plugin lookup failed JVM
-DNS; record that condition and resume only after the prerequisite changes. The
-recovered 191-case Schema corpus and unchanged engine mechanisms retain their
-existing evidence. Do not rerun them merely because the packaging plan changed.
+The historical E-SINGLE-01 marker probe did not execute Java 25, real MXC,
+Native Image or AArch64; its cold-cache Maven plugin lookup failed JVM DNS.
+Retain that result with its original conditions. The later
+[E-SINGLE-02 retry](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-jvm-aot.md)
+changed the connection prerequisites by using standard Maven proxy settings and
+the environment's existing Java CA store, without weakening TLS validation.
+On Java 25.0.5.1/GraalVM Community 25.6.5.1+2.1 and Maven 3.10.2, separate empty
+producer/consumer caches completed packaging. The consumer resolved one locally
+staged product GAV, its parent-free POM and the same main
+JAR; plugins and third-party dependencies were fetched independently. No Maven
+publication or product implementation was performed.
 
-Design's [environment-gate record](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/environment-gates.md)
+Both JVM classpath and JPMS executions exercised the real pinned x86_64 engine:
+48 handles across 15 FFM descriptor shapes, native v1.1.0 identity, JSON and
+Linux telemetry operations, 64 error cleanup iterations, and static upcall-stub
+creation with zero Linux presenter invocations. Selected-only extraction passed;
+the retained AArch64 resource was only a marker. The initial classpath Native
+Image passed, but the initial CLI JPMS image compiled then failed at execution
+because unqualified resource metadata omitted the named module's manifest.
+The corrected JAR pairs every exact resource path with unqualified and
+module-qualified entries. Separate empty-cache packaging, both JVM launches,
+and Maven-plugin classpath/CLI JPMS image builds and executable runs all passed
+for that corrected single JAR. Its packaged metadata remains automatic; the
+application grants native access explicitly. No hosted Feature, tracing-agent
+configuration or extra product artifact was introduced. Preserve the initial
+failure and corrected artifact identity separately in Design's evidence record.
+
+The current full 763-symbol catalog and Kotlin consumer, complete loader/security
+behavior, AArch64 and genuine sandbox acceptance still need their own evidence.
+
+The recovered 191-case Schema corpus and unchanged engine mechanisms retain
+their existing evidence. Do not rerun them merely because packaging changed.
+
+Design's [environment-gate record](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/environment-gates.md)
 keeps E01 Bubblewrap, E02 LXC, E03 matching AArch64, E04 distribution-floor and
 E05 genuine sandbox performance evidence explicit. Under the user's continuation
 instruction, record these restrictions and continue unaffected work; do not
