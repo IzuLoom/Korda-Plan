@@ -1,15 +1,35 @@
-# Current phase: Korda-Mxc-01 Linux research
+# Current phase: Korda-Mxc-01 Linux Task-01 implementation
 
 ## Authority
 
-The user authorized complete source research, technical design, bounded local
-prototypes, documentation CI, detailed future implementation planning and normal
-task PR integration into `mxc`. The user did not authorize production SDK
-implementation, Maven publication or any modification of `main`.
+The user's 2026-12-04 Task-01 instruction authorizes production work in Korda for
+MXC-FOUNDATION and the staged MXC-CI migration. This supersedes the earlier
+research-only authorization for that bounded package. Java 25 FFM, the existing
+`modules/mxc` layout and sole `io.github.izuloom.korda:mxc` product remain fixed.
 
-The independent product graph uses `implementation_authorized: false` and every
-node remains `planned_candidate`. Research completion must never change these
-values or be reported as completed product implementation.
+Complete FOUNDATION's direct local `python3 eng/build/check.py` acceptance before
+starting CI implementation. The first product PR combines the accepted local
+foundation with removal of Hello smoke/executable-JAR steps and selection of
+real Maven validate, JPMS and required safety checks. Independent review, every
+planned PR check and `CI / Verification` must pass before merging into `mxc`.
+Verify the merge commit's CI and record its SHA before completing the remaining
+MXC-CI migration. Full SDK builds, package rehearsals and real JVM/AOT consumer
+acceptance wait for their actual component inputs.
+
+Work and PR bases remain `mxc` in all three repositories. Maven work is limited
+to local builds, installation and consumption tests. Preserve release settings
+and credentials; do not create release tags, publish packages, target `main` or
+perform promotion. Other implementation packets are not started by Task-01.
+
+The user selected the existing pinned graph and packets as the implementation
+specification. Their `implementation_authorized: false` and `planned_candidate`
+fields, associated schemas and immutable Design bindings retain the historical
+research baseline. They continue to validate exact dependencies, ownership and
+contract inputs; they are not the current execution-status ledger. This phase
+record owns current authority and the
+[Task-01 handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#task-01-execution-checkpoint)
+owns actual implementation, acceptance and integration status. Research success
+does not supply missing product acceptance.
 
 ## Direction
 
@@ -17,7 +37,7 @@ values or be reported as completed product implementation.
 - Direct reuse of Microsoft's MXC Rust engine and C ABI.
 - Ordinary JVM and GraalVM Native Image as first-class targets.
 - One Maven product coordinate `io.github.izuloom.korda:mxc`, with automatic embedded native-runtime selection.
-- Linux-only research, experiments, implementation planning and acceptance.
+- Linux-only research, implementation and acceptance.
 - Java public APIs consumable by Kotlin; no QML, ORM or other product work.
 
 The fixed upstream baseline is Microsoft MXC `v1.1.0`, full commit
@@ -25,11 +45,22 @@ The fixed upstream baseline is Microsoft MXC `v1.1.0`, full commit
 authority for scope and version details. A newer upstream release requires an
 impact review; it does not automatically invalidate this baseline.
 
-## Readiness
+## Readiness of the pinned research baseline
 
-The document CI ruleset covers every branch and requires GitHub Actions'
-`CI / Verification` on pull requests. The [handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#documentation-ci-merge-gate)
-links the repository rules, PRs and rollout evidence.
+The user narrowed all three repositories' rulesets to `mxc` and `main`, and API
+readback confirmed that scope. Task source branches can now carry PR changes;
+the Task-01 integration target remains `mxc`, with `CI / Verification` required
+before merge. The [handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#documentation-ci-merge-gate)
+links the historical rollout and current scope. [Korda PR #8](https://github.com/IzuLoom/Korda/pull/8)
+contains the first-stage product changes at head
+`e01d8339db38b3b472d97e5a68ff4489b506e583`. FOUNDATION passed F01–F08 locally
+and on Ubuntu CI, and the independently reviewed local CI suite passed 59 tests.
+The cache-poisoning finding was corrected, but the first PR is not merged:
+actual Java CodeQL extraction found no analyzable code in the remaining module
+descriptor/package annotation and exited 32. A narrowly proven retirement rule
+for that obsolete configuration is under implementation and independent review;
+it must preserve success for all active security jobs and record Java analysis
+as not run. The handoff owns the run evidence and remaining acceptance.
 
 The graph and all 29 implementation packets pin actual merged Design `mxc`
 `302002758edd3a49a0dff7180820f0382f74d96f` with state `integrated`. That revision
@@ -54,7 +85,7 @@ Development versions remain 0-SNAPSHOT. Candidate stamping precedes both native
 manifests and compiled trust generation. The actual products/workflow/release
 scripts were inspected read-only; the packets specify their canonical eng/ci
 migration, independent-consumer smoke replacement and exact legacy replay boundary.
-No product source or release was modified.
+No product source or release was modified by that research.
 
 Historical full Java 25/Kotlin declaration compilation and four-artifact Maven/AOT
 probes retain their original scope. They do not establish the new runtimeId
@@ -103,8 +134,9 @@ until their actual authorized prerequisites change. Future product acceptance
 still requires the applicable execution evidence.
 
 Use [the handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) for actual merged
-SHAs, PRs, CI states, experimental results and concrete next research lanes.
+SHAs, PRs, CI states, experimental results and current Task-01 continuation.
 `integrated` means the candidate inputs actually exist at the pinned Design
 commit; it does not mean research acceptance, product implementation or Maven
-publication is complete. Product tasks remain `planned_candidate` and all
-implementation/publication authority remains unchanged.
+publication is complete. The historical graph remains unchanged; the current
+Task-01 authorization above does not accept unfinished product components or
+authorize publication.

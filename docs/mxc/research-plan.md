@@ -1,5 +1,12 @@
 # Korda-Mxc-01 research and design program
 
+This document retains the research program and its evidence boundaries.
+The user has separately authorized the bounded product Task-01 in Korda;
+[CURRENT-PHASE.md](../../CURRENT-PHASE.md) records its authority and the
+[canonical handoff](../../ledger/evidence/batches/Korda-Mxc-01/handoff.md#task-01-execution-checkpoint)
+records execution. The original graph and packets remain the pinned technical
+specification, with historical research authorization/status fields unchanged.
+
 ## Required outcome
 
 Resolve the complete Linux Java SDK design before production implementation.
@@ -43,7 +50,7 @@ is now present at the graph's actual merged Design pin, and the six-input bindin
 has been checked against its immutable Git objects. The remaining research work
 is matching-host validation and review of new evidence, not re-selection of the
 resolved ABI, API, owner, Schema, AOT or distribution architecture. Keep genuine
-backend/floor/CPU blockers separate from future unauthorized production tasks.
+backend/floor/CPU blockers separate from Task-01 and later product acceptance.
 
 The single-product continuation pins actual merged Design
 `302002758edd3a49a0dff7180820f0382f74d96f`. It retains the fixed upstream engine and resolves
@@ -118,7 +125,8 @@ prerequisites change. Future required product acceptance is not waived.
    product CI. Close every critical technical design question.
 6. Perform independent completeness and consistency review. Verify local and
    remote document CI, merge all task PRs into `mxc`, pin the final Design commit
-   in Plan and update the sole handoff. Product tasks remain unauthorized.
+   in Plan and update the sole handoff. Research completion itself does not
+   authorize product work; the current Task-01 grant is recorded separately.
 
 Every useful coherent batch follows `task branch -> PR -> mxc` in each repository.
 Design integrates first when a Plan pin changes. The Plan reviewer verifies the
