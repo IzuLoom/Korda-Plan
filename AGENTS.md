@@ -29,6 +29,12 @@ New types extend the registry, validators and tests instead of the dispatcher or
 workflow. CI infrastructure changes run all registered checks and real temporary-Git
 self-tests; ordinary changes run only their applicable checks.
 
+An unconditional final verification job accepts only a successful document job,
+including a valid selection of zero checks. Failed, cancelled, skipped or missing
+results cannot pass. Pull requests and branch pushes use distinct check names;
+an active, non-bypassable repository rule requires the pull-request check before
+merge. Verify the rule and the latest commit's result before integration.
+
 ## Task and version binding
 
 Tasks define exact inputs, owned files, steps, checks and acceptance criteria.
