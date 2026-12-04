@@ -9,11 +9,11 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `be8171fd0d93b615cf684a3532bef6d15ba5afb8`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/api/public-api.json)
+Read Design commit `302002758edd3a49a0dff7180820f0382f74d96f`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C07 revision 2: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.

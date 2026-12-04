@@ -27,15 +27,12 @@ impact review; it does not automatically invalidate this baseline.
 
 ## Readiness
 
-The documentation-CI gate amendment is in Design PR #9 and Plan PR #9, both
-targeting `mxc`. Their initial final verification checks passed, but actual
-GitHub required-check rules still need administrator application and readback.
-The PRs remain unmerged at this checkpoint; the canonical handoff records the
-exact candidate heads, runs and next integration steps. The technical Design
-pin below remains the last actually integrated revision.
+The document CI ruleset covers every branch and requires GitHub Actions'
+`CI / Verification` on pull requests. The [handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#documentation-ci-merge-gate)
+links the repository rules, PRs and rollout evidence.
 
 The graph and all 29 implementation packets pin actual merged Design `mxc`
-`be8171fd0d93b615cf684a3532bef6d15ba5afb8` with state `integrated`. That revision
+`302002758edd3a49a0dff7180820f0382f74d96f` with state `integrated`. That revision
 contains all seven candidate contracts: C01/C07 revision 2, C03 revision 1,
 C02/C04/C06 revision 3, and C05 revision 4. The public catalog contains 86 Java types and 763 symbols;
 all 2,212 source API/Schema/ABI rows have exact dispositions and task/test links.
@@ -65,7 +62,7 @@ catalog or single-JAR acceptance. E-SINGLE-01 remains the bounded JDK 21
 classpath/JPMS, RuntimeInfo and marker-resource probe whose fresh-cache Maven
 plugin lookup failed JVM DNS.
 
-The later [E-SINGLE-02 Java 25 retry](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-jvm-aot.md)
+The later [E-SINGLE-02 Java 25 retry](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/research/single-artifact-jvm-aot.md)
 used standard Maven proxy settings and the environment's existing Java CA store,
 with certificate validation enabled. Separate empty Maven caches successfully
 packaged a real-MXC producer and independent consumer of the sole product GAV

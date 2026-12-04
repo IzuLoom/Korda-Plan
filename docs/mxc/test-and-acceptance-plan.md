@@ -81,7 +81,7 @@ behavior, unsupported OS/CPU and missing selected-resource rejection. It did not
 execute real MXC, Java 25, Maven packaging, Native Image or AArch64; its failed
 cold-cache JVM DNS lookup remains part of that historical record.
 
-[E-SINGLE-02](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-jvm-aot.md)
+[E-SINGLE-02](https://github.com/IzuLoom/Korda-Design/blob/302002758edd3a49a0dff7180820f0382f74d96f/docs/mxc/research/single-artifact-jvm-aot.md)
 is a separate Java 25/GraalVM retry using standard Maven proxy configuration and
 the environment's existing Java CA store, with certificate verification retained.
 The real-MXC producer and independent consumer each began with an empty Maven

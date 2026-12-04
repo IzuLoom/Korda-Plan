@@ -105,9 +105,9 @@ class DocumentCI(unittest.TestCase):
                             "--head", "HEAD", *extra, expected=expected)
 
 
-    def event(self, kind, before, after):
-        payload = {"before": before, "after": after, "ref": "refs/heads/mxc"} if kind == "push" else {
-            "pull_request": {"base": {"sha": before, "ref": "mxc"}, "head": {"sha": after}}}
+    def event(self, kind, before, after, branch="mxc"):
+        payload = {"before": before, "after": after, "ref": "refs/heads/" + branch} if kind == "push" else {
+            "pull_request": {"base": {"sha": before, "ref": branch}, "head": {"sha": after}}}
         path = Path(self.temp.name) / "event.json"
         path.write_text(json.dumps(payload))
         return {"GITHUB_EVENT_NAME": kind, "GITHUB_EVENT_PATH": str(path)}
@@ -361,22 +361,28 @@ class DocumentCI(unittest.TestCase):
         self.assertIn("Checkout HEAD", self.command(env=self.event("push", self.base, self.base), expected=1).stderr)
         self.assertNotEqual(head, self.base)
 
-    def test_github_event_rejects_another_integration_branch(self):
-        for kind in ("push", "pull_request"):
-            with self.subTest(kind=kind):
-                env = self.event(kind, self.base, self.base)
-                path = Path(env["GITHUB_EVENT_PATH"])
-                payload = json.loads(path.read_text())
-                if kind == "push":
-                    payload["ref"] = "refs/heads/forbidden-target"
-                else:
-                    payload["pull_request"]["base"]["ref"] = "forbidden-target"
-                path.write_text(json.dumps(payload))
-                self.assertIn("only accepts", self.command(env=env, expected=1).stderr)
+    def test_branch_events_accept_any_base_or_push_branch(self):
+        path = "docs/prose.md"
+        self.write(path, "# Changed prose\n")
+        head = self.commit("change prose")
+        for branch in ("main", "feature/docs"):
+            for kind in ("pull_request", "push"):
+                with self.subTest(branch=branch, kind=kind):
+                    env = self.event(kind, self.base, head, branch)
+                    result = self.command("--list", "--json", env=env)
+                    self.assertEqual(json.loads(result.stdout)["changed_paths"], [path])
 
-    def test_push_branch_deletion_is_not_a_validation_pass(self):
+    def test_tag_push_is_rejected(self):
+        env = self.event("push", self.base, self.base)
+        path = Path(env["GITHUB_EVENT_PATH"])
+        payload = json.loads(path.read_text())
+        payload["ref"] = "refs/tags/v1"
+        path.write_text(json.dumps(payload))
+        self.assertIn("Expected a branch push", self.command(env=env, expected=1).stderr)
+
+    def test_branch_deletion_is_rejected(self):
         env = self.event("push", self.base, "0" * 40)
-        self.assertIn("Deleting the integration branch", self.command(env=env, expected=1).stderr)
+        self.assertIn("Deleting a branch", self.command(env=env, expected=1).stderr)
 
     def test_dependency_registration_change_revalidates_existing_users(self):
         path = self.root / "eng/ci/registry.py"

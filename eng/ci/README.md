@@ -25,11 +25,11 @@ cannot hide a broken surviving reference.
 
 ## Git event interpretation
 
-- PR: checkout the event's actual head, verify the target ref is `mxc`, find its
+- PR: checkout the event's actual head, read the event's base branch, find its
   merge base with the target SHA and compare that base with the head. Target-only
   changes do not select checks. Bounded shallow-history fetches recover missing
   endpoints and merge bases without checking out historical acceptance commits.
-- Push: require `refs/heads/mxc` and the checkout equal to `event.after`; compare
+- Push: require a branch ref and the checkout equal to `event.after`; compare
   `event.before` to `event.after`. This includes every commit in a multi-commit
   push and a merge commit's complete effect. A first push compares the empty tree.
 - Rename: `git diff --no-renames --name-only -z` routes both deleted and added
@@ -37,8 +37,8 @@ cannot hide a broken surviving reference.
 - Delete: the old document type still selects reference validation against the
   surviving current tree. A missing required graph, schema or packet is an error.
 
-The workflow handles `pull_request` with base `mxc` and `push` to `mxc`. Python
-also rejects a mismatching event target. No schedule, publication, product build,
+The workflow handles PRs targeting any branch and pushes to any branch.
+The runner rejects tag pushes and branch deletions. No schedule, publication, product build,
 upstream checkout or Actions artifact upload is part of this workflow.
 
 ## Required verification and merge enforcement
@@ -51,7 +51,7 @@ the job.
 The dependent final job has `if: always()` and passes GitHub's `needs` result to
 `verification.py`. The verifier accepts only `documents.result == "success"`;
 missing, malformed, failed, cancelled, skipped or neutral results fail. Pull
-requests publish the exact check name `CI / Verification`; integration pushes
+requests publish the exact check name `CI / Verification`; branch pushes
 publish `Branch verification`, so a push result cannot satisfy the PR gate.
 The workflow also handles PR base edits and has no path filter. A cancelled
 document job cannot produce a successful final check; the latest PR commit must
@@ -66,8 +66,7 @@ validation. GitHub documents the dependency-failure behavior and use of `always(
 in [`jobs.<job_id>.needs`](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds).
 The [`needs` context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#needs-context)
 provides each direct dependency's result.
-The settings below follow [Korda's inspected rule](https://github.com/IzuLoom/Korda/rules/28680676),
-with the target narrowed to this repository's integration branch.
+The settings below follow [Korda's all-branches rule](https://github.com/IzuLoom/Korda/rules/28680676).
 
 The workflow produces a check; GitHub repository rules make it mandatory.
 Configure an active branch ruleset with these settings before treating the gate
@@ -75,7 +74,7 @@ as merge enforcement:
 
 | Setting | Required value |
 | --- | --- |
-| Target | Only `refs/heads/mxc` (branch pattern `mxc`) |
+| Target | All branches (`~ALL`), no exclusions |
 | Enforcement | Active |
 | Bypass list | Empty |
 | Pull request | Required; no additional review-count requirement |
@@ -84,7 +83,7 @@ as merge enforcement:
 | Require up-to-date branch | Disabled, matching the reference rule |
 | Exempt branch creation | Disabled |
 
-Keep existing rules for other branches unchanged. Read back the effective rule,
+Read back the effective rule,
 confirm the exact check name and provider on the PR's latest head, and wait for
 success before merging. A pending, missing or failing required check must block
 the merge. Record actual rule, PR and run results in the canonical handoff;
@@ -121,11 +120,12 @@ that ID and its exact branch scope before changing it; do not create duplicates
 or overwrite a different rule. An intended update to this same rule uses `PUT`
 at `repos/$CI_REPOSITORY/rulesets/RULESET_ID` with the same input file.
 
-Read back the selected rule and the effective rules on the integration branch:
+Read back the ruleset and its effective rules on individual branches:
 
 ```bash
 gh api "repos/$CI_REPOSITORY/rulesets/RULESET_ID"
 gh api "repos/$CI_REPOSITORY/rules/branches/mxc"
+gh api "repos/$CI_REPOSITORY/rules/branches/main"
 ```
 
 Replace `RULESET_ID` with the actual returned ID. Confirm the active rule matches
