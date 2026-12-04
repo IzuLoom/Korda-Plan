@@ -175,9 +175,17 @@ under the superseded four-artifact design. Those observations remain historical;
 they do not prove this single-product Maven/AOT package. The later JDK 21.0.13.1
 single-JAR marker probe established bounded classpath/JPMS, stable/Dev visibility,
 new runtimeId accessor and resource-selection behavior only. Its cold-cache
-Maven plugin resolution was blocked by JVM DNS; the fresh Maven gate remains
-unverified. No release-floor, matching AArch64 or genuine isolation/security
-positive lane is established by either probe.
+Maven plugin resolution failed JVM DNS at that historical stage. E-SINGLE-02
+subsequently resolved the environment prerequisite with normal per-invocation
+Maven proxy settings and the existing system Java trust store, then performed
+fresh-cache Java 25 producer/consumer builds and real-MXC single-JAR experiments.
+Its initial JPMS image compiled but failed to read its manifest; C05 revision 4
+requires paired unnamed/named resource entries and actual executable runs in
+both modes. Preserve that regression in the AOT/packaging drivers, not a green
+image-compilation-only gate. The exact retry outcomes and boundaries are in the
+pinned Design `docs/mxc/research/single-artifact-jvm-aot.md`. No release-floor,
+matching AArch64 or genuine isolation/security positive lane is established by
+these bounded probes.
 
 ## Publication boundary
 

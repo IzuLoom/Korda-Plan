@@ -27,9 +27,9 @@ or any remote storage service.
 ## Integration checkpoint
 
 The graph and all 29 packets now pin the actual merged Design `mxc` commit
-[`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`](https://github.com/IzuLoom/Korda-Design/tree/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b)
+[`be8171fd0d93b615cf684a3532bef6d15ba5afb8`](https://github.com/IzuLoom/Korda-Design/tree/be8171fd0d93b615cf684a3532bef6d15ba5afb8)
 with integration state `integrated`. Its tree is
-`6b8704d8b1ae33daf264730b592bca8118805d47`. The integrated pin contains all seven
+`1a446d7ca90fef8d52707246ea31343de4fa4209`. The integrated pin contains all seven
 contracts, exact API/source coverage, consumer guide, mechanism research and
 independent reviews; it is no longer a foundation-only contract placeholder.
 
@@ -41,6 +41,7 @@ independent reviews; it is no longer a foundation-only contract placeholder.
 | [API/execution/integrated contracts PR #4](https://github.com/IzuLoom/Korda-Design/pull/4) | `596c6b714375291d5b00dc246b9ceea7882488b4` | `47138904631` / `47139604779`, passed |
 | [Recovery/contract/environment review PR #5](https://github.com/IzuLoom/Korda-Design/pull/5) | `8eb6737ca90fc00a0343dd4c393ea1e0f6abf8c6` | `47144316024` / `47144490307`, passed |
 | [Single-product distribution PR #7](https://github.com/IzuLoom/Korda-Design/pull/7) | `a9bc752ae6461ff6bde5a46846f5fab0504c1e4b` | `47298895550` / `47299038457`, passed |
+| [Maven/AOT retry and JPMS resource correction PR #8](https://github.com/IzuLoom/Korda-Design/pull/8) | `be8171fd0d93b615cf684a3532bef6d15ba5afb8` | `47304531098` / `47304646670`, passed |
 
 Every actual Design PR base was verified as `mxc` before creation and merge.
 PR #4's reviewed head was `99e8a0a16eca9dd5ed0b849afcc6b83b8b3462c4`;
@@ -78,7 +79,7 @@ The earlier handoff-only record was integrated as
 at Plan `0ab64c9aebfe9e22d24b789eb06c09e130da83c1`. The single-product task started
 from that actual remote tip and left AGENTS unchanged.
 
-The current technical Plan was integrated through
+The preceding technical Plan was integrated through
 [PR #5](https://github.com/IzuLoom/Korda-Plan/pull/5), merged into `mxc` as
 `c463339879ea345a466cd4581a0be8ef4fdfac82` from reviewed task head
 `1d2159d16514ddd5002e7b2eb2d9b46b485b0424`. The reviewed, uploaded and merged
@@ -89,10 +90,10 @@ and [merge-push CI 47299780764](https://github.com/IzuLoom/Korda-Plan/actions/ru
 both completed successfully. The actual PR diff selected and passed three
 applicable checks locally; the full local suite separately passed four checks
 and 68 real-Git self-tests. The root integrator independently reran the deep
-immutable-Design comparison against the actual merged `a9bc752` full pin above.
+immutable-Design comparison against the then-current merged `a9bc752` Design input.
 
-This subsequent handoff-only checkpoint records those completed integration
-events without changing Design inputs, task status or implementation authority.
+The preceding handoff-only checkpoint recorded those completed integration
+events without changing its Design inputs, task status or implementation authority.
 Its containing Git commit and associated PR/push events identify the record
 revision itself; never invent a future self-containing merge SHA or recursively
 add another checkpoint solely to name the checkpoint.
@@ -107,8 +108,8 @@ unchanged. No earlier native/JVM/AOT experiment is represented as rerun by that
 documentation amendment. That Plan batch advanced all packets and the immutable
 binding to the then-current integrated input.
 
-The single-product Design amendment actually merged through PR #7 at the
-current pin. Reviewed head `a44d7e7dfff9fa344536ece64b055f10aa09fe95` and merged
+The single-product Design amendment actually merged through PR #7 at its
+then-current pin. Reviewed head `a44d7e7dfff9fa344536ece64b055f10aa09fe95` and merged
 tree `6b8704d8b1ae33daf264730b592bca8118805d47` agree. Its local eight document
 checks including 48 real-Git self-tests passed; actual PR document CI
 47298895550 passed the five applicable checks. Actual merge-push document CI
@@ -125,7 +126,7 @@ All seven contracts are present at the fixed Design pin and remain `candidate`:
 | MXC-C02 | 3 | ABI, FFM binding and native loading |
 | MXC-C03 | 1 | Ownership, async, cancellation, IO and PTY |
 | MXC-C04 | 3 | Schema, exact security semantics and Linux capabilities |
-| MXC-C05 | 3 | Native Image support and automatic configuration |
+| MXC-C05 | 4 | Native Image support, paired module-aware resources and automatic configuration |
 | MXC-C06 | 3 | Sole Maven product, embedded native distribution, licenses and release process |
 | MXC-C07 | 2 | Testing, resource/performance protocol and future product CI |
 
@@ -231,6 +232,70 @@ These results accept plan consistency, not new SDK execution. Actual Design
 and technical Plan PR/merge-push results are recorded above. The handoff-only
 follow-up retains those immutable inputs and does not imply another product run.
 
+### E-SINGLE-02 cold-cache retry and AOT resource correction
+
+Design PR #8 was actually created and merged with base `mxc`, from reviewed head
+`ce48ed8e94c895233d371833967a1f5f704906f3`. Its reviewed, uploaded and merged tree
+is `1a446d7ca90fef8d52707246ea31343de4fa4209`. Local Design CI passed all eight
+checks and 48 real-Git self-tests; the actual diff selected two checks, which
+also passed. Actual PR CI `47304531098` and merge-push CI `47304646670` completed
+successfully. The repository now contains the full E-SINGLE-02 record and C05
+revision 4 at the immutable Design input above.
+
+This Plan regenerated its six-file binding from that actual merged Git object
+and passed the separate deep immutable-input comparison. All 29 packet pins and
+106 contract references agree, including the 16 packets that consume C05
+revision 4. The local full Plan run passed four document checks and 68 real-Git
+self-tests. A separate read-only reviewer independently recomputed all six
+immutable Git-object hashes and checked the 29 packets, 106 contract references,
+16 C05 revision-4 consumers, unchanged task authority, AOT/packaging regression
+obligations and historical evidence boundaries; no blocking finding remains.
+Actual Plan PR/head and merge-push checks belong to its containing integration
+event and must be observed before reporting that event as complete.
+
+The user explicitly requested another Maven attempt and actual AOT execution.
+Per-invocation Maven proxy settings and the already installed system Java CA
+store resolved direct-DNS and GraalVM-default-trust-store failures without
+changing host security or disabling TLS checks. Both the initial and corrected
+real-native fixtures were packaged and consumed with separately empty producer
+and consumer local repositories. Only one research product POM/JAR entered the
+local file repository; plugins and normal Jackson/JSpecify dependencies resolved
+normally. No research artifact was published.
+
+The fixed native source was rebuilt cleanly with Rust 1.93.0, default features
+and no test-support: 48 production exports, version 1.1.0 and native SHA-256
+`b84c167ba7898e1c3c08b0f81db74c0729065d1a57d4cf10bfc8fae5125a7c5e`.
+The final corrected single JAR has 20,662,854 bytes and SHA-256
+`0e69e9af97fc0ae5ca9f7ef02171ba86c858fdc9b8aac7937cae023d2a1a5fc9`.
+It contains one real x86_64 library and an explicitly nonnative AArch64 marker.
+Its small probe API is not the complete 86-type/763-symbol product API.
+
+Actual execution exposed a defect in C05 revision 3: unqualified resource globs
+match unnamed modules, so a named-module image compiled but failed to find its
+manifest at runtime. Fixed GraalVM source confirms this behavior. C05 revision 4
+requires an unnamed and named-module entry per exact path, deduplicated by
+`(module-or-unnamed, path)`. The single product and explicit native-access model
+are unchanged. The AOT and packaging packets now require this exact generator
+behavior and the compile-success/runtime-failure regression, with normal
+classpath and JPMS executable acceptance against the same candidate JAR.
+
+The same corrected JAR passed actual Java 25 classpath and JPMS launches and
+both default-O2 portable Native Image builds **and executable runs**. The
+classpath build used Native Build Tools Maven plugin 1.1.20; the JPMS build used
+the fixed native-image executable directly. Each execution created all 48 native
+handles, checked version/diagnostic/telemetry results, freed 64 native malformed
+request errors, read both resource families and extracted only the x86_64
+library. The Linux presenter invocation count stayed zero. No fallback compiler
+option or weakened isolation was used. Only resource metadata bytes changed
+between the initial and corrected JARs.
+
+The complete commands, original failed cohort, corrected cohort and final JVM/
+AOT outcomes belong to pinned Design
+`docs/mxc/research/single-artifact-jvm-aot.md`. No result here accepts AArch64
+native execution, the release libc floor, complete loader/race/security behavior
+or successful sandbox isolation. The unchanged host-denied backend cases were
+not retried. All 29 product tasks remain planned candidates and unauthorized.
+
 ## Research and experiment state
 
 Design source research fixes 2,496 tracked source paths, with explicit deep-review
@@ -262,7 +327,9 @@ with their exact conditions and commands in the integrated Design records:
 | Historical exact public declarations | Independent Java 25/Kotlin 2.5.0 whole-shape and expected-negative compilation passed for the previous catalog with classifier(). Its unchanged record is historical, not proof of the revised runtimeId() API. |
 | Actual existing product/release | Read-only product source and Central 0.1.0 inspection established the existing parent-free sole coordinate, 5,110-byte Hello JAR without natives and successful release/public readback run 47172259086. This is bootstrap evidence, not MXC SDK acceptance. |
 | Bounded single-JAR mechanism | JDK 21.0.13.1 classpath/JPMS consumers passed Stable/Dev same-module access, current RuntimeInfo.runtimeId() and Linux marker selection. Unsupported OS/CPU and absent selected marker failed without fallback; the old classifier() consumer failed compilation. No real MXC/FFM/AOT/AArch64 execution or Java 25 full-catalog acceptance was performed. |
-| Fresh-cache Maven attempt | Maven 3.10.2 was downloaded and verified, but JVM DNS failure while resolving a plugin blocked new Maven package execution. Recorded once; no new cold-cache Maven success is claimed. |
+| Historical E-SINGLE-01 Maven attempt | The original Java 21 marker attempt failed JVM DNS while resolving a plugin. Its outcome remains historical; the later authorized retry below resolves this prerequisite. |
+| E-SINGLE-02 cold-cache and real single JAR | Java 25/Maven 3.10.2 producer and independent consumer passed from separate empty caches with one local-only product GAV. The final paired-registration JAR SHA-256 is `0e69e9af97fc0ae5ca9f7ef02171ba86c858fdc9b8aac7937cae023d2a1a5fc9`; both JVM modes passed real MXC assertions. |
+| E-SINGLE-02 AOT resource regression | The initial classpath image built and ran, but the initial JPMS image built successfully and failed at runtime for a missing manifest. C05 revision 4 replaces unqualified-only entries with paired unnamed/named registrations. The corrected same JAR passed actual classpath and JPMS image builds and fresh executable runs at ordinary -O2/-march=compatibility. |
 
 The historical completed declaration experiment covers 763 symbols across 86 public types
 and passed all 14 compiler/JAR/negative/Javadoc cases. Its declaration-only
@@ -293,7 +360,7 @@ The existing product was inspected at `e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150`
 release tag `mxc/v0.1.0` resolves to
 `26191a0c92f611b55055d427abee7ccc61aa5a7e`. Their difference is generic AGENTS
 content only. The publication audit and reproduction details are maintained in
-Design's [single-artifact publication research](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/single-artifact-distribution.md), not in copied product
+Design's [single-artifact publication research](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-distribution.md), not in copied product
 source, binaries or raw logs.
 
 The actual bootstrap's build/public verifier executes Hello directly from the
@@ -320,8 +387,8 @@ These are research/evidence states, not product task completion states.
 | MXC-R06 streams/PTY | Binary POSIX JVM/AOT mechanisms; six real LivePty ordering comparisons and corrected drain barrier | Genuine isolated IO/PTY and all production interleavings remain open |
 | MXC-R07 Linux/security | Exact source-supported/refused capabilities and no-fallback preflight fixed | Default isolation is blocked by host NETLINK_ROUTE; positive LXC/security lanes not run |
 | MXC-R08 Schema/stable-dev | Exhaustive field mapping, static generation with 191 independent JVM/AOT oracle cases | Complete product codec/diagnostic corpus remains planned |
-| MXC-R09 Native Image | Actual default-O2 and portable-target FFM/package/Schema/PTY executables | Shared-arena compiler limitation recorded; full product and second-CPU execution open |
-| MXC-R10 Maven/runtime | Sole coordinate and existing Hello publication audited; one-JAR marker probe; historical multi-artifact FFM/AOT mechanisms retained with limits; concrete pipeline migration plan | New fresh-cache Maven blocked by DNS; single-JAR AOT/native integration, Ubuntu floor/AArch64, complete SBOM/signing and artifact acceptance remain open |
+| MXC-R09 Native Image | Historical FFM/Schema/PTY mechanisms plus E-SINGLE-02 actual single-JAR classpath/JPMS portable default-O2 builds and runs; C05 module-resource defect corrected | Shared-arena compiler limitation recorded; full product and second-CPU execution open |
+| MXC-R10 Maven/runtime | Sole coordinate/publication audited; Java 25 single-JAR cold-cache producer/consumer and real-native JVM/AOT evidence in both launch modes; resource regression corrected under C05 revision 4; concrete pipeline migration plan | Complete two-native-target product, Ubuntu floor/AArch64, SBOM/signing and release artifact acceptance remain open |
 | MXC-R11 tests/resource costs | Exact test/resource/performance protocol and native-bridge thread cost accounted | No accepted real sandbox performance baseline on this host |
 | MXC-R12 engineering/planning | Both document systems, 29 concrete packets, ownership and six-input immutable binding | Product implementation and publication remain unauthorized |
 | MXC-R13 independent review | Source/FFM/API/architecture/plan reviews closed material findings; exact Design/Plan integration and their PR/push checks passed | Required environment gates remain open; review any genuinely new evidence or changed contracts |
@@ -405,7 +472,7 @@ cases and required prerequisites here, continue all unaffected design/planning
 work, and retry an environment gate only after its prerequisites materially
 change. Do not repeat permission requests or weaken isolation to remove a block.
 
-The authoritative environment cases are [E01-E05 in the pinned Design record](https://github.com/IzuLoom/Korda-Design/blob/a9bc752ae6461ff6bde5a46846f5fab0504c1e4b/docs/mxc/research/environment-gates.md):
+The authoritative environment cases are [E01-E05 in the pinned Design record](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/environment-gates.md):
 E01 genuine Bubblewrap execution, E02 positive LXC profiles, E03 matching AArch64
 execution, E04 the selected distribution floor, and E05 genuine sandbox resource
 and performance measurements. The recorded permission denial and missing host
@@ -461,11 +528,13 @@ or raw logs having survived.
 4. Distribution/AOT researcher (MXC-R09/R10): execute fixed-source native layout,
    version, packaged JVM and Native Image mechanisms on Ubuntu 24.04/glibc 2.39
    x86_64 and matching AArch64 hosts. A cross-build, an emulated guest or this
-   Debian higher-libc run does not establish both native release lanes. On a
-   prerequisite-capable host, reconstruct the single-JAR research probe and
-   complete its previously DNS-blocked fresh-cache Maven mechanism, then record
-   only the genuinely observed result. The JDK 21 marker experiment cannot
-   substitute for the future complete Java 25/FFM/AOT/native product gates.
+   Debian higher-libc run does not establish both native release lanes. The
+   E-SINGLE-02 Maven proxy/trust retry and module-aware resource correction have
+   their own actual results; do not re-open the resolved DNS prerequisite or
+   silently repeat them. Reconstruct from the pinned Design recipe only for a
+   changed toolchain, affected contract or newly available target host. The one
+   real x86_64 library plus AArch64 marker does not accept a two-native-target
+   product or the full Java/Kotlin API, loader, security and release gates.
 5. Validation/review owners (MXC-R11/R13): after genuine backend lanes are usable,
    apply C07's existing fixed resource/performance protocol to the authorized
    research scope and review only new evidence or changed contracts. Keep future

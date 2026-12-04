@@ -1,8 +1,9 @@
 # Integrated Linux implementation-plan review
 
 Earlier sections retain their actual historical review scope, including the
-superseded module topology. The current single-product review is recorded in the
-last section; prior compilation or document checks are not relabeled new evidence.
+superseded module topology. The single-product review and subsequent evidence
+amendment are recorded below; prior compilation or document checks are not
+relabeled new evidence.
 
 ## Scope and evidence boundary
 
@@ -189,3 +190,55 @@ runner passed four checks, including 68 real-Git self-tests. The actual Design
 PR and merge-push document checks passed as recorded in the handoff. These
 observed local/pin conditions satisfy that part of the review verdict; the
 containing Plan PR's checks and integration remain distinct observed events.
+
+## Single-artifact Java 25 evidence amendment
+
+This amendment records the later [E-SINGLE-02 retry](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-jvm-aot.md)
+separately from the preceding independent review. E-SINGLE-01's JDK 21 marker
+scope and failed JVM DNS lookup remain historical facts. The new attempt changed
+the connection setup through standard Maven proxy settings and the environment's
+existing Java CA store, retaining TLS certificate validation. It did not change
+product scope, task states, implementation authority or the fixed native baseline.
+
+The new local evidence establishes successful Java 25 cold-cache producer and
+independent-consumer packaging for the sole product GAV
+`io.github.izuloom.korda:mxc:0.2.0-probe`, followed by classpath and JPMS JVM runs
+against one real-MXC JAR. Each run resolved 48 handles across 15 descriptor shapes,
+observed v1.1.0, parsed native JSON, exercised Linux telemetry behavior and
+completed 64 error cleanup iterations. The static upcall stub was created but
+the Linux engine invoked the presenter zero times. Only the x86_64 SO was
+extracted; the AArch64 resource remained a marker. These observations support
+the selected packaging mechanism without claiming every native operation passed.
+
+The initial Maven-plugin classpath Native Image built and executed successfully.
+The initial CLI JPMS image built but failed at execution because unqualified
+resource metadata did not retain the manifest for the named module. The
+corrected JAR pairs every path with unqualified and module-qualified entries.
+It passed new empty-cache producer/consumer packaging, both JVM modes, and
+actual Maven-plugin classpath plus CLI JPMS AOT builds and executable runs.
+The same corrected JAR was used in all four modes; its packaged metadata
+configured both AOT builds. No hosted Feature, extra product artifact or consumer
+tracing configuration was added. Initial and corrected artifact identities
+remain distinct.
+
+This amendment cannot substitute for the full 763-symbol current catalog and Kotlin
+compilation, hardened loader failures, matching AArch64/floor execution, or real
+backend/security acceptance. The containing integration must record its actual
+independent review, immutable Design pin, document checks and PR/push results in
+the handoff after those events occur; none is inferred from these local probes.
+
+### Actual retry integration review
+
+After Design PR #8 actually merged as
+`be8171fd0d93b615cf684a3532bef6d15ba5afb8`, the Plan integrator regenerated the
+six-input binding and passed the deep immutable-Git comparison. Local document
+CI passed all four checks and 68 real temporary-Git self-tests. A separate
+read-only reviewer independently recomputed all six input hashes and checked
+the 29 planned/unauthorized packets, 106 contract references, 16 consumers of
+C05 revision 4 and unchanged dependency graph. The AOT negative case explicitly
+uses dynamic resource lookup so constant-resource inference cannot hide absent
+named-module metadata; packaging still requires both executable modes from one
+candidate JAR. The reviewer found no blocking issue. Its historical-checkpoint
+wording clarification was corrected before submission. The actual remote Plan
+PR/head and merge-push checks are recorded in the canonical handoff after they
+occur; these local results do not invent a remote CI outcome.

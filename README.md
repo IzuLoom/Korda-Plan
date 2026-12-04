@@ -30,7 +30,7 @@ Architecture and normative contracts live in
 The implementation graph pins one actual full Design commit. Read that commit
 when implementing; the moving branch is only an entrypoint for ongoing research.
 The current candidate pins merged Design
-`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b`. Its 29 task packets preserve the exact
+`be8171fd0d93b615cf684a3532bef6d15ba5afb8`. Its 29 task packets preserve the exact
 contract revisions and API/source/test bindings. Required host-dependent research
 and future product acceptance remain open, as the handoff records explicitly.
 

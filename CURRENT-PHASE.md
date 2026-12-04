@@ -28,9 +28,9 @@ impact review; it does not automatically invalidate this baseline.
 ## Readiness
 
 The graph and all 29 implementation packets pin actual merged Design `mxc`
-`a9bc752ae6461ff6bde5a46846f5fab0504c1e4b` with state `integrated`. That revision
-contains all seven candidate contracts: C01/C07 revision 2, C03 revision 1 and
-C02/C04/C05/C06 revision 3. The public catalog contains 86 Java types and 763 symbols;
+`be8171fd0d93b615cf684a3532bef6d15ba5afb8` with state `integrated`. That revision
+contains all seven candidate contracts: C01/C07 revision 2, C03 revision 1,
+C02/C04/C06 revision 3, and C05 revision 4. The public catalog contains 86 Java types and 763 symbols;
 all 2,212 source API/Schema/ABI rows have exact dispositions and task/test links.
 The six-input binding and seven exact contract revision/path entries have been
 generated and checked against immutable Git objects at that merged SHA,
@@ -54,15 +54,34 @@ No product source or release was modified.
 
 Historical full Java 25/Kotlin declaration compilation and four-artifact Maven/AOT
 probes retain their original scope. They do not establish the new runtimeId
-catalog or single-JAR Maven/AOT acceptance. A bounded JDK 21 single-JAR probe
-established classpath/JPMS, new RuntimeInfo and marker-resource selection only.
-Its fresh-cache Maven plugin lookup failed JVM DNS and remains unverified; it
-was recorded without repeated retries. The new merged-pin deep comparison and
-all four local document checks passed, including 68 real temporary-Git tests.
-Independent plan review closed all findings. Design PR #7 and actual PR/push
-checks 47298895550/47299038457 passed; Plan's containing task PR establishes its
-own integration state. The handoff preserves those actual results separately
-from older compilation, product-release and documentation evidence.
+catalog or single-JAR acceptance. E-SINGLE-01 remains the bounded JDK 21
+classpath/JPMS, RuntimeInfo and marker-resource probe whose fresh-cache Maven
+plugin lookup failed JVM DNS.
+
+The later [E-SINGLE-02 Java 25 retry](https://github.com/IzuLoom/Korda-Design/blob/be8171fd0d93b615cf684a3532bef6d15ba5afb8/docs/mxc/research/single-artifact-jvm-aot.md)
+used standard Maven proxy settings and the environment's existing Java CA store,
+with certificate validation enabled. Separate empty Maven caches successfully
+packaged a real-MXC producer and independent consumer of the sole product GAV
+`io.github.izuloom.korda:mxc:0.2.0-probe`. Both JVM classpath and JPMS executions
+passed with the same single JAR: 48 native handles, 15 descriptor shapes,
+v1.1.0 JSON/telemetry paths, 64 error cleanups and a static upcall stub with zero
+Linux presenter calls. Only the x86_64 SO was extracted; the AArch64 resource
+was a retained marker. The initial JPMS Native Image compiled but failed at
+execution because unqualified resource metadata omitted the named module's
+manifest. The corrected single JAR pairs each resource path with unqualified
+and module-qualified entries. It passed fresh-cache producer/consumer packaging,
+both JVM modes, and actual Maven-plugin classpath plus CLI JPMS Native Image
+builds and executable runs. The JAR supplies FFM, resource and initialization
+metadata; no consumer tracing configuration or hosted Feature was added.
+These bounded results do not establish the full 763-symbol Java/Kotlin catalog,
+AArch64 execution, complete loader hardening or successful Linux isolation.
+
+The current merged-pin deep comparison and all four local document checks
+passed, including 68 real temporary-Git tests. Design PR #8 merged at the full
+pin above; actual PR/push checks 47304531098/47304646670 both passed. The previous
+Design PR #7 remains a historical checkpoint. Plan's containing task PR establishes
+its own remote integration state. The handoff preserves those actual results
+separately from earlier compilation, product-release and documentation evidence.
 
 The research-completion gate remains open. The current host refuses NETLINK_ROUTE
 during unchanged default Bubblewrap setup, so genuine successful isolation,
