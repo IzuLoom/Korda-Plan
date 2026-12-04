@@ -27,6 +27,13 @@ impact review; it does not automatically invalidate this baseline.
 
 ## Readiness
 
+The documentation-CI gate amendment is in Design PR #9 and Plan PR #9, both
+targeting `mxc`. Their initial final verification checks passed, but actual
+GitHub required-check rules still need administrator application and readback.
+The PRs remain unmerged at this checkpoint; the canonical handoff records the
+exact candidate heads, runs and next integration steps. The technical Design
+pin below remains the last actually integrated revision.
+
 The graph and all 29 implementation packets pin actual merged Design `mxc`
 `be8171fd0d93b615cf684a3532bef6d15ba5afb8` with state `integrated`. That revision
 contains all seven candidate contracts: C01/C07 revision 2, C03 revision 1,

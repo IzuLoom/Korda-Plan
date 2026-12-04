@@ -15,6 +15,8 @@ or any remote storage service.
 
 ## Fixed source and reference versions
 
+The active documentation-CI rollout below does not change these technical inputs.
+
 | Input | Full commit and interpretation |
 | --- | --- |
 | Microsoft MXC | `c66201839d63cae2239db5e92f1f1d6076cf5181`, release tag `v1.1.0` |
@@ -25,6 +27,63 @@ or any remote storage service.
 | Legacy Plan engineering reference | `ab712769a54d1870a73c07f2b8f356aa4821d545` in IzuSharp/Plan, read only |
 
 ## Integration checkpoint
+
+### Active documentation CI merge-gate rollout
+
+[Design PR #9](https://github.com/IzuLoom/Korda-Design/pull/9) and
+[Plan PR #9](https://github.com/IzuLoom/Korda-Plan/pull/9) are ready, non-draft
+task PRs with actual base `mxc`. They add the final `CI / Verification` job,
+strict Python validation of the unconditional document job, and the reviewable
+`eng/ci/merge-ruleset.json` request. Push verification has a distinct
+`Branch verification` name. Ordinary prose may select zero content checks but
+still executes the selector and final verification. AGENTS additions describe
+only the reusable mechanism.
+
+The reviewed CI-only candidate identities and actual initial PR results are:
+
+| Repository | Reviewed published head | Reviewed tree | Actual PR run |
+| --- | --- | --- | --- |
+| Design | `8f291f63a1530dd07dd57cecc899fecbf76004f1` | `8d39729bb6a4828a796f29063cdec8a49df9e8cd` | [47315064212](https://github.com/IzuLoom/Korda-Design/actions/runs/47315064212), passed |
+| Plan | `a4ff9d3f2fdd40c1eb2c758b3a9f5db3faa1dd97` | `661a93734f6bfc730014b24b33760ec40ea4c0d7` | [47315071970](https://github.com/IzuLoom/Korda-Plan/actions/runs/47315071970), passed |
+
+Both runs actually completed `Document checks` and `CI / Verification`
+successfully. Checks API readback confirmed the exact head SHA, check name and
+GitHub Actions app ID `15368`. Full local document CI passed eight checks and
+53 tests in Design, and four checks and 73 tests in Plan. Independent review
+also ran all five new gate tests in both repositories. These include CLI
+rejection of failure/cancellation/skips/missing or malformed results, actual
+temporary-Git zero-check/failed-runner propagation, and required-rule constraints.
+This handoff amendment follows the CI-only Plan head in the same PR; its own
+latest head and run must be inspected before merging.
+
+**Remote enforcement is still pending at this checkpoint.** The connector can
+read rules and publish PRs but exposes no ruleset-administration mutation.
+Branch-protection reads returned `Resource not accessible by integration`, and
+the available GitHub settings browser is signed out. The existing Design rule
+`28227715` and Plan rule `28227741` protect only the default branch; neither
+establishes the requested `mxc` required-check gate. No rule was modified and
+neither PR was merged. A checked-in configuration or a green workflow is not
+evidence that GitHub blocks merging.
+
+The canonical request in each PR requires an active rule for only
+`refs/heads/mxc`, a pull request, the exact `CI / Verification` context from
+GitHub Actions `15368`, and an empty bypass list. It follows Korda's inspected
+[rule 28680676](https://github.com/IzuLoom/Korda/rules/28680676) while narrowing
+its all-branches scope. Its mechanism source is Korda commit
+`e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150`. `eng/ci/README.md` gives the
+inspect/create-once/readback commands and explains the failure behavior.
+
+Next, complete authorized administrator access, apply each exact request without
+changing other branch rules, and read back enforcement, branch scope, required
+provider and bypass state. Verify that a missing or unsuccessful required check
+blocks the PR and that the latest head passes before normal merging. Integrate
+Design first; only then advance this Plan's full Design pin, immutable binding,
+29 packets and current links to that actual merged commit. Verify Plan's new
+head, merge through `mxc`, and record both post-merge push results. Until then,
+the integrated technical pins below remain accurate; no candidate head is
+represented as merged. Product tasks and implementation authority are unchanged.
+
+### Integrated technical inputs
 
 The graph and all 29 packets now pin the actual merged Design `mxc` commit
 [`be8171fd0d93b615cf684a3532bef6d15ba5afb8`](https://github.com/IzuLoom/Korda-Design/tree/be8171fd0d93b615cf684a3532bef6d15ba5afb8)
