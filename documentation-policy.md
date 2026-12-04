@@ -31,9 +31,19 @@ into a pass. Proposed commands in implementation packets are future acceptance
 instructions; they are not evidence that a product already exists.
 
 Research progress and implementation status are separate. The research plan can
-record investigated or blocked work; all product nodes stay `planned_candidate`
-while `implementation_authorized` is `false`. A complete task graph alone does
-not establish complete research or authorize implementation.
+record investigated or blocked work. The pinned research specification keeps
+its `planned_candidate` nodes and `implementation_authorized: false`, including
+the original packets, schemas and Design-input fingerprints. A complete graph
+does not establish complete research or authorize implementation.
+
+The separately granted Task-01 execution authority is recorded in
+`CURRENT-PHASE.md`; its actual progress, PRs, checks and remaining acceptance
+belong in the sole canonical handoff. These current records supersede the
+historical research-only authority for the named package without changing the
+pinned technical inputs or granting execution authority to every graph node.
+Do not copy the execution checkpoint into a second ledger. Documentation CI
+continues to validate the research specification and does not certify product
+implementation or infer authorization from a passing check.
 
 ## Task quality
 

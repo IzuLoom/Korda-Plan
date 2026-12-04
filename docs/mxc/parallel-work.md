@@ -1,7 +1,12 @@
 # Parallel implementation and file ownership
 
-This is a future product execution plan. The current research phase does not
-authorize implementing these tasks. All product nodes remain `planned_candidate`.
+This is the pinned product ownership and dependency specification. Its original
+graph and packets retain the research baseline's `planned_candidate` state.
+The user separately authorized Task-01 (FOUNDATION and staged CI migration);
+[CURRENT-PHASE.md](../../CURRENT-PHASE.md) records current authority and the
+[canonical handoff](../../ledger/evidence/batches/Korda-Mxc-01/handoff.md#task-01-execution-checkpoint)
+records execution. The broader dependency-ready list below does not extend this
+bounded package's authority to other tasks.
 
 ## One published product and one Java module
 
@@ -99,7 +104,8 @@ exported packages, and their integration/consumer gates require those sources.
 Fixture success does not accept an absent production API or justify circular
 start dependencies between foundation and its consumers.
 
-The graph's `start_dependencies` permit implementation to begin. Its
+Within the separately authorized task scope, the graph's `start_dependencies`
+permit implementation to begin. Its
 `acceptance_dependencies` name real integrated components required before
 acceptance. Fixtures allow parallel work against a fixed contract, but never
 replace the real acceptance dependency.
@@ -112,7 +118,8 @@ package acceptance; fresh-cache resolution, embedded runtime selection and full
 packaged execution remain PACKAGING/AOT acceptance. These are distinct acceptance scopes, not permission
 to retain successful product stubs or create a circular dependency on release.
 
-After FOUNDATION, the following can start concurrently against the fixed Design:
+After FOUNDATION, the following become dependency-ready against the fixed
+Design; only the tasks included in the current authorization may start:
 
 - CI, ABI generator, native build, loader and AOT configuration infrastructure.
 - Stable Schema generation, public facade, dev mapping and independent consumers.
@@ -140,10 +147,12 @@ it keeps that lane's acceptance open.
 
 ## Worktrees and integration
 
-Use a task-named branch and isolated worktree from the current authorized product
-integration branch when product work is later approved. The current Design/Plan
-work always uses `task branch -> PR -> mxc`, with the actual base checked before
-creation and merge. Never redirect this research to `main`.
+Use an isolated checkout based on the current remote `mxc` integration tip.
+Task-01 product development and all Design/Plan integration remain on the `mxc`
+line; task PRs target only the corresponding repository's `mxc`. Check the actual
+base before creation and merge. Integrate after independent review and the
+required `CI / Verification`, then verify the merged commit's checks. Do not
+promote this work to `main`, create release tags or publish Maven packages.
 
 Before integration, inspect the entire diff for ownership and repository purpose,
 run the selected checks, resolve the acceptance dependencies, and obtain an

@@ -2,16 +2,242 @@
 
 ## Scope and authority
 
-Linux-only complete research/design/implementation planning for Korda.Mxc:
+Linux-only research, design and authorized Task-01 implementation for Korda.Mxc:
 Java 25, direct MXC Rust/C ABI reuse through FFM, ordinary JVM and GraalVM Native
 Image, Maven distribution. QML, ORM and other products/OSes are outside scope.
-Production implementation and Maven publication are not authorized.
+The user's 2026-12-04 instruction authorizes the bounded FOUNDATION and staged
+CI task package in Korda, superseding the earlier research-only authority for
+those tasks. Maven work is limited to local builds, installation and consumer
+tests. Preserve release configuration and credentials; publication, release tags
+and promotion to `main` are not authorized.
 
-All product tasks remain `planned_candidate`; `implementation_authorized` is
-`false`. Every Design/Plan task PR targets `mxc` and may be self-merged after
-checks/review. `main` must never be modified. No temporary experiments, raw logs,
+The pinned graph, packets, schemas and Design-input binding retain their
+historical `planned_candidate` / `implementation_authorized: false` fields.
+They remain the dependency, ownership and acceptance specification; the current
+execution checkpoint below owns Task-01 status. It does not start all 29 tasks
+or turn unexecuted product gates into passes. [The current phase](../../../../CURRENT-PHASE.md)
+records the same bounded authority.
+
+Every product or Design/Plan task PR targets the corresponding repository's
+`mxc` and may be self-merged after independent review and required checks.
+`main` must never be modified. No temporary experiments, raw logs,
 generated bindings, binaries or Actions artifacts belong in either repository
 or any remote storage service.
+
+## Task-01 execution checkpoint
+
+The task inputs are Plan
+[`8e85b9db26627b55f848b61522680a04bfce6f79`](https://github.com/IzuLoom/Korda-Plan/tree/8e85b9db26627b55f848b61522680a04bfce6f79)
+and its integrated Design pin
+[`302002758edd3a49a0dff7180820f0382f74d96f`](https://github.com/IzuLoom/Korda-Design/tree/302002758edd3a49a0dff7180820f0382f74d96f).
+Product work started from Korda `mxc`
+[`e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150`](https://github.com/IzuLoom/Korda/tree/e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150).
+The existing `modules/mxc` module, sole product coordinate, one JPMS module and
+committed `0-SNAPSHOT` versions are preserved.
+
+| Work | Actual state | Required next evidence |
+| --- | --- | --- |
+| A — MXC-FOUNDATION | Independently reviewed and integrated. Direct local/common-runner F01–F08, the Java 21 rejection, actual Ubuntu PR acceptance and merge-commit cold-cache F01–F08 passed. | This accepts build/descriptor wiring only; later real-component acceptance remains separate. |
+| B — First PR CI transition | Accepted within its staged scope after A's local acceptance. Independent review and 69 local CI tests passed; actual Git routing matched every active PR job, including the bounded Java-configuration retirement disposition. | The remaining migration is accepted in the second checkpoint below; retain each stage's evidence. |
+| First product PR integration | [Korda PR #8](https://github.com/IzuLoom/Korda/pull/8) merged into `mxc` as `166ed55a0afb0ce1420f70c300a159bd4936feaa`. All seven required PR jobs and `CI / Verification` passed; merge push verification passed on attempt 2 after the download investigation below. | Preserve the verified baseline and original download-failure uncertainty. |
+| B — Remaining MXC-CI migration | Accepted within Task-01 after the verified first merge. Independent direct/common-runner suites each passed 103 tests; all 54 legacy-adapter tests passed. Actual committed PR/push routing matched the successful second PR and merge jobs. | Product components still own their actual SDK acceptance; control tests do not supply it. |
+| Second product PR integration | [Korda PR #9](https://github.com/IzuLoom/Korda/pull/9), based on `166ed55a0afb0ce1420f70c300a159bd4936feaa`, passed all seven planned jobs and `CI / Verification` at head `6831f8c06e9a8dc339f4cbb2acfcbb4cbf557b42`. It merged into `mxc` as `acbfd182715784b21981238c736f035de30fbe55`; all six required merge jobs and branch verification passed on attempt 1. | Bounded Task-01 product integration is complete. Further product tasks require their own authorization and acceptance. |
+| Full SDK, independent JVM/AOT consumers and package rehearsal | Not run; required component inputs are not implemented by this package. | Once authorized, integrate actual API/Schema/Dev/native/consumer components and execute their own acceptance through the same runner. |
+
+The accepted local foundation run used Java `25.0.5.1`, GraalVM Community
+`25.6.5.1+2.1`, Maven `3.10.2` and Linux x86_64/glibc `2.41`. It ran root and
+direct-product validation, actual generated-source registration, effective-POM
+and dependency checks, descriptor compilation and the empty-package/private-
+access negatives. Independent review corrected an inspector gap for qualified
+exports before the final passing run. CI review corrected manual event execution
+so both the repository and checkout HEAD must match the planned driver inputs;
+the added real-Git negatives start no driver on mismatch.
+
+The actual [Ubuntu foundation run](https://github.com/IzuLoom/Korda/actions/runs/47331252406)
+also passed F01–F08 with Temurin `25.0.5.1+2` and Maven `3.10.2`. This was the
+foundation driver on the `ubuntu-24.04` runner, not complete SDK/native release-
+floor acceptance. The canonical CI suite subsequently passed 69 tests under
+Python `3.12.16`, including isolated discovery, immutable checkout and strict
+retirement regressions; independent execution reproduced that result.
+
+The accepted first-PR diff selected 29 affected checks, explicitly recorded 27
+as `not_run`, and scheduled only `mxc-foundation` and `mxc-ci`. No legacy Build
+or Rehearse job was selected. All seven planned jobs passed: planning, the two
+component lanes, CodeQL Actions/Python, dependency review and secret scan.
+The final gate independently verified the Git event plan and classified the
+obsolete Java configuration under the exact applicability rule below.
+
+### Accepted first PR and merge verification
+
+The accepted PR head was
+[`ebcaaa9c1d9c00cfe6b1864b7893a23524e2aef5`](https://github.com/IzuLoom/Korda/commit/ebcaaa9c1d9c00cfe6b1864b7893a23524e2aef5),
+tree `81b9b461ac3fda341fdc7c97211ef487b30a7a42`. Independent review and the
+actual [PR run](https://github.com/IzuLoom/Korda/actions/runs/47335407175)
+passed, including `CI / Verification`. PR #8 merged into `mxc` as
+[`166ed55a0afb0ce1420f70c300a159bd4936feaa`](https://github.com/IzuLoom/Korda/commit/166ed55a0afb0ce1420f70c300a159bd4936feaa).
+
+The initial [merge push run](https://github.com/IzuLoom/Korda/actions/runs/47335677379)
+failed while the retained Maven wrapper used quiet `wget` to download Maven.
+That output did not preserve a concrete network/HTTP/TLS cause, so none is
+asserted. Investigation obtained HTTP 200 locally and verified a fresh-cache
+download of the retained wrapper's ZIP, its configured SHA-256 and Maven
+`3.10.2` execution. The failed-jobs retry, [attempt 2](https://github.com/IzuLoom/Korda/actions/runs/47335677379/attempts/2),
+passed actual cold-cache F01–F08 and [branch verification](https://github.com/IzuLoom/Korda/actions/runs/47335677379/job/145052597767).
+All six required push jobs succeeded; dependency review was the planned
+non-PR skip. This establishes the merged commit's CI outcome without treating
+the original quiet download failure as a diagnosed platform limitation.
+
+### Accepted remaining CI migration and merge verification
+
+[Korda PR #9](https://github.com/IzuLoom/Korda/pull/9) contains remote head
+[`6831f8c06e9a8dc339f4cbb2acfcbb4cbf557b42`](https://github.com/IzuLoom/Korda/commit/6831f8c06e9a8dc339f4cbb2acfcbb4cbf557b42),
+tree `d74e311e9579d921f7ec6c0c0cac267c6c095efd`. That tree exactly matches the
+independently accepted local commit `a939e27f3e8b41dad170e11fd5bb0883bb192ea5`.
+The [technical review](https://github.com/IzuLoom/Korda/pull/9#pullrequestreview-6189464638)
+records acceptance of the frozen candidate. The actual
+[PR CI run](https://github.com/IzuLoom/Korda/actions/runs/47340087872) passed all
+seven planned jobs and `CI / Verification`, including real F01–F08 and the
+103-test common suite in 6.801 seconds. API/log inspection confirmed the plan
+against the actual jobs before merging into `mxc` as
+[`acbfd182715784b21981238c736f035de30fbe55`](https://github.com/IzuLoom/Korda/commit/acbfd182715784b21981238c736f035de30fbe55).
+The [merge push run](https://github.com/IzuLoom/Korda/actions/runs/47340512204)
+passed on attempt 1 at that exact `mxc` SHA. All six required jobs succeeded;
+dependency review was the sole planned non-PR skip. Independent API/log readback
+confirmed [branch verification](https://github.com/IzuLoom/Korda/actions/runs/47340512204/job/145067505969)
+accepted those six jobs. The [foundation job](https://github.com/IzuLoom/Korda/actions/runs/47340512204/job/145066893551)
+passed F01–F08 with Temurin `25.0.5.1` and Maven `3.10.2`, and the
+[CI job](https://github.com/IzuLoom/Korda/actions/runs/47340512204/job/145066893571)
+passed all 103 tests in 9.657 seconds. This completes the bounded Task-01 product
+integration; these foundation/control results do not establish full native
+release-floor or runtime-platform acceptance.
+
+Under Python `3.12.16`, independent direct canonical discovery passed 103 tests
+in 11.073 seconds, and the common `eng/ci/run.py --check mxc-ci` entrypoint passed
+the same 103 tests in 10.291 seconds. The implementation owner additionally ran
+all legacy-adapter discovery: 54 tests passed. Whitespace validation passed.
+Actual committed Git comparisons from the first merge to this candidate passed
+for both PR merge-base and push ranges: 37 changed paths, 29 affected checks,
+27 explicit `not_run` dispositions and exactly the `mxc-foundation (linux)` and
+`mxc-ci (linux)` lanes. The PR plan requires seven jobs; the push plan requires
+six, with dependency review as its sole planned skip. Neither plan selects the
+obsolete Build/Rehearse jobs. The seven observed PR jobs and six observed required
+merged-commit jobs matched this committed plan and passed.
+
+The candidate completes canonical release-helper ownership in `eng/ci`; the
+old `scripts/ci` entrypoints and tests are thin adapters to those implementations.
+The retained workflows use the full control tree from the immutable triggering
+revision, with the candidate source passed as explicit data. An actual temporary
+Git worktree test proves that a malicious candidate-side runner or release driver
+does not execute when the trusted acceptance owner is absent. Candidate stamping
+accepts the development version or exact same-version repetition, rejects late
+stamping after native/trust/Java output exists, and enforces the parent-free sole
+product boundary, including profile/property and XML-whitespace variants.
+
+SDK public readback compares all four candidate artifacts before and after a
+trusted independent JVM consumer. Its protocol-1 receipt must identify the exact
+product, version, source commit, repository, main-JAR SHA-256 and both classpath
+and JPMS executions. A missing driver or receipt is `BLOCKED` (exit 2); a failed
+consumer, malformed receipt or identity/byte mismatch fails. The old Hello path
+is limited to the immutable 0.1.0 source and four audited artifact hashes, with
+read-only verification only. Controlled handshake tests do not establish a real
+SDK consumer run. MXC signing is explicitly `BLOCKED` before any rebuild, signing
+or upload until RELEASE-ACCEPTANCE owns signing of the accepted artifact bytes;
+the negative tests preserve every candidate byte and invoke no subprocess.
+
+The scheduler declares matching x86_64 and AArch64 lanes on Ubuntu 24.04,
+glibc 2.39 and OpenSSL 3 for the applicable native checks. It keeps both CPU
+lanes in event execution and `--all`, distinguishes backend prerequisites from
+successful isolation, and blocks unavailable required hosts or tools. Compilation
+checks avoid unrelated sandbox prerequisites. The verifier rejects omitted CPU
+lanes or altered runner, host-floor, backend and same-JAR requirements. Historical
+Git revisions validate their own backend inventories, including rename/removal
+cases. JVM/AOT integration lanes declare the same inspected main-JAR digest,
+while packaging remains one JAR assembly; the actual product evidence is still
+required from the component owners.
+
+Every packet gate explicitly requiring Native Image now declares its toolchain.
+CI and candidate acceptance use the documented GraalVM Community `25.6.5.1`
+release with Java 25, matching the existing `25.6.5.1+2.1` research toolchain.
+This setup alignment does not claim a new AOT SDK run. The small foundation
+diagnostic change enables normal `MVNW_VERBOSE=true` output while retaining the
+Maven distribution URL, checksum and wrapper scripts; it preserves future
+download errors without inventing the cause of the first merge's quiet failure.
+
+### First PR security applicability
+
+The first remote run exposed Python 3.12 nested test-discovery state and an
+unpaired CodeQL ref/SHA input. Isolated loaders and event-correct paired inputs
+resolved those failures. The next analysis reported a high cache-poisoning
+finding through the output-derived checkout in the cache-writing check job.
+The checkout now uses the immutable triggering-event SHA, and the actual
+[corrected run](https://github.com/IzuLoom/Korda/actions/runs/47332430698)
+completed all seven active jobs. Its [provider verdict](https://github.com/IzuLoom/Korda/runs/145039615770)
+had zero annotations and only the missing `korda/java-kotlin` baseline
+configuration; the high alert was absent. The verifier correctly rejected that
+neutral result under its then-current strict rule.
+
+To test applicability directly, head `e01d8339db38b3b472d97e5a68ff4489b506e583`
+selected Java analysis for the tracked `module-info.java` and `package-info.java`.
+The actual
+[Java CodeQL job](https://github.com/IzuLoom/Korda/actions/runs/47332944906/job/145041076777)
+completed downloads but extraction exited 32: those metadata-only sources
+contain no analyzable Java code. No generated product types, empty successful
+scan or unavailable experiment is counted as acceptance.
+
+A narrowly bounded retirement rule was implemented, independently reviewed and
+accepted in the final PR run. Eligibility is recomputed from the actual event's
+immutable Git objects, the existing before/after bootstrap limits and the exact two approved
+metadata blobs. Only the completed, correctly attributed provider result with
+the exact sole missing `ci.yml` / `korda/java-kotlin` configuration against
+`mxc`, zero annotations and no alert text may be classified as retired. All
+active scans and jobs still require success; source, content or scope drift
+restores normal Java analysis. Generic neutral or failed verdicts remain
+rejected. This records Java analysis as not run because its input is absent,
+not as a passed scan or a platform restriction. The 69-test suite includes the
+actual earlier high-alert payload, which remains rejected even if relabeled
+neutral with zero annotations, plus forged-plan, source/mode, attribution and
+active-job failure negatives. The merge run retained the same applicability
+proof; later real Java inputs restore the normal scan requirement.
+
+### Resolved source-branch policy
+
+The original source-branch creation/update was blocked because
+[Korda ruleset 28680676](https://github.com/IzuLoom/Korda/rules/28680676)
+protected `~ALL` branches, including the intended PR source. A personal-fork
+fallback also returned HTTP 403, `Resource not accessible by integration`;
+browser sign-in was declined. These were integration-policy/access failures,
+not product test failures, and no target branch was changed at that checkpoint.
+
+The user subsequently changed all three repositories' rule scopes to
+`refs/heads/mxc` and `refs/heads/main`; API readback confirmed those scopes.
+The task source branch was updated through the available organization connection
+and PR #8 was created. The personal-fork limitation is no longer on the active
+integration path. Required target-branch verification and review remain in
+place. PR #9 also passed its required PR checks, merged into `mxc` and passed
+merged-commit verification.
+[Plan PR #10](https://github.com/IzuLoom/Korda-Plan/pull/10), targeting `mxc`,
+carries the Task-01 authority and execution checkpoint amendment. Its own PR,
+merge SHA and document-CI runs are the integration record for this prose; this
+document does not predeclare its containing commit's future merge result.
+The pinned graph, packets, schemas and Design binding remain unchanged.
+
+FOUNDATION's target-only anchors validate descriptor wiring and are never
+production sources or a published SDK. Missing component drivers stay visibly
+unavailable; routing tests establish selection, not successful engine or AOT
+execution. The first PR's required jobs followed the user's staged scope. The
+remaining migration's local tests and independent review now cover release-helper
+canonicalization, platform routing, trusted controls and wrapper diagnostics.
+The second PR's required checks and merged-commit verification passed. Task-01
+acceptance does not provide real SDK, matching AArch64, backend, JVM/AOT,
+same-JAR cohort or accepted-artifact signing evidence; those remain open with
+their respective component owners.
+
+Diagnose and retry DNS, downloads, certificates and build failures before
+reporting a concrete unresolved error. Only confirmed platform capability
+limitations are recorded and deferred directly; continue independent work.
+Reuse valid research conclusions, while product acceptance uses the actual SDK.
+The two product PR and merge results above are observed outcomes. No subsequent
+product task, promotion or publication is authorized by this checkpoint.
 
 ## Fixed source and reference versions
 
@@ -39,8 +265,11 @@ mechanism and binds all 29 packets to that integrated Design commit. The rollout
 uses the existing [Design rule](https://github.com/IzuLoom/Korda-Design/rules/28739749)
 and [Plan rule](https://github.com/IzuLoom/Korda-Plan/rules/28739755).
 Both rules protect `mxc` during integration. After Plan's merge and push check,
-the rollout switches their scope to all branches (`~ALL`) and checks the effective
-rules for each branch. The Plan PR records the final run and API readback.
+that historical rollout switched their scope to all branches (`~ALL`). During
+Task-01, the user narrowed the Korda, Plan and Design rules to `mxc` and `main`,
+with API readback confirming the change. This permits task source branches while
+retaining the protected integration targets. The current product PR still targets
+only `mxc`; permission to promote or modify `main` has not been granted.
 
 ### Integrated technical inputs
 
@@ -329,7 +558,8 @@ AOT outcomes belong to pinned Design
 `docs/mxc/research/single-artifact-jvm-aot.md`. No result here accepts AArch64
 native execution, the release libc floor, complete loader/race/security behavior
 or successful sandbox isolation. The unchanged host-denied backend cases were
-not retried. All 29 product tasks remain planned candidates and unauthorized.
+not retried. At that research checkpoint, all 29 product tasks remained planned
+candidates and unauthorized; the current Task-01 grant is recorded above.
 
 ## Research and experiment state
 
@@ -425,7 +655,7 @@ These are research/evidence states, not product task completion states.
 | MXC-R09 Native Image | Historical FFM/Schema/PTY mechanisms plus E-SINGLE-02 actual single-JAR classpath/JPMS portable default-O2 builds and runs; C05 module-resource defect corrected | Shared-arena compiler limitation recorded; full product and second-CPU execution open |
 | MXC-R10 Maven/runtime | Sole coordinate/publication audited; Java 25 single-JAR cold-cache producer/consumer and real-native JVM/AOT evidence in both launch modes; resource regression corrected under C05 revision 4; concrete pipeline migration plan | Complete two-native-target product, Ubuntu floor/AArch64, SBOM/signing and release artifact acceptance remain open |
 | MXC-R11 tests/resource costs | Exact test/resource/performance protocol and native-bridge thread cost accounted | No accepted real sandbox performance baseline on this host |
-| MXC-R12 engineering/planning | Both document systems, 29 concrete packets, ownership and six-input immutable binding | Product implementation and publication remain unauthorized |
+| MXC-R12 engineering/planning | Both document systems, 29 concrete packets, ownership and six-input immutable binding | Research did not authorize product work; current Task-01 execution is recorded separately above, and publication remains unauthorized |
 | MXC-R13 independent review | Source/FFM/API/architecture/plan reviews closed material findings; exact Design/Plan integration and their PR/push checks passed | Required environment gates remain open; review any genuinely new evidence or changed contracts |
 
 ## Settled technical direction and open evidence gates
@@ -492,14 +722,17 @@ Remaining environment-specific evidence is explicit:
 - Both CPU release-floor lanes, including matching-CPU JVM and Native Image runs.
 - Production performance/resource measurements using C07's fixed protocol.
 - Complete implemented-product behavior and local release candidate acceptance,
-  which are future unauthorized tasks rather than results of this research.
+  which remain later product gates, outside Task-01 acceptance and not results
+  of this research.
 
 The complete candidate design/packet set is pinned and locally validated at the
 graph's actual merged Design input; the verification above records those checks.
 The research-completion gate remains open for required environment-specific
 execution; no missing host result is relabeled passed. Source-reviewed ancillary
 release tools are not claimed as an executed SBOM/signing/publication rehearsal.
-No product node may leave `planned_candidate` or change implementation authority.
+The pinned research graph keeps its historical candidate status. Current
+Task-01 execution and acceptance are recorded in the checkpoint above; neither
+research success nor a document check grants broader implementation authority.
 
 The user's continuation instruction treats sandbox permissions and unavailable
 host capabilities as recorded evidence restrictions. Keep the exact blocked
@@ -540,15 +773,40 @@ research conclusions. Recreate their source and local temporary directories from
 the fixed upstream commit; do not rely on this conversation, prior scratch files
 or raw logs having survived.
 
+From a clean Korda checkout of the reviewed PR #9 head, reproduce the current
+Task-01 controls and committed change selection with:
+
+```bash
+python3 eng/ci/run.py --check mxc-ci
+python3 -m unittest discover -s eng/ci/tests -p 'test_*.py' -v
+python3 -m unittest discover -s scripts/ci -p 'test_*.py' -v
+python3 eng/ci/run.py --event pull_request --base 166ed55a0afb0ce1420f70c300a159bd4936feaa --head HEAD --target mxc --list
+python3 eng/ci/run.py --event push --base 166ed55a0afb0ce1420f70c300a159bd4936feaa --head HEAD --list
+```
+
+These commands test control behavior and routing. Later task-owned SDK drivers
+must provide their own real JVM, AOT, backend and packaged-consumer acceptance.
+
 ## Next independent work
 
-1. Continuation integrator: inspect the two actual remote `mxc` tips, associated
-   task PRs and current document checks. The technical Design/Plan integration
-   above and the containing single-product task PR are the recovery authority.
-   Resume only a newly discovered document/design defect or an environment lane
-   whose authorized prerequisites have actually changed;
-   do not repeat the completed experiments, prior denied setup or PR #2
-   publication. Product implementation remains unauthorized.
+1. Task-01 continuation integrator: inspect all three remote `mxc` tips and the
+   accepted Korda merge `166ed55a0afb0ce1420f70c300a159bd4936feaa` and reviewed
+   second Korda merge `acbfd182715784b21981238c736f035de30fbe55`. The remaining B
+   candidate's independent review, 103 direct/common-runner tests, 54 legacy
+   tests, committed Git routing, all seven planned PR jobs, `CI / Verification`,
+   all six required merge jobs and branch verification passed. Task-01 product
+   integration is complete. Use Plan PR #10 for this prose amendment's actual
+   review, modular document CI and `mxc` merge record, verifying its merged-commit
+   result before treating the documentation integration as complete. Do not
+   start another product packet or promotion without further authorization.
+   Do not repeat resolved branch-policy work, browser
+   sign-in, the no-source applicability experiment, completed research or the
+   Hello publication. Preserve the precise unknown cause of the first quiet
+   wrapper-download failure while improving future diagnostics.
+
+The following research lanes remain separate and resume only when their actual
+host prerequisites change; they do not block independent Task-01 work:
+
 2. Linux Bubblewrap researcher (MXC-R07/R06): use a provisioned host permitting
    the unchanged default user/network-namespace policy. Re-run the exact ignored
    real-echo command and C ABI diagnostic in pinned Design
@@ -577,13 +835,17 @@ or raw logs having survived.
    then advance this Plan's immutable pin/binding/packets/handoff through mxc PRs.
 
 These host-dependent research lanes can proceed independently once their actual
-prerequisites exist. Product implementation still needs separate authorization;
-none of the 29 candidate packets is started by this handoff.
+prerequisites exist. The current execution grant covers Task-01 only; dependency
+readiness and this research list do not start the remaining product packets.
 
-If interrupted, restore only from the remote `mxc` branches, task PRs, this handoff
-and fixed source versions. First verify formal work was pushed; then delete only
-obsolete project-owned local worktrees/research/build caches. Do not delete active
-work or another project and do not rerun still-valid completed experiments.
+If interrupted, restore the integrated baseline from remote `mxc` and verify the
+accepted product merges and their CI above. Product PRs #8/#9 and Plan PR #10
+are the continuation records. Product Task-01 is accepted; determine this Plan
+amendment's integration state from its PR and actual merged-commit checks.
+Preserve active checkouts until their formal outcomes are accepted.
+An open PR or locally preserved commit does not establish completed integration.
+Delete only obsolete work after formal outcomes are safely integrated. Do not
+rerun unchanged completed experiments or delete another project's work.
 
 The earlier continuation integrator verified pushed formal foundations/source batches
 and active ownership, then removed eight obsolete prior-session project
