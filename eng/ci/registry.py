@@ -54,7 +54,8 @@ REGISTRATIONS = (
     Registration(("README.md", "AGENTS.md", "CURRENT-PHASE.md", "documentation-policy.md", "docs/*.md",
                   "ledger/*.md", "templates/*.md", "eng/ci/*.md"), ("prose",)),
     Registration(("LICENSE", ".gitignore", ".gitattributes"), ("repository-metadata",)),
-    Registration(("eng/ci/*.py", "eng/ci/requirements.txt", ".github/workflows/*.yml"), ("ci-tooling",)),
+    Registration(("eng/ci/*.py", "eng/ci/requirements.txt", "eng/ci/merge-ruleset.json",
+                  ".github/workflows/*.yml"), ("ci-tooling",)),
 )
 
 for graph in INDEPENDENT_GRAPHS:

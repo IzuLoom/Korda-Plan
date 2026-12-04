@@ -15,7 +15,7 @@ GitHub Actions YAML contains no document classification or dependency logic.
 | `schemas/independent-graph-v1.schema.json` | Graph Schema | Revalidate current graph and references |
 | `docs/mxc/design-inputs.json` | Integrated Design inputs | Full pin, source counts, file identities, contract revision/path inputs, task/test ownership references and packet consumers |
 | `schemas/design-inputs-v1.schema.json` | Design input Schema | Revalidate the maintained input index |
-| `eng/ci/*.py`, requirements, workflow | CI tooling | Self-tests and current structured checks |
+| `eng/ci/*.py`, requirements, merge ruleset, workflow | CI tooling | Self-tests and current structured checks |
 
 Patterns use Python `fnmatch`; `*` can match directory separators. Multiple rules
 may match a path. An added or moved unregistered destination fails. A removed
@@ -41,6 +41,98 @@ The workflow handles `pull_request` with base `mxc` and `push` to `mxc`. Python
 also rejects a mismatching event target. No schedule, publication, product build,
 upstream checkout or Actions artifact upload is part of this workflow.
 
+## Required verification and merge enforcement
+
+The unconditional `documents` job runs the selected checks sequentially through
+`run.py`; any failed command fails that job. A valid prose-only change still runs
+the selector successfully, with zero selected content checks. It does not skip
+the job.
+
+The dependent final job has `if: always()` and passes GitHub's `needs` result to
+`verification.py`. The verifier accepts only `documents.result == "success"`;
+missing, malformed, failed, cancelled, skipped or neutral results fail. Pull
+requests publish the exact check name `CI / Verification`; integration pushes
+publish `Branch verification`, so a push result cannot satisfy the PR gate.
+The workflow also handles PR base edits and has no path filter. A cancelled
+document job cannot produce a successful final check; the latest PR commit must
+have a passing gate before merge.
+
+This adapts [Korda's final verification job](https://github.com/IzuLoom/Korda/blob/e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150/.github/workflows/ci.yml)
+and [verifier](https://github.com/IzuLoom/Korda/blob/e2887051fd9aa4bf1f2c2ae31f67d41ce84a9150/scripts/ci/verification.py)
+at that fixed source commit to one unconditional document runner. Its matrix
+inventory and separate security verdict logic are not needed here. Python still
+owns classification, dependencies, diff interpretation, execution and final-result
+validation. GitHub documents the dependency-failure behavior and use of `always()`
+in [`jobs.<job_id>.needs`](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds).
+The [`needs` context](https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#needs-context)
+provides each direct dependency's result.
+The settings below follow [Korda's inspected rule](https://github.com/IzuLoom/Korda/rules/28680676),
+with the target narrowed to this repository's integration branch.
+
+The workflow produces a check; GitHub repository rules make it mandatory.
+Configure an active branch ruleset with these settings before treating the gate
+as merge enforcement:
+
+| Setting | Required value |
+| --- | --- |
+| Target | Only `refs/heads/mxc` (branch pattern `mxc`) |
+| Enforcement | Active |
+| Bypass list | Empty |
+| Pull request | Required; no additional review-count requirement |
+| Required status context | `CI / Verification` |
+| Expected source | GitHub Actions, integration ID `15368` |
+| Require up-to-date branch | Disabled, matching the reference rule |
+| Exempt branch creation | Disabled |
+
+Keep existing rules for other branches unchanged. Read back the effective rule,
+confirm the exact check name and provider on the PR's latest head, and wait for
+success before merging. A pending, missing or failing required check must block
+the merge. Record actual rule, PR and run results in the canonical handoff;
+this setup specification alone is not proof that remote settings are active.
+See GitHub's [required-status-check behavior](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks)
+and [repository rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets).
+
+Merge queues are not enabled by this change. Supporting them later requires a
+tested `merge_group` event parser and workflow trigger together.
+
+### Apply and read back the rule
+
+`merge-ruleset.json` is the reviewable GitHub REST request for this rule. Its
+critical scope, provider, PR requirement and lack of bypasses are checked by the
+CI self-tests. Changing it selects all documentation checks. Committing the file
+does not configure GitHub; an administrator must apply it and read back the
+effective rules before merging under this mechanism.
+
+From this repository, first inspect existing rulesets:
+
+```bash
+CI_REPOSITORY=IzuLoom/Korda-Plan
+gh api --paginate "repos/$CI_REPOSITORY/rulesets" --jq '.[] | {id, name, target, enforcement}'
+```
+
+Only if `Document CI merge gate` is absent, create it once:
+
+```bash
+gh api --method POST "repos/$CI_REPOSITORY/rulesets" --input eng/ci/merge-ruleset.json
+```
+
+Save the returned ID in the formal handoff. If the rule already exists, inspect
+that ID and its exact branch scope before changing it; do not create duplicates
+or overwrite a different rule. An intended update to this same rule uses `PUT`
+at `repos/$CI_REPOSITORY/rulesets/RULESET_ID` with the same input file.
+
+Read back the selected rule and the effective rules on the integration branch:
+
+```bash
+gh api "repos/$CI_REPOSITORY/rulesets/RULESET_ID"
+gh api "repos/$CI_REPOSITORY/rules/branches/mxc"
+```
+
+Replace `RULESET_ID` with the actual returned ID. Confirm the active rule matches
+the table above, then verify the latest PR head is blocked until its required
+check succeeds. If administration access is unavailable, record the blocker;
+passing workflow checks alone do not establish merge enforcement.
+
 ## Local commands
 
 Use Linux with Python 3.10+ and Git. The only nonstandard check dependency is
@@ -52,6 +144,7 @@ python3 eng/ci/run.py --all
 python3 eng/ci/run.py --event pull_request --base origin/mxc --head HEAD --list
 python3 eng/ci/run.py --event pull_request --base origin/mxc --head HEAD
 python3 eng/ci/run.py --event push --base BEFORE_SHA --head HEAD
+NEEDS='{"documents":{"result":"success"}}' python3 eng/ci/verification.py
 ```
 
 Alternatively, use `--install-dependencies` to install only dependencies of the
@@ -78,6 +171,9 @@ Design pins, unauthorized statuses and cycles across both dependency gates.
 Integrated packet fixtures also reject stale or moving Design pins, incorrect
 contract revisions or paths, missing contracts, dependency drift and
 product-authority claims.
+Final-gate tests exercise subprocess exit codes for successful, unsuccessful,
+missing and malformed dependency results. These are documentation-CI mechanism
+tests, not product runtime acceptance.
 Fixtures contain synthetic pins solely to isolate validation; they do not claim
 those commits exist in Design. Temporary repositories are automatically deleted.
 
