@@ -47,6 +47,38 @@ ownership/process/IO, and loader/integration write scopes. No remaining MXC node
 is accepted by this policy amendment. Subsequent checkpoints record exact
 product PRs, SHAs, CI, measured outcomes and outstanding gates.
 
+### Integration-stage selection clarification
+
+The implementation review identified a scheduling defect in the staged product
+plan: ordinary transitive selection could require not-yet-created consumer
+drivers, formal review of dependencies not yet integrated, and signed release
+acceptance on the PR introducing those controls. The bounded clarification in
+[the product CI plan](../../../../docs/mxc/product-ci-plan.md#integration-selection-and-formal-acceptance-stages)
+and [MXC-CI](../../../../docs/mxc/tasks/MXC-CI.md) keeps all 29 registrations and
+the complete immutable old/new impact graph. Ordinary integration requires
+changed owners and impacted consumers with owned production/test/driver inputs
+in either tree. Only components absent from both trees remain visibly `not_run`;
+deletion, rename, missing handlers and uncertain non-document ownership cannot
+hide an actual required consumer.
+
+`mxc-review` and `mxc-release-acceptance` remain explicit post-integration formal
+gates with unchanged dependencies and evidence requirements. Changes to their
+controls require CI safety tests without release credentials. Full explicit
+commands remain fail-closed. The existing exact two-file metadata-only proof
+checks the complete Java/Kotlin footprint's paths, modes and hashes. Any Java/
+Kotlin addition, change, move or deletion restores analysis; native/Python-only
+work does not invalidate that Java proof.
+Every actual CPU/backend/JAR-cohort requirement remains mandatory, so this
+clarification cannot turn the current missing backend or AArch64 evidence into
+a successful SDK integration or formal acceptance.
+
+This note records a planning correction, not an implemented scheduler, accepted
+SDK node, passing product CI, formal review, signing result or release. Independent
+review of the Plan amendment, its modular document CI, the corresponding Korda
+control changes, real-Git selection tests and actual PR/merge job comparisons
+must be recorded before claiming those outcomes. The graph's dependencies and
+Design `5b55507403c5e32da17297d1091e66e4185b5b49` binding are unchanged.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
