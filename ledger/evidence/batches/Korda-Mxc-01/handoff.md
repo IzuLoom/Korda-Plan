@@ -72,12 +72,77 @@ Every actual CPU/backend/JAR-cohort requirement remains mandatory, so this
 clarification cannot turn the current missing backend or AArch64 evidence into
 a successful SDK integration or formal acceptance.
 
-This note records a planning correction, not an implemented scheduler, accepted
-SDK node, passing product CI, formal review, signing result or release. Independent
-review of the Plan amendment, its modular document CI, the corresponding Korda
-control changes, real-Git selection tests and actual PR/merge job comparisons
-must be recorded before claiming those outcomes. The graph's dependencies and
-Design `5b55507403c5e32da17297d1091e66e4185b5b49` binding are unchanged.
+The independently reviewed clarification merged through
+[Plan PR #12](https://github.com/IzuLoom/Korda-Plan/pull/12) as
+`aaef7b580f8202fb1ba6619429fca12c97d5403e`. Its selected document check and
+`CI / Verification` passed in
+[PR run 47387510038](https://github.com/IzuLoom/Korda-Plan/actions/runs/47387510038);
+document checks and branch verification passed in
+[merge run 47387760504](https://github.com/IzuLoom/Korda-Plan/actions/runs/47387760504).
+The graph's dependencies and Design
+`5b55507403c5e32da17297d1091e66e4185b5b49` binding are unchanged.
+
+### Accepted MXC-CI staging and preparation follow-up
+
+[Korda PR #11](https://github.com/IzuLoom/Korda/pull/11) implements the bounded
+selection rule and explicit pinned-input preparation. Its reviewed head is
+`06c17f3bf66d32cb9e2a5a63ea322eed48a58cf1`, tree
+`ff59d986f255eda73709be297a2bd7a028955617`, and its `mxc` merge is
+`821ec07ce34b0e3436476f245c4f1306cd82e50f`.
+
+Independent reviewers reproduced and closed two selection defects before the
+PR: deleting a handler and its registry ID could remove a required check, and
+deleting the last Java class could incorrectly restore the metadata exception.
+The final control retains all 29 immutable check identities, validates both
+event registries, and checks the complete Java/Kotlin footprint in both trees.
+Deleting the entire Java/Kotlin population also retains normal analysis.
+Preparation selects no checks, preserves ordinary download/build failures and
+does not grant backend capabilities or change isolation settings.
+
+The complete registered `python3 eng/ci/run.py --check mxc-ci --prepare
+--install-system` command passed 135 tests locally and in the actual PR job.
+The same 135 controls passed in an isolated tree containing the SDK source and
+formal review owner. Foundation F01–F08 also passed on the CI-only branch;
+whole-SDK Maven verification on that scaffold still required the later real
+Schema/Dev packages and was not claimed as successful product acceptance.
+
+The actual committed PR diff selected only `mxc-ci (linux)`, Actions/Python
+CodeQL, dependency review and secret scan. The remaining 27 affected future or
+formal checks were explicitly `not_run`; no legacy Build/Rehearse job ran.
+All six planned jobs and `CI / Verification` passed in
+[PR run 47390681964](https://github.com/IzuLoom/Korda/actions/runs/47390681964).
+The [merge run 47391155380](https://github.com/IzuLoom/Korda/actions/runs/47391155380)
+passed all five required jobs and branch verification; dependency review was
+the sole planned push skip. Connector readback matched both actual job sets and
+the verifier logs to their immutable Git event plans. This accepts the MXC-CI
+follow-up only; the remaining SDK component and formal acceptance nodes remain
+pending.
+
+### SDK recovery checkpoint and remaining product evidence
+
+A resumed execution environment no longer contained the previous local source,
+tool caches, native libraries, candidate JARs or raw logs. Already merged PRs and
+the retained formal SDK Git tree were unaffected. All retained source blobs and
+trees were reconstructed through the connector and verified against their Git
+hashes; the latest integrated CI was preserved. The formal source checkpoint
+[`77a47eeafd35db81861e34aaf9e47e380b282aa4`](https://github.com/IzuLoom/Korda/commit/77a47eeafd35db81861e34aaf9e47e380b282aa4)
+has tree `a55153096ae7d3792df1750b0afdf3f794f9e4dc`. It is an unaccepted source
+checkpoint, not a merged SDK node or tested candidate.
+
+The reproduced outstanding IO defect is concrete: an actual 32 MiB Native Image
+allocation failure bypassed a broad `Throwable` handler and left three owned
+file descriptors open. The pinned GraalVM source documents that allocation
+exception edges require an explicit `OutOfMemoryError` handler. Reconstructed
+typed handlers and allocation-conscious cleanup have independent source review;
+fresh constrained-heap JVM and Native Image execution is still required. Other
+post-snapshot source corrections are being restored within their owned paths.
+
+Rebuild an immutable candidate from the corrected source, revalidate affected
+components and retain the exact new artifact identities. Earlier observed
+candidate results do not approve regenerated bytes. Matching AArch64 execution,
+working Bubblewrap/LXC allow/deny controls, complete cold-consumer parity and
+formal review/release evidence remain separate requirements. No transient
+artifact was uploaded and no product was promoted or published.
 
 ## Task-01 execution checkpoint
 
