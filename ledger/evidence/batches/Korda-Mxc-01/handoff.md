@@ -419,14 +419,25 @@ completed the same 22 checks in one product job. All six planned jobs and
 deferrals. The local and hosted plans matched for the actual 233-path push;
 the hosted package result digest was
 `82e1766fa86c3a27ccaa558646cc33d7276fc3796a82288e26b43c488c5a23f8`.
-The complete local post-merge AOT rerun was still in progress at the Linux
-parity handoff. A local private PID namespace
-originally used an init that left an orphaned LXC child as a zombie. On that
-fixture, the asynchronous cleanup remained pending. A child-reaping init
-allowed the identical Native Image to pass all 10,116 async assertions and
-left the LXC store empty. The independent JVM control also confirmed physical
-release by the process and client. Reproduce the root-lane check with an init
-that reaps orphaned children inside the test namespace.
+
+On Debian 13, the registered `mxc-aot` driver completed on the signed core
+merge with the stamped `0.2.0` JAR (`4683c70d…`). The UID 0 local Linux
+profile ran Bubblewrap and privileged LXC. All 13 Native Image suites and
+the outer command returned 0. Both backends passed 10,116 async and 10,036
+process assertions each. The privileged LXC store was empty after cleanup.
+Unprivileged LXC requires the ordinary-user run.
+
+Four images compiled. Classpath and JPMS each found 231 resources and loaded
+the x86_64 ELF (`cea014ab…`). The ABI image exercised 15 descriptor families.
+The image with the named registration removed compiled and returned 1 on the
+expected dynamic resource lookup. The verified run summary SHA-256 was
+`8e7dae14f36e21597176c1f9a2e9ef04dcefb8135c6cca653f6fb55f497207dc`.
+
+The first root run returned 1 with 10 of 13 suites passing. Its private PID
+namespace used an init that left orphaned LXC children as zombies. Retesting
+the same three Native Images with a child-reaping init and then rerunning the
+full driver established the cleanup result above. Use a child-reaping init
+inside the private namespace to reproduce the root run.
 
 The separate R08 Native Image first-telemetry-call stall
 after exhausting a 32 MiB heap remains open for promotion and requires
