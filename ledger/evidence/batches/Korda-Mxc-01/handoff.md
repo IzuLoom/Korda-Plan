@@ -536,6 +536,46 @@ missing JAR and an invalid scope now produce a failed receipt and clear the
 previous per-lane observations. All 13 driver regressions passed.
 [Independent source and retry review](https://github.com/IzuLoom/Korda/pull/25#pullrequestreview-6286250722)
 
+### Linux security qualification
+
+[Korda PR #26](https://github.com/IzuLoom/Korda/pull/26) integrated the
+`MXC-SECURITY-TESTS` driver at `7e09484e7e33791be1cef8f34c1cb732fa335e83`.
+The signed merge and independently reviewed head
+`291e542db7d1984f192ba7f41a379226376bae30` share the same tree. The 19
+changed files selected one security check in one MXC package job. All seven
+planned jobs and `CI / Verification` passed in the
+[PR run](https://github.com/IzuLoom/Korda/actions/runs/48636877066).
+On the signed merge, the local and hosted plans again selected only
+`mxc-security-tests`. All six planned jobs and `Branch verification` passed in
+the [merge run](https://github.com/IzuLoom/Korda/actions/runs/48643319798).
+The hosted JVM and Native Image exercised Bubblewrap and unprivileged LXC.
+For the Bubblewrap network subset, the independent namespace probe and both
+the SDK and C reference identified a denied user-ID mapping. Debian supplied
+the corresponding local network controls.
+
+On Debian 13, x86_64, glibc 2.41, the two Linux profile runs used the `0.2.0`
+JAR `4683c70ddb94dd8acdc57d37940b63bd3cb2ed419f739b2e797d67a47c0a91a6`.
+UID 1000 ran Bubblewrap and unprivileged LXC. UID 0 ran privileged LXC in a
+private fixture. All six JVM or Native Image combinations recorded successful
+backend execution and the no-fallback control. Both UID 0 modes observed
+SDK and direct-C status 0, 12 and 0 as the firewall tool was available,
+absent and restored. The command marker followed the same sequence of
+success, absence and success. The registered UID 0 driver, its fixture and
+its supervisor each exited 0, and the private LXC store was empty. The
+two-identity evidence index SHA-256 was
+`0a10b89d4868c6a96970a78b51866992081b02c84f6faaccd15409a01e337174`.
+
+Full security acceptance remains pending. Inbound and host-loopback filtering
+requires a permitted traffic control on the same backend. The six combinations
+covered a fixed relative alias, read-only and writable mounts, and ordinary
+atomic file publication under an explicit grant. Link replacement, mount
+traversal and concurrent replacement across policy boundaries still require
+independent enforcement evidence. LXC root/init descendant restrictions have
+topology evidence and remain subject to the pinned upstream limitation.
+The ordinary LXC profile also reports the root prerequisite for its proxy-origin
+control. Repeat the registered security check when the relevant control is
+available and retain the same-policy SDK and direct-C outcomes.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
