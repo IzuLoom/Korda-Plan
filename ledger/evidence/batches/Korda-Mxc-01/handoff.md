@@ -25,6 +25,10 @@ within their bounded scope.
 
 ## Linux SDK execution checkpoint
 
+The [component and package results](#linux-sdk-component-and-package-qualification)
+and [installed JVM results](#installed-jvm-consumer-qualification) record the
+core SDK and downstream JVM integration commits.
+
 Started from Korda `acbfd182715784b21981238c736f035de30fbe55`, Plan
 `ce87ed6fbd4827c7be944231dff9e55be0e7ec93`, and Design
 `302002758edd3a49a0dff7180820f0382f74d96f`. All three remote trees and commit
@@ -352,6 +356,115 @@ The seven planned PR jobs and `CI / Verification` passed. The six planned
 push jobs and branch verification passed. Dependency review was the planned
 PR-only job. [PR verification](https://github.com/IzuLoom/Korda/actions/runs/48565563132)
 and [merge verification](https://github.com/IzuLoom/Korda/actions/runs/48569783121).
+
+### Linux SDK component and package qualification
+
+[Korda PR #19](https://github.com/IzuLoom/Korda/pull/19) merged into `mxc` as
+`72a8ff9d48378fe3fbf585b8710ed40e445f560b` after independent source review.
+Its reviewed head `2970d3aeb99b7af2e7ddebe2004840848141c5be` and merge both
+have tree `b18cc0e2dcefdeff02e34babb9372681b8ddcb6d`. The real PR diff
+selected one MXC package with 22 checks across 233 paths. All seven planned
+jobs and `CI / Verification` succeeded in [PR run 48604748451](https://github.com/IzuLoom/Korda/actions/runs/48604748451).
+The exact head also passed the complete registered 22-check package on Debian
+13. The local package log SHA-256 was
+`c30e044097e9b6e4b551e66aed56eafbc35d6a7cd1b29b2469f745930d7806ef`.
+The Ubuntu 26.04 hosted x86_64 runner used glibc 2.43, main JAR
+`6deb2fa61e7e36a591508677d6c2aad7fc2e3e604a5ce346a687b332bdc51a2d`, and
+loaded library `44220d65f3150ff61108c657e16664e54028a01555c280a103b1aab7bbbbd66e`.
+The package reported nine privileged-LXC deferrals on that runner.
+The Debian development build was `io.github.izuloom.korda:mxc:0-SNAPSHOT`,
+SHA-256 `80f4ba08ffc746753cc89aea810a0021ecfb8eb7d8cc69ab30bbd28a8f0f717b`.
+The independent versioned packaging control used `0.2.0`,
+SHA-256 `4683c70ddb94dd8acdc57d37940b63bd3cb2ed419f739b2e797d67a47c0a91a6`.
+The x86_64 and AArch64 ELF SHA-256 values were
+`cea014aba544eb1610e603ceb5e6c03f78b1336f8d99c97c8982b4ee8885b57e` and
+`08a259663914a0d5193b5a4699a12d2f2168d6a381ca34fb1e9f67c2a6ab297c` in the two
+Debian builds. Debian 13 x86_64, glibc 2.41, kernel 6.12.63+deb13-amd64 ran the
+matching library. The two runtime inventories were separately inspected.
+Ordinary UID 1000 exercised Bubblewrap and unprivileged LXC. A disposable
+root environment exercised privileged LXC. Exact identity and individual
+test outcomes are retained with their owning runs.
+
+| Nodes | Local observations |
+| --- | --- |
+| MXC-LOADER | Cold concurrent extraction and interrupted, damaged, read-only and noexec cases. The packaged JVM and Native Image loaded the matching ELF. |
+| MXC-SCHEMA, MXC-API | 785 source rows, 191 historical checks, 496 Stable and 1,735 generated comparisons, and 108 wire behavior assertions. The API check compared 763 declarations across 86 types, exercised 36 behaviors and checked the JPMS exports. |
+| MXC-OWNERSHIP, MXC-ERRORS | Concurrent close and in-flight ownership, 18 unconfirmed-release controls, native error buffer cleanup and 4,645 error assertions in each VM mode. |
+| MXC-PLATFORM, MXC-TELEMETRY, MXC-DEV | 71 platform assertions and genuine backend launch controls. The Linux engine telemetry/consent suite ran 518 assertions, with 17 callback-fixture assertions tracked separately. Default and explicit Dev calls recorded zero forbidden native dispatches. |
+| MXC-CONTAINER, MXC-POLICY, MXC-PROCESS | 39 lifecycle-refusal assertions plus six LXC container checks, 61 policy preflight assertions and six same-backend filesystem controls. Launch/wait/termination suites ran 10,036 assertions per tested backend. |
+| MXC-STREAMS, MXC-ASYNC, MXC-PTY | Full-duplex IO, slow readers and 22 allocation/rollback checks. Async exercised 10,116 assertions per tested backend. PTY JVM and Native Image verified 24,576 and 131,072 bytes against exact digests and an independent 200 ms incomplete-drain control on each of three backends. |
+| MXC-AOT, MXC-CONSUMERS | One installed SDK JAR for classpath and JPMS Native Images. Each consumer image verified 231 resources. A separate ABI image executed all 15 FFM descriptor families. Removing named-module registration compiled and failed the dynamic lookup at runtime. Independent Java/Kotlin consumers checked nine negative cases. |
+| MXC-PACKAGING, MXC-CONSUMER-DOCS | Cold-cache JVM and AOT consumers checked the same JAR digest and matching loaded ELF. Both inventories, sources, Javadoc, POM, notices and SBOM were inspected. Ten literal Java/Kotlin examples and classpath/JPMS JVM/AOT recipes ran. |
+
+The original Ubuntu 24.04 LXC 5.0.3 relay lost a fraction of short-lived PTY
+output despite exit 0. An independent direct-C control reproduced the loss.
+The ordinary package now uses an Ubuntu 26.04 runner with LXC 6.0.6. Its
+signed package preparation preserves native architecture variants, resolves
+the AArch64 build inputs, and gives the package manager scoped access to its
+temporary indexes. The 65,536-byte host pipe control and its double-capacity
+burst passed locally. On the preceding PR head `680cc429`, all 22 selected product checks completed
+on the hosted runner. Nine checks recorded privileged LXC as a local-only
+prerequisite. The final verification job on that head reproduced a separate
+checkout failure when it used working-tree attributes to check preserved
+upstream license bytes. Head `2970d3ae` reads the attributes of the tested
+commit. The same event produced identical plans in full and sparse checkouts.
+The ordinary-source whitespace negative still failed as required. The actual
+hosted plan matched the local sparse final verifier over 233 changed paths
+and one product job. [Previous hosted product job](https://github.com/IzuLoom/Korda/actions/runs/48590949384/job/149310594244)
+[Independent review](https://github.com/IzuLoom/Korda/pull/19#pullrequestreview-6284887546)
+
+The [core merge push](https://github.com/IzuLoom/Korda/actions/runs/48616627656)
+selected the same 22 checks in one product job. At the JVM handoff, the
+hosted product job and the complete local post-merge AOT rerun were still
+in progress. Keep their terminal results open. A local private PID namespace
+originally used an init that left an orphaned LXC child as a zombie. On that
+fixture, the asynchronous cleanup remained pending. A child-reaping init
+allowed the identical Native Image to pass all 10,116 async assertions and
+left the LXC store empty. The independent JVM control also confirmed physical
+release by the process and client. Reproduce the root-lane check with an init
+that reaps orphaned children inside the test namespace.
+
+The separate R08 Native Image first-telemetry-call stall
+after exhausting a 32 MiB heap remains open for promotion and requires
+reassessment on the reviewed cohort. The integrated review and versioned
+local release rehearsal retain their own execution and evidence requirements.
+
+On the signed core merge `72a8ff9d`, the local `0.2.0` assembly rebuilt both
+ELFs and reproduced all four Maven artifact digests. The main JAR was 5,631,694
+bytes. Starting from an empty Maven repository, the classpath and JPMS JVM
+consumers exercised cold extraction and warm reuse. Both Native Images also
+loaded the matching x86_64 ELF from the same JAR. The consumer receipt digest
+was `9a4eb0cce5696de09d623e8830adc07dc4c042dc835db182063e9ba6bc80ab07`.
+Three CycloneDX SBOMs matched their subject digests and all five negative
+bundle controls ran. The unsigned local assembly receipt digest was
+`546a72ae3957a28422212dd5a1c54b68ad133efa5766eb0195a25af44ceabeba`.
+
+### Installed JVM consumer qualification
+
+[Korda PR #23](https://github.com/IzuLoom/Korda/pull/23) integrated
+`MXC-JVM-TESTS` at `3fd2cc7cb6afde8583964ee6562a5d8d52d9c029`. Its four
+changed files selected only `mxc-jvm-tests` in the MXC package job. The
+reviewed head `65e1e1078c69c68b37425f9c3d23b3d266c47c44` and the signed
+merge have the same tree. All seven planned jobs and `CI / Verification`
+passed in [PR run 48616835756](https://github.com/IzuLoom/Korda/actions/runs/48616835756).
+The hosted Linux job passed all 14 cases and both installed-JAR consumers.
+The signed [merge push](https://github.com/IzuLoom/Korda/actions/runs/48620963616)
+passed all six planned jobs and `Branch verification`. The local and hosted
+merge plans matched over the four changed paths. Dependency review was
+skipped on this push as planned.
+[Independent review](https://github.com/IzuLoom/Korda/pull/23#pullrequestreview-6285891540)
+
+On Debian 13, the local UID 1000 run exercised Bubblewrap and unprivileged LXC.
+A private UID 0 run exercised privileged LXC. Each run passed all 14 cases
+without a skip or abort. Each exercised a classpath consumer and a named-module
+consumer against the same `0.2.0` main JAR (`4683c70d…`) and x86_64 ELF
+(`cea014ab…`) identified above. The respective receipt SHA-256 values were
+`a4d5ebda1f122abd96073bf1cfe048b905c44c5e5a28d4680b5527d8ddb8b2c0` and
+`27d7edb7ecea383b592f8231a251c00abce1efac6da68baab56579ed8c52b79d`.
+The original strict `python3 eng/ci/run.py --check mxc-jvm-tests` returned 2
+under UID 1000. Seven cases reported the specific privileged-LXC prerequisite,
+seven passed, and both independent consumers completed. The two scoped runs
+record their own identities and the concrete reason for each excluded profile.
 
 ## Task-01 execution checkpoint
 
