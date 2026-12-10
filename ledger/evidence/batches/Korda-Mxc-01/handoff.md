@@ -204,12 +204,35 @@ job conclusion to that plan. The required PR rule remained active with no
 bypass. This accepts `MXC-NATIVE-BUILD`; it does not establish consumption of
 one final SDK JAR on both CPUs or acceptance of ABI, loader or backend behavior.
 
-[Korda PR #13](https://github.com/IzuLoom/Korda/pull/13) starts the ABI node
-from that native merge. Its first two ABI CPU jobs found that independent job
-filesystems had no prebuilt native library. A task-owned driver correction
-and both-CPU rerun are pending; the earlier local explicit-library ABI success
-does not replace those CI results. The ABI node remains unaccepted until its
-own review, required PR jobs and merge CI pass.
+### Integrated MXC-ABI-GENERATOR
+
+[Korda PR #13](https://github.com/IzuLoom/Korda/pull/13) merged from
+`cce51c062a2be22d3bfb0b1e73cc5d0edb6d5acb` into `mxc` as
+`9c5a6de8d669e89f9b3b1fd322573f8217dfa240`. It consumes the accepted native
+producer at `4a458f88ea352806b52f33aece07b00307ab611d`. The driver builds a
+matching engine when a fresh runner has no explicit library. At the final head,
+it also reconciles the emitted Native Image signatures and options with generated
+FFM descriptors, including mutation controls. The PR records an independent
+review of callback and manifest handling and the local Debian 13 x86_64 run.
+
+The actual Git diff from the native merge to the PR head selected native-build
+and ABI-generator on both CPUs, planning, Actions/Python/Java CodeQL, dependency
+review and secret scanning. All ten jobs and `CI / Verification` passed in
+[PR run 47472539064](https://github.com/IzuLoom/Korda/actions/runs/47472539064).
+The merged commit's [push run 47473413740](https://github.com/IzuLoom/Korda/actions/runs/47473413740)
+passed the nine planned jobs and branch verification. Dependency review was the
+sole planned push skip. Downstream owners can use the merged SHA for the ABI
+dependency. The permanent product test command is
+`python3 eng/ci/run.py --check mxc-abi-generator`.
+
+The current local acceptance uses the available Linux host. The SDK still
+includes individually verified x86_64 and AArch64 resources. Native execution,
+JVM and Native Image measurements use the host's matching resource and record
+the actual CPU, distribution, kernel and libc. A second physical host is outside
+this round. Component development may proceed in parallel. The CI scheduling
+unit for product checks is the Maven package. Formal acceptance still needs
+the complete set of applicable checks on the reviewed product and evidence of
+actual backend capability.
 
 ## Task-01 execution checkpoint
 
