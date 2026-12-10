@@ -138,6 +138,14 @@ visible, including Java/upstream differences. A required component outcome
 without execution evidence stays pending. Record unexecuted profile-specific
 cases separately from the behaviors actually exercised.
 
+During ordinary GitHub-hosted integration, execute every runnable case in
+the selected job. For each independently demonstrated runner permission limit,
+record which assertions could not run there and the local execution from the
+same immutable reviewed product source. Record the hosted and local JAR and
+loaded-library digests separately. Local JVM and Native Image qualification
+uses the same local JAR bytes. Without that local result, keep the affected
+behavior pending. Hosted jobs still execute all backend-independent assertions.
+
 The later release and promotion matrix requires Linux x86_64 and AArch64
 execution, with JVM and Native Image on each CPU. Record the same main-JAR
 digest in both lanes. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for

@@ -296,6 +296,19 @@ The six planned jobs and branch verification passed in
 [merge run 48540494318](https://github.com/IzuLoom/Korda/actions/runs/48540494318).
 Dependency review was the planned push skip.
 
+### Hosted integration and local Linux qualification
+
+[Design PR #12](https://github.com/IzuLoom/Korda-Design/pull/12) merged into
+`mxc` as `59761bcdc01911fa4dd3f87403252e9981da53e5`. C07 revision 5
+requires ordinary hosted jobs to exercise every runnable case. A demonstrated
+runner permission limit identifies the specific assertions that require local
+qualification. Both builds use the same reviewed source. Each host records
+its own JAR and loaded-library digests, and local JVM and Native Image tests
+reuse one exact local JAR. Missing local results remain pending. The
+[PR checks](https://github.com/IzuLoom/Korda-Design/actions/runs/48547042551)
+and [merged checks](https://github.com/IzuLoom/Korda-Design/actions/runs/48547261081)
+passed. The graph and task packets now bind this integrated Design revision.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
