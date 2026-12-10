@@ -7,7 +7,7 @@
     "repository": "IzuLoom/Korda-Design",
     "branch": "mxc",
     "state": "integrated",
-    "commit": "810366750845a5e3d43cb3369f6d53475ff4552a",
+    "commit": "59761bcdc01911fa4dd3f87403252e9981da53e5",
     "contracts": [
       "MXC-C01",
       "MXC-C02",
@@ -823,7 +823,8 @@
       "packet": "docs/mxc/tasks/MXC-CONSUMER-DOCS.md",
       "write_scopes": [
         "docs/consumers/",
-        "tests/consumer/documentation/"
+        "tests/consumer/documentation/",
+        "CONTRIBUTING.md"
       ],
       "validation": [
         "python3 eng/ci/run.py --check mxc-consumer-docs"

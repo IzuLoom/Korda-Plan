@@ -199,6 +199,18 @@ pending. A successful generic component on this host may coexist with a
 deferred profile-specific case, which needs its own replay conditions and
 release evidence.
 
+For ordinary `mxc` PRs, merge queues and pushes on GitHub-hosted runners,
+preserve the selected package job and run every applicable case. Probe the
+specific backend permission independently before deferring a case. Record
+the runner observation and the unexecuted assertions. All independent compile,
+JVM, Native Image, packaging and consumer checks still run when a runner has
+no usable isolation backend. A runnable test failure or missing build input
+keeps its failed or blocked result. Match each hosted permission deferral to
+actual local Linux evidence from the same immutable reviewed product source.
+Record each host's own JAR and loaded-library digests. Local qualification
+uses one exact JAR for its JVM and Native Image runs. Keep untested outcomes pending.
+Explicit checks, full runs and later release requirements retain their existing scope.
+
 `CI / Verification` independently recomputes this plan from the immutable event
 inputs and requires every scheduled job to succeed. It must reject forged
 absence/stage dispositions and missing, failed, cancelled or skipped required
