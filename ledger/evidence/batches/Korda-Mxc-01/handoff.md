@@ -414,9 +414,13 @@ and one product job. [Previous hosted product job](https://github.com/IzuLoom/Ko
 [Independent review](https://github.com/IzuLoom/Korda/pull/19#pullrequestreview-6284887546)
 
 The [core merge push](https://github.com/IzuLoom/Korda/actions/runs/48616627656)
-selected the same 22 checks in one product job. At the JVM handoff, the
-hosted product job and the complete local post-merge AOT rerun were still
-in progress. Keep their terminal results open. A local private PID namespace
+completed the same 22 checks in one product job. All six planned jobs and
+`Branch verification` passed. The hosted job recorded nine privileged-LXC
+deferrals. The local and hosted plans matched for the actual 233-path push;
+the hosted package result digest was
+`82e1766fa86c3a27ccaa558646cc33d7276fc3796a82288e26b43c488c5a23f8`.
+The complete local post-merge AOT rerun was still in progress at the Linux
+parity handoff. A local private PID namespace
 originally used an init that left an orphaned LXC child as a zombie. On that
 fixture, the asynchronous cleanup remained pending. A child-reaping init
 allowed the identical Native Image to pass all 10,116 async assertions and
@@ -465,6 +469,50 @@ The original strict `python3 eng/ci/run.py --check mxc-jvm-tests` returned 2
 under UID 1000. Seven cases reported the specific privileged-LXC prerequisite,
 seven passed, and both independent consumers completed. The two scoped runs
 record their own identities and the concrete reason for each excluded profile.
+
+### Linux backend parity
+
+[Korda PR #25](https://github.com/IzuLoom/Korda/pull/25) implemented
+`MXC-LINUX-TESTS` on the integrated JVM commit `3fd2cc7c`. Its head
+`26b674a90b48a23dfc7d16434456940f78afed8a` and its signed `mxc` merge
+`a4f84e26e0a49f49569694067801c6ff4d94472a` have tree
+`1251a3bf778e1936a923135dde1f786e0d728866`. The 14 changed files selected
+only `mxc-linux-tests` in one product job. All seven planned PR jobs and
+`CI / Verification` passed. The hosted job ran JVM and Native Image with
+Bubblewrap and unprivileged LXC. It recorded the root-only LXC prerequisite
+for both modes. [PR verification](https://github.com/IzuLoom/Korda/actions/runs/48621735444)
+On the signed merge the local and hosted diff plans matched. All six planned
+push jobs and `Branch verification` passed. The planned PR-only dependency
+review was skipped. [Merge verification](https://github.com/IzuLoom/Korda/actions/runs/48624564139)
+
+On Debian 13 x86_64 with glibc 2.41, the SDK and direct C ABI used the same
+stamped `0.2.0` JAR and native library recorded above. Both modes used the
+same serialized request as their matching C control. The two execution
+identities covered all six backend and runtime combinations.
+
+| Backend | Local identity | Paired requests on JVM | Paired requests on Native Image | Paired lifecycle refusals across both modes |
+| --- | --- | ---: | ---: | ---: |
+| Bubblewrap | UID 1000 | 20 | 20 | 36 |
+| Unprivileged LXC | UID 1000 | 19 | 19 | 36 |
+| Privileged LXC | UID 0 | 19 | 19 | 36 |
+
+The 116 comparable requests matched exit codes, timeout flags, byte counts
+and output digests. For forced termination and container stop, each child
+wrote distinct 25-byte stdout and stderr markers before termination. The
+108 lifecycle refusal pairs covered normal and dry-run calls. The Native
+Image SHA-256 was `e067817f4dded1467b377f28b4ab6fc291a6cc27d882c69613af237490f4058e`.
+The combined host evidence index SHA-256 was
+`6b8010be1aa32e01ec3c8eb91b3d388f5318cff01bfce4822496c1c1ff7934fb`.
+
+The original `python3 eng/ci/run.py --check mxc-linux-tests` returned 2 as
+UID 1000. Its receipt recorded four positive lanes and the two root-only
+prerequisites. The isolated root invocation of
+`python3 tests/integration/linux/check.py --backend lxc-privileged` passed
+both remaining lanes and left the private LXC store empty. Independent retry
+tests reproduced a stale positive receipt on the earlier source. Both a
+missing JAR and an invalid scope now produce a failed receipt and clear the
+previous per-lane observations. All 13 driver regressions passed.
+[Independent source and retry review](https://github.com/IzuLoom/Korda/pull/25#pullrequestreview-6286250722)
 
 ## Task-01 execution checkpoint
 
