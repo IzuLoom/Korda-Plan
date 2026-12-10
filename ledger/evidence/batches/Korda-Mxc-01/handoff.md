@@ -309,6 +309,29 @@ reuse one exact local JAR. Missing local results remain pending. The
 and [merged checks](https://github.com/IzuLoom/Korda-Design/actions/runs/48547261081)
 passed. The graph and task packets now bind this integrated Design revision.
 
+### Verified hosted Linux permission probes
+
+[Korda PR #21](https://github.com/IzuLoom/Korda/pull/21) integrated reviewed
+head `8f93f90bccc102a967c4c6976f23db1c172d77ab` as
+`22090dfb37736a9d0b4706afd24a27c595cbf2f7` on `mxc`. The hosted
+MXC job probes private user/network namespaces for Bubblewrap and a temporary
+no-network LXC container with create, start and attach. A confirmed runner
+permission error identifies the affected profile. Tool failures and product
+assertion failures still fail the relevant check. The explicit component
+commands preserve their complete local acceptance requirements.
+
+The real PR diff selected CI, native-build and ABI-generator in one MXC
+package job. The registered local CI check passed all 145 tests. On Debian 13
+x86_64, glibc 2.41, kernel 6.12.63+deb13-amd64 and UID 1000, the actual
+Bubblewrap probe and all three unprivileged LXC operations succeeded. These
+probe results establish which local profiles can run product tests.
+The independent ownership reviewer checked permission classification and
+explicit local routing. All seven planned jobs and CI / Verification passed in
+[PR run 48546146131](https://github.com/IzuLoom/Korda/actions/runs/48546146131).
+The six planned push jobs and branch verification passed in
+[merge run 48547858628](https://github.com/IzuLoom/Korda/actions/runs/48547858628).
+The push planner excluded PR-only dependency review.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
