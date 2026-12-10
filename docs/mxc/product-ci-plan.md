@@ -189,12 +189,16 @@ gate can be relabeled as a formal stage to avoid execution. After its required
 checks pass, an integration PR may merge within current authorization, but its
 merge alone never certifies the later formal review or release acceptance.
 
-All required actual-consumer machine/backend lanes retain their existing
-requirements. Native, JVM, AOT, packaging, security and performance evidence must
-still identify the real matching CPU/backend and the same candidate JAR where
-specified. A required unavailable environment is blocked, not a successful skip.
-Consequently a complete SDK change whose actual backend or matching-CPU gates
-are blocked cannot become mergeable merely by separating formal stages.
+Apply the [current local Linux integration profile](test-and-acceptance-plan.md#current-local-linux-integration)
+to ordinary `mxc` product checks in this milestone. Select the affected checks
+within one package job from the real change and the integrated task inputs.
+Run every available requested backend profile and retain each assertion's
+outcome. Collect concrete capability deferrals independently from failures in
+tests that ran. Missing evidence for a required outcome keeps the component
+pending. A successful generic component on this host may coexist with a
+deferred profile-specific case, which needs its own replay conditions and
+release evidence.
+
 `CI / Verification` independently recomputes this plan from the immutable event
 inputs and requires every scheduled job to succeed. It must reject forged
 absence/stage dispositions and missing, failed, cancelled or skipped required
@@ -235,7 +239,7 @@ be checked against the committed event plan before integration is recorded.
 Use JUnit BOM 6.1.3, Jupiter/Platform launcher and Surefire/Failsafe 3.5.4 for
 ordinary JVM suites. Native Image gates use deterministic executable consumer
 mains and exit assertions, without requiring reflection-based JUnit discovery.
-Java 25 and Kotlin 2.5.0 independent compilation are their own gates. The native
+Java 25 and Kotlin 2.5.0 independent compilation are their own gates. The later promotion and
 release lanes target compatible Linux x86_64 and AArch64 hosts, recording actual
 distribution/kernel/libc/OpenSSL and ELF requirements; Ubuntu is an example;
 both lanes execute JVM and Native Image against the exact same inspected main-JAR
