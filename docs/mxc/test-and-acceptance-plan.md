@@ -120,11 +120,28 @@ all Linux hosts as equivalent. Record kernel, architecture, libc, namespace and
 capability restrictions, backend tools, Java/GraalVM, native engine commit and
 configuration for each real run.
 
-Required execution is on compatible Linux x86_64 and AArch64 hosts, with JVM
-and Native Image in each. The user clarified on 2026-12-04 that Ubuntu is an
-example. Debian 13/glibc 2.41 is eligible; record actual host and binary dependency
-versions. Execution on one CPU does not establish the other CPU. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for JVM
-tests; executable consumer mains establish AOT behavior separately.
+### Current local Linux integration
+
+For this local `mxc` milestone, use the available Linux host, including Debian
+13 with glibc 2.41. Record its distribution, kernel, CPU, libc, loaded native
+resource digest, backend tools and execution identity. Build and inspect the
+two real Linux runtime families, their ELF dependencies, exports and manifest
+hashes. Use the same reviewed JAR SHA-256 for ordinary JVM and Native Image
+execution in classpath and JPMS modes on the matching CPU.
+
+Attempt each requested backend profile available to the execution identity.
+Generic isolation behavior needs a real successful launch. A denial needs its
+matching allowed control. For a profile or assertion that lacks a concrete
+prerequisite, record the attempted control, affected behavior and retest
+conditions, then continue the independent cases. Keep applicable failures
+visible, including Java/upstream differences. A required component outcome
+without execution evidence stays pending. Record unexecuted profile-specific
+cases separately from the behaviors actually exercised.
+
+The later release and promotion matrix requires Linux x86_64 and AArch64
+execution, with JVM and Native Image on each CPU. Record the same main-JAR
+digest in both lanes. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for
+JVM tests and executable consumer mains for Native Image.
 
 The fixed upstream source establishes these actual Linux SDK boundaries:
 
@@ -270,7 +287,7 @@ parity guarantee or zero-allocation claim from a single short run. Record total
 main-JAR bytes, each runtime family's compressed/uncompressed resource and native
 bytes, and selected-only cache extraction. Report AOT executable size with all
 runtime resources included; no pruning Feature or target-specific resource
-elimination is claimed. Compare both CPU lanes using the same input JAR digest.
+elimination is claimed. When comparing release CPU lanes, use the same input JAR digest.
 
 Raw logs/samples/binaries remain local and are reproducible. Formal Design/Plan
 retain source/tool versions, conditions, commands, concise outcomes and limits.

@@ -234,6 +234,22 @@ unit for product checks is the Maven package. Formal acceptance still needs
 the complete set of applicable checks on the reviewed product and evidence of
 actual backend capability.
 
+### Current local Linux integration profile
+
+[Design PR #11](https://github.com/IzuLoom/Korda-Design/pull/11) merged to
+`mxc` as `810366750845a5e3d43cb3369f6d53475ff4552a`. C06 revision 5 and
+C07 revision 4 define local integration on one Linux host, with both real
+native inventories and one inspected JAR used for host-matching JVM and Native
+Image execution. The graph and all task packets bind that Design commit.
+The [PR verification](https://github.com/IzuLoom/Korda-Design/actions/runs/48538240855)
+and [merged verification](https://github.com/IzuLoom/Korda-Design/actions/runs/48538345371)
+passed.
+
+Exercise each available requested backend and record concrete prerequisites
+for profile-specific deferred cases. Failed assertions on runnable profiles
+remain failures. A missing required outcome stays pending. Release or promotion
+requires the complete matching-CPU and backend matrix and separate authorization.
+
 ### Integrated package-level MXC-CI on Linux
 
 [Korda PR #18](https://github.com/IzuLoom/Korda/pull/18) merged reviewed head

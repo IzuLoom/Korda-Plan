@@ -9,12 +9,12 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `5b55507403c5e32da17297d1091e66e4185b5b49`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/api/public-api.json)
+Read Design commit `810366750845a5e3d43cb3369f6d53475ff4552a`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/810366750845a5e3d43cb3369f6d53475ff4552a/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
-- [MXC-C05 revision 4: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C05-native-image.md).
+- [MXC-C02 revision 3: Native ABI, generated bindings and library loading](https://github.com/IzuLoom/Korda-Design/blob/810366750845a5e3d43cb3369f6d53475ff4552a/docs/mxc/contracts/MXC-C02-abi-binding-loader.md).
+- [MXC-C05 revision 4: GraalVM Native Image and automatic FFM configuration](https://github.com/IzuLoom/Korda-Design/blob/810366750845a5e3d43cb3369f6d53475ff4552a/docs/mxc/contracts/MXC-C05-native-image.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -90,6 +90,11 @@ Generated source belongs only in the future product repository under its build p
 A missing contract decision is a Design defect, not permission to select a new architecture.
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
+
+For local `mxc` integration, run the native structure and constant probes on the
+available matching CPU. Record that architecture and retain the other
+architecture’s execution requirement for release or promotion.
+See the [current local Linux integration profile](../test-and-acceptance-plan.md#current-local-linux-integration).
 
 ## Dependencies
 

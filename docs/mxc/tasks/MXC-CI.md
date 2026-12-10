@@ -9,11 +9,11 @@ The paths below belong to the future product repository; no product source is cr
 
 ## Inputs
 
-Read Design commit `5b55507403c5e32da17297d1091e66e4185b5b49`, the
-[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/api/public-api.json)
+Read Design commit `810366750845a5e3d43cb3369f6d53475ff4552a`, the
+[complete public declaration catalog](https://github.com/IzuLoom/Korda-Design/blob/810366750845a5e3d43cb3369f6d53475ff4552a/docs/mxc/api/public-api.json)
 and these exact candidate contract revisions:
 
-- [MXC-C07 revision 3: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/5b55507403c5e32da17297d1091e66e4185b5b49/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
+- [MXC-C07 revision 4: Testing, resource costs and product CI](https://github.com/IzuLoom/Korda-Design/blob/810366750845a5e3d43cb3369f6d53475ff4552a/docs/mxc/contracts/MXC-C07-testing-product-ci.md).
 
 The graph is the authoritative pin. This full commit is already merged into
 Design `mxc`; the listed contract versions are fixed by that immutable input.
@@ -145,6 +145,11 @@ The check registry is the single owner of CI names and dependency edges. Other t
 A missing contract decision is a Design defect, not permission to select a new architecture.
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
+
+For current local `mxc` integration, schedule the affected checks in the one Maven
+package job. Apply the current host profile to matching-CPU execution and retain
+separate backend results with their failed or deferred assertions.
+See the [current local Linux integration profile](../test-and-acceptance-plan.md#current-local-linux-integration).
 
 ## Dependencies
 
