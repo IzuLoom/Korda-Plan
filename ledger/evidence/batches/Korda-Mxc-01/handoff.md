@@ -425,10 +425,20 @@ merge with the stamped `0.2.0` JAR (`4683c70d…`). The UID 0 local Linux
 profile ran Bubblewrap and privileged LXC. All 13 Native Image suites and
 the outer command returned 0. Both backends passed 10,116 async and 10,036
 process assertions each. The privileged LXC store was empty after cleanup.
-Unprivileged LXC requires the ordinary-user run.
 
-All four resource and ABI probe images compiled. Classpath and JPMS each found
-231 resources and loaded
+UID 1000 ran each of the 18 newly integrated node commands on the same
+signed commit and stamped JAR. API, Schema, loader, ownership, errors,
+platform, telemetry, consumers, consumer docs and packaging returned 0.
+Dev, container, policy, process, streams, async, PTY and AOT each returned 2
+and identified the privileged-LXC prerequisite. UID 1000 exercised the
+applicable Bubblewrap and unprivileged-LXC operations. For example, the
+container run recorded 39 lifecycle refusals and six unprivileged-LXC
+ownership assertions. All four Maven artifact digests were checked before
+and after every command. The 18-command index SHA-256 was
+`2b7380725439588c4b9dfceec90bee7c38a4e2e11ab4d2fac9b867571830f7da`.
+
+In the UID 0 AOT run, all four resource and ABI probe images compiled.
+Classpath and JPMS each found 231 resources and loaded
 the x86_64 ELF (`cea014ab…`). The ABI image exercised 15 descriptor families.
 The image with the named registration removed compiled and returned 1 on the
 expected dynamic resource lookup. The verified run summary SHA-256 was
