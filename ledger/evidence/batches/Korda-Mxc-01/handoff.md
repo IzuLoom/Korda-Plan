@@ -332,6 +332,27 @@ The six planned push jobs and branch verification passed in
 [merge run 48547858628](https://github.com/IzuLoom/Korda/actions/runs/48547858628).
 The push planner excluded PR-only dependency review.
 
+### Disposable hosted LXC workload configuration
+
+[Korda PR #22](https://github.com/IzuLoom/Korda/pull/22) merged the MXC-CI
+amendment at `dd49a7b529690b45ce1954e205bc75b7162fc80e`. The earlier
+hosted SDK run passed unprivileged LXC create, start and attach, then lost
+the container's init PID during real workloads. The disposable runner profile
+now starts `/usr/bin/sleep infinity` as PID 1. The runner keeps its assigned
+UID/GID mappings, network configuration and confinement. Existing account
+profiles retain their configured init.
+
+On Debian 13, glibc 2.41, x86_64, the generated profile passed the three
+LXC prerequisites and returned the expected 4,096 bytes from the same policy
+under Java, Native Image and the upstream C engine. The temporary profile
+and storage were removed after the test. Both the direct and registered CI
+self-checks passed all 145 tests. The actual PR and merge diffs each selected
+`mxc-abi-generator`, `mxc-ci` and `mxc-native-build` in one MXC package job.
+The seven planned PR jobs and `CI / Verification` passed. The six planned
+push jobs and branch verification passed. Dependency review was the planned
+PR-only job. [PR verification](https://github.com/IzuLoom/Korda/actions/runs/48565563132)
+and [merge verification](https://github.com/IzuLoom/Korda/actions/runs/48569783121).
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
