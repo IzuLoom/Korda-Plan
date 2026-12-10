@@ -234,6 +234,27 @@ unit for product checks is the Maven package. Formal acceptance still needs
 the complete set of applicable checks on the reviewed product and evidence of
 actual backend capability.
 
+### Integrated package-level MXC-CI on Linux
+
+[Korda PR #18](https://github.com/IzuLoom/Korda/pull/18) merged reviewed head
+`12c63e875d635cf579be72d797c77781f68ab64f` to `mxc` as
+`1882ec70631dacb2f9ac9787b22d3e5db6ca0704`. The actual Git diff from
+`9c5a6de8d669e89f9b3b1fd322573f8217dfa240` selected the CI, native-build
+and ABI drivers inside one `Check mxc (linux)` product job. Local verification
+passed 136 CI tests. Independent review checked immutable event selection,
+dispatch and failure propagation. [PR run 48531105542](https://github.com/IzuLoom/Korda/actions/runs/48531105542)
+passed all seven planned jobs and `CI / Verification`. The merged commit's
+[push run 48532729918](https://github.com/IzuLoom/Korda/actions/runs/48532729918)
+passed all six planned jobs and branch verification. Dependency review was the
+planned push skip.
+
+On this Debian 13 x86_64 host (glibc 2.41, kernel `6.12.63+deb13-amd64`),
+the registered native build verified both real Linux runtimes. The registered
+ABI command compared five native layouts, 20 offsets and 23 constants, checked
+48 callable handles and exercised 256 real error/free cycles. Downstream owners
+can use the CI integration SHA above and the native/ABI merges already recorded.
+SDK integration and final candidate acceptance remain separate task outcomes.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
