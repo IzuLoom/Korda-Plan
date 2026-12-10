@@ -271,6 +271,31 @@ ABI command compared five native layouts, 20 offsets and 23 constants, checked
 can use the CI integration SHA above and the native/ABI merges already recorded.
 SDK integration and final candidate acceptance remain separate task outcomes.
 
+### Verified MXC-CI package candidate handoff
+
+[Korda PR #20](https://github.com/IzuLoom/Korda/pull/20) merged reviewed head
+`4e8fe6d40a9d6d79ec4ff75702b97247a183ab55` to `mxc` as
+`57cdffa80fb622eab50c119c35cb8212f7147244`. The package job builds the SDK
+once, freezes the main JAR, POM, sources and Javadoc, and checks their hashes
+after each selected driver. Changing the JAR between two drivers now fails the
+job and prevents dependent checks from using the modified file. A failed build
+preserves the independent source, ABI and native checks. Missing tools for one
+backend allow the available profiles to run before the strict check reports
+the gap.
+
+The real PR diff from `1882ec70631dacb2f9ac9787b22d3e5db6ca0704` selected
+CI, native-build and ABI-generator in one Linux package job. 138 local CI tests
+passed, including failed/capability-blocked assembly, stale external candidate,
+in-job mutation and historical Java metadata coverage. The freeze helper also
+rebuilt and verified the unclassified SDK JAR on Debian 13, SHA-256
+`f0c66b2e3debe45c0e09a70914d04d263ecdf5a7e14b8743516d02eb9a3245b0`.
+The loader reviewer independently reproduced the mutation and revalidated its
+correction. All seven planned jobs and CI / Verification passed in
+[PR run 48538771190](https://github.com/IzuLoom/Korda/actions/runs/48538771190).
+The six planned jobs and branch verification passed in
+[merge run 48540494318](https://github.com/IzuLoom/Korda/actions/runs/48540494318).
+Dependency review was the planned push skip.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
