@@ -427,7 +427,8 @@ the outer command returned 0. Both backends passed 10,116 async and 10,036
 process assertions each. The privileged LXC store was empty after cleanup.
 Unprivileged LXC requires the ordinary-user run.
 
-Four images compiled. Classpath and JPMS each found 231 resources and loaded
+All four resource and ABI probe images compiled. Classpath and JPMS each found
+231 resources and loaded
 the x86_64 ELF (`cea014ab…`). The ABI image exercised 15 descriptor families.
 The image with the named registration removed compiled and returned 1 on the
 expected dynamic resource lookup. The verified run summary SHA-256 was
