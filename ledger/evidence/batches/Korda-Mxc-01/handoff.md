@@ -111,6 +111,25 @@ The Debian x86_64 product CI self-tests passed 158 cases on the original
 Korda `mxc` and 163 cases on the Windows candidate. The candidate's actual
 PR diff selected 27 Linux, nine macOS arm64 and eight Windows x64 checks.
 
+Korda commit `24b3d2dfcbdf0691ef791d87894d115e105405fd` passed the six Windows
+candidate checks together through Korda's normal local CI entrypoint.
+
+```powershell
+python eng/ci/run.py --event pull_request --base origin/mxc --head HEAD --target mxc --job mxc-candidate-windows-x86_64
+```
+
+The Windows job reproduced the same main JAR and passed deterministic native
+rebuilds. Foundation and Schema checks passed separately. The Windows binding
+generator permits one retry in a fresh process after the observed upstream
+libclang reparse crash.
+
+Korda PR #34 merged into `mxc` as `8fd9632065609eb75743e978cc2eda22a159b315`.
+All 18 PR jobs, including `CI / Verification`, passed at the qualified head on
+the second attempt. Two macOS jobs had gone unassigned on the first attempt.
+Branch CI started for the merge commit. [Korda PR #34](https://github.com/IzuLoom/Korda/pull/34),
+[PR CI](https://github.com/IzuLoom/Korda/actions/runs/48843685305/attempts/2),
+[merge CI](https://github.com/IzuLoom/Korda/actions/runs/48895644747).
+
 The Plan document runner passed all four checks locally on Windows and on a
 Debian 13 x86_64 guest. Its 75 self-tests all passed on Debian, including the
 packet symlink case. On Windows that fixture skipped because the local account
