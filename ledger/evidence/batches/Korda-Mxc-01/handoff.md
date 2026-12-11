@@ -686,6 +686,60 @@ contained 7,457,748 uncompressed resource bytes for `linux-aarch64`. The
 three-profile receipt SHA-256 is
 `ff1f117a175b06fd4a9d954618be245f9b38e054e0a6819a5715c0f6238bbe20`.
 
+### Frozen Linux SDK review and local acceptance
+
+[Korda PR #29](https://github.com/IzuLoom/Korda/pull/29) integrated the final validation controls at signed
+product commit `c822c3f8ec1392cdc790da85a27aaefcd55f45c2`. Its actual Git diff selected 26 checks in one
+MXC package job. The planned PR and merge jobs passed.
+[Independent review](https://github.com/IzuLoom/Korda/pull/29#pullrequestreview-6291062213) ·
+[PR verification](https://github.com/IzuLoom/Korda/actions/runs/48685543357) ·
+[Merge verification](https://github.com/IzuLoom/Korda/actions/runs/48717564701)
+
+The source POM resolved to `0-SNAPSHOT`. On Debian 13 x86_64, glibc 2.41,
+the local release rehearsal built `io.github.izuloom.korda:mxc:0.2.0`
+with upload disabled. The main JAR, POM, source JAR and Javadoc JAR
+matched the bundle, 16 checksums and receipt. Three CycloneDX SBOMs used
+the source commit timestamp. Five negative attachment controls passed.
+Both packaged Linux ELF libraries exported 48 symbols. The x86_64 SHA-256
+was `cea014aba544eb1610e603ceb5e6c03f78b1336f8d99c97c8982b4ee8885b57e`;
+the cross-built AArch64 SHA-256 was
+`08a259663914a0d5193b5a4699a12d2f2168d6a381ca34fb1e9f67c2a6ab297c`.
+Both received static ELF checks. Starting with an empty Maven cache, the
+single-dependency consumer loaded the embedded x86_64 ELF in all four modes
+on this host, using classpath and JPMS on the JVM and in Native Image. Main JAR SHA-256
+`4683c70ddb94dd8acdc57d37940b63bd3cb2ed419f739b2e797d67a47c0a91a6`. Rehearsal SHA-256
+`e1aaea70faf8da702ca59ca0b5197ae17bd94f36277aea06adca38073194d06b`.
+
+On the signed product source, the ordinary user and isolated root each
+passed all 14 JVM tests and 13 AOT suites in their respective Linux scopes.
+Across Bubblewrap and both LXC profiles, JVM and Native Image matched
+direct C for 116 requests and 108 lifecycle refusals. The full ordinary-user
+JVM and Linux parity commands each returned 2 for privileged LXC prerequisites.
+Ten documented Java/Kotlin examples passed with zero deferrals. The
+15-check execution index SHA-256 is
+`eb9c51df6f882dc65565b9364a5eee4dcd8f2493a37f62e396a2af7db5ffd9e7`.
+The [performance cohorts](#linux-performance-qualification) used
+`a545310a91c051a61d7ab9d34330223020db309f`. The frozen source retains
+the tested performance tree and reproduces the same main JAR.
+
+The registered `mxc-review` and `mxc-release-acceptance` commands each
+returned 2 twice. Of 27 prerequisites, 26 are accepted. The security
+node retains three C07.2 filesystem observations involving link replacement,
+mount traversal and concurrent path replacement at an authorization boundary.
+Record the pinned engine's behavior there, obtain an independent disposition
+and rerun both formal checks on the same candidate. Packet filtering requires
+a working permitted-traffic control on the same backend. LXC root/init descendant
+containment retains its documented upstream limitation. Historical R08 remains
+open for promotion.
+
+[Korda PR #30](https://github.com/IzuLoom/Korda/pull/30) integrated only the two maintained review
+records at signed commit `7f3bd494ba6e6ace8249548203d25ad08918c7f0`. Its Git diff selected `mxc-ci`
+in one MXC package job. The product source evaluated above is unchanged.
+[Independent record review](https://github.com/IzuLoom/Korda/pull/30#pullrequestreview-6296043781) ·
+[PR verification](https://github.com/IzuLoom/Korda/actions/runs/48752190077) ·
+[Merge verification](https://github.com/IzuLoom/Korda/actions/runs/48752674744) ·
+[Formal review register](https://github.com/IzuLoom/Korda/blob/7f3bd494ba6e6ace8249548203d25ad08918c7f0/docs/reviews/mxc-implementation.json)
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
