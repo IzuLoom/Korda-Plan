@@ -740,6 +740,46 @@ in one MXC package job. The product source evaluated above is unchanged.
 [Merge verification](https://github.com/IzuLoom/Korda/actions/runs/48752674744) ·
 [Formal review register](https://github.com/IzuLoom/Korda/blob/7f3bd494ba6e6ace8249548203d25ad08918c7f0/docs/reviews/mxc-implementation.json)
 
+### Filesystem observations and local acceptance on the signed candidate
+
+[Korda PR #31](https://github.com/IzuLoom/Korda/pull/31) added three required C07.2 observations
+to the Linux security driver. Its seven changed paths selected `mxc-security-tests`
+alone in the MXC package. Independent review and both CI events passed.
+[Source review](https://github.com/IzuLoom/Korda/pull/31#pullrequestreview-6296895107) ·
+[PR CI](https://github.com/IzuLoom/Korda/actions/runs/48757610374) · [Merge CI](https://github.com/IzuLoom/Korda/actions/runs/48762778778)
+
+The Debian 13 x86_64 host exercised the installed SDK and pinned C engine
+in JVM and Native Image modes on Bubblewrap, unprivileged LXC and privileged LXC.
+All six combinations identified a writable child mount beneath a read-only catalog.
+A link selected published, draft and restored revisions with read-only, writable and
+read-only descriptor flags. Direct writes returned success, `EROFS` and success.
+On a fixed read-only mount each reader saw three complete file generations during
+live publication and acknowledged them through a separate writable directory.
+The original full command under UID 1000 returned 2 with zero assertion failures.
+The ordinary and isolated-root scopes returned 0, including privileged LXC.
+The six-mode evidence index SHA-256 is `1613bdbe1bebb6442658c5908b705f34e816aea77667d634b2806fef5b64096a`.
+Separate Bubblewrap root tests verified UDP/53 egress with allow, deny and
+restored results of 0, 9 and 0. Ingress packet filtering still lacks a working
+permissive control, LXC retains its documented root/init descendant limitation,
+and the historical availability finding R08 remains open for promotion.
+
+The signed product source `dee309426999d014762a22c3969e3ea0dc0bbd71` staged the local `0.2.0` candidate
+from the effective `0-SNAPSHOT` checkout. The fresh rehearsal verified all four Maven
+files, both Linux ELF resources, three source-timestamped SBOMs, five negative
+bundle controls and the same main JAR through cold JVM and Native Image
+classpath and JPMS consumers. Main JAR SHA-256 `4683c70ddb94dd8acdc57d37940b63bd3cb2ed419f739b2e797d67a47c0a91a6`.
+Rehearsal receipt SHA-256 `096ff166fa7b077039e8bef03bd0142b41bc0ee39e5d6800e77f9843f445fd29`. The fresh candidate also ran the
+full registered security command on this signed source.
+
+The independent decision for the local Linux integration is **approved**.
+The registered `mxc-review` and `mxc-release-acceptance` commands returned
+0 and 0. [Korda PR #32](https://github.com/IzuLoom/Korda/pull/32) integrated
+the two maintained records at `f5f961126ba03a641eae1ff872cfbb08b7b8b0bd`. Its real diff selected only
+`mxc-ci` in the MXC package.
+[Independent record review](https://github.com/IzuLoom/Korda/pull/32#pullrequestreview-6297326975) ·
+[PR CI](https://github.com/IzuLoom/Korda/actions/runs/48767798918) · [Merge CI](https://github.com/IzuLoom/Korda/actions/runs/48768157579) ·
+[Formal review register](https://github.com/IzuLoom/Korda/blob/f5f961126ba03a641eae1ff872cfbb08b7b8b0bd/docs/reviews/mxc-implementation.json)
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
