@@ -191,7 +191,11 @@ merge alone never certifies the later formal review or release acceptance.
 
 Apply the [current local Linux integration profile](test-and-acceptance-plan.md#current-local-linux-integration)
 to ordinary `mxc` product checks in this milestone. Select the affected checks
-within one package job from the real change and the integrated task inputs.
+from the real change and the integrated task inputs. The Maven package identifies
+ownership. Schedule independent work inside it, including tests on different
+operating systems, as soon as its inputs are ready. A test consuming a native
+build waits for that build. JVM and AOT consumers can run in parallel after
+the same inspected JAR is installed, using separate writable directories.
 Run every available requested backend profile and retain each assertion's
 outcome. Collect concrete capability deferrals independently from failures in
 tests that ran. Missing evidence for a required outcome keeps the component
@@ -200,7 +204,7 @@ deferred profile-specific case, which needs its own replay conditions and
 release evidence.
 
 For ordinary `mxc` PRs, merge queues and pushes on GitHub-hosted runners,
-preserve the selected package job and run every applicable case. Probe the
+run every applicable case in its selected host job. Probe the
 specific backend permission independently before deferring a case. Record
 the runner observation and the unexecuted assertions. All independent compile,
 JVM, Native Image, packaging and consumer checks still run when a runner has

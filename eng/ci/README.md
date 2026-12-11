@@ -43,10 +43,10 @@ upstream checkout or Actions artifact upload is part of this workflow.
 
 ## Required verification and merge enforcement
 
-The unconditional `documents` job runs the selected checks sequentially through
-`run.py`; any failed command fails that job. A valid prose-only change still runs
-the selector successfully, with zero selected content checks. It does not skip
-the job.
+The unconditional `documents` job prepares the selected Python dependencies
+once. Its validators read the same checkout and use independent temporary
+directories, so the runner executes them concurrently. A failure in any validator
+fails the job. Prose-only changes complete selection with zero content checks.
 
 The dependent final job has `if: always()` and passes GitHub's `needs` result to
 `verification.py`. The verifier accepts only `documents.result == "success"`;
@@ -135,7 +135,7 @@ passing workflow checks alone do not establish merge enforcement.
 
 ## Local commands
 
-Use Linux with Python 3.10+ and Git. The only nonstandard check dependency is
+Use Python 3.10+ and Git on macOS or Linux. The only nonstandard check dependency is
 `jsonschema==4.23.0` for Draft 2020-12 validation.
 
 ```bash

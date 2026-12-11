@@ -1,6 +1,13 @@
-# Current phase: Korda-Mxc-01 Linux SDK implementation
+# Current phase: macOS arm64 qualification on `mxc`
 
-## Authority
+Qualify the pinned MXC baseline and the Java SDK candidate on Apple Silicon.
+Compare C ABI behavior, then install and consume the Maven product on the JVM
+and with GraalVM Native Image. The [acceptance plan](docs/mxc/test-and-acceptance-plan.md#macos-arm64-qualification)
+defines the local evidence. Independent Linux and macOS jobs may run in parallel.
+The current deliverable is one PR per repository targeting `mxc`. The Linux
+implementation and its recorded evidence supply the regression baseline.
+
+## Linux implementation authority and history
 
 The user's current Linux MXC Java binding task authorizes implementation of the
 remaining 27 MXC nodes after FOUNDATION and CI, using their exact write scopes,
@@ -27,7 +34,7 @@ The [canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) records
 actual implementation, tests, PRs, merge SHAs, blockers and resumption conditions.
 Its earlier Task-01 checkpoint remains historical accepted evidence.
 
-## Direction
+## Linux milestone direction
 
 - Java 25 LTS with the finalized Foreign Function and Memory API.
 - Direct reuse of Microsoft's MXC Rust engine and C ABI.
