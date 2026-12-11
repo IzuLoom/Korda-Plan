@@ -174,6 +174,8 @@ all Linux hosts as equivalent. Record kernel, architecture, libc, namespace and
 capability restrictions, backend tools, Java/GraalVM, native engine commit and
 configuration for each real run.
 
+<a name="current-local-linux-integration"></a>
+
 ### Local Linux milestone
 
 For the original local `mxc` milestone, use the available Linux host, including
@@ -200,10 +202,10 @@ loaded-library digests separately. Local JVM and Native Image qualification
 uses the same local JAR bytes. Without that local result, keep the affected
 behavior pending. Hosted jobs still execute all backend-independent assertions.
 
-The later release and promotion matrix requires Linux x86_64 and AArch64
-execution, with JVM and Native Image on each CPU. Record the same main-JAR
-digest in both lanes. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for
-JVM tests and executable consumer mains for Native Image.
+The Linux milestone's release and promotion matrix paired x86_64 and AArch64
+execution, with JVM and Native Image on each CPU and the same main-JAR digest
+in both lanes. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for JVM tests and
+executable consumer mains for Native Image.
 
 The fixed upstream source establishes these actual Linux SDK boundaries:
 
@@ -222,14 +224,13 @@ the exact source references and backend limitations. LXC's PID1/firewall model,
 DHCP renewal interval and IPv6 limitations must remain visible in security
 expectations; Java must not claim a stronger network boundary than upstream.
 
-The single main JAR contains `linux-x86_64` and `linux-aarch64` internal runtime
-families. A successful cross-build is not evidence that the second architecture
-executed correctly. Each declared runtime needs a matching real execution lane
-before release acceptance. Record the same main-JAR digest in both lanes and
-prove the selected family's extraction and failure behavior without another-family
-fallback. Build target-specific Native Image consumers from that same JAR, with
-all bundled resource families retained. Research must honestly identify any
-architecture/backends not yet executed.
+The Linux milestone bundled `linux-x86_64` and `linux-aarch64` in a single JAR.
+For the current distribution, each declared runtime needs a matching real
+execution lane before release acceptance. Record the same main-JAR digest in
+each lane and prove the selected family's extraction and failure behavior
+without another-family fallback. Build target-specific Native Image consumers
+from that same JAR, with all bundled resource families retained. Identify any
+architecture or backend that still needs execution evidence.
 
 Backend-specific privilege or kernel requirements must be satisfied by the test
 host under an authorized runner configuration. If they are absent, fail the

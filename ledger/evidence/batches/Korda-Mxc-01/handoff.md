@@ -38,9 +38,17 @@ calls against the same DLL. Both Windows request probes returned the expected
 invalid request and owned error. cbindgen `0.29.4` and jextract `25` generated
 the same eight binding classes on repeated runs.
 
+The official and source-built DLLs agreed on ProcessContainer behavior with
+a 128 KiB binary round-trip. The official DLL also ran the optional
+IsolationSession pipe and ConPTY cases, including resize from 80×24 to 92×37.
+Its provision dry run returned status `0`. The default source build returned
+status `2` for optional pipe and PTY launches and `4` for the provision dry run.
+Run `python tests/integration/windows/check.py --library <dll>` from Korda
+and add `--observe-optional-backends` when testing the official DLL's features.
+
 The pinned source check verified 2,496 upstream files. The Windows dependency
-check verified 117 production packages and their 117 notice texts. CycloneDX
-CLI `0.5.10` with Rust `1.93.0` generated the expected normalized Windows SBOM in
+check verified 117 production packages and their 117 notice texts.
+`cargo-cyclonedx` `0.5.10` with Rust `1.93.0` generated the normalized Windows SBOM in
 two source checkouts. The CycloneDX 1.6 output had SHA-256
 `aa7f6f3021d4d57a446e6fe30e81be05cfa1147d7ba51f2f1acce771a1d8e25e`.
 
@@ -70,8 +78,10 @@ Korda qualification commit `0f7d32f06fd17f2424124a6e6d52a334ac7d86c2`, tree
 `fe430e80f615ac3539439a23d664be7ef9cd55ce`, used a frozen local
 `io.github.izuloom.korda:mxc:0-SNAPSHOT` candidate with the `windows-x86_64`
 runtime. The main JAR had SHA-256
-`0e1316ac91cf823a196e246367e8b637612fe1ae4073f62aa4a96f34d7771238`. The root
-Maven reactor verification and the API declaration check passed, covering
+`0e1316ac91cf823a196e246367e8b637612fe1ae4073f62aa4a96f34d7771238` and its
+Windows `runtime.json` had SHA-256
+`849641cb00d504292164df29ccdad5e9aa8952bf0ec5ec8dd682ff5d8e9672b7`.
+The root Maven reactor verification and the API declaration check passed, covering
 763 symbols across 86 public types. Isolated Maven consumers compiled and ran
 the Java classpath and JPMS scenarios. Independent compilation used Kotlin
 `2.5.0` and passed nine Java and Kotlin negative fixtures. The Windows loader
@@ -84,7 +94,11 @@ CycloneDX output. It ran cold and warm JVM consumers and executed the Native
 Image classpath and JPMS binaries from that same candidate. Each executable
 verified 130 bundled resources and loaded the same Windows DLL recorded above.
 The AOT ABI probe exercised 15 descriptor families and the Windows exports.
-The package also exercised Windows telemetry consent dismissal.
+The package also exercised Windows telemetry consent dismissal. The main JAR
+was 2,938,958 bytes. The classpath and JPMS executables were 25,075,712 and
+24,948,736 bytes respectively. Use `python eng/package/check.py --runtime-set
+windows --separate-consumers` with the frozen candidate inputs, plus
+`python tests/consumer/check.py --kotlin-runtime` for independent compilation.
 
 The Windows C and Java comparisons agreed on separate stdout and stderr,
 binary pipe transfers, typed and exact-request timeouts, allowed and denied
@@ -92,6 +106,10 @@ file reads and the unsupported ProcessContainer PTY result. The supplemental
 Native Image comparison exercised the actual Windows C reference results.
 These results qualify the Windows runtime candidate. The complete distribution
 records its combined runtime set separately.
+
+The Debian x86_64 product CI self-tests passed 158 cases on the original
+Korda `mxc` and 163 cases on the Windows candidate. The candidate's actual
+PR diff selected 27 Linux, nine macOS arm64 and eight Windows x64 checks.
 
 The Plan document runner passed all four checks locally on Windows and on a
 Debian 13 x86_64 guest. Its 75 self-tests all passed on Debian, including the

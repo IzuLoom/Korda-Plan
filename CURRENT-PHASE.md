@@ -56,7 +56,7 @@ The fixed upstream baseline is Microsoft MXC `v1.1.0`, full commit
 authority for scope and version details. A newer upstream release requires an
 impact review; it does not automatically invalidate this baseline.
 
-## Readiness of the pinned research baseline
+## Historical Task-01 research checkpoint
 
 The user narrowed all three repositories' rulesets to `mxc` and `main`, and API
 readback confirmed that scope. Task source branches can now carry PR changes;
@@ -83,14 +83,13 @@ selects only the foundation and CI lanes while explicitly retaining unavailable
 component checks as `not_run`. All seven planned second-PR jobs and
 `CI / Verification` passed, including real F01–F08 and the 103-test common suite.
 The second merge's six required jobs and branch verification passed on the first
-attempt. Bounded Task-01 product integration is complete on `mxc`. Full SDK,
-matching AArch64, backend, JVM/AOT, artifact-cohort and signing acceptance remain
-pending their actual component owners and execution evidence. No runtime-platform
-capability or next-task authorization follows from this completed control work.
+attempt. Bounded Task-01 product integration completed on `mxc`. At that point
+full SDK, matching AArch64, backend, JVM/AOT, artifact-cohort and signing
+acceptance still awaited execution evidence from their component owners.
 The handoff owns the exact candidate, routing and merged-commit evidence;
 Plan PR #10 owns this documentation amendment's integration record.
 
-The graph and all 29 implementation packets pin actual merged Design `mxc`
+The graph and all 29 implementation packets then pinned merged Design `mxc`
 `302002758edd3a49a0dff7180820f0382f74d96f` with state `integrated`. That revision
 contains all seven candidate contracts: C01/C07 revision 2, C03 revision 1,
 C02/C04/C06 revision 3, and C05 revision 4. The public catalog contains 86 Java types and 763 symbols;
@@ -100,12 +99,12 @@ generated and checked against immutable Git objects at that merged SHA,
 including reachability from fetched Design `mxc`. All 106 packet contract
 references and both dependency declarations agree with those maintained inputs.
 
-The new distribution decision keeps the existing `modules/mxc` parent-free POM
+That distribution decision kept the existing `modules/mxc` parent-free POM
 and one JPMS module, with Stable and Dev packages plus both Linux resource
 families in the same main JAR. The root aggregator stays unpublished. RuntimeInfo
 uses runtimeId(); AOT includes all bundled resources and extracts only the selected
-family at execution. Both CPU lanes must accept the same main-JAR digest and
-report its resource/AOT size cost.
+family at execution. Both Linux CPU lanes had to accept the same main-JAR digest
+and report its resource and AOT size cost.
 
 The published 0.1.0 Hello bootstrap is immutable; the proposed first complete
 SDK is 0.2.0 and removes Hello and the library Main-Class while retaining Java 25.
@@ -139,19 +138,19 @@ metadata; no consumer tracing configuration or hosted Feature was added.
 These bounded results do not establish the full 763-symbol Java/Kotlin catalog,
 AArch64 execution, complete loader hardening or successful Linux isolation.
 
-The current merged-pin deep comparison and all four local document checks
+The Task-01 merged-pin deep comparison and all four local document checks
 passed, including 68 real temporary-Git tests. The earlier Design PR #8 mechanism
 amendment passed actual PR/push checks 47304531098/47304646670; Design PR #9
-established the current full pin above. Design PR #7 remains a historical
+established the Task-01 pin above. Design PR #7 remains a historical
 checkpoint. Plan's containing task PR establishes its own remote integration
 state. The handoff preserves those actual results separately from earlier
 compilation, product-release and documentation evidence.
 
-The research-completion gate remains open. The current host refuses NETLINK_ROUTE
-during unchanged default Bubblewrap setup, so genuine successful isolation,
-paired security tests and isolated IO/PTY acceptance were not established here.
-Positive LXC and matching AArch64 execution,
-real sandbox performance, and complete future product acceptance are also open.
+The research-completion gate was open at the Task-01 checkpoint. The host refused
+NETLINK_ROUTE during unchanged default Bubblewrap setup, so genuine successful
+isolation, paired security tests and isolated IO/PTY acceptance were still
+pending. Positive LXC and matching AArch64 execution, real sandbox performance
+and complete product acceptance also awaited further evidence.
 The reviewed local VM alternative was blocked before boot by unavailable setup
 prerequisites; it does not replace these results. No limitation is converted into
 an accepted product capability or permission to weaken the requested isolation.
@@ -162,10 +161,7 @@ they do not prevent coherent candidate design/plan integration and are not retri
 until their actual authorized prerequisites change. Future product acceptance
 still requires the applicable execution evidence.
 
-Use [the handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) for actual merged
-SHAs, PRs, CI states, experimental results and current Task-01 continuation.
-`integrated` means the candidate inputs actually exist at the pinned Design
-commit; it does not mean research acceptance, product implementation or Maven
-publication is complete. The historical graph remains unchanged; the current
-Task-01 authorization above does not accept unfinished product components or
-authorize publication.
+The [handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md) records the merged
+SHAs, PRs, CI states and experimental results for Task-01 and later milestones.
+The graph's `integrated` state indicates that its candidate inputs exist at the
+pinned Design commit.

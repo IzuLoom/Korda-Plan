@@ -188,8 +188,8 @@ gate can be relabeled as a formal stage to avoid execution. After its required
 checks pass, an integration PR may merge within current authorization, but its
 merge alone never certifies the later formal review or release acceptance.
 
-Apply the [current local Linux integration profile](test-and-acceptance-plan.md#current-local-linux-integration)
-to ordinary `mxc` product checks in this milestone. Select the affected checks
+The original Linux milestone used its [local integration profile](test-and-acceptance-plan.md#local-linux-milestone)
+for ordinary `mxc` product checks. Select the affected checks
 from the real change and the integrated task inputs. The Maven package identifies
 ownership. Schedule independent work inside it, including tests on different
 operating systems, as soon as its inputs are ready. A test consuming a native
