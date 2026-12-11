@@ -565,13 +565,25 @@ its supervisor each exited 0, and the private LXC store was empty. The
 two-identity evidence index SHA-256 was
 `0a10b89d4868c6a96970a78b51866992081b02c84f6faaccd15409a01e337174`.
 
-Full security acceptance remains pending. Inbound and host-loopback filtering
-requires a permitted traffic control on the same backend. The six combinations
+On the signed merge, UID 1000 ran `python3 eng/ci/run.py --check mxc-security-tests`.
+The full command returned 2. Bubblewrap and unprivileged LXC each passed
+the backend execution controls on JVM and Native Image. Both privileged LXC
+cases required UID 0. All runnable assertions passed, the four candidate
+artifact hashes were unchanged, and the private LXC store was empty after
+cleanup. The independent audit SHA-256 was
+`c97f01d8dbc8adf5c8738d265b3b7acc952b11f86703d56cb8756e5d5c0085da`.
+
+Full security acceptance remains pending. On Bubblewrap and privileged LXC,
+the SDK and direct C engine returned 12 for the permissive ingress and
+host-loopback settings, and 0 for the restrictive and restored controls.
+Inbound and host-loopback packet filtering still lack a permitted traffic
+control on the same backend. The six combinations
 covered a fixed relative alias, read-only and writable mounts, and ordinary
 atomic file publication under an explicit grant. Link replacement, mount
 traversal and concurrent replacement across policy boundaries still require
-independent enforcement evidence. LXC root/init descendant restrictions have
-topology evidence and remain subject to the pinned upstream limitation.
+independent observations. The LXC topology probes observed workload UID 0
+sharing the PID namespace with guest PID 1. Subtree enforcement for guest
+root and init remains an upstream limitation.
 The ordinary LXC profile also reports the root prerequisite for its proxy-origin
 control. Repeat the registered security check when the relevant control is
 available and retain the same-policy SDK and direct-C outcomes.
