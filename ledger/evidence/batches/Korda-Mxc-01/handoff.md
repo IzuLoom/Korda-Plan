@@ -576,6 +576,45 @@ The ordinary LXC profile also reports the root prerequisite for its proxy-origin
 control. Repeat the registered security check when the relevant control is
 available and retain the same-policy SDK and direct-C outcomes.
 
+### Linux SDK compatibility qualification
+
+[Korda PR #24](https://github.com/IzuLoom/Korda/pull/24) integrated the
+`MXC-COMPATIBILITY` driver at `509219314095591a8ce01f6c94e4338c65a8786c`.
+Its signed tree matches the independently reviewed head
+`9f61be80e9eb9611d12a26b7381b8e2bf794f9c2`. After the security driver
+merged, the actual 13-path PR diff selected 25 checks in one MXC package
+job. The local and hosted plans had the same SHA-256. All seven planned
+jobs and `CI / Verification` passed in the
+[PR run](https://github.com/IzuLoom/Korda/actions/runs/48644344738).
+The [merge run](https://github.com/IzuLoom/Korda/actions/runs/48663093378)
+selected the same 25 nodes in one package. Six planned jobs and `Branch
+verification` passed. The push plan skipped the PR dependency review.
+
+The baseline covers 2,212 source rows and 763 public Java declarations. The
+published `0.1.0` Hello bootstrap exposed `HelloWorld.greeting()` and
+`HelloWorld.main(String[])`. The candidate `0.2.0` intentionally removes
+`HelloWorld`. The old consumer compiled against `0.1.0` and failed against
+`0.2.0` at the removed API. A separate check covered the unpublished
+`RuntimeInfo.classifier()` research spelling and its replacement `runtimeId()`.
+
+On Debian 13, the earlier head `a117da71` exercised the stamped `0.2.0` JAR
+(`4683c70d…`). Its ordinary-user full command returned 2 for the privileged
+LXC prerequisite in AOT. The local Linux profile separately passed all six
+checks, including ABI, loader, packaging and AOT, with receipt SHA-256
+`cadeeab4208aaec368ee4f76ecf0a56c07d946064395ab3305fb3ab9e9eed926`.
+The source comparison accounted for the subsequent integrated drivers.
+On reviewed head `9f61be80`, Maven verification from the repository root
+and 55 relevant regressions passed. The registered ABI check resolved 48 exports, verified
+five layouts and 20 offsets, and exercised 256 native error/release rounds.
+The effective source POM version was `0-SNAPSHOT`. Its x86_64 ELF matched
+the library inside the stamped `0.2.0` JAR (`cea014ab…`). Two SBOMs generated
+from the consumer POM were byte identical at the new commit timestamp.
+The source-bound observation SHA-256 was
+`16289c11fe57ddebe0bc2d1a2c5cb7d6e7eca821927b688d9039018deafa59e2`.
+The additional full ordinary-user invocation on `9f61be80` and its
+applicable-profile rerun were queued behind the C07 timing window at this
+checkpoint. Their receipts will identify their own source and exit codes.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
