@@ -611,9 +611,18 @@ the library inside the stamped `0.2.0` JAR (`cea014ab…`). Two SBOMs generated
 from the consumer POM were byte identical at the new commit timestamp.
 The source-bound observation SHA-256 was
 `16289c11fe57ddebe0bc2d1a2c5cb7d6e7eca821927b688d9039018deafa59e2`.
-The additional full ordinary-user invocation on `9f61be80` and its
-applicable-profile rerun were queued behind the C07 timing window at this
-checkpoint. Their receipts will identify their own source and exit codes.
+
+On `9f61be80`, UID 1000 ran `python3 eng/ci/run.py --check mxc-compatibility`.
+Five of six checks passed. Only `mxc-aot` returned 2 because privileged LXC
+requires UID 0. The local Linux profile then passed all six checks, including
+all 13 AOT suites on the applicable backends. Both runs verified the same four
+Maven artifacts. Starting from an empty Maven cache, classpath and JPMS
+consumers on the JVM and in Native Image loaded the same x86_64 ELF
+(`cea014aba544eb1610e603ceb5e6c03f78b1336f8d99c97c8982b4ee8885b57e`).
+The combined receipt SHA-256 is
+`d254b8cf56fb3ea3cffaf088a5a3e69b77a8dd47bcc025cacf817f7be34f3055`.
+The [signed core AOT run](#linux-sdk-component-and-package-qualification)
+separately exercised privileged LXC as UID 0 with the same candidate JAR.
 
 ## Task-01 execution checkpoint
 
