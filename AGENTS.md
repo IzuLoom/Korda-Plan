@@ -10,15 +10,17 @@ authority. Planning status does not grant implementation or release authority.
 ## Integration
 
 Start from the current remote integration tip in an isolated task branch/worktree.
-Submit coherent changes through pull requests; verify the designated target
-before creation and merge. Integrate after review and applicable local/remote
-checks under existing authorization. Preserve published history and inspect the
-staged diff for repository responsibility.
+Submit this integration as one PR per repository against `mxc`. Verify its base
+before opening it. Integrate after review and applicable checks under existing
+authorization. Preserve published history and review the staged diff.
 
 ## Documentation CI
 
 A registry maps paths to document types, checks and consumer dependencies.
-Types combine, dependency impact propagates, and selected checks run once.
+Select each affected check once. Schedule independent builds and tests in
+parallel, including within a Maven package and across operating systems. A
+consumer waits for the exact artifacts it uses. Concurrent jobs need separate
+writable outputs and the OS, architecture and backend their checks exercise.
 Unreferenced prose may need no checks. Structured documents validate schemas,
 references and revisions; changed or deleted inputs recheck surviving consumers.
 

@@ -146,9 +146,10 @@ A missing contract decision is a Design defect, not permission to select a new a
 If discovered, stop the affected implementation path and request a reviewed Design amendment;
 continue independent work with valid inputs.
 
-For current local `mxc` integration, schedule the affected checks in the one Maven
-package job. Apply the current host profile to matching-CPU execution and retain
-separate backend results with their failed or deferred assertions.
+Schedule selected checks by host and by the artifacts and writable outputs they
+require. Independent builds and tests within one Maven package can run in
+parallel. A consumer waits for its producer and verifies the artifact identity.
+Retain each backend's failed or deferred assertions.
 See the [current local Linux integration profile](../test-and-acceptance-plan.md#current-local-linux-integration).
 
 ## Dependencies

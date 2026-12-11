@@ -1,7 +1,7 @@
 # Korda.Mxc Plan
 
 This repository contains the Linux research program, pinned implementation
-specification and current execution handoff for a Java 25 MXC SDK with FFM,
+specification and macOS arm64 qualification plan for a Java 25 MXC SDK with FFM,
 GraalVM Native Image and Maven distribution.
 Java owns the library, runtime, native binding and public API. Kotlin is a normal
 consumer; future Kotlin DSL products are outside this research. The sole product
@@ -10,13 +10,11 @@ contain Stable/Dev packages, automatic AOT metadata and every supported Linux
 native runtime. Selection is internal; no separate product BOM, Dev/runtime
 artifact or native classifier is required.
 
-All current work integrates into **`mxc`**. No PR or push may target `main`.
-The user authorized **Task-01: MXC-FOUNDATION and the staged MXC-CI migration**
-in Korda. Maven work is limited to local builds, installation and consumption;
-publication, release tags and promotion to `main` remain unauthorized. The
-[current phase](CURRENT-PHASE.md) records this bounded authority, and the
-[canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md#task-01-execution-checkpoint)
-records actual execution and integration status.
+The current work qualifies macOS arm64 against the upstream C ABI and exercises
+independent Maven consumers on the JVM and with GraalVM Native Image. Submit
+one PR per repository targeting **`mxc`**. The [current phase](CURRENT-PHASE.md)
+defines the scope and the [canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md)
+records execution and integration evidence.
 
 ## Read in this order
 
@@ -35,16 +33,14 @@ Architecture and normative contracts live in
 [IzuLoom/Korda-Design `mxc`](https://github.com/IzuLoom/Korda-Design/tree/mxc).
 The implementation graph pins one actual full Design commit. Read that commit
 when implementing; the moving branch is only an entrypoint for ongoing research.
-The current candidate pins merged Design
-`302002758edd3a49a0dff7180820f0382f74d96f`. Its 29 task packets preserve the exact
+The [Design input index](docs/mxc/design-inputs.json) records the integrated
+commit. Its 29 task packets preserve the exact
 contract revisions and API/source/test bindings. Required host-dependent research
 and future product acceptance remain open, as the handoff records explicitly.
 The graph and packets retain the historical research baseline's
 `implementation_authorized: false` and `planned_candidate` values. Their
 dependencies, ownership and acceptance criteria remain the specification;
-current Task-01 authorization and progress are recorded separately in the
-current phase and sole handoff. This preserves the user's pinned inputs without
-granting blanket execution authority to all 29 tasks.
+current scope and progress are recorded separately in the phase and handoff.
 
 The existing immutable Central 0.1.0 release is a Hello bootstrap. The proposed
 first complete SDK is 0.2.0, with documented Hello removal and the existing Java

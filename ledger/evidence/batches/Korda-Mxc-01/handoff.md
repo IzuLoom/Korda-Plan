@@ -1,6 +1,41 @@
 # Korda-Mxc-01 canonical handoff
 
-## Scope and authority
+## macOS arm64 qualification
+
+The macOS follow-up uses the completed Linux milestone as its baseline.
+It covers dependency-based CI, comparison with the fixed upstream C ABI, local
+Maven consumption and JVM/Native Image execution on Apple Silicon. The
+[acceptance plan](../../../../docs/mxc/test-and-acceptance-plan.md#macos-arm64-qualification)
+defines the observations to collect. Submit one PR per repository targeting
+`mxc`. The graph and task packets bind the integrated Design revision.
+Advance that binding after the corresponding Design changes reach `mxc`.
+
+The original Korda `mxc` revision `f5f9611` loaded its Linux runtime on Ubuntu
+arm64 and reported `UNSUPPORTED_PLATFORM` on macOS. On macOS 27.2.1 arm64,
+the official MXC 1.1.0 library and the library built from upstream `c662018`
+passed the same 48-export C probe. The build used Apple Clang 21.0.0 and
+Rust 1.93.0. Java and C agreed on Seatbelt file access,
+exit status, stdout/stderr, binary pipes, PTY resize and timeout behavior.
+
+Local consumers resolved the main JAR, sources, Javadoc and POM for
+`io.github.izuloom.korda:mxc:0-SNAPSHOT` from an isolated Maven repository.
+The combined main JAR had SHA-256
+`1c7c29ed5b82738ee78ef5ef30c2b1c3859ea0d15e7cd5200a07a626a2a7f6de`.
+That same JAR passed JVM and GraalVM CE 25.6.5.1 (OpenJDK 25.0.5.1) Native Image execution on
+macOS arm64 and Ubuntu 24.04 arm64, on both the classpath and the module path.
+Each native executable checked 338 bundled resources and exercised 15 C ABI
+descriptor families. The cross-built Linux x86_64 ELF passed export checks.
+Under x86_64 emulation, Ubuntu 24.04.5 loaded that library from the same JAR
+on the classpath and module path, with cold and warm caches. The prior Linux
+milestone below records the Linux backend and matching-hardware checks.
+
+The candidate is Korda `e09eeae`. Its event-selected macOS job passed native
+production, ABI, API, Java/Kotlin consumer, packaging and loader checks through
+the same Python entry point used by GitHub Actions. Both proposals target `mxc`.
+[Korda PR #33](https://github.com/IzuLoom/Korda/pull/33) and
+[Design PR #13](https://github.com/IzuLoom/Korda-Design/pull/13).
+
+## Linux milestone scope and authority
 
 The current user task authorizes all remaining Linux MXC SDK implementation
 nodes after accepted FOUNDATION/CI: Java 25 FFM, ordinary JVM and Native Image,

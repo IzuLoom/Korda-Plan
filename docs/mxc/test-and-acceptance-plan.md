@@ -1,4 +1,4 @@
-# Linux test and acceptance plan
+# MXC test and acceptance plan
 
 This plan describes future product acceptance and the separate research evidence
 needed to settle its contracts. It does not claim these product tests already
@@ -112,10 +112,30 @@ hardened loader/cache failures, matching AArch64,
 release-floor and paired isolation/security gates. This local probe is not a
 published SDK, release rehearsal or full production acceptance result.
 
+## macOS arm64 qualification
+
+1. Record the original `mxc` commit, the candidate commit, macOS version, CPU,
+   compiler, Java and GraalVM versions. On the same Apple Silicon host compare
+   both revisions with the fixed upstream C ABI. Record applicable exports,
+   layouts, version and capability queries, ownership and error results.
+2. Run backend-dependent cases against the backend reported by the native
+   library. Compare supported operations and documented refusals. Record each
+   prerequisite, operation and observed outcome separately. Linux containers
+   run Linux regressions. macOS native calls and Seatbelt require Darwin.
+3. Install the parent-free `io.github.izuloom.korda:mxc` candidate in a local
+   Maven repository. Inspect the POM, main JAR, sources and Javadoc. Use a clean
+   external Java/Kotlin consumer with that one product dependency. Check the
+   actual loaded library and compare its digest with the selected JAR resource.
+   Run JVM and Native Image classpath and JPMS consumers against the same JAR
+   SHA-256 and record the executable results.
+4. Keep Linux results tied to their original host and artifacts. Record any
+   missing runtime, backend or consumer evidence against its own check before
+   reporting macOS support.
+
 ## Linux environment lanes
 
-Linux is the entire authorized OS scope. Use the exact supported backend matrix
-from MXC-C04 and the CPU/libc/system dependency matrix from MXC-C06. Do not treat
+For Linux use the exact supported backend matrix from MXC-C04 and the
+CPU/libc/system dependency matrix from MXC-C06. Do not treat
 all Linux hosts as equivalent. Record kernel, architecture, libc, namespace and
 capability restrictions, backend tools, Java/GraalVM, native engine commit and
 configuration for each real run.
