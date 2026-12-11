@@ -1,9 +1,8 @@
 # MXC test and acceptance plan
 
-This plan describes future product acceptance and the separate research evidence
-needed to settle its contracts. It does not claim these product tests already
-exist or passed. Actual research outcomes are in the pinned Design and the
-[handoff](../../ledger/evidence/batches/Korda-Mxc-01/handoff.md).
+This plan defines product acceptance and the research evidence needed to settle
+its contracts. The pinned Design and the
+[handoff](../../ledger/evidence/batches/Korda-Mxc-01/handoff.md) record what ran.
 
 ## Evidence separation
 
@@ -40,7 +39,7 @@ backend gate. Compilation and document CI never establish native behavior.
 | AOT | Every finite FFM signature family, codec, resource and callback executes | Missing metadata/configuration, unsupported version, build-host state accidentally frozen | AOT |
 | Resource cost | Startup, operation latency, throughput, main-JAR/per-runtime/cache bytes and all-resource AOT size | Long concurrent wait/IO/close stress, descriptor/handle/buffer growth, limit enforcement and unintended extraction of another family | PERFORMANCE |
 | Compatibility | Same-product API/ABI/Schema/native cohort and explicitly documented 0.1.0 to proposed 0.2.0 migration | Drift, unexpected removed symbols, mismatched embedded runtime, old classifier accessor, stale Hello entrypoint and changed policy defaults | COMPATIBILITY |
-| Maven | Sole product POM/main JAR, standard source/Javadoc attachments, both runtime resources and license/provenance match | Product parent/BOM/Dev/runtime dependency, missing runtime family, source attachment native payload, stale local cache, absent metadata and checkout-only assumptions | PACKAGING |
+| Maven | Sole product POM/main JAR, standard source/Javadoc attachments, every active runtime family and matching license/provenance | Product parent/BOM/Dev/runtime dependency, missing runtime family, source attachment native payload, stale local cache, absent metadata and checkout-only assumptions | PACKAGING |
 
 The task names above have the `MXC-` prefix in the graph. Each family expands to
 named cases covering every entry in the pinned manifests and declaration catalog.
@@ -112,6 +111,41 @@ hardened loader/cache failures, matching AArch64,
 release-floor and paired isolation/security gates. This local probe is not a
 published SDK, release rehearsal or full production acceptance result.
 
+## Windows x64 qualification
+
+1. Record the original Korda `mxc` revision, the candidate revision, Windows
+   edition and build, CPU, MSVC and Rust toolchain versions, Java and GraalVM.
+   Use the pinned upstream MXC v1.1.0 source to build and exercise the reference
+   DLL on native Windows x64. Check the official Windows binary where available.
+   Run the original SDK on that same host and capture its platform result.
+2. Inspect the candidate DLL's PE machine type, exports and imports. Compare
+   applicable C exports, layouts, field offsets, version and capabilities with
+   the reference. Exercise the C and Java paths for handle ownership, errors,
+   process exit, standard streams and PTY where the selected backend provides
+   them. Use Windows hosts or Windows containers suited to each check and
+   record which backend the library actually reports. Check policy behavior
+   with harmless fixtures. Record supported behavior, expected refusals and
+   unavailable backend prerequisites separately. Run Linux regression cases
+   on matching Linux hosts or containers and macOS cases on native Darwin arm64.
+   For Windows ProcessContainer, compare blocking native wait with polling past
+   the request's execution deadline. Verify the SDK starts its finite deadline
+   after spawn, polls on the serial control owner before `kill_for_timeout` and
+   publishes the final native timeout result. Exercise a natural exit before
+   expiry, an observation timeout and explicit termination. The original Linux
+   path applies its execution deadline through the native poll.
+3. Install the parent-free `io.github.izuloom.korda:mxc` POM, main JAR, sources
+   and Javadoc into an isolated local Maven repository. Record the tested
+   runtime set. The complete distribution has `linux-x86_64`, `macos-aarch64`
+   and `windows-x86_64`.
+   Use fresh external Java and Kotlin consumers with the sole product dependency.
+   Run the JVM and compiled Native Image consumers in classpath and JPMS modes
+   against the same main JAR SHA-256. Record executable results, runtime ID and
+   the SHA-256 of the DLL actually loaded against its JAR resource.
+4. Record each required job's local command, host, outcome and artifact digest
+   in the canonical handoff. Include prerequisites and the rerun condition for
+   any blocked case. Keep earlier Linux arm64 and macOS arm64 results tied to
+   the original host and artifact digests.
+
 ## macOS arm64 qualification
 
 1. Record the original `mxc` commit, the candidate commit, macOS version, CPU,
@@ -140,10 +174,12 @@ all Linux hosts as equivalent. Record kernel, architecture, libc, namespace and
 capability restrictions, backend tools, Java/GraalVM, native engine commit and
 configuration for each real run.
 
-### Current local Linux integration
+<a name="current-local-linux-integration"></a>
 
-For this local `mxc` milestone, use the available Linux host, including Debian
-13 with glibc 2.41. Record its distribution, kernel, CPU, libc, loaded native
+### Local Linux milestone
+
+For the original local `mxc` milestone, use the available Linux host, including
+Debian 13 with glibc 2.41. Record its distribution, kernel, CPU, libc, loaded native
 resource digest, backend tools and execution identity. Build and inspect the
 two real Linux runtime families, their ELF dependencies, exports and manifest
 hashes. Use the same reviewed JAR SHA-256 for ordinary JVM and Native Image
@@ -166,10 +202,10 @@ loaded-library digests separately. Local JVM and Native Image qualification
 uses the same local JAR bytes. Without that local result, keep the affected
 behavior pending. Hosted jobs still execute all backend-independent assertions.
 
-The later release and promotion matrix requires Linux x86_64 and AArch64
-execution, with JVM and Native Image on each CPU. Record the same main-JAR
-digest in both lanes. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for
-JVM tests and executable consumer mains for Native Image.
+The Linux milestone's release and promotion matrix paired x86_64 and AArch64
+execution, with JVM and Native Image on each CPU and the same main-JAR digest
+in both lanes. Use JUnit BOM 6.1.3 and Surefire/Failsafe 3.5.4 for JVM tests and
+executable consumer mains for Native Image.
 
 The fixed upstream source establishes these actual Linux SDK boundaries:
 
@@ -188,14 +224,13 @@ the exact source references and backend limitations. LXC's PID1/firewall model,
 DHCP renewal interval and IPv6 limitations must remain visible in security
 expectations; Java must not claim a stronger network boundary than upstream.
 
-The single main JAR contains `linux-x86_64` and `linux-aarch64` internal runtime
-families. A successful cross-build is not evidence that the second architecture
-executed correctly. Each declared runtime needs a matching real execution lane
-before release acceptance. Record the same main-JAR digest in both lanes and
-prove the selected family's extraction and failure behavior without another-family
-fallback. Build target-specific Native Image consumers from that same JAR, with
-all bundled resource families retained. Research must honestly identify any
-architecture/backends not yet executed.
+The Linux milestone bundled `linux-x86_64` and `linux-aarch64` in a single JAR.
+For the current distribution, each declared runtime needs a matching real
+execution lane before release acceptance. Record the same main-JAR digest in
+each lane and prove the selected family's extraction and failure behavior
+without another-family fallback. Build target-specific Native Image consumers
+from that same JAR, with all bundled resource families retained. Identify any
+architecture or backend that still needs execution evidence.
 
 Backend-specific privilege or kernel requirements must be satisfied by the test
 host under an authorized runner configuration. If they are absent, fail the

@@ -1,16 +1,16 @@
 # Korda.Mxc Plan
 
 This repository contains the Linux research program, pinned implementation
-specification and macOS arm64 qualification plan for a Java 25 MXC SDK with FFM,
+specification and platform qualification plans for a Java 25 MXC SDK with FFM,
 GraalVM Native Image and Maven distribution.
 Java owns the library, runtime, native binding and public API. Kotlin is a normal
 consumer; future Kotlin DSL products are outside this research. The sole product
 coordinate is `io.github.izuloom.korda:mxc`: one parent-free POM and main JAR
-contain Stable/Dev packages, automatic AOT metadata and every supported Linux
+contain Stable/Dev packages, automatic AOT metadata and every supported
 native runtime. Selection is internal; no separate product BOM, Dev/runtime
 artifact or native classifier is required.
 
-The current work qualifies macOS arm64 against the upstream C ABI and exercises
+The current work qualifies Windows x64 against the upstream C ABI and exercises
 independent Maven consumers on the JVM and with GraalVM Native Image. Submit
 one PR per repository targeting **`mxc`**. The [current phase](CURRENT-PHASE.md)
 defines the scope and the [canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md)
@@ -26,17 +26,16 @@ records execution and integration evidence.
    [parallel ownership](docs/mxc/parallel-work.md) and
    [task packets](docs/mxc/tasks/).
 4. [Test and acceptance plan](docs/mxc/test-and-acceptance-plan.md) and
-   [future product CI](docs/mxc/product-ci-plan.md).
+   [product CI plan](docs/mxc/product-ci-plan.md).
 5. [Independent integrated-plan review](docs/mxc/reviews/integrated-plan-review.md).
 
 Architecture and normative contracts live in
 [IzuLoom/Korda-Design `mxc`](https://github.com/IzuLoom/Korda-Design/tree/mxc).
-The implementation graph pins one actual full Design commit. Read that commit
-when implementing; the moving branch is only an entrypoint for ongoing research.
-The [Design input index](docs/mxc/design-inputs.json) records the integrated
-commit. Its 29 task packets preserve the exact
-contract revisions and API/source/test bindings. Required host-dependent research
-and future product acceptance remain open, as the handoff records explicitly.
+The original Linux implementation graph pins one integrated Design commit.
+The [Design input index](docs/mxc/design-inputs.json) records the exact
+contract revisions and API, source and test bindings for its 29 task packets.
+The [current phase](CURRENT-PHASE.md) links to the integrated Design contracts
+that govern Windows qualification.
 The graph and packets retain the historical research baseline's
 `implementation_authorized: false` and `planned_candidate` values. Their
 dependencies, ownership and acceptance criteria remain the specification;
@@ -63,7 +62,7 @@ references, packets, authorization state and start/acceptance dependency graph.
 The real-Git self-tests cover PRs, push ranges, renames, deletions and dependency
 changes. The [CI guide](eng/ci/README.md) explains local and Actions execution.
 
-These are documentation checks. Product native calls, Linux isolation, AOT,
-performance, package consumption and release behavior have separate future gates.
+Korda runs native calls, platform isolation, AOT, performance, package
+consumption and release checks through its product CI entry points.
 Only maintained documents and necessary document CI belong in this repository;
 all experimental material stays local.
