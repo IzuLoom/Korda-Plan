@@ -1,10 +1,9 @@
-# Future Maven product CI
+# Maven product CI plan
 
 ## Boundary
 
-This document specifies future product infrastructure. The current Design/Plan
-CI runs only documentation validation. It does not compile Java, run Rust native
-builds, execute isolation tests, build Native Image executables or publish jars.
+This document specifies Maven product CI in Korda. The Design and Plan
+repositories run their documentation validation separately.
 
 The product uses the same engineering principle: Python owns classification,
 dependency impact, Git event bounds, prerequisite setup and check execution.
@@ -250,13 +249,31 @@ reject incomplete evidence; added Java restores analysis; and the final verifier
 matches the actual PR/push job inventory. The observed PR and merge jobs must
 be checked against the committed event plan before integration is recorded.
 
-## Linux jobs and cost control
+## Windows qualification and runtime jobs
+
+The Windows qualification uses three active runtime targets. Native producers
+run on appropriate hosts for `linux-x86_64`, `macos-aarch64` and
+`windows-x86_64`. Windows binary inspection, C ABI calls, loader behavior and
+Windows Native Image execution run on native Windows x64. The retired Linux
+arm64 lane is recorded in the historical handoff.
+
+The Git diff selects affected checks and dependent consumers. Schedule
+independent native producers and platform-neutral checks in parallel. Each
+parallel check has its own writable output. A packaging check waits for its
+declared producer outputs. Independent JVM and Native Image consumers then use
+the same frozen Maven candidate for that runtime set from separate writable
+workspaces. Record the selected plan and run the same check
+entrypoints locally and in CI. A backend-specific check records its runtime
+prerequisites and requires execution evidence on an eligible host.
+
+## Linux milestone jobs and cost control
 
 Use JUnit BOM 6.1.3, Jupiter/Platform launcher and Surefire/Failsafe 3.5.4 for
 ordinary JVM suites. Native Image gates use deterministic executable consumer
 mains and exit assertions, without requiring reflection-based JUnit discovery.
-Java 25 and Kotlin 2.5.0 independent compilation are their own gates. The later promotion and
-release lanes target compatible Linux x86_64 and AArch64 hosts, recording actual
+Java 25 and Kotlin 2.5.0 independent compilation are their own gates. The
+original Linux milestone defined promotion and release lanes for compatible
+Linux x86_64 and AArch64 hosts, recording actual
 distribution/kernel/libc/OpenSSL and ELF requirements; Ubuntu is an example;
 both lanes execute JVM and Native Image against the exact same inspected main-JAR
 SHA-256, whose POM has the sole product GAV. Java/Dev/embedded native identities

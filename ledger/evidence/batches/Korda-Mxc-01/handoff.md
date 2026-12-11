@@ -1,5 +1,104 @@
 # Korda-Mxc-01 canonical handoff
 
+## Windows x64 qualification
+
+The Windows work starts from Korda `485b19984a0b446d364c3187d6f6ebf97b9114ea`,
+Design `c7ac51d18ac440a4b2a08fb775ec544def19d8d6` and
+Plan `074f023626988a059035fdf89b64548417cbef2f`. The upstream MXC reference is v1.1.0 at
+`c66201839d63cae2239db5e92f1f1d6076cf5181`. Use the
+[Windows acceptance plan](../../../../docs/mxc/test-and-acceptance-plan.md#windows-x64-qualification)
+for the native C comparison, local Maven installation and independent JVM and
+Native Image executions. The active runtime set is Linux x86_64, macOS arm64 and
+Windows x64. The Linux milestone sections preserve the earlier arm64 results.
+
+The Windows qualification uses integrated Design commit
+`331cb5f3c0d903fb076170c47f9c83fe7cf1cddc` with MXC-C01 revision 3, MXC-C02
+revision 4, MXC-C03 revision 2, MXC-C04 revision 4, MXC-C05 revision 5 and
+MXC-C06/MXC-C07 revision 7. [Contract index](https://github.com/IzuLoom/Korda-Design/blob/331cb5f3c0d903fb076170c47f9c83fe7cf1cddc/docs/mxc/contracts/index.json)
+
+Design PR #14 targeted `mxc` and passed document and verification checks on
+both the PR and its merge commit. [Design PR #14](https://github.com/IzuLoom/Korda-Design/pull/14),
+[PR CI](https://github.com/IzuLoom/Korda-Design/actions/runs/48832039821),
+[merge CI](https://github.com/IzuLoom/Korda-Design/actions/runs/48832190653).
+
+The host ran Windows 11 26H2 build `26300.10248` on an Intel Core Ultra 5 125H.
+The tools were Windows SDK `10.0.28000.0`, MSVC `19.44.35230.0`, Rust `1.93.0`,
+Maven `3.10.2` and GraalVM CE `25.6.5.1+2.1` (OpenJDK `25.0.5.1+2`).
+
+On the original Korda revision, `python eng/ci/run.py --check mxc-packaging`
+returned exit code 2 and reported that the registered MXC execution host must
+be Linux. `python eng/build/check.py --toolchain-only` also returned exit code 2
+and required Linux or macOS. On the same Windows host the official upstream
+DLL, SHA-256 `e7ba97ff834bd7a3921a0d0292735cb807a5967013141da540c596bbe59f5bf2`,
+started a ProcessContainer process through the C ABI and reported exit code 0
+for that process. The DLL rejected a backend request for a different platform.
+The generated Java FFM bindings passed 50 export and carrier checks, five
+layouts with 20 field offsets, 23 constants and 256 error allocation and free
+calls against the same DLL. Both Windows request probes returned the expected
+invalid request and owned error. cbindgen `0.29.4` and jextract `25` generated
+the same eight binding classes on repeated runs.
+
+The pinned source check verified 2,496 upstream files. The Windows dependency
+check verified 117 production packages and their 117 notice texts. CycloneDX
+CLI `0.5.10` with Rust `1.93.0` generated the expected normalized Windows SBOM in
+two source checkouts. The CycloneDX 1.6 output had SHA-256
+`aa7f6f3021d4d57a446e6fe30e81be05cfa1147d7ba51f2f1acce771a1d8e25e`.
+
+With `MXC_NATIVE_LIBRARY` set to the local candidate DLL, SHA-256
+`f93cb3c09b5f3bd709d1aeb0633e50ba19a82931a3eebc5d2579cec6ef5655d3`,
+`python tests/abi/check.py` passed PE verification, C, Rust and Java checks
+for five structures and twenty field offsets, 50 FFM descriptor and carrier
+checks, 23 constants and 256 error allocations with cleanup. Both Windows
+request probes returned the expected invalid-request result and owned
+structured error with a null result pointer.
+
+The Windows native reproducibility gate rebuilt the runtime twice and
+compared all 119 staged files byte for byte. The checks also exercised on
+Windows an aggregate carrier generated with jextract on Linux.
+
+In the Windows ProcessContainer reference case, blocking native wait applied a
+500 ms execution timeout and returned exit code `-1` with `timedOut=true`.
+In a separate run `try_wait` still reported a running child after 750 ms.
+Calling `kill_for_timeout` then finalizing with native wait returned the same
+exit code and timeout flag. The SDK's Windows pipe and inherited-stdio routes
+start a finite budget after spawn returns. The serial control owner polls at
+the deadline before requesting native timeout termination and publishes the
+eventual native result as `EXECUTION_TIMEOUT`. On the original Linux path,
+native `try_wait` applies the request timeout directly.
+
+Korda qualification commit `0f7d32f06fd17f2424124a6e6d52a334ac7d86c2`, tree
+`fe430e80f615ac3539439a23d664be7ef9cd55ce`, used a frozen local
+`io.github.izuloom.korda:mxc:0-SNAPSHOT` candidate with the `windows-x86_64`
+runtime. The main JAR had SHA-256
+`0e1316ac91cf823a196e246367e8b637612fe1ae4073f62aa4a96f34d7771238`. The root
+Maven reactor verification and the API declaration check passed, covering
+763 symbols across 86 public types. Isolated Maven consumers compiled and ran
+the Java classpath and JPMS scenarios. Independent compilation used Kotlin
+`2.5.0` and passed nine Java and Kotlin negative fixtures. The Windows loader
+check passed JVM classpath and JPMS operation, concurrent extraction,
+integrity and filesystem control checks and Native Image loader execution.
+
+The package gate installed the parent-free POM, main JAR, sources and Javadoc
+into an initially empty local Maven repository and verified deterministic
+CycloneDX output. It ran cold and warm JVM consumers and executed the Native
+Image classpath and JPMS binaries from that same candidate. Each executable
+verified 130 bundled resources and loaded the same Windows DLL recorded above.
+The AOT ABI probe exercised 15 descriptor families and the Windows exports.
+The package also exercised Windows telemetry consent dismissal.
+
+The Windows C and Java comparisons agreed on separate stdout and stderr,
+binary pipe transfers, typed and exact-request timeouts, allowed and denied
+file reads and the unsupported ProcessContainer PTY result. The supplemental
+Native Image comparison exercised the actual Windows C reference results.
+These results qualify the Windows runtime candidate. The complete distribution
+records its combined runtime set separately.
+
+The Plan document runner passed all four checks locally on Windows and on a
+Debian 13 x86_64 guest. Its 75 self-tests all passed on Debian, including the
+packet symlink case. On Windows that fixture skipped because the local account
+lacked symlink creation privilege. The remaining 74 passed, including exact
+routing of Unicode, tab and newline paths stored in Git trees.
+
 ## macOS arm64 qualification
 
 The macOS follow-up uses the completed Linux milestone as its baseline.

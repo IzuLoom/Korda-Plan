@@ -282,12 +282,19 @@ class DocumentCI(unittest.TestCase):
 
 
     def test_unknown_unicode_tab_and_newline_paths_fail(self):
-        for path in ("unregistered/数据.json", "unregistered/tab\tname.json", "unregistered/line\nname.json"):
-            with self.subTest(path=path):
-                self.git("reset", "--hard", self.base)
-                self.write(path, "{}\n")
-                self.commit("unregistered path")
-                self.assertIn("Unregistered path", self.execute(expected=1).stderr)
+        # Build real Git trees without materializing POSIX-only names on Windows.
+        git = ["git", "-C", str(self.root)]
+        base_entries = subprocess.check_output([*git, "ls-tree", "-z", self.base])
+        blob = self.git("rev-parse", f"{self.base}:.gitignore")
+        for basename in ("数据.json", "tab\tname.json", "line\nname.json"):
+            with self.subTest(basename=basename):
+                entry = f"100644 blob {blob}\t{basename}\0".encode("utf-8")
+                directory = subprocess.check_output([*git, "mktree", "-z"], input=entry).strip()
+                entries = base_entries + b"040000 tree " + directory + b"\tunregistered\0"
+                tree = subprocess.check_output([*git, "mktree", "-z"], input=entries).decode("ascii").strip()
+                head = self.git("commit-tree", tree, "-p", self.base, "-m", "unregistered path")
+                self.git("update-ref", "HEAD", head)
+                self.assertIn(f"Unregistered path unregistered/{basename}", self.execute(expected=1).stderr)
 
 
     def test_divergent_pr_excludes_target_only_changes(self):
@@ -610,7 +617,12 @@ class DocumentCI(unittest.TestCase):
         outside.write_text("# MXC-TYPES: Outside packet\n")
         packet = self.root / "docs/mxc/tasks/MXC-TYPES.md"
         packet.unlink()
-        packet.symlink_to(outside)
+        try:
+            packet.symlink_to(outside)
+        except OSError as exc:
+            if getattr(exc, "winerror", None) != 1314:
+                raise
+            self.skipTest("Windows requires symbolic-link privilege for this fixture")
         self.commit("packet symlink escape")
         self.assertIn("unsafe task packet", self.execute(expected=1).stderr)
 

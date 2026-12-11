@@ -1,15 +1,22 @@
-# Current phase: macOS arm64 qualification on `mxc`
+# Windows x64 qualification on `mxc`
 
-Qualify the pinned MXC baseline and the Java SDK candidate on Apple Silicon.
-Compare C ABI behavior, then install and consume the Maven product on the JVM
-and with GraalVM Native Image. The [acceptance plan](docs/mxc/test-and-acceptance-plan.md#macos-arm64-qualification)
-defines the local evidence. Independent Linux and macOS jobs may run in parallel.
-The current deliverable is one PR per repository targeting `mxc`. The Linux
-implementation and its recorded evidence supply the regression baseline.
+Compare the pinned upstream MXC, the original Korda `mxc` revision and the
+Windows x64 candidate on native Windows. Install the candidate Maven package
+locally and run independent consumers on the JVM and with GraalVM Native Image.
+The [acceptance plan](docs/mxc/test-and-acceptance-plan.md#windows-x64-qualification)
+defines the required local evidence. Linux x86_64 and macOS arm64 remain
+regression targets. Retire Linux arm64 from the active SDK runtime set and CI
+matrix and retain its completed qualification in the historical handoff.
+[Integrated Windows Design contracts](https://github.com/IzuLoom/Korda-Design/blob/331cb5f3c0d903fb076170c47f9c83fe7cf1cddc/docs/mxc/contracts/index.json)
+
+Submit one PR per repository targeting `mxc` after the applicable local
+checks. Merge after review and successful required PR checks and verify the
+merge-commit CI. Keep test checkouts, caches, logs and binaries under the
+current workspace outside the three repositories.
 
 ## Linux implementation authority and history
 
-The user's current Linux MXC Java binding task authorizes implementation of the
+The earlier Linux MXC Java binding task authorized implementation of the
 remaining 27 MXC nodes after FOUNDATION and CI, using their exact write scopes,
 acceptance dependencies and real tests. Components, consumers and test drivers
 may be developed in parallel. Completion requires integrated dependencies,
@@ -19,8 +26,9 @@ merge-commit CI. PR bases and integration targets remain `mxc` in all repositori
 The user clarified on 2026-12-04 that Ubuntu is an example and Linux is the
 acceptance platform. Design C06 revision 4/C07 revision 3 remove the distribution-
 name and additional minimum-image gates. Record actual distribution, kernel, CPU,
-libc, dynamic dependencies and backend capabilities. Matching AArch64 execution,
-real backend behavior and the same two-runtime main JAR remain required.
+libc, dynamic dependencies and backend capabilities. The original Linux
+qualification required matching AArch64 execution, real backend behavior and
+the same two-runtime main JAR.
 
 All remote repository reads, writes, PR and CI work uses the GitHub connector;
 browser features and browser handoff are prohibited. Maven work covers builds,
