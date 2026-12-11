@@ -636,6 +636,56 @@ The combined receipt SHA-256 is
 The [signed core AOT run](#linux-sdk-component-and-package-qualification)
 separately exercised privileged LXC as UID 0 with the same candidate JAR.
 
+### Linux performance qualification
+
+[Korda PR #28](https://github.com/IzuLoom/Korda/pull/28) integrated
+`MXC-PERFORMANCE` at `c94ab8fa42a76e3c8d18e167b80ef51c135910aa`.
+The measured head `a545310a91c051a61d7ab9d34330223020db309f` includes
+the Linux parity merge `a4f84e26e0a49f49569694067801c6ff4d94472a`.
+The signed integration contains the independently reviewed performance tree
+`2798710850a6a11f7f9f5f6e094667981c480ffc`. Both event diffs changed
+nine paths under `tests/performance/` and selected only `mxc-performance`
+in one MXC package job. All eight PR jobs passed, including `CI / Verification`.
+The merge's local and hosted plans matched byte for byte. On the signed
+merge, six planned jobs and `Branch verification` passed. The push plan
+skipped PR dependency review. In both runs, hosted CI measured Bubblewrap
+and unprivileged LXC and recorded its UID 1001 prerequisite for privileged
+LXC. Those jobs used the hosted `0-SNAPSHOT` JAR, SHA-256
+`6deb2fa61e7e36a591508677d6c2aad7fc2e3e604a5ce346a687b332bdc51a2d`.
+[PR review](https://github.com/IzuLoom/Korda/pull/28#pullrequestreview-6286729352)
+· [PR run](https://github.com/IzuLoom/Korda/actions/runs/48626079735)
+· [Merge run](https://github.com/IzuLoom/Korda/actions/runs/48683595620)
+
+On Debian 13.3, Linux `6.12.63+deb13-amd64`, glibc 2.41, x86_64, each
+profile passed real JVM and Native Image parity and 21 workload correctness
+controls before timing. The runs used CPUs 0–7, Java and Native Image
+25.0.5.1, Bubblewrap 0.12.0 and LXC 6.0.4. From the product root, run
+`python3 eng/ci/run.py --check mxc-performance` once per
+`MXC_PERFORMANCE_BACKEND` listed below with the same candidate and the
+indicated UID. Both LXC profiles used the verified UBI 9 micro guest.
+
+| Backend | UID | Direct C, 64 MiB stdout, median MiB/s | JVM, median MiB/s | Native Image, median MiB/s | Warm JVM empty launch, p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `bubblewrap` | 1000 | 977.95 | 13.26 | 15.26 | 32.61 |
+| `lxc-unprivileged` | 1000 | 139.12 | 12.26 | 13.91 | 421.44 |
+| `lxc-privileged` | 0 | 114.69 | 12.19 | 13.78 | 569.56 |
+
+All three registered invocations exited 0. Each produced 95 measured series
+and 26,780 verified raw observations, totaling 285 series and 80,340
+observations. A restart interrupted the auxiliary Bubblewrap host sampler
+from 20:39:34 to 20:42:25 UTC on December 10. The measurement process
+continued, and its full sample set and kernel-reported exit were verified.
+These are the first frozen same-host distributions. C07's historical
+regression comparison starts with later matched runs.
+
+The stamped `0.2.0` main JAR was 5,631,694 bytes, SHA-256
+`4683c70ddb94dd8acdc57d37940b63bd3cb2ed419f739b2e797d67a47c0a91a6`.
+Its measured Native Image was 32,311,616 bytes. Cold extraction selected
+7,610,669 uncompressed resource bytes for `linux-x86_64`; the JAR also
+contained 7,457,748 uncompressed resource bytes for `linux-aarch64`. The
+three-profile receipt SHA-256 is
+`ff1f117a175b06fd4a9d954618be245f9b38e054e0a6819a5715c0f6238bbe20`.
+
 ## Task-01 execution checkpoint
 
 The task inputs are Plan
