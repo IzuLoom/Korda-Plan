@@ -12,7 +12,8 @@
     "catalogSha256",
     "existing",
     "inputs",
-    "nodes"
+    "nodes",
+    "apiIndexSha256"
   ],
   "properties": {
     "schema": {
@@ -84,7 +85,8 @@
           "packets",
           "startPublic",
           "acceptPublic",
-          "validation"
+          "validation",
+          "api"
         ],
         "properties": {
           "id": {
@@ -146,11 +148,60 @@
             },
             "minItems": 1,
             "uniqueItems": true
+          },
+          "api": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "path",
+                  "revision",
+                  "types",
+                  "descriptors",
+                  "sha256",
+                  "abiSha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^docs/api/[a-z0-9-]+\\.md$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "types": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "descriptors": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "abiSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
           }
         }
       },
       "minItems": 1,
       "uniqueItems": true
+    },
+    "apiIndexSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
     }
   }
 }

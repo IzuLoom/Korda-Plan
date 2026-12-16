@@ -94,3 +94,15 @@ Every artifact owns `modules/<id>/`. Each link leads to the plan for that artifa
 | [search-lucene](search.md#search-lucene) | `documents-api`, `search-api` | None | native |
 | [search-pgvector](search.md#search-pgvector) | `documents-api`, `search-api` | None | native |
 | [bom](engineering.md#bom) | `workspace`, `execution-api` | None | platform |
+
+## Run a single assignment
+
+From the Plan repository, use the next command for one complete assignment. Change the ID for another worker. The sample supplies only the verified existing input. An unknown, unpublished or unverified ID must be omitted.
+
+```bash
+python3 eng/ci/libraries.py --task execution-sandbox --public mxc
+```
+
+The output contains the sole owned directory, direct Central edges, acceptance-only hosts, exact API and behavior links, frozen API/ABI hashes, declaration counts, validation selectors and missing prerequisites. Read the linked E1–E4 and public surface sequence first. Run selectors from the future Korda checkout only. Task output has no approval or release authority.
+
+[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)

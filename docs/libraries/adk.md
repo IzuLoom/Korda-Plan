@@ -1,8 +1,10 @@
 # Assemble the Google ADK runtime
 
-[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
+[Design input 5f1d1cfea9353735f3580313a007bbc9f41b3d73](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
 
-ADK-01 revision 1 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
+API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/harness-adk.md)
+
+ADK-01 revision 2 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
 
 ## harness-adk
 
@@ -50,3 +52,22 @@ For restart tests the parent test harness records the simulator's durable effect
 Use a dedicated nonproduction project and approved region, fresh short-lived identity, one explicitly allowed model, a hard spending ceiling in the host and a synthetic prompt with no tools or private data. Bound the stage to one count and one generation, no automatic retry, at most 32 output tokens and 30 seconds. Abort before sending if budget, grant, identity or region is unresolved. Record status, approved model reference, resolved revision when present, sanitized metadata field presence, count discrepancy and actual observed call count. Any additional provider, tool, cache or model operation needs a separately budgeted test. Classify missing access as NOT_RUN. A fixture pass does not promote a cloud capability. Model-dependent production assertions require the real gate.
 
 Run the independent consumer, ABI, persistence and release checks from ENG-01. Report feature-level limitations (resume, count equivalence, cloud scope, exact usage and MCP coexistence) with test IDs. Do not advertise an unsupported capability. Fail the affected release if a required profile cannot be established. Roll back through the prior public graph only after a compatible journal read or controlled forward recovery.
+
+## Binding tests for the upstream runtime
+
+AD-S is required on the G0 JVM profile. Keep AD-1 through AD-7 and AD-T01 through AD-T11 and their packet IDs. The external sandbox fixture runs only after the public tool bridge, controlled launcher and provider become available. The ADK adapter itself qualifies against a typed host double. This distinction keeps the adapter independent from its later integrations.
+
+**Files and control points.** AD-4 owns `model/MeteredGemini.java`. AD-3 owns `session/JournalSessionService.java` and `recovery/ConfirmationIndex.java`. AD-6 owns `runtime/FrozenRunner.java` and `runtime/OrderedSubscriber.java`. AD-5 owns `tool/BoundTool.java` and `tool/ProposalDispatcher.java`. Give each owner a different test directory named after its implementation package. Put end-to-end cases in `consumers/adk-sandbox/` under the external qualification owner, without a dependency from the ADK artifact. Script the fake model with exactly two responses. First request a named deterministic export on `pc-2/worker/i-4`, generation 12. Next return a plain final answer after the tool result. The program that emits `abc` is the INT-01 approved fixture. No real credentials or model traffic.
+
+| ID | Barrier or mutation | Required result |
+| --- | --- | --- |
+| AD-S01 | Create two immutable Apps, call submit once, attach 32 watchers, cancel 31. Repeat with auto-create disabled and no SDK session. | One new-message subscription and one provider call until a tool response. Watchers never submit. Missing session causes zero dispatch. |
+| AD-S02 | Append a partial event, a final event with one normal change, one temporary key and one removal, then the same final event twice. Inject failure before commit and after commit before updating the view. | One durable final delta and one outbox event. Temporary key excluded, removal applied. Restart converges on the exact committed view. |
+| AD-S03 | Original ID f1, ADK confirmation ID c9. Send a response keyed by f1, a different branch, wrong policy digest, expired decision, correct c9 plus a revoked grant, and a proper c9 separately. | Only the last case starts once. The model's Boolean alone never authorizes a call. A user denial returns one safe refusal. |
+| AD-S04 | Before approval replace one input byte, rotate workspace to generation 13, remove the required network capability or make the sandbox unavailable. Attempt to register LOCAL_TRUSTED. | Each is refused before process creation. Zero trusted/local fallbacks. No arbitrary model value is interpolated into argv. |
+| AD-S05 | Crash after reservation, after plan commit, after approval consumption, after OS launch and after receipt persistence. Rebuild the host with the same durable stores for each cut. | At most one verified effect. Inert preparations can be observed. Unresolved intent initiates query only. A stored receipt reuses the original result with no launch. |
+| AD-S06 | Make one child request confirmation while a second child proposes a write. Replay the same ADK function group on recovery. Supply four read-only calls with independent delayed completions. | Reject the effecting parallel profile. In sequential mode admit one authorized effect. Exact duplicate dispositions survive replay. Independent read-only jobs use at most four permits, each returned once. |
+| AD-S07 | Exceed the projected result limit with a large artifact list and sentinel secrets in stdout. Return success with pending cleanup, then verified cleanup. Revoke egress after collection. | Pending remains visible. No unqualified success before cleanup. At most 16 KiB projected and explicit truncation. No raw job bytes, secret or revoked content in the second request. |
+| AD-S08 | Hold 16 independent runs from four subjects. Try run 17 and a fifth run from one subject independently. Advance past the minimum of run, grant and plan expiry. Shut down while the worker is disconnected. | BUSY before another session allocation. No deadline reset. Reconciliation retains outstanding IDs. Owned resources close once, shared executor remains usable. |
+
+Use `./gradlew :harness-adk:aiJvmTest --no-build-cache` and require all eight case IDs in the report. For joined proof run both authorized worker placements through the model profile of INT-01. Record actual upstream callback sequence, subscription count, admission decisions, receipt identity, redacted result length and attempt IDs. Changing an SDK version invalidates confirmation, zero-text usage and restart evidence together.

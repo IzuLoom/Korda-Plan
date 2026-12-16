@@ -1,8 +1,10 @@
 # Ship the three optional agent bridges
 
-[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/harness-tools.md) · H1 candidate · No implementation or publication.
+[Design input 5f1d1cfea9353735f3580313a007bbc9f41b3d73](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/libraries/harness-tools.md) · H1 candidate · No implementation or publication.
 
-HBT-01 revision 1 · planned candidate. Execute the three workstreams concurrently once their own public Maven inputs are available. They do not wait for one another. The host-level joint matrix is separate and never adds a sibling build dependency. All paths below start at `modules/<artifact>/` with production sources beneath `src/main/java/io/github/izuloom/korda/harness/` and mirrored test packages. Every owner supplies its build file, README, standalone consumer, declared negative tests and handoff.
+API input · [harness-mcp declarations](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/harness-mcp.md) · [harness-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/harness-execution.md) · [harness-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/harness-spring-boot-starter.md)
+
+HBT-01 revision 2 · planned candidate. Execute the three workstreams concurrently once their own public Maven inputs are available. They do not wait for one another. The host-level joint matrix is separate and never adds a sibling build dependency. All paths below start at `modules/<artifact>/` with production sources beneath `src/main/java/io/github/izuloom/korda/harness/` and mirrored test packages. Every owner supplies its build file, README, standalone consumer, declared negative tests and handoff.
 
 ## harness-mcp
 
@@ -68,3 +70,7 @@ Run `./gradlew :harness-spring-boot-starter:check :harness-spring-boot-starter:i
 Run the four HBT-01 placement combinations in isolated host processes, using previously released dependencies and only one staged target at a time. Use the same synthetic source, stable tool definition and result digest. Run each with (a) both transfers authorized, (b) model egress denied, (c) tool transfer denied and (d) wrong destination generation. For (a) require one authorized effect, matching receipt and deduplicated usage. For (b) expect zero model sends. For (c) and (d) expect zero tool dispatches to the denied target. Do not use a real paid model for placement fault injection.
 
 Preserve per-case process and package versions, grant epoch, target identity, dispatch count, ledger watermark, receipt status and cleanup evidence. Do not record private data. Follow ENG-01 with immutable candidate inputs, clean public Maven and Gradle consumers and separate verification jobs. Block only the affected combination when an optional peer, provider or host is missing. A required artifact-level check cannot be replaced by that conditional status.
+
+### HE-T07 · Preparation persistence
+
+The HE binding owner implements PreparationKey, PreparationRow, PreparationStore and registration before wiring the handler. Add `PreparationRaceTest` and `PreparedRestartTest`. Barrier-start 32 reserves, use one winning ID, commit one plan, restart the owner and require the same ID and original fingerprint. Race two incompatible plans at revision 1. Exactly one can commit. Rotate authority or generation, change arguments and replay an approval without an observed receipt. Reject all unauthorized replays. No invoke before trusted consumption, at most one submit afterwards and zero submits from reconciliation. Run this section in `:harness-execution:check` and `:harness-execution:nativeTest`.

@@ -151,6 +151,16 @@ def validate(root=ROOT):
     seen = {"qualification"}
     for name, row in nodes.items():
         require(row["owner"] == f"modules/{name}/", f"{name}: wrong owner")
+        api = row["api"]
+        if name == "bom":
+            require(api is None, "the platform has no Java signatures")
+        else:
+            require(api and api["path"] == f"docs/api/{name}.md", f"{name}: bad signature path")
+            link = f"https://github.com/IzuLoom/Korda-Design/blob/{pin}/{api['path']}"
+            require(api["types"] > 0 and api["descriptors"] >= api["types"], f"{name}: empty inventory")
+            for packet in row["packets"]:
+                require(packet in docs and f"[{name} declarations]({link})" in docs[packet],
+                        f"{name}: signature link missing in {packet}")
         require(row["profile"] == PROFILES.get(name, "native"), f"{name}: wrong native policy")
         require(set(row["startPublic"]) <= set(row["acceptPublic"]), f"{name}: dropped prerequisite")
         require("bom" not in row["startPublic"], "forced BOM")
@@ -162,6 +172,7 @@ def validate(root=ROOT):
             require(key in docs and f"\n## {name}\n" in docs[key], f"{name}: missing packet in {key}")
             seen.add(key)
     require(seen == set(entries), "unbound packet")
+    require(f"API inventory `{data['apiIndexSha256']}`" in handoff, "handoff API mismatch")
     waves({k: v["acceptPublic"] for k, v in nodes.items()}, external)
     return data
 
@@ -179,6 +190,23 @@ def verify_design(data, folder, integrated=False):
     require(digest(raw) == data["catalogSha256"], "catalog fingerprint mismatch")
     catalog = json.loads(raw, object_pairs_hook=unique)
     require(catalog["existing"] == data["existing"], "existing input drift")
+    index_blob = git("show", f"{sha}:docs/api/index.json")
+    require(digest(index_blob) == catalog["apiIndexSha256"] == data["apiIndexSha256"],
+            "signature manifest drift")
+    api = {a["artifact"]: a for a in json.loads(index_blob, object_pairs_hook=unique)["artifacts"]}
+    require(set(api) == {n["id"] for n in data["nodes"]} - {"bom"}, "missing API")
+    for record in data["nodes"]:
+        name = record["id"]
+        if name == "bom":
+            continue
+        row = api[name]
+        blob = git("show", f"{sha}:docs/api/{name}.md")
+        require(digest(blob) == row["sha256"] == record["api"]["sha256"]
+                and row["abiSha256"] == record["api"]["abiSha256"]
+                and row["revision"] == record["api"]["revision"]
+                and len(row["topLevel"]) == record["api"]["types"]
+                and row["publicMemberCount"] == record["api"]["descriptors"],
+                f"{name}: signature drift")
     refs = by_id(catalog["contracts"])
     require(refs.keys() == data["inputs"].keys(), "contract set mismatch")
     for key, info in data["inputs"].items():
@@ -218,6 +246,7 @@ if __name__ == "__main__":
     parser.add_argument("--waves", action="store_true", help="theoretical publication waves")
     parser.add_argument("--public", help="comma-separated IDs already verified on Central")
     parser.add_argument("--optional", action="store_true", help="include triggered, optional work")
+    parser.add_argument("--task", choices=sorted(EXPECTED), help="print the packet and exact inputs")
     args = parser.parse_args()
     result = validate()
     if args.integrated and not args.design:
@@ -227,7 +256,22 @@ if __name__ == "__main__":
     if args.waves:
         print(json.dumps(waves({n["id"]: n["acceptPublic"] for n in result["nodes"]
                                 if args.optional or n["activation"] == "standard"}, result["existing"])))
-    if args.public is not None:
+    if args.task:
+        node = by_id(result["nodes"])[args.task]
+        pin = result["designPin"]
+        prefix = f"https://github.com/IzuLoom/Korda-Design/blob/{pin}/"
+        keys = list(dict.fromkeys(["engineering", *node["packets"], "qualification"]))
+        task = {"designPin": pin, **node,
+                "apiUrl": prefix + node["api"]["path"] if node["api"] else None,
+                "read": [{"plan": str(AREA / (k + ".md")),
+                          "design": prefix + str(AREA / (k + ".md")),
+                          "revision": result["inputs"][k]["revision"]} for k in keys],
+                "gradleSelectors": [f":{args.task}:{t}" for t in node["validation"]]}
+        if args.public is not None:
+            known = set(args.public.split(",")) if args.public else set()
+            task["availability"] = dispatch(result, known, True).get(args.task, "already listed")
+        print(json.dumps(task, indent=2))
+    elif args.public is not None:
         known = set(args.public.split(",")) if args.public else set()
         print(json.dumps(dispatch(result, known, args.optional), indent=2))
     elif not args.waves:

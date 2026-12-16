@@ -3,93 +3,94 @@
   "mode": "planned_candidate",
   "implementationAuthorized": false,
   "base": "next",
-  "designPin": "6f2b99264221dde3273da1d8b39dfed967061eeb",
-  "catalogSha256": "d29ab5a127885c41a02e7a0954deb1b6019bfba76eae97ace5d816df37761e15",
+  "designPin": "5f1d1cfea9353735f3580313a007bbc9f41b3d73",
+  "catalogSha256": "fd2dea6a72fc4947c16eec37e9471cdd87d8e2575dcaa20d551cf7ae09165112",
+  "apiIndexSha256": "343a6aa54820e0a1d235c7cd80af29d7132bf494380ddd89e5a86ff3bdb1daa1",
   "inputs": {
     "engineering": {
       "revision": 1,
       "designSha256": "039e0f5f48b5c3d350e284797df1a3e1fa24b6fafcd4cebb7395decde73ac1ea",
-      "packetSha256": "0316bf3c0c6234ce9d3ecb35e8ff19417f3122a751dd648f71351bae067637a1"
+      "packetSha256": "e7ab8bf44f1ba055cd14c1939e73258531b12abdf9829e752aa94be090b7d697"
     },
     "workspace": {
       "revision": 1,
       "designSha256": "a536e0754b1a68741f5fb7339e6912c33e3e81ad0e80c7a99f3949ab164aae8a",
-      "packetSha256": "74911bb1457bb60c8ce6fc0363c7473cc9e649a088364c97cb928baf1cf5afe5"
+      "packetSha256": "bd33ed75f0a906d645c0d9672cec86b6fe99503bada5cb092a34cff342932a9f"
     },
     "release": {
       "revision": 1,
       "designSha256": "1c16148bc4fb35956d4f84f4c595e9dc92faff716891abc7d497d970ffd5ec2c",
-      "packetSha256": "4954171bfc12f42fb2e54dc949ff9afd09bf905467678ea050dfb3ce5dda30d3"
+      "packetSha256": "2c2e41ee944135d527354dac140cd4fd126e07c9ffcc55d04c05fc0bab8b603c"
     },
     "sandbox": {
       "revision": 1,
       "designSha256": "9dae9a1e216268dbfc0e9f3e6e40d44c5f003096feba207d262e603323a46a34",
-      "packetSha256": "473ac2594fee4136a5e52de05200994704a1ca22cc212a23eecd90f9ebcc805c"
+      "packetSha256": "4ec54203f6991975b26a285f46f734acddff2e2f22179c49751575aac4be4a81"
     },
     "execution": {
       "revision": 1,
       "designSha256": "2b2b3b0a7370d2c0aaf6e70bd6c36faeee95125d44adb3592e36c15307d60070",
-      "packetSha256": "3e4e1d126d5beedfac83b35cdb99028150cec949faa33df3629458b6292939c0"
+      "packetSha256": "1575ba0aca5fceedd2ce80bfca740ddf3a3d773f0788df857c1ec952fca7d091"
     },
     "ci": {
       "revision": 1,
       "designSha256": "b7c61c01deeaaaed407596097790f61f471d708232813bc492e41badff59e625",
-      "packetSha256": "114e14d0759d103e88144abbc6d24fe951fabb8bb7abb51667d97b3a7e397add"
+      "packetSha256": "24fd2110433ee7f5f7deb2528d227556f6d17ef08b61e27ae935a48f59d37041"
     },
     "device": {
       "revision": 1,
       "designSha256": "22a925680e14d4c3f227406fb304703c92687ba8aa82d17b2e53764df319ed9f",
-      "packetSha256": "20a90f2658069d8ed7234f3c2278b71a270d47559a618bc6fa1649b73c9ced2d"
+      "packetSha256": "6ee3190554cea581130a154a6f3f0a1a9177c668ec1094fba64f36cf620ac9e7"
     },
     "execution-device": {
       "revision": 1,
       "designSha256": "7164974986e3533bb2625fa14a1adeb712c3e1eabe42e73687e4a449d0943651",
-      "packetSha256": "25c258fcebdfa880e3c6c9f04ee9b552eb2ef8a96bcad39330b5f8b62c0fed2d"
+      "packetSha256": "1a174e65fa48cd12db9c0be26bc4d40d1706cf53421348627ee1f67d3dee64eb"
     },
     "mcp": {
       "revision": 1,
       "designSha256": "18130acd8de6131fce34c2d97f413d7d4e2a271ed6e2c11977871014a6b82682",
-      "packetSha256": "80bed64a2c0dbce2325baaf3ae80b0d12295170d0acbe4a13c04acc09f262e97"
+      "packetSha256": "e7bdadd83c6374916c3141c66e7217c82174692afef6124df7db5f15d0797468"
     },
     "mcp-bridges": {
       "revision": 1,
       "designSha256": "04d068bc532b2740f4c8c6f9b48ba8efc7a9161762c5875e9e36a4ae0ecc3b14",
-      "packetSha256": "0ef4ab1bd4dc2b0d7a97f38fd98ce86756f77f576463826330703b2fee8db79d"
+      "packetSha256": "dd64f1efbd6d2458fc08022d7f93c810e5aae94ac55dfcf1d56f9d21a1cf160a"
     },
     "harness": {
-      "revision": 1,
-      "designSha256": "cafa0d11f03682833f81b648194aef90c36877802724d2ec6326fe6c4e2f0ebb",
-      "packetSha256": "8df14ecd94ee752f338e2e5e99ef561b472ae47b5ffded8b5cd699031af956dc"
+      "revision": 2,
+      "designSha256": "f4aace8d62420dde067328e4eb07ca053c4d931b7e14c1425f659ec249da88bf",
+      "packetSha256": "9247e374898558fb563b4017f0777bcefe312f23a74966319070d4d86c8782af"
     },
     "usage": {
       "revision": 1,
       "designSha256": "255cf545ba461551fa67b52c6b3241a906189c46a0bd048441ebb7c5e09dacb4",
-      "packetSha256": "a7aec048cb497cd522ea40cd0656fca6e75c6228fa66996a8dcb39958d8db4c9"
+      "packetSha256": "12d1abccb693b4fee299ef78de8eda62ff91a9e9e1974daaa7969e8eec9b6278"
     },
     "adk": {
-      "revision": 1,
-      "designSha256": "fee946402cceb6d2a32a009178657046413338abe87751fac29f652045ba9e77",
-      "packetSha256": "daef25bdf48f398224254425df34e770f4949641584075fe7f9ac995c0da6450"
+      "revision": 2,
+      "designSha256": "5be1f39082e97cb3242b8b6f094b311f36ee1884e782e3574823d305caf01119",
+      "packetSha256": "521ea57ba4f38e753782ff3acc85a60e5796389224a6466948ede9c3240094f2"
     },
     "harness-tools": {
-      "revision": 1,
-      "designSha256": "e92244a57d21ad474e41086393c128048a9e55a6a199cacd4b811d082b1cb477",
-      "packetSha256": "fb5bc620764dc5045aa7fe6b554eecac44b38fe7005d4d2c552925d31144699e"
+      "revision": 2,
+      "designSha256": "475f8d79bb628391037ff29e47031daa2454b784bca9a9ff1546fe5236947c9e",
+      "packetSha256": "4f781033e02f1b4171ad05feb3890fd2ee56b53b60e7122adb3e3bb1cb7a2ed3"
     },
     "documents": {
       "revision": 1,
       "designSha256": "cb67ab3a5122cabb2e8651e6a207cc73e04ea45414d5519c920fed6a5d900bd8",
-      "packetSha256": "03c48e52f357695638b2910c61311ff9f6071b6c32cea461f8375995a0d67b46"
+      "packetSha256": "5f72ee2514ebf0281cd1ea1ba937f3dbe3c1b4d6d5cb722c8cf954cdbd7df326"
     },
     "search": {
       "revision": 1,
       "designSha256": "50978f813121f65cb5a16a79475ae54fe59db704463488ff017d0cd6fce6976f",
-      "packetSha256": "a1356c8b644d59a1b8630f58454a0ce656af6917c11dcee09cb1cfb159771bcd"
+      "packetSha256": "41d914f1321dcdf27676bc61765d03d46704f97410ae7de926edb3dc4e5d6fab"
     },
     "qualification": {
       "revision": 1,
       "designSha256": "3ce929ec4eeabfbe95604a7d23ab096c648cde6221b3529d32b23e67e99794f9",
-      "packetSha256": "6a9a374fa701145af25a1b6fb567c1c0c4b2981356cf5f13101d915ddf2d10c7"
+      "packetSha256": "b931135403ca029aef305e0234641435acb7088981d9e439f965a820bd2c3327"
     }
   },
   "existing": {
@@ -115,7 +116,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/workspace.md",
+        "revision": 1,
+        "sha256": "ba20e4884567f7552937d15022bb3244ff2f1182d961669656d020a08dd0f817",
+        "abiSha256": "d0e7a4e2197efd04c940b02669e8df4059472bcd2b7151ce7ba02d5a41a3fca5",
+        "types": 21,
+        "descriptors": 118
+      }
     },
     {
       "id": "sandbox",
@@ -140,7 +149,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/sandbox.md",
+        "revision": 1,
+        "sha256": "72d722a7aea02b9f7a811ebed6c52e91f03f0356648b572354d9eaec6ed1c195",
+        "abiSha256": "7ed213173b249254df3977b7d253543571143ff1ba4221192c195a4dbfda2a7b",
+        "types": 24,
+        "descriptors": 185
+      }
     },
     {
       "id": "sandbox-mxc",
@@ -169,7 +186,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/sandbox-mxc.md",
+        "revision": 1,
+        "sha256": "95d51dbdd63c7c920b71927a2912541430752595435cb27bf6f32180674a2cb0",
+        "abiSha256": "c12066febce28e4835d654c45086bb7de96d87b00dc7590e3270c15afde89aef",
+        "types": 3,
+        "descriptors": 13
+      }
     },
     {
       "id": "execution-api",
@@ -194,7 +219,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/execution-api.md",
+        "revision": 1,
+        "sha256": "bd2f1174dfcf778dcf7a94f0e95058f0f3bc5f791738e88da2adc7b88efac827",
+        "abiSha256": "e084a7a6d9905496932e2f759258c45c1c212f1f564734fb2164a8a374a7da5c",
+        "types": 69,
+        "descriptors": 483
+      }
     },
     {
       "id": "execution-local",
@@ -221,7 +254,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/execution-local.md",
+        "revision": 1,
+        "sha256": "a813a229d996740fd522337c417f50aca1ab66b61352874289569eba9c883c6d",
+        "abiSha256": "eba53f3e84c3b98e4e10360e0733123ef023f6571b23312fb1a50f24c903379c",
+        "types": 3,
+        "descriptors": 12
+      }
     },
     {
       "id": "execution-sandbox",
@@ -251,7 +292,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/execution-sandbox.md",
+        "revision": 1,
+        "sha256": "b51e8044e0889fb067fa3c49fd10ea76b35f151d3fa6bb0e5b0b998b04e0dbb8",
+        "abiSha256": "642c2dbc76a414d556ed84de462b4c0416f36e24e96a9bd5fc7aaee82ce92a8d",
+        "types": 3,
+        "descriptors": 10
+      }
     },
     {
       "id": "device-contracts",
@@ -272,7 +321,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/device-contracts.md",
+        "revision": 1,
+        "sha256": "dbb11b72b348079116d275e13d25370350f185eeb3d4a86183248668fae1e578",
+        "abiSha256": "ae1adab67d962cee4d38bbd969b5b050d8fcb395aacaac7d2821ac49d28871e7",
+        "types": 39,
+        "descriptors": 230
+      }
     },
     {
       "id": "device-client-jdk",
@@ -297,7 +354,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/device-client-jdk.md",
+        "revision": 1,
+        "sha256": "9472e759bf476a5f0ac45e9b3de3c0e5fb3f9d34d38d90789fc1b8e2d0a39815",
+        "abiSha256": "038d597fa05454c0cd96bf94fd72095e354f0227f0245653ec7c7fd4d5f5186d",
+        "types": 5,
+        "descriptors": 35
+      }
     },
     {
       "id": "device-spring-boot-starter",
@@ -322,7 +387,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/device-spring-boot-starter.md",
+        "revision": 1,
+        "sha256": "0402559c7c01577fed1ec1603022652efc434816a7698e36f8ec0db225412477",
+        "abiSha256": "f73de58cfc17639ae21d60a2f64ac70684dfd7fed6d3e310ba3875fb2b392255",
+        "types": 2,
+        "descriptors": 5
+      }
     },
     {
       "id": "execution-device",
@@ -355,7 +428,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/execution-device.md",
+        "revision": 1,
+        "sha256": "b68a26a19cbba5a6c04df5949264e4de2ffa4e85d7e274213ea1aa9ced6704de",
+        "abiSha256": "83469f6632a06b931dd0e6e73172b18b84609812187c5fc1ec6675df1529c7f4",
+        "types": 9,
+        "descriptors": 59
+      }
     },
     {
       "id": "mcp-core",
@@ -376,7 +457,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/mcp-core.md",
+        "revision": 1,
+        "sha256": "1fb33994931cef6100881ff0f88f215254ea5ebce9d50e64fad99869b002cebe",
+        "abiSha256": "b2cb7feb274c205a261aba66b77b557a70c25c30b3dbecd5e19a8c4e8f54d6fa",
+        "types": 19,
+        "descriptors": 106
+      }
     },
     {
       "id": "mcp-client",
@@ -401,7 +490,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/mcp-client.md",
+        "revision": 1,
+        "sha256": "502f3e3c4c88a6aaaf374f084a76c853c6d796f9c38b1fff55808b72d41451d0",
+        "abiSha256": "46992aed2de8171a40721198e3fca058833f11f526a58c356c0ce755b3950e3a",
+        "types": 10,
+        "descriptors": 46
+      }
     },
     {
       "id": "mcp-server",
@@ -426,7 +523,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/mcp-server.md",
+        "revision": 1,
+        "sha256": "1e6f062f964e592a210497e163edbf1e380115e5b64ba8baf6b369b82aa9c886",
+        "abiSha256": "3e33f1e47098eed9b6f54d9482e91ea13aa6e8ff741c4b51ca742b16ade17fc1",
+        "types": 10,
+        "descriptors": 35
+      }
     },
     {
       "id": "mcp-device",
@@ -453,7 +558,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/mcp-device.md",
+        "revision": 1,
+        "sha256": "ec5b9140bfaa83ecd7af9827b71b53b07d437d2752a93dd3f7c2e8cce1492b1c",
+        "abiSha256": "33158625ee793ecae521e239284a6aa7a7adba15a07654e61949194a7c181ace",
+        "types": 7,
+        "descriptors": 38
+      }
     },
     {
       "id": "mcp-execution",
@@ -482,7 +595,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/mcp-execution.md",
+        "revision": 1,
+        "sha256": "cdde6865dc4ac34ff8f46ea996edf1252138a9e336185cf88bf052f75fd89344",
+        "abiSha256": "dcca5dc4df8702be8218dbe24cf41726a0750c8e93ee6165e3bf20ba4bf86a7c",
+        "types": 8,
+        "descriptors": 52
+      }
     },
     {
       "id": "skills",
@@ -503,7 +624,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/skills.md",
+        "revision": 1,
+        "sha256": "6dc4b2b8812462eaed58a2d435681c6f6485a4b7cddd2b4df83dbb3defda1766",
+        "abiSha256": "4f61fceff910072a0f0fc503f3ec9a19cae476b9b5497d83de5629455bb09989",
+        "types": 15,
+        "descriptors": 102
+      }
     },
     {
       "id": "harness-api",
@@ -525,7 +654,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/harness-api.md",
+        "revision": 1,
+        "sha256": "493854be09c6d7c000aae5a006ce0f4dd56aa01933d59c0666eed5424d274781",
+        "abiSha256": "fae7d46dfcf3c3935ae1b9fe102d5cab4d219e1746ccfc8e70cda21f17afbb7f",
+        "types": 180,
+        "descriptors": 1675
+      }
     },
     {
       "id": "harness-adk",
@@ -553,7 +690,15 @@
         "checkExamples",
         "integrationTest",
         "aiJvmTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/harness-adk.md",
+        "revision": 1,
+        "sha256": "8e72dda0a105f55cf36472373020fb7ae90bb64336e8701bcc61fe4324310f82",
+        "abiSha256": "e5fabece879b061e87ad4781b7c5c199939148b6228002d32fb1f25812cca53a",
+        "types": 21,
+        "descriptors": 181
+      }
     },
     {
       "id": "harness-mcp",
@@ -583,7 +728,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/harness-mcp.md",
+        "revision": 1,
+        "sha256": "49c60caa70ba0cd61ab23c78aa50d1de14c2226a8a0d970cfc6e0acf82110c50",
+        "abiSha256": "59804955c2cb926d9a3ef2997bb2bf301dc7c2694d8c5cbb828685f568ead1a4",
+        "types": 4,
+        "descriptors": 22
+      }
     },
     {
       "id": "harness-execution",
@@ -614,7 +767,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/harness-execution.md",
+        "revision": 1,
+        "sha256": "56f64d75887796719127997d65e37b16e69e2e11403355ea000b3f4a2b6bd062",
+        "abiSha256": "248b351a6dfa3fb41285e16a2d9a543ad63cff67fdd28900952d921698543524",
+        "types": 8,
+        "descriptors": 41
+      }
     },
     {
       "id": "harness-spring-boot-starter",
@@ -641,7 +802,15 @@
         "checkExamples",
         "integrationTest",
         "aiJvmTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/harness-spring-boot-starter.md",
+        "revision": 1,
+        "sha256": "e635fb83b826f53e04f1c09a2b91d29790baade9d7acd1bdf01f4481969c54fa",
+        "abiSha256": "10818a9de063a04d9070fdfd39878ca1aec3c98738dd3e51d8f4208c308305d5",
+        "types": 2,
+        "descriptors": 17
+      }
     },
     {
       "id": "ci-executor",
@@ -673,7 +842,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/ci-executor.md",
+        "revision": 1,
+        "sha256": "52cb75b991d802c846293c5b9c571f17ebd55975a068911bfe551f3434f461bc",
+        "abiSha256": "9ed0c22b3e80540d900f206fc10ff762fcaf5843de13164385da307cb4e88294",
+        "types": 26,
+        "descriptors": 202
+      }
     },
     {
       "id": "ci-gitlab",
@@ -708,7 +885,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/ci-gitlab.md",
+        "revision": 1,
+        "sha256": "f9738a833bb6c524ec683c7d2a17d942cdb897b71cbed870dd0cbb830969fd55",
+        "abiSha256": "36de889955e2ed7095a38dd5c5732b4417342cb4859cf1ec9e02be9220196751",
+        "types": 4,
+        "descriptors": 19
+      }
     },
     {
       "id": "release-verification",
@@ -729,7 +914,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/release-verification.md",
+        "revision": 1,
+        "sha256": "f0ba3a33fc89a030da3cdc778acf9f176081b104b5b4095229f22ffc01cbb826",
+        "abiSha256": "5b610c0233fc57d3cd8b3154e864b7a03727c91052aed74b391b81ed192f2ea2",
+        "types": 26,
+        "descriptors": 185
+      }
     },
     {
       "id": "release-verification-junit",
@@ -754,7 +947,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/release-verification-junit.md",
+        "revision": 1,
+        "sha256": "42d8cdd999fad829181c3692c3842c415c8a5ed0b6287639e466ed808af6d5ad",
+        "abiSha256": "c6ade2acff986ec656e5a72b76217a6f5388b1b443c6fe604c5f22456fb6da22",
+        "types": 4,
+        "descriptors": 19
+      }
     },
     {
       "id": "release-gradle-plugin",
@@ -780,7 +981,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/release-gradle-plugin.md",
+        "revision": 1,
+        "sha256": "55ae518bea49c3d28e5aa805eb64f265dc6d72b424a8e934c7b1a6b984a9bc61",
+        "abiSha256": "4155919fd744759ff6f6cfba050b3537e525d4f0fa2270ab7fdae34b22a78968",
+        "types": 2,
+        "descriptors": 14
+      }
     },
     {
       "id": "documents-api",
@@ -801,7 +1010,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/documents-api.md",
+        "revision": 1,
+        "sha256": "80eda7f5d5f2ccc77473483e5a59919dc5e41e3c4582b91d577d88205984e8b6",
+        "abiSha256": "5703da3f3b6d7226e4f4f24d27f406ac64fb1b06f51521e78891105e773ca61a",
+        "types": 19,
+        "descriptors": 107
+      }
     },
     {
       "id": "documents-html",
@@ -826,7 +1043,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/documents-html.md",
+        "revision": 1,
+        "sha256": "fdd180d2d12e75a312bd353bc847beb61a7696c2522d8b4acbac0a429d8b705b",
+        "abiSha256": "dbe03ca49fa9fa2867ff4b775940190b595cd2642be1cf4c387f7c2427eabd1d",
+        "types": 1,
+        "descriptors": 3
+      }
     },
     {
       "id": "documents-pdf",
@@ -851,7 +1076,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/documents-pdf.md",
+        "revision": 1,
+        "sha256": "28ca569d147f2964e9c11fcfb354a30a963533916e3172a951d9a8db75f10234",
+        "abiSha256": "e618c95e8eab7555c2094690bb5fb61a00f917acaec3e46ed6a9c87e643c2059",
+        "types": 1,
+        "descriptors": 3
+      }
     },
     {
       "id": "documents-tika",
@@ -876,7 +1109,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/documents-tika.md",
+        "revision": 1,
+        "sha256": "436ea441cab5bd7e2cd5e9081d08f6617cb59f3aa5cb5fa088244e524ffd1571",
+        "abiSha256": "83cb11eec13a01940ffdb808263acde5cb806f3cb284ae28d2e5f46947152c35",
+        "types": 1,
+        "descriptors": 2
+      }
     },
     {
       "id": "search-api",
@@ -901,7 +1142,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/search-api.md",
+        "revision": 1,
+        "sha256": "a969cf5dd0a552246e0118cf262162644d3b5768b85e5b1d12c622802f6b8817",
+        "abiSha256": "8eded7a0ed7675ea98ff6eeeea44329b549a3e1581c26a6d7784543b1b7a8d91",
+        "types": 25,
+        "descriptors": 150
+      }
     },
     {
       "id": "search-sqlite",
@@ -928,7 +1177,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/search-sqlite.md",
+        "revision": 1,
+        "sha256": "7174bdc0e757aebba240ae989dafa19571d1ed6fa9df9f17e58abf04e0940742",
+        "abiSha256": "33e9323ac8b7315f2acfab5594fd48bc5073212cd8500b5e175c46bfaec6104a",
+        "types": 1,
+        "descriptors": 1
+      }
     },
     {
       "id": "search-lucene",
@@ -955,7 +1212,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/search-lucene.md",
+        "revision": 1,
+        "sha256": "7e7d91f211c3b5c43ee211a81a665efbdc4d3d072529fec802d8f86dd7ba5d25",
+        "abiSha256": "a9b9bb7bfc8d48c5f276e1ad84c9b93fc2f9b5fa0907aa8ded02e0c25d2ac823",
+        "types": 1,
+        "descriptors": 1
+      }
     },
     {
       "id": "search-pgvector",
@@ -982,7 +1247,15 @@
         "checkExamples",
         "integrationTest",
         "nativeTest"
-      ]
+      ],
+      "api": {
+        "path": "docs/api/search-pgvector.md",
+        "revision": 1,
+        "sha256": "e9e0cc0852ff5703cf84ee8ac0a04850d4153214cb0df7343c684c0a37334161",
+        "abiSha256": "51c32a5e841e8815337ad11514ce8f8fb3c1a6129b60942de959b9b896427322",
+        "types": 1,
+        "descriptors": 1
+      }
     },
     {
       "id": "bom",
@@ -1009,7 +1282,8 @@
         "checkExamples",
         "integrationTest",
         "alignmentTest"
-      ]
+      ],
+      "api": null
     }
   ]
 }

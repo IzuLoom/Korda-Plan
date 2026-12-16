@@ -102,3 +102,19 @@ class Libraries(unittest.TestCase):
             lib.strict_samples('```json\n{"x":1,"x":2}\n```', "fixture")
         with self.assertRaises(ValueError):
             lib.strict_samples("| a | b |\n| - | - |\n| one | two | three |", "fixture")
+
+    def test_signature_path(self):
+        self.rows["workspace"]["api"]["path"] = "docs/api/sandbox.md"
+        self.reject()
+
+    def test_handoff_cannot_point_at_another_inventory(self):
+        self.data["apiIndexSha256"] = "ab" * 32
+        self.reject()
+
+    def test_minimal_task_prints_only_its_own_targets(self):
+        command = [sys.executable, "eng/ci/libraries.py", "--task", "execution-sandbox",
+                   "--public", "mxc,workspace,sandbox,execution-api"]
+        result = json.loads(subprocess.check_output(command, cwd=self.base, text=True))
+        self.assertEqual(result["availability"], {"compileMissing": [], "acceptMissing": ["sandbox-mxc"]})
+        self.assertIn(":execution-sandbox:nativeTest", result["gradleSelectors"])
+        self.assertIn(result["designPin"], result["apiUrl"])

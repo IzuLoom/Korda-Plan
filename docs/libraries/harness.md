@@ -1,8 +1,10 @@
 # Build skills and harness-api independently
 
-[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/harness.md) · H1 candidate · No implementation or publication.
+[Design input 5f1d1cfea9353735f3580313a007bbc9f41b3d73](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/libraries/harness.md) · H1 candidate · No implementation or publication.
 
-HNS-01 revision 1 · planned candidate. Inputs are the corresponding bound Design contracts, the usage slice for the API and the repository release gates. No cloud credential or live model belongs in these two builds. Public methods and constructors require declaration-level Javadoc, ownership notes and a matching consumer assertion.
+API input · [skills declarations](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/skills.md) · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/5f1d1cfea9353735f3580313a007bbc9f41b3d73/docs/api/harness-api.md)
+
+HNS-01 revision 2 · planned candidate. Inputs are the corresponding bound Design contracts, the usage slice for the API and the repository release gates. No cloud credential or live model belongs in these two builds. Public methods and constructors require declaration-level Javadoc, ownership notes and a matching consumer assertion.
 
 ## skills
 
@@ -48,3 +50,7 @@ Own `modules/harness-api/`. Package root `src/main/java/io/github/izuloom/korda/
 | HA-T10 | Reorder optional fields in a v1 event, inject unknown mandatory kinds, corrupt checkpoint bytes, replay a cursor under a different scope. | Compatible additions survive. Unknown critical data, corrupt snapshots and cross-scope reads fail closed before disclosure. |
 
 Run `./gradlew :harness-api:check :harness-api:nativeTest` plus the independent external consumer matrix, including usage tests. For each race use controlled latches, repeat at least 100 times with recorded seeds and bounded timeouts. Require zero wrong winners, duplicate effects, leaked threads, leaked streams, untracked exceptions or redaction failures. Save concise results by candidate hash, host, toolchain, fixture digest and test ID. Distinguish an in-memory restart simulation from a proven durable provider. A missing durable adapter blocks deployment claims about durable runs. Release each artifact independently after its own checks. Downstream adapters may consume only a public, immutable Central version.
+
+### HA-T11 · Registry authority
+
+The HA tool owner implements RegisteredTool, ToolProposal and ToolPreparation and the registry overload, freeze and resolve signatures. Under a latch race 32 registrations against freeze. The snapshot must consist only of fully registered pairs. Check duplicate/replaced schema, unauthorized resolve, pre-start access and every mutation through the user facade. Try an EXECUTE binding without preparation and READ with an invalid declared codec. Verify zero effects. Resolve an approved typed binding, change scope before dispatch and require refusal. Run in the JVM and native harness-api test consumers.
