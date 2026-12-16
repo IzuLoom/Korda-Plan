@@ -239,3 +239,26 @@ class Libraries(unittest.TestCase):
         self.assertEqual(lib.verdict(expected, [a, b], "C", "CLEAN", "D"), "FAIL")
         with self.assertRaises(ValueError):
             lib.exercise_gate(["a", "a"], "case")
+
+    def test_future_unassigned_cases(self):
+        for label in ("| WS-Z | New lease check |", "1. **US-T12 · Missing.**", "* **MX06, omitted.**"):
+            with self.subTest(label=label):
+                with self.assertRaisesRegex(ValueError, "unassigned scenario"):
+                    lib.check_scenarios({"fixture": label}, {}, {})
+
+    def test_full_roster_binding(self):
+        listing = self.base / "sample.abi"
+        raw = b"public final class example.A {\npublic int x();\ndescriptor: ()I\n}\n"
+        listing.write_bytes(raw)
+        node = {"id": "sample", "owner": "sample/", "api": {"abiSha256": lib.digest(raw), "descriptors": 1}}
+        cases = {"A": [{"caseLines": {"R01": {}, "R02": {}}}]}
+        before = lib.member_roster(node, cases, self.base)
+        self.assertEqual((before["members"], before["memberCasePairs"]), (1, 2))
+        cases["A"][0]["caseLines"].pop("R01")
+        self.assertNotEqual(before["bindingSha256"], lib.member_roster(node, cases, self.base)["bindingSha256"])
+        cases["A"][0]["caseLines"].clear()
+        with self.assertRaisesRegex(ValueError, "empty member"):
+            lib.member_roster(node, cases, self.base)
+        listing.write_bytes(raw + b" ")
+        with self.assertRaisesRegex(ValueError, "changed ABI"):
+            lib.member_roster(node, cases, self.base)

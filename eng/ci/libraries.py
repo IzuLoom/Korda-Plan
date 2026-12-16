@@ -274,6 +274,7 @@ def validate(root=ROOT):
     waves({k: v["acceptPublic"] for k, v in nodes.items()}, external)
     mapping = assignments(nodes, docs)
     suites = supplemental(nodes, docs)
+    check_scenarios(docs, mapping, suites)
     for key in nodes:
         candidate_cases(key, mapping, suites)
     return data
@@ -287,7 +288,13 @@ def verify_design(data, folder, integrated=False):
     sha = data["designPin"]
     require(git("rev-parse", "--verify", sha + "^{commit}").decode().strip() == sha, "bad commit")
     if integrated:
-        git("merge-base", "--is-ancestor", sha, "refs/remotes/origin/next")
+        try:
+            git("merge-base", "--is-ancestor", sha, "refs/remotes/origin/next")
+        except subprocess.CalledProcessError as error:
+            if error.returncode != 1:
+                raise
+            raise SystemExit("Implementation blocked: pinned Design is not an ancestor of origin/next. "
+                             "Check full history and fetch origin/next. Review the pin after integration.") from None
     raw = git("show", f"{sha}:{AREA}/catalog.json")
     require(digest(raw) == data["catalogSha256"], "catalog fingerprint mismatch")
     catalog = json.loads(raw, object_pairs_hook=unique)
@@ -438,6 +445,40 @@ def supplemental(nodes, docs):
     return roster
 
 
+def check_scenarios(docs, mappings, suites):
+    """Reject a new standalone scenario label unless one owner actually receives it."""
+    declared = re.compile(r"^(?:(?:[0-9]+\.|-|\*|\|) )?(?:\*\*)?"
+                          r"([A-Z][A-Z-]*[0-9]{2,3}|(?:WS|SB|SM|XA|XL|XS)-[A-Z]+)(?=[ ,.:*])")
+    contracts = {"DEV-C01", "EXD-C01", "MCP-01", "MCP-02", "HNS-01",
+                 "USG-01", "ADK-01", "HBT-01", "DOC-01", "ENG-01", "INT-01"}
+    assigned = {(packet, case) for typed in mappings.values() for rows in typed.values()
+                for row in rows for case, refs in row["caseLines"].items() for packet in refs}
+    assigned.update((packet, case) for phases in suites.values() for items in phases.values()
+                    for case, refs in items.items() for packet in refs)
+    for packet, text in docs.items():
+        if packet in {"engineering", "qualification"}:
+            continue
+        for pos, line in enumerate(text.splitlines(), 1):
+            found = declared.match(line)
+            if found and found[1] not in contracts:
+                require((packet, found[1]) in assigned,
+                        f"{packet}:{pos}: unassigned scenario {found[1]}")
+
+
+def member_roster(node, bindings, folder):
+    """Hash the full ordered owner/member/case join, retaining no generated files."""
+    raw = read(folder, Path(node["id"] + ".abi"))
+    members = member_items(node, bindings, raw)
+    joined = []
+    for item in members:
+        cases = sorted({case for row in bindings[item["binding"]] for case in row["caseLines"]})
+        require(cases, f"{item['owner']}: empty member obligations")
+        joined.append([item["owner"], item["member"], item["descriptor"], cases])
+    canonical = json.dumps(sorted(joined), ensure_ascii=True, separators=(",", ":")).encode("ascii")
+    return {"members": len(joined), "memberCasePairs": sum(len(row[-1]) for row in joined),
+            "bindingSha256": digest(canonical)}
+
+
 def candidate_cases(key, assignments_by_id, suites):
     cases = {case for bindings in assignments_by_id[key].values()
              for binding in bindings for case in binding["caseLines"]}
@@ -517,7 +558,7 @@ def integrations(nodes, enabled):
             for name, ids in roots.items()}
 
 
-def rehearse(data, optional, assignments_by_id, suites):
+def rehearse(data, optional, assignments_by_id, suites, listings=None):
     """Advance a fictional publication set in memory only. No repository or product I/O."""
     nodes = by_id(data["nodes"])
     enabled = {k for k, v in nodes.items() if optional or v["activation"] == "standard"}
@@ -525,6 +566,7 @@ def rehearse(data, optional, assignments_by_id, suites):
     trace = []
     started = set()
     controls = gate_controls = 0
+    inventories = {}
     joins = integrations(nodes, enabled)
     joined = set()
     while enabled - known:
@@ -540,6 +582,8 @@ def rehearse(data, optional, assignments_by_id, suites):
             require(len(order["beforeStage"]) == 3 and len(order["sealedReaders"]) == 5,
                     f"{key}: wrong stage split")
             cases = candidate_cases(key, assignments_by_id, suites)
+            if listings is not None and row["api"]:
+                inventories[key] = member_roster(row, assignments_by_id[key], listings)
             tasks = order["beforeStage"] + [order["stageOnce"]] + order["sealedReaders"]
             gate_controls += exercise_gate(cases + tasks, key)
             # Remove each required input in isolation, including every transitive leaf.
@@ -565,7 +609,10 @@ def rehearse(data, optional, assignments_by_id, suites):
                       "hypotheticalReadback": completed})
     require(joined == set(joins), "stalled public consumers")
     require(enabled == started, "incomplete rehearsal")
+    if listings is not None:
+        require(set(inventories) == enabled - {"bom"}, "incomplete member rehearsal")
     return {"designPin": data["designPin"], "mode": "simulation-only",
+            "memberRosters": inventories if listings is not None else None,
             "productExecuted": False, "releaseAuthorized": False,
             "initial": sorted(data["existing"]), "count": len(started),
             "missingInputControls": controls, "evidenceControls": gate_controls,
@@ -581,7 +628,7 @@ if __name__ == "__main__":
     parser.add_argument("--optional", action="store_true", help="include triggered, optional work")
     parser.add_argument("--task", choices=sorted(EXPECTED), help="print the packet and exact inputs")
     parser.add_argument("--members", type=Path,
-                        help="add member work items for --task from Design's verified --listings folder")
+                        help="use Design ABI listings for one --task or every activated Java artifact in --rehearse")
     parser.add_argument("--rehearse", action="store_true",
                         help="simulate all start, acceptance and readback steps, no publication")
     args = parser.parse_args()
@@ -589,8 +636,8 @@ if __name__ == "__main__":
         parser.error("--rehearse starts with existing inputs only and needs its own JSON stream")
     if args.waves and (args.task or args.public is not None):
         parser.error("--waves needs its own JSON stream")
-    if args.members and (not args.task or args.task == "bom"):
-        parser.error("--members requires a Java artifact selected with --task")
+    if args.members and not args.rehearse and (not args.task or args.task == "bom"):
+        parser.error("--members requires a Java artifact selected with --task or a full --rehearse run")
     result = validate()
     if args.integrated and not args.design:
         parser.error("--integrated requires --design")
@@ -605,7 +652,9 @@ if __name__ == "__main__":
     if args.rehearse:
         pages = {k: read(ROOT, AREA / (k + ".md")).decode() for k in result["inputs"]}
         mapping = assignments(by_id(result["nodes"]), pages)
-        print(json.dumps(rehearse(result, args.optional, mapping, supplemental(by_id(result["nodes"]), pages)), indent=2))
+        suites = supplemental(by_id(result["nodes"]), pages)
+        listings = args.members.resolve() if args.members else None
+        print(json.dumps(rehearse(result, args.optional, mapping, suites, listings), indent=2))
         raise SystemExit(0)
     if args.waves:
         print(json.dumps(waves({n["id"]: n["acceptPublic"] for n in result["nodes"]

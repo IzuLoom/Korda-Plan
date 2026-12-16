@@ -126,6 +126,11 @@ For overload-by-overload work, check out the exact Design snapshot. Follow its A
 
 ```bash
 python3 eng/ci/libraries.py --task harness-adk --public mxc --members ../fresh-abi
+python3 eng/ci/libraries.py --design ../Korda-Design --rehearse --optional --members ../fresh-abi
 ```
 
 The ABI digest is verified before parsing a listing. Join each member's `binding` to every matching `typeCases` entry. Use the exact binary owner, name and descriptor to distinguish overloads, nested types and generated members. `source` and `test` name the public source and contract test paths. Run the method-kind checks in [engineering](engineering.md#converting-case-rows-to-tests) and applicable module cases. Entries are **obligations**, never PASS results. Do not submit generated listings or expanded JSON in either repository.
+
+The second command checks the entire activated Java inventory. `memberRosters` is null without listings. Otherwise each value includes the number of descriptors, the sum of distinct type-bound scenario IDs per member and the SHA-256 of the sorted arrays [binary owner, member, descriptor, sorted unique case IDs] as compact ASCII-escaped JSON without a trailing newline. These are review obligations even where several members share one check. A missing, tampered or foreign listing for an active module stops the run. The platform has no listing. Module-level RUN cases are additional obligations.
+
+Define a new standalone scenario in its module packet at the start of a table row, paragraph, list item or bold label. Use the existing numbered family with two or three digits or the established workspace, sandbox and execution letter families. Add its DEC assignment or a matching RUN row and validator roster in the same change. Unassigned labels in this form fail the graph check.
