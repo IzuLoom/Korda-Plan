@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Headless library graph",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "mode",
+    "base",
+    "implementationAuthorized",
+    "designPin",
+    "catalogSha256",
+    "existing",
+    "inputs",
+    "nodes",
+    "apiIndexSha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": 1
+    },
+    "mode": {
+      "const": "planned_candidate"
+    },
+    "base": {
+      "const": "next"
+    },
+    "implementationAuthorized": {
+      "const": false
+    },
+    "designPin": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "catalogSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "existing": {
+      "const": {
+        "mxc": "0.2.0"
+      }
+    },
+    "inputs": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "revision",
+          "designSha256",
+          "packetSha256"
+        ],
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "designSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "packetSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "activation",
+          "profile",
+          "owner",
+          "packets",
+          "startPublic",
+          "acceptPublic",
+          "validation",
+          "api"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "activation": {
+            "enum": [
+              "standard",
+              "on-demand"
+            ]
+          },
+          "profile": {
+            "enum": [
+              "native",
+              "spring-native",
+              "junit-native",
+              "gradle-host",
+              "ai-jvm",
+              "platform"
+            ]
+          },
+          "owner": {
+            "type": "string",
+            "pattern": "^modules/[a-z0-9-]+/$"
+          },
+          "packets": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "startPublic": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "acceptPublic": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "validation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-zA-Z0-9]+$"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "api": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "path",
+                  "revision",
+                  "types",
+                  "descriptors",
+                  "sha256",
+                  "abiSha256",
+                  "ownerSha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^docs/api/[a-z0-9-]+\\.md$"
+                  },
+                  "revision": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "types": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "descriptors": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "abiSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "ownerSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            ]
+          }
+        }
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "apiIndexSha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

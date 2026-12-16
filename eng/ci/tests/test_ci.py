@@ -12,7 +12,7 @@ SOURCE = Path(__file__).resolve().parents[3]
 MXC_GRAPH = "docs/mxc/implementation-graph.json"
 MXC_SCHEMA = "schemas/independent-graph-v1.schema.json"
 MXC_CHECKS = ["mxc-graph-schema", "mxc-task-links", "mxc-version-bindings"]
-ALL_CHECKS = ["ci-self-test", *MXC_CHECKS]
+ALL_CHECKS = ["ci-self-test", "library-graph", *MXC_CHECKS]
 
 class DocumentCI(unittest.TestCase):
     def setUp(self):
@@ -22,6 +22,9 @@ class DocumentCI(unittest.TestCase):
         self.root.mkdir()
         (self.root / ".gitignore").write_text("__pycache__/\n*.py[cod]\n.self-test-ran\n")
         shutil.copytree(SOURCE / "schemas", self.root / "schemas")
+        shutil.copytree(SOURCE / "docs/libraries", self.root / "docs/libraries")
+        self.write("eng/ci/libraries.py", (SOURCE / "eng/ci/libraries.py").read_text())
+        shutil.copytree(SOURCE / "ledger/libraries", self.root / "ledger/libraries")
         # A small independent fixture isolates routing tests from live task count
         # and in-progress authoring. This pin is synthetic; CI does not fetch it.
         independent = {

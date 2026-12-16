@@ -64,3 +64,15 @@ Formal reports retain concise conclusions, source commit links, experimental
 conditions and exact reproduction commands. Temporary material stays local and
 is regenerated. No Actions artifacts, copied archives, raw output, screenshots,
 probe source trees or private recovery ledgers are permitted.
+
+## H1 headless Java libraries
+
+`docs/libraries/` contains one index, one [graph](docs/libraries/graph.json)
+and one English Markdown packet per family. `engineering` and `qualification`
+are the shared rules. Each artifact section is keyed by its exact artifact ID.
+`usage` is shared by two artifacts and creates no extra runtime library.
+The graph records the revision and SHA-256 of each scoped packet.
+Use the `next` PR base. The sole active H1 handoff lives in
+`Korda-Plan/ledger/libraries/handoff.md`. MXC-specific authority and
+history above do not carry over. Never commit upstream source, scratch output,
+validation reports or production code to this documentation batch.

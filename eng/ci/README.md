@@ -241,3 +241,24 @@ unmerged task commit, changed working files, missing/duplicate source entries,
 invented symbols, unknown tasks/gates, inconsistent upstream pins, unauthorized
 claims and a deleted integrated binding cannot silently pass. Their source IDs
 are marked synthetic fixtures and make no native product claim.
+
+## H1 library checks
+
+`docs/libraries/*` and `schemas/library-graph-v1.schema.json` select `library-graph` once.
+The root overview and historical prose retain their existing classification.
+Changes to the validator, registry or self-tests run all checks.
+Run `python3 eng/ci/libraries.py` for this batch or `python3 eng/ci/run.py --all`
+for both batches. Use `origin/next` as the H1 PR base. Legacy MXC examples
+above describe the historical branch. These checks validate document integrity,
+coverage, ownership, release profiles and graph topology. They cannot establish
+runtime behavior or grant publication rights. Changes to a Markdown input must
+update its SHA-256 over the exact Git blob, the revision for a normative change
+and its consumers in the same checkpoint.
+
+The handoff also selects the graph check. In a complete local Design clone fetch
+the recorded commit from the PR and fetch origin/next. Run
+`python3 eng/ci/libraries.py --design ../Korda-Design` for immutable review,
+then append `--integrated` to require Design ancestry before product work.
+Offline CI does not claim that ancestry. If a squash changes the pin, update
+every packet and fingerprint after verifying the intended contents. Do not use
+a mutable branch name for a Design input.
