@@ -40,7 +40,7 @@
     "device": {
       "revision": 4,
       "designSha256": "8cedce6e656adee15da7aad0bda451a5c5268e81b6b651b4773b64d8f6469e22",
-      "packetSha256": "1ff9dcfb24f926187e0d0e81b3d64d3cb357a24b366750a646eec62d8e1d2e77"
+      "packetSha256": "74a816bb476a4a56fade8efd7223d8047ed6440698319dbc32cc2f002636bcc6"
     },
     "execution-device": {
       "revision": 3,
