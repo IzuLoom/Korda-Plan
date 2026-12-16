@@ -1,8 +1,8 @@
 # Deliver authorized MCP adapters independently
 
-[Design input c29861e66257806b5a6e11e727b4d3cfddc38b3b](https://github.com/IzuLoom/Korda-Design/blob/c29861e66257806b5a6e11e727b4d3cfddc38b3b/docs/libraries/mcp-bridges.md) · H1 candidate · No implementation or publication.
+[Design input 7c0872831ed93218f4a39d246b379e751f4ede9c](https://github.com/IzuLoom/Korda-Design/blob/7c0872831ed93218f4a39d246b379e751f4ede9c/docs/libraries/mcp-bridges.md) · H1 candidate · No implementation or publication.
 
-API input · [mcp-device declarations](https://github.com/IzuLoom/Korda-Design/blob/c29861e66257806b5a6e11e727b4d3cfddc38b3b/docs/api/mcp-device.md) · [mcp-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/c29861e66257806b5a6e11e727b4d3cfddc38b3b/docs/api/mcp-execution.md)
+API input · [mcp-device declarations](https://github.com/IzuLoom/Korda-Design/blob/7c0872831ed93218f4a39d246b379e751f4ede9c/docs/api/mcp-device.md) · [mcp-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/7c0872831ed93218f4a39d246b379e751f4ede9c/docs/api/mcp-execution.md)
 
 MCP-02 revision 3. Planned candidate. Use the paired Design revision, MCP-01 and the relevant upstream contracts, each at the graph's immutable binding. These future actions cover only `mcp-device` and `mcp-execution`. No implementation or publication authority. Shared build and CI files belong to the central integration owner. Each adapter owns its module only.
 
