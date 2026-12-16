@@ -4,15 +4,15 @@
 
 ## Revision and recovery
 
-Design snapshot `7543407295e52a5158dea4b1bac282858c6ebb33`. API inventory `343a6aa54820e0a1d235c7cd80af29d7132bf494380ddd89e5a86ff3bdb1daa1`.
+Design snapshot `cb12cb0ed8dec322f0db52933b110dbe0ac44758`. API inventory `343a6aa54820e0a1d235c7cd80af29d7132bf494380ddd89e5a86ff3bdb1daa1`.
 
-[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/7543407295e52a5158dea4b1bac282858c6ebb33/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/7543407295e52a5158dea4b1bac282858c6ebb33/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
+[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/cb12cb0ed8dec322f0db52933b110dbe0ac44758/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/cb12cb0ed8dec322f0db52933b110dbe0ac44758/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
 
 **Delivered** · 17 packet pairs, 35 planned artifacts including 9 conditional, 34 Java catalogs with 574 public top-level types. The BOM has no Java API. The existing MXC 0.2.0 is solely a public input, with all three platforms previously tested by the maintainer. The API review added typed preparation, immutable dispatch bindings and recovery of the same sandbox operation after loss of an approval response. ADK owns the agent loop. No model or release credential was used.
 
 **Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 610 class files including nested types, 4,172 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
 
-**Decision review** · 3/17 packets with detailed design and test instructions. Completed packets in this pass: engineering, workspace, sandbox. Next independent reviews: release, execution, device, mcp, harness, documents.
+**Decision review** · 4/17 packets with detailed design and test instructions. Completed packets in this pass: engineering, workspace, sandbox, harness. Next independent reviews: release, execution, device, mcp, usage, documents.
 
 **Next action** · Review the immutable design and graph together. In Plan run `python3 eng/ci/libraries.py --design ../Korda-Design`. Before an authorized implementation fetch the integrated Design history and add `--integrated`. A nonzero result while Design is pending is expected. If the merged SHA differs, compare trees and rebind the snapshot, manifest, all packet links and graph before dispatch. No mutable branch or superseded checkpoint can substitute.
 
