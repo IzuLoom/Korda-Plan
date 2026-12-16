@@ -1,8 +1,8 @@
 # Build and qualify the job executor and GitLab driver
 
-[Design input 280e6461e1cdfc64771fd85107aa38b4cae169ac](https://github.com/IzuLoom/Korda-Design/blob/280e6461e1cdfc64771fd85107aa38b4cae169ac/docs/libraries/ci.md) · H1 candidate · No implementation or publication.
+[Design input 2548e6409f051aa12a16673724f078335c7f19a8](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/libraries/ci.md) · H1 candidate · No implementation or publication.
 
-API input · [ci-executor declarations](https://github.com/IzuLoom/Korda-Design/blob/280e6461e1cdfc64771fd85107aa38b4cae169ac/docs/api/ci-executor.md) · [ci-gitlab declarations](https://github.com/IzuLoom/Korda-Design/blob/280e6461e1cdfc64771fd85107aa38b4cae169ac/docs/api/ci-gitlab.md)
+API input · [ci-executor declarations](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/api/ci-executor.md) · [ci-gitlab declarations](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/api/ci-gitlab.md)
 
 **Packet CI-1 · candidate.** Use the pinned Design input, CI-1 sections and shared engineering contract. All paths and commands below refer to future product work. Qualification concerns the new layers over the existing three-platform MXC release. Keep the actual production Runner, credentials, signing infrastructure and public publication endpoints out of test scope.
 
