@@ -118,3 +118,40 @@ class Libraries(unittest.TestCase):
         self.assertEqual(result["availability"], {"compileMissing": [], "acceptMissing": ["sandbox-mxc"]})
         self.assertIn(":execution-sandbox:nativeTest", result["gradleSelectors"])
         self.assertIn(result["designPin"], result["apiUrl"])
+
+    def test_unmapped_or_renamed_owner_after_hash_update(self):
+        file = self.base / lib.AREA / "workspace.md"
+        src = file.read_text()
+        binding = next(line for line in src.splitlines() if line.startswith("| DEC-workspace "))
+        for bad in ("", binding.replace("TargetRef", "OtherRef"), binding + "\n" + binding,
+                    binding.replace("DEC-workspace", "DEC-device-contracts"),
+                    binding.replace("src/", "../src/"), binding.rsplit("|", 2)[0] + "|  |"):
+            self.assertNotEqual(bad, binding)
+            file.write_text(src.replace(binding, bad))
+            self.data["inputs"]["workspace"]["packetSha256"] = lib.digest(file.read_bytes())
+            self.reject()
+
+    def test_member_work_items(self):
+        raw = (b"public final class example.A {\npublic example.A();\ndescriptor: ()V\n"
+               b"public int x();\ndescriptor: ()I\npublic int x(int);\ndescriptor: (I)I\n}\n"
+               b"public final class example.A$B {\npublic int y();\ndescriptor: ()I\n}\n")
+        node = {"id": "a", "owner": "modules/a/",
+                "api": {"abiSha256": lib.digest(raw), "descriptors": 4}}
+        got = lib.member_items(node, {"A": [1]}, raw)
+        self.assertEqual([row["member"] for row in got], ["<init>", "x", "x", "y"])
+        self.assertEqual(got[0]["source"], got[3]["source"])
+        self.assertNotEqual(got[1]["descriptor"], got[2]["descriptor"])
+        self.assertEqual(got[3]["owner"], "example.A$B")
+        with self.assertRaises(ValueError):
+            lib.member_items(node, {"A": [1]}, raw + b" ")
+        with self.assertRaises(ValueError):
+            lib.member_items(node, {"B": [1]}, raw)
+        node["api"]["descriptors"] = 3
+        with self.assertRaises(ValueError):
+            lib.member_items(node, {"A": [1]}, raw)
+
+    def test_java_only_members(self):
+        command = [sys.executable, "eng/ci/libraries.py", "--members", str(self.base), "--task", "bom"]
+        proc = subprocess.run(command, cwd=self.base, text=True, capture_output=True)
+        self.assertNotEqual(0, proc.returncode)
+        self.assertIn("requires a Java artifact", proc.stderr)

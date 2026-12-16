@@ -129,6 +129,88 @@ def check_docs(root, expected):
     return result
 
 
+def name_fingerprint(names):
+    return digest(("\n".join(sorted(names)) + "\n").encode("ascii"))
+
+
+def assignments(nodes, docs):
+    """Parse only the five-column case bindings. A type can have multiple obligations."""
+    results = {key: {} for key in nodes}
+    for packet, text in docs.items():
+        require(text.count("\n## Execution and verification\n") == 1, f"{packet}: missing work order")
+        for number, line in enumerate(text.splitlines(), 1):
+            if not line.startswith("| DEC-"):
+                continue
+            at = f"{packet}:{number}"
+            fields = [s.strip() for s in re.split(r"(?<!\\)\|", line)[1:-1]]
+            require(len(fields) == 5 and line.endswith("|") and all(fields), f"{at}: broken case")
+            tag, owners, path, cases, assertion = fields
+            key = tag[4:]
+            require(key in nodes and nodes[key]["api"] and packet in nodes[key]["packets"],
+                    f"{at}: wrong artifact {key}")
+            require(path.startswith("src/") and ".." not in path and "\\" not in path
+                    and len(assertion) >= 16 and re.search(r"[A-Z]+[\w.-]*\d|[A-Z]+-[A-Z]", cases),
+                    f"{at}: expected case ID, owned source and assertion")
+            names = [name.strip() for name in owners.split(",")]
+            require(len(names) == len(set(names)), f"{at}: repeated type")
+            for name in names:
+                require(re.fullmatch(r"[A-Za-z_$][\w$]*", name, re.ASCII), f"{at}: invalid type {name}")
+                entry = {"packet": packet, "file": path, "cases": cases, "assertion": assertion}
+                rows = results[key].setdefault(name, [])
+                require(entry not in rows, f"{at}: duplicate assignment")
+                rows.append(entry)
+    for key, node in nodes.items():
+        if node["api"]:
+            owners = results[key]
+            require(len(owners) == node["api"]["types"]
+                    and name_fingerprint(owners) == node["api"]["ownerSha256"],
+                    f"{key}: public type assignments incomplete or stale")
+    return results
+
+
+def member_items(node, mapping, raw):
+    """Read the byte-exact normalized listing emitted by the Design compiler check."""
+    key = node["id"]
+    api = node["api"]
+    require(api is not None and digest(raw) == api["abiSha256"], f"{key}: changed ABI listing")
+    owner = None
+    seen = set()
+    records = []
+    names = set()
+    lines = raw.decode("utf-8").splitlines()
+    for i, line in enumerate(lines):
+        if line.endswith(" {"):
+            found = re.search(r"\b(?:class|interface) ([.\w$]+)", line)
+            require(found is not None and owner is None, f"{key}: invalid javap class")
+            owner = found[1]
+            outer = owner.partition("$")[0]
+            simple = outer.rsplit(".", 1)[1]
+            names.add(simple)
+            require(simple in mapping, f"{owner}: no assigned case")
+        elif line == "}":
+            owner = None
+        elif line.startswith("descriptor: "):
+            require(owner is not None and i > 0, f"{key}: unowned descriptor")
+            descriptor = line.split(" ", 1)[1]
+            declaration = lines[i - 1]
+            member = declaration.partition(" = ")[0].partition("(")[0].rstrip(";").split()[-1]
+            if member == owner:
+                member = "<init>"
+            identity = (owner, member, descriptor)
+            require(identity not in seen, f"repeated signature {identity}")
+            seen.add(identity)
+            path = outer.replace(".", "/")
+            records.append({
+                "owner": owner, "member": member, "descriptor": descriptor,
+                "declaration": declaration, "binding": simple,
+                "source": node["owner"] + "src/main/java/" + path + ".java",
+                "test": node["owner"] + "src/test/java/" + path + "ContractTest.java",
+            })
+    require(owner is None and len(records) == api["descriptors"] and names == set(mapping),
+            f"{key}: incomplete compiled inventory")
+    return records
+
+
 def validate(root=ROOT):
     data = json.loads(read(root, AREA / (KIND + ".json")), object_pairs_hook=unique)
     schema = json.loads(read(root, "schemas/library-" + KIND + "-v1.schema.json"))
@@ -174,6 +256,7 @@ def validate(root=ROOT):
     require(seen == set(entries), "unbound packet")
     require(f"API inventory `{data['apiIndexSha256']}`" in handoff, "handoff API mismatch")
     waves({k: v["acceptPublic"] for k, v in nodes.items()}, external)
+    assignments(nodes, docs)
     return data
 
 
@@ -205,6 +288,8 @@ def verify_design(data, folder, integrated=False):
                 and row["abiSha256"] == record["api"]["abiSha256"]
                 and row["revision"] == record["api"]["revision"]
                 and len(row["topLevel"]) == record["api"]["types"]
+                and name_fingerprint(n.rsplit(".", 1)[-1] for n in row["topLevel"])
+                == record["api"]["ownerSha256"]
                 and row["publicMemberCount"] == record["api"]["descriptors"],
                 f"{name}: signature drift")
     refs = by_id(catalog["contracts"])
@@ -247,7 +332,11 @@ if __name__ == "__main__":
     parser.add_argument("--public", help="comma-separated IDs already verified on Central")
     parser.add_argument("--optional", action="store_true", help="include triggered, optional work")
     parser.add_argument("--task", choices=sorted(EXPECTED), help="print the packet and exact inputs")
+    parser.add_argument("--members", type=Path,
+                        help="add member work items for --task from Design's verified --listings folder")
     args = parser.parse_args()
+    if args.members and (not args.task or args.task == "bom"):
+        parser.error("--members requires a Java artifact selected with --task")
     result = validate()
     if args.integrated and not args.design:
         parser.error("--integrated requires --design")
@@ -267,6 +356,12 @@ if __name__ == "__main__":
                           "design": prefix + str(AREA / (k + ".md")),
                           "revision": result["inputs"][k]["revision"]} for k in keys],
                 "gradleSelectors": [f":{args.task}:{t}" for t in node["validation"]]}
+        packets = {k: read(ROOT, AREA / (k + ".md")).decode() for k in result["inputs"]}
+        mapping = assignments(by_id(result["nodes"]), packets)[args.task]
+        task["typeCases"] = mapping
+        if args.members:
+            listing = read(args.members.resolve(), Path(args.task + ".abi"))
+            task["members"] = member_items(node, mapping, listing)
         if args.public is not None:
             known = set(args.public.split(",")) if args.public else set()
             task["availability"] = dispatch(result, known, True).get(args.task, "already listed")

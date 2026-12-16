@@ -162,7 +162,8 @@
                   "types",
                   "descriptors",
                   "sha256",
-                  "abiSha256"
+                  "abiSha256",
+                  "ownerSha256"
                 ],
                 "properties": {
                   "path": {
@@ -186,6 +187,10 @@
                     "pattern": "^[a-f0-9]{64}$"
                   },
                   "abiSha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "ownerSha256": {
                     "type": "string",
                     "pattern": "^[a-f0-9]{64}$"
                   }
