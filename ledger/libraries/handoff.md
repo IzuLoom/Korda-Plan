@@ -4,9 +4,9 @@
 
 ## Revision and recovery
 
-Design snapshot `553133052ba229002574f999f59ad1889d0341bd`. API inventory `f5ac529f1c3bb1ca78e6ad051c08a299e8f17aed7929c6e3b4baf3ca774f4618`.
+Design snapshot `f3c5d39cb00b5faad0fd3a109b3591c85e51d0da`. API inventory `f5ac529f1c3bb1ca78e6ad051c08a299e8f17aed7929c6e3b4baf3ca774f4618`.
 
-[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
+[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
 
 **Delivered** · 17 packet pairs, 35 planned artifacts including 9 conditional, 34 Java catalogs with 578 public top-level types. The BOM has no Java API. The existing MXC 0.2.0 is solely a public input, with all three platforms previously tested by the maintainer. The API review added typed preparation, immutable dispatch bindings and recovery of the same sandbox operation after loss of an approval response. ADK owns the agent loop. No model or release credential was used.
 
