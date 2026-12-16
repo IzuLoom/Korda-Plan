@@ -1,8 +1,8 @@
 # Device implementation and acceptance
 
-[Design input 572bfc80217d260089416b0e777261a70d3cc2e6](https://github.com/IzuLoom/Korda-Design/blob/572bfc80217d260089416b0e777261a70d3cc2e6/docs/libraries/device.md) · H1 candidate · No implementation or publication.
+[Design input ab22f5b1561eff6258f1a837853404c411f12eb9](https://github.com/IzuLoom/Korda-Design/blob/ab22f5b1561eff6258f1a837853404c411f12eb9/docs/libraries/device.md) · H1 candidate · No implementation or publication.
 
-API input · [device-contracts declarations](https://github.com/IzuLoom/Korda-Design/blob/572bfc80217d260089416b0e777261a70d3cc2e6/docs/api/device-contracts.md) · [device-client-jdk declarations](https://github.com/IzuLoom/Korda-Design/blob/572bfc80217d260089416b0e777261a70d3cc2e6/docs/api/device-client-jdk.md) · [device-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/572bfc80217d260089416b0e777261a70d3cc2e6/docs/api/device-spring-boot-starter.md)
+API input · [device-contracts declarations](https://github.com/IzuLoom/Korda-Design/blob/ab22f5b1561eff6258f1a837853404c411f12eb9/docs/api/device-contracts.md) · [device-client-jdk declarations](https://github.com/IzuLoom/Korda-Design/blob/ab22f5b1561eff6258f1a837853404c411f12eb9/docs/api/device-client-jdk.md) · [device-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/ab22f5b1561eff6258f1a837853404c411f12eb9/docs/api/device-spring-boot-starter.md)
 
 DEV-C01 revision 2 · planned_candidate · implementation_authorized: false.
 
