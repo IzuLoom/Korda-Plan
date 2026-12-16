@@ -17,6 +17,7 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 | [adk](../../docs/libraries/adk.md) | [c91c8671f75c](https://github.com/IzuLoom/Korda-Design/blob/c91c8671f75c60094583068c3ba82c08d7801429/docs/libraries/adk.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [search](../../docs/libraries/search.md) | [6a97c9289a32](https://github.com/IzuLoom/Korda-Design/blob/6a97c9289a326db2edd87b15c5d76604336d81b8/docs/libraries/search.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [execution](../../docs/libraries/execution.md) | [58d01d83bebf](https://github.com/IzuLoom/Korda-Design/blob/58d01d83bebf10bd530839be0201d2370f5840ff/docs/libraries/execution.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
+| [ci](../../docs/libraries/ci.md) | [d33425e35753](https://github.com/IzuLoom/Korda-Design/blob/d33425e3575348e140b8f14b40fefaaef0d07c73/docs/libraries/ci.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
 ## Recovery
 
