@@ -1,8 +1,8 @@
 # Ship the three optional agent bridges
 
-[Design input 2424c0f7c713156a7536a29d5e547c552a42deda](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/libraries/harness-tools.md) · H1 candidate · No implementation or publication.
+[Design input 9d2a1b92b415cd1d33a79e8ff5425f1958321374](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/libraries/harness-tools.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-mcp declarations](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/harness-mcp.md) · [harness-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/harness-execution.md) · [harness-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/harness-spring-boot-starter.md)
+API input · [harness-mcp declarations](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/api/harness-mcp.md) · [harness-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/api/harness-execution.md) · [harness-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/api/harness-spring-boot-starter.md)
 
 HBT-01 revision 4 · planned candidate. Execute the three workstreams concurrently once their own public Maven inputs are available. They do not wait for one another. The host-level joint matrix is separate and never adds a sibling build dependency. All paths below start at `modules/<artifact>/` with production sources beneath `src/main/java/io/github/izuloom/korda/harness/` and mirrored test packages. Every owner supplies its build file, README, standalone consumer, declared negative tests and handoff.
 

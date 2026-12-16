@@ -42,6 +42,8 @@ Start when `compileMissing` is empty and all actual inputs and launch prerequisi
 
 ### Rehearse the entire schedule
 
+Read [the scenario roster](qualification.md#rehearsal-cases) before selecting tests. Use `candidateCases` for the union of type obligations and whole-module scenarios. For each reference keep every member assertion and test variant. `supplementalCases` separates candidate, post-publication and conditional mobile evidence. `publicConsumers` in each simulated round names newly input-ready independent builds and their complete public closure. No summary number can stand in for a real result.
+
 ```bash
 python3 eng/ci/libraries.py --design ../Korda-Design --rehearse
 python3 eng/ci/libraries.py --design ../Korda-Design --rehearse --optional
@@ -114,11 +116,11 @@ python3 eng/ci/libraries.py --task execution-sandbox --public mxc
 
 The output contains the sole owned directory, direct Central edges, acceptance-only hosts, exact API and behavior links, frozen API/ABI hashes, declaration counts, validation selectors and missing prerequisites. Read the linked E1–E4 and public surface sequence first. Run selectors from the future Korda checkout only. Task output has no approval or release authority.
 
-[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)
+[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)
 
 ## Resolve every member
 
-The default assignment includes `typeCases` with one or more implementation files, exact scenario references and observable results per simple type. Each caseLines entry lists the Plan packet and all line numbers citing that scenario outside the mapping rows at this exact revision. Read the full scenario and associated tables. These references are checked for existence, not for runtime success. The graph holds an independent SHA-256 over the sorted simple names, ASCII with one LF per name. The immutable Design check recomputes it from the signature manifest. Documentation CI rejects moved, missing, duplicated or unowned rows. Each artifact has unique simple names. Usage contributes cases to harness-api. Platform alignment has only E11 and EB-05, no Java work items.
+The default assignment includes `typeCases` with one or more implementation files, exact scenario references and observable results per simple type. Each caseLines entry lists the Plan packet and all line numbers citing that scenario outside the mapping rows at this exact revision. Read the full scenario and associated tables. These references are checked for existence, not for runtime success. The graph holds an independent SHA-256 over the sorted simple names, ASCII with one LF per name. The immutable Design check recomputes it from the signature manifest. Documentation CI rejects moved, missing, duplicated or unowned rows. Each artifact has unique simple names. Usage contributes cases to harness-api. Platform alignment has E11, EB-05, EB-08 and EB-09, with no Java work items.
 
 For overload-by-overload work, check out the exact Design snapshot. Follow its API guide, adding `--listings ../fresh-abi` to the declaration check. Only after that command succeeds, run from Plan with the same sibling directory.
 

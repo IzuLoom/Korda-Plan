@@ -4,15 +4,15 @@
 
 ## Revision and recovery
 
-Design snapshot `2424c0f7c713156a7536a29d5e547c552a42deda`. API inventory `91feaec65ce4d1b7f1deda24de252742565cfbecaa3d4b56782509bd1d8c6061`.
+Design snapshot `9d2a1b92b415cd1d33a79e8ff5425f1958321374`. API inventory `91feaec65ce4d1b7f1deda24de252742565cfbecaa3d4b56782509bd1d8c6061`.
 
-[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
+[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/9d2a1b92b415cd1d33a79e8ff5425f1958321374/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
 
 **Delivered** · 17 packet pairs, 35 planned artifacts including 9 conditional, 34 Java catalogs with 597 public top-level types. The BOM has no Java API. The existing MXC 0.2.0 is solely a public input, with all three platforms previously tested by the maintainer. The API review added typed preparation, immutable dispatch bindings and recovery of the same sandbox operation after loss of an approval response. ADK owns the agent loop. No model or release credential was used.
 
 **Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 635 class files including nested types, 4,395 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
 
-**Implementation rehearsal** · 16/17 paired addenda on this snapshot. Reviewed packets include engineering, workspace, release, sandbox, execution, ci, device, execution-device, mcp, mcp-bridges, harness, usage, adk, harness-tools, documents, search. Next independent checks include qualification.
+**Implementation rehearsal** · 17/17 paired addenda on this snapshot. Reviewed packets include engineering, workspace, release, sandbox, execution, ci, device, execution-device, mcp, mcp-bridges, harness, usage, adk, harness-tools, documents, search, qualification. Reproduce the simulated work orders and negative controls below. All product gates remain pending.
 
 **Next action** · Review the immutable design and graph together. In Plan run `python3 eng/ci/libraries.py --design ../Korda-Design`. Before an authorized implementation fetch the integrated Design history and add `--integrated`. A nonzero result while Design is pending is expected. If the merged SHA differs, compare trees and rebind the snapshot, manifest, all packet links and graph before dispatch. No mutable branch or superseded checkpoint can substitute.
 
@@ -21,6 +21,12 @@ After approval E1 and E2 can run concurrently with E3 vectors. The independent i
 Fetch both PR heads, inspect their base and head with gh, and compare the Design input to the recorded commit. Check out clean worktrees, run Python 3 with eng/ci/requirements.txt and run **python3 eng/ci/run.py --all** in each. Check the latest PR-specific CI / Verification separately. Do not trust the branch push check as a substitute. Read the last completed row before assigning unfinished work. Reconcile Design-only checkpoints by reviewing the new immutable input and attaching its Plan packet. Never force-push.
 
 On 2026-12-16 the effective rules for next returned no required checks. Rulesets 28739749 (Design) and 28739755 (Plan) target main and mxc only. The workflow runs on PRs to next. Passing CI and remote enforcement are distinct. No rule settings were changed.
+
+## Reproduce the implementation rehearsal
+
+1. Run both full checks as above. In Plan run `python3 eng/ci/libraries.py --design ../Korda-Design --rehearse` and again with `--optional`. For an assigned artifact follow [the member extraction instructions](../../docs/libraries/README.md#resolve-every-member) and [the phase-specific suite](../../docs/libraries/qualification.md#rehearsal-cases). Start with the task sheet and source lines from the pinned revision. Never select just the type rows.
+2. The standard run covers 26 artifacts and 447 distinct artifact and candidate scenario pairs. The expanded run covers all 35 and 593 such pairs, including platform alignment, plus eight downstream consumer sets. Both require six rounds. Check 62/74 omitted-coordinate controls and 396/516 synthetic evidence controls respectively. A second identical result cannot replace a missing key. Neither fake publication nor a passing plan validator is a release decision.
+3. Regression witnesses include the S-A3 batch digest, hidden HTML roots, stale gateway epochs, duplicate terminal deliveries, ADK confirmation versus approval identity, public-only peer gates and pre-stage TestKit versus sealed plugin acceptance. Recheck the INT-01 reverse-arrival byte trace and the uncertain-launch model before trusting the consumer reports. Use isolated hosts for all real claims. Do not infer product readiness, provider authority, mobile compatibility or Native Image support from this rehearsal.
 
 ## Detailed review record
 

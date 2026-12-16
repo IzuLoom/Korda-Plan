@@ -177,7 +177,16 @@ class Libraries(unittest.TestCase):
         docs = {k: (self.base / lib.AREA / (k + ".md")).read_text() for k in self.data["inputs"]}
         cases = lib.assignments(self.rows, docs)
         for optional, size in [(False, 26), (True, 35)]:
-            report = lib.rehearse(self.data, optional, cases)
+            suites = lib.supplemental(self.rows, docs)
+            report = lib.rehearse(self.data, optional, cases, suites)
+            self.assertEqual(report["evidenceControls"], 516 if optional else 396)
+            self.assertEqual(report["missingInputControls"], 74 if optional else 62)
+            self.assertEqual(report["publicConsumerCount"], 8 if optional else 7)
+            self.assertEqual([sorted(r["publicConsumers"]) for r in report["rounds"]],
+                             [[], [], (["knowledge"] if optional else []) + ["local", "promotion"],
+                              ["isolated"], ["model", "remote", "tools"], ["job"]])
+            self.assertEqual(sum(len(row["cases"]) for r in report["rounds"]
+                                 for row in r["hypotheticalReadback"]), 593 if optional else 447)
             self.assertEqual(report["count"], size)
             self.assertFalse(report["productExecuted"] or report["releaseAuthorized"])
             self.assertEqual(len(report["rounds"]), 6)
@@ -191,9 +200,42 @@ class Libraries(unittest.TestCase):
             self.assertEqual("bom" in all_ids, optional)
         cases["workspace"] = {}
         with self.assertRaises(ValueError):
-            lib.rehearse(self.data, True, cases)
+            lib.rehearse(self.data, True, cases, suites)
 
     def test_reject_duplicate_inputs(self):
         for value in ("workspace,workspace", "workspace,", ",mxc", " mxc"):
             with self.assertRaises(ValueError):
                 lib.public_ids(value)
+
+    def test_suite_ownership(self):
+        docs = {k: (self.base / lib.AREA / (k + ".md")).read_text() for k in self.data["inputs"]}
+        suites = lib.supplemental(self.rows, docs)
+        mapping = lib.assignments(self.rows, docs)
+        self.assertEqual(set(lib.candidate_cases("release-gradle-plugin", mapping, suites)),
+                         {"R16", "R17", "R18", "R19", "R20", "R30", "R31", "R32", "R33", "R38"})
+        self.assertNotIn("MX04", lib.candidate_cases("mcp-client", mapping, suites))
+        self.assertIn("MX04", suites["mcp-client"]["public"])
+        for key, src, dest in [("qualification", "| RUN-mcp-core", "| RUN-mcp-client"),
+                               ("qualification", "| public | MB02", "| candidate | MB02"),
+                               ("qualification", "R19, R20, R33", "R19, R20"),
+                               ("search", "S-P3", "S-INVALID")]:
+            broken = dict(docs)
+            broken[key] = broken[key].replace(src, dest)
+            with self.subTest(key=key, src=src):
+                with self.assertRaises(ValueError):
+                    lib.supplemental(self.rows, broken)
+        suites["workspace"]["candidate"]["MB03"] = {}
+        with self.assertRaises(ValueError):
+            lib.candidate_cases("workspace", mapping, suites)
+
+    def test_evidence_priority(self):
+        expected = {"a", "b"}
+        a = ("a", "PASS", "C")
+        b = ("b", "PASS", "C")
+        self.assertEqual(lib.verdict(expected, [a, b], "C", "CLEAN", "C"), "SIMULATED")
+        self.assertEqual(lib.verdict(expected, [b, b], "C", "CLEAN", "C"), "FAIL")
+        self.assertEqual(lib.verdict(expected, [a], "C", "FAILED", None), "FAIL")
+        self.assertEqual(lib.verdict(expected, [a], "C", "PENDING", None), "INCOMPLETE")
+        self.assertEqual(lib.verdict(expected, [a, b], "C", "CLEAN", "D"), "FAIL")
+        with self.assertRaises(ValueError):
+            lib.exercise_gate(["a", "a"], "case")

@@ -272,7 +272,10 @@ def validate(root=ROOT):
     require(seen == set(entries), "unbound packet")
     require(f"API inventory `{data['apiIndexSha256']}`" in handoff, "handoff API mismatch")
     waves({k: v["acceptPublic"] for k, v in nodes.items()}, external)
-    assignments(nodes, docs)
+    mapping = assignments(nodes, docs)
+    suites = supplemental(nodes, docs)
+    for key in nodes:
+        candidate_cases(key, mapping, suites)
     return data
 
 
@@ -374,14 +377,156 @@ def dispatch(data, known, optional):
     return readiness
 
 
-def rehearse(data, optional, assignments_by_id):
+# Independent, closed roster of module-level cases. DEC rows cover the type-specific obligations.
+def series(prefix, count):
+    return [f"{prefix}{i:02d}" for i in range(1, count + 1)]
+
+
+PLATFORM_CASES = ["E11", "EB-05", "EB-08", "EB-09"]
+SUPPLEMENTS = [
+    ("release-gradle-plugin", "release", "candidate", ["R19", "R20", "R33"]),
+    ("device-contracts", "device", "candidate", series("DEV-W", 5)),
+    ("device-contracts", "device", "mobile", ["DEV-MOBILE"]),
+    ("device-client-jdk", "device", "candidate", series("DEV-P", 5) + series("DEV-T", 4) + ["DEV-NATIVE"]),
+    ("device-spring-boot-starter", "device", "candidate", series("DEV-P", 5) + series("DEV-G", 4) + ["DEV-NATIVE"]),
+    ("device-client-jdk", "device", "public", ["DEV-INTEROP"]),
+    ("device-spring-boot-starter", "device", "public", ["DEV-INTEROP"]),
+    ("execution-device", "execution-device", "candidate", series("EXD-", 13)),
+    ("mcp-core", "mcp", "candidate", ["MX01", "MX03", "MX05"]),
+    ("mcp-client", "mcp", "candidate", ["MX01", "MX03", "MX05"]),
+    ("mcp-server", "mcp", "candidate", ["MS06", "MX01", "MX02", "MX03", "MX05"]),
+    ("mcp-client", "mcp", "public", ["MX04"]),
+    ("mcp-server", "mcp", "public", ["MX04"]),
+    ("mcp-device", "mcp-bridges", "candidate", ["MB01"]),
+    ("mcp-device", "mcp-bridges", "public", ["MB02"]),
+    ("mcp-execution", "mcp-bridges", "candidate", ["MB01"]),
+    ("mcp-execution", "mcp-bridges", "public", ["MB03"]),
+    ("skills", "harness", "candidate", series("SK-T", 5)),
+    ("harness-api", "harness", "candidate", series("HA-T", 11)),
+    ("harness-api", "usage", "candidate", series("US-T", 11)),
+    ("harness-adk", "adk", "candidate", series("AD-T", 11) + series("AD-S", 8)),
+    ("harness-adk", "usage", "candidate", ["UA-D01", "UA-D02"] + series("UA-T", 5)),
+    ("harness-adk", "adk", "public", series("AD-S", 8)),
+    ("harness-mcp", "harness-tools", "candidate", series("HM-T", 5) + ["HM-D03"]),
+    ("harness-execution", "harness-tools", "candidate", series("HE-T", 7) + ["HE-D04"]),
+    ("harness-spring-boot-starter", "harness-tools", "candidate", series("HB-T", 5)),
+    ("documents-api", "documents", "candidate", ["DOC-A1", "DOC-A2", "DX15", "DX16"]),
+    *((f"documents-{name}", "documents", "candidate", ["DX13", "DX14", "DX15", "DX16"])
+      for name in ("html", "pdf", "tika")),
+    ("search-api", "search", "candidate", ["S-A1", "S-A2", "S-A3"]),
+    ("search-sqlite", "search", "candidate", series("S-", 8) + ["S-S1", "S-S2", "S-S3"]),
+    ("search-lucene", "search", "candidate", series("S-", 8) + ["S-L1", "S-L2"]),
+    ("search-pgvector", "search", "candidate", series("S-", 8) + ["S-P1", "S-P2", "S-P3"]),
+    ("bom", "engineering", "candidate", PLATFORM_CASES),
+]
+
+
+def supplemental(nodes, docs):
+    roster = {key: {"candidate": {}, "public": {}, "mobile": {}} for key in nodes}
+    actual = [line for line in docs["qualification"].splitlines() if line.startswith("| RUN-")]
+    expected = []
+    for key, packet, phase, ids in SUPPLEMENTS:
+        require(packet in nodes[key]["packets"], f"{key}: foreign suite {packet}")
+        expected.append(f"| RUN-{key} | {packet} | {phase} | {', '.join(ids)} |")
+        for case in ids:
+            token = re.compile(r"(?<![A-Za-z0-9-])" + re.escape(case) + r"(?![A-Za-z0-9-])")
+            lines = [i for i, line in enumerate(docs[packet].splitlines(), 1)
+                     if not line.startswith("| DEC-") and token.search(line)]
+            require(lines and case not in roster[key][phase], f"{key}: missing or repeated {case}")
+            roster[key][phase][case] = {packet: lines}
+    require(actual == expected, "changed RUN suite ownership, phase or cases")
+    return roster
+
+
+def candidate_cases(key, assignments_by_id, suites):
+    cases = {case for bindings in assignments_by_id[key].values()
+             for binding in bindings for case in binding["caseLines"]}
+    require(cases or key == "bom", f"{key}: empty acceptance suite")
+    cases.update(suites[key]["candidate"])
+    require(cases and not (cases & {"MX04", "MB02", "MB03", "DEV-INTEROP", "DEV-MOBILE"}),
+            f"{key}: empty or downstream candidate suite")
+    return sorted(cases)
+
+
+def verdict(expected, rows, identity, cleanup, readback):
+    """Exercise the plan's closed-set rule. Never return a real release decision."""
+    require(expected and identity, "empty assignment")
+    seen = set()
+    incomplete = False
+    for name, state, source in rows:
+        if name not in expected or name in seen or source != identity:
+            return "FAIL"
+        seen.add(name)
+        if state in {"SKIPPED", "UNKNOWN", "INCOMPLETE"}:
+            incomplete = True
+        elif state != "PASS":
+            return "FAIL"
+    if cleanup == "FAILED" or readback not in {None, identity}:
+        return "FAIL"
+    if incomplete or seen != expected or cleanup != "CLEAN" or readback is None:
+        return "INCOMPLETE"
+    return "SIMULATED"
+
+
+def exercise_gate(keys, subject):
+    """Mutate synthetic evidence only. Equal counts must not mask substitution."""
+    expected = set(keys)
+    require(len(expected) == len(keys) and len(keys) >= 2, f"{subject}: bad roster")
+    identity = digest(("fictional:" + subject).encode())
+    good = [(key, "PASS", identity) for key in sorted(expected)]
+    first = good[0][0]
+    require(verdict(expected, good[::-1], identity, "CLEAN", identity) == "SIMULATED", subject)
+    mutations = [
+        (good[1:], "CLEAN", identity, "INCOMPLETE"),
+        ([good[1], *good[1:]], "CLEAN", identity, "FAIL"),
+        ([("unassigned", "PASS", identity), *good[1:]], "CLEAN", identity, "FAIL"),
+        ([(first, "PASS", "foreign"), *good[1:]], "CLEAN", identity, "FAIL"),
+        ([(first, "FAIL", identity), *good[1:]], "CLEAN", identity, "FAIL"),
+        ([(first, "SKIPPED", identity), *good[1:]], "CLEAN", identity, "INCOMPLETE"),
+        ([(first, "UNKNOWN", identity), *good[1:]], "CLEAN", identity, "INCOMPLETE"),
+        (good, "FAILED", identity, "FAIL"),
+        (good, "PENDING", identity, "INCOMPLETE"),
+        (good, "CLEAN", "foreign", "FAIL"),
+        (good, "CLEAN", None, "INCOMPLETE"),
+        (good[1:], "FAILED", None, "FAIL"),
+    ]
+    for i, (rows, cleanup, observed, result) in enumerate(mutations):
+        require(verdict(expected, rows, identity, cleanup, observed) == result,
+                f"{subject}: incorrect response to mutation {i + 1}")
+    return len(mutations)
+
+
+def integrations(nodes, enabled):
+    isolated = {"execution-sandbox", "sandbox-mxc"}
+    remote = isolated | {"execution-device", "device-client-jdk", "device-spring-boot-starter"}
+    tools = remote | {"mcp-client", "mcp-server", "mcp-device", "mcp-execution"}
+    roots = {
+        "local": {"execution-local"},
+        "isolated": isolated,
+        "remote": remote,
+        "tools": tools,
+        "model": tools | {"skills", "harness-adk", "harness-mcp", "harness-execution",
+                          "harness-spring-boot-starter"},
+        "job": isolated | {"ci-gitlab"},
+        "promotion": {"release-gradle-plugin", "release-verification-junit"},
+    }
+    active = {x for x in enabled if x.startswith(("search-", "documents-"))}
+    if active:
+        roots["knowledge"] = active
+    return {name: sorted(inputs(nodes, {"id": "@" + name, "startPublic": ids}, "startPublic"))
+            for name, ids in roots.items()}
+
+
+def rehearse(data, optional, assignments_by_id, suites):
     """Advance a fictional publication set in memory only. No repository or product I/O."""
     nodes = by_id(data["nodes"])
     enabled = {k for k, v in nodes.items() if optional or v["activation"] == "standard"}
     known = set(data["existing"])
     trace = []
     started = set()
-    controls = 0
+    controls = gate_controls = 0
+    joins = integrations(nodes, enabled)
+    joined = set()
     while enabled - known:
         missing = dispatch(data, known, optional)
         compile_now = sorted(k for k in missing if k not in started and not missing[k]["compileMissing"])
@@ -394,11 +539,9 @@ def rehearse(data, optional, assignments_by_id):
             order = execution_order(row)
             require(len(order["beforeStage"]) == 3 and len(order["sealedReaders"]) == 5,
                     f"{key}: wrong stage split")
-            cases = {case for bindings in assignments_by_id[key].values()
-                     for binding in bindings for case in binding["caseLines"]}
-            if key == "bom":
-                cases = {"E11", "EB-05", "EB-08", "EB-09"}
-            require(cases, f"{key}: empty acceptance suite")
+            cases = candidate_cases(key, assignments_by_id, suites)
+            tasks = order["beforeStage"] + [order["stageOnce"]] + order["sealedReaders"]
+            gate_controls += exercise_gate(cases + tasks, key)
             # Remove each required input in isolation, including every transitive leaf.
             compile_set = inputs(nodes, row, "startPublic")
             accept_set = inputs(nodes, row, "acceptPublic")
@@ -411,15 +554,22 @@ def rehearse(data, optional, assignments_by_id):
             completed.append({"id": key, "profile": row["profile"], "order": order,
                               "requiredInputs": sorted(accept_set), "cases": sorted(cases)})
         # No consumer in this batch can borrow another candidate before its simulated readback.
-        trace.append({"round": len(trace) + 1, "start": compile_now,
+        known.update(join_now)
+        ready = {name: roots for name, roots in joins.items()
+                 if name not in joined and set(roots) <= known}
+        for name, roots in ready.items():
+            gate_controls += exercise_gate(roots + ["@" + name], "IQ-" + name)
+        joined.update(ready)
+        trace.append({"round": len(trace) + 1, "start": compile_now, "publicConsumers": ready,
                       "awaitHosts": sorted(started - known - set(join_now)),
                       "hypotheticalReadback": completed})
-        known.update(join_now)
+    require(joined == set(joins), "stalled public consumers")
     require(enabled == started, "incomplete rehearsal")
     return {"designPin": data["designPin"], "mode": "simulation-only",
             "productExecuted": False, "releaseAuthorized": False,
             "initial": sorted(data["existing"]), "count": len(started),
-            "missingInputControls": controls, "rounds": trace}
+            "missingInputControls": controls, "evidenceControls": gate_controls,
+            "publicConsumerCount": len(joined), "rounds": trace}
 
 
 if __name__ == "__main__":
@@ -455,7 +605,7 @@ if __name__ == "__main__":
     if args.rehearse:
         pages = {k: read(ROOT, AREA / (k + ".md")).decode() for k in result["inputs"]}
         mapping = assignments(by_id(result["nodes"]), pages)
-        print(json.dumps(rehearse(result, args.optional, mapping), indent=2))
+        print(json.dumps(rehearse(result, args.optional, mapping, supplemental(by_id(result["nodes"]), pages)), indent=2))
         raise SystemExit(0)
     if args.waves:
         print(json.dumps(waves({n["id"]: n["acceptPublic"] for n in result["nodes"]
@@ -472,15 +622,19 @@ if __name__ == "__main__":
                           "revision": result["inputs"][k]["revision"]} for k in keys],
                 "gradleSelectors": [f":{args.task}:{t}" for t in node["validation"]]}
         packets = {k: read(ROOT, AREA / (k + ".md")).decode() for k in result["inputs"]}
-        mapping = assignments(by_id(result["nodes"]), packets)[args.task]
         nodes = by_id(result["nodes"])
+        all_bindings = assignments(nodes, packets)
+        mapping = all_bindings[args.task]
+        suites = supplemental(nodes, packets)
+        task["supplementalCases"] = suites[args.task]
+        task["candidateCases"] = candidate_cases(args.task, all_bindings, suites)
         task["typeCases"] = mapping
         task["compileClosure"] = sorted(inputs(nodes, node, "startPublic"))
         task["acceptClosure"] = sorted(inputs(nodes, node, "acceptPublic"))
         task["executionOrder"] = execution_order(node)
         task["releaseAuthorized"] = False
         if args.task == "bom":
-            task["platformCases"] = ["E11", "EB-05", "EB-08", "EB-09"]
+            task["platformCases"] = PLATFORM_CASES
         if args.members:
             listing = read(args.members.resolve(), Path(args.task + ".abi"))
             task["members"] = member_items(node, mapping, listing)
