@@ -4,15 +4,15 @@
 
 ## Revision and recovery
 
-Design snapshot `7a3823e6cfa0c8959038b4732d3d565b5447fe79`. API inventory `372e562b720b0dcb3f3298e9d165118fd4b6f172b4e1029d2f0566a751841155`.
+Design snapshot `b9ef44cbc2dd4116faacfb49a0d5628f90ae0df4`. API inventory `d5fe4f7835f5c02d561139c8b06fd89742c4e3b043191fd106826572bbd8ee0e`.
 
-[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/7a3823e6cfa0c8959038b4732d3d565b5447fe79/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/7a3823e6cfa0c8959038b4732d3d565b5447fe79/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
+[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/b9ef44cbc2dd4116faacfb49a0d5628f90ae0df4/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/b9ef44cbc2dd4116faacfb49a0d5628f90ae0df4/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
 
 **Delivered** · 17 packet pairs, 35 planned artifacts including 9 conditional, 34 Java catalogs with 595 public top-level types. The BOM has no Java API. The existing MXC 0.2.0 is solely a public input, with all three platforms previously tested by the maintainer. The API review added typed preparation, immutable dispatch bindings and recovery of the same sandbox operation after loss of an approval response. ADK owns the agent loop. No model or release credential was used.
 
-**Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 633 class files including nested types, 4,367 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
+**Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 633 class files including nested types, 4,371 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
 
-**Implementation rehearsal** · 12/17 paired addenda on this snapshot. Reviewed packets include engineering, workspace, release, sandbox, device, mcp, mcp-bridges, harness, usage, adk, documents, search. Next independent checks include execution.
+**Implementation rehearsal** · 13/17 paired addenda on this snapshot. Reviewed packets include engineering, workspace, release, sandbox, execution, device, mcp, mcp-bridges, harness, usage, adk, documents, search. Next independent checks include ci, execution-device, harness-tools.
 
 **Next action** · Review the immutable design and graph together. In Plan run `python3 eng/ci/libraries.py --design ../Korda-Design`. Before an authorized implementation fetch the integrated Design history and add `--integrated`. A nonzero result while Design is pending is expected. If the merged SHA differs, compare trees and rebind the snapshot, manifest, all packet links and graph before dispatch. No mutable branch or superseded checkpoint can substitute.
 
@@ -24,7 +24,7 @@ On 2026-12-16 the effective rules for next returned no required checks. Rulesets
 
 ## Detailed review record
 
-The seven acceptance layers are in [IQ-01 through IQ-11](../../docs/libraries/qualification.md#execution-and-verification). The current binding has 254 case rows and 402 distinct artifact and scenario pairs. A scenario can exercise multiple types. These numbers count planned obligations, not test passes. Follow the [member extraction steps](../../docs/libraries/README.md#resolve-every-member) for exact JVM descriptors and line references. No generated listings belong in Git.
+The seven acceptance layers are in [IQ-01 through IQ-11](../../docs/libraries/qualification.md#execution-and-verification). The current binding has 260 case rows and 408 distinct artifact and scenario pairs. A scenario can exercise multiple types. These numbers count planned obligations, not test passes. Follow the [member extraction steps](../../docs/libraries/README.md#resolve-every-member) for exact JVM descriptors and line references. No generated listings belong in Git.
 
 | Review area | Decisions now bound | Recovery check |
 | --- | --- | --- |
