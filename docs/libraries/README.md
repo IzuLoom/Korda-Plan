@@ -26,3 +26,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 - [Implement capacity, capture and recovery](usage.md)
 - [Build and qualify independent MCP libraries](mcp.md)
 - [Assemble the Google ADK runtime](adk.md)
+- [SEARCH-01 · Implement version-safe search](search.md)
