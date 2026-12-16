@@ -23,7 +23,10 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 | [harness-tools](../../docs/libraries/harness-tools.md) | [3a6498b95917](https://github.com/IzuLoom/Korda-Design/blob/3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7/docs/libraries/harness-tools.md) | Reviewed packet | Check dependencies and run after implementation authorization |
 | [qualification](../../docs/libraries/qualification.md) | [49d6720f878e](https://github.com/IzuLoom/Korda-Design/blob/49d6720f878e7b7af14d032be8dd4d138b51521b/docs/libraries/qualification.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
-## Recovery
+## Revision and recovery
+
+Design snapshot `6f2b99264221dde3273da1d8b39dfed967061eeb`. The [task graph](../../docs/libraries/graph.json) and [index](../../docs/libraries/README.md) have one active pin for all contracts. Prior checkpoint links record the earlier handoffs. Use the snapshot and packets for active inputs. The graph is ready for review. Declaration-by-declaration public catalogs are the next refinement starting from the independent base libraries.
+
 
 Fetch both PR heads, inspect their base and head with gh, and compare the Design input to the recorded commit. Check out clean worktrees, run Python 3 with eng/ci/requirements.txt and run **python3 eng/ci/run.py --all** in each. Check the latest PR-specific CI / Verification separately. Do not trust the branch push check as a substitute. Read the last completed row before assigning unfinished work. Reconcile Design-only checkpoints by reviewing the new immutable input and attaching its Plan packet. Never force-push.
 

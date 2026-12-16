@@ -1,6 +1,6 @@
 # Build and qualify independent MCP libraries
 
-[Design input 3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7](https://github.com/IzuLoom/Korda-Design/blob/3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7/docs/libraries/mcp.md) · H1 candidate · No implementation or publication.
+[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/mcp.md) · H1 candidate · No implementation or publication.
 
 MCP-01 revision 1. Planned candidate. This packet covers three product coordinates and a cross-consumer qualification. No implementation, external account access, merge or publication is authorized. The pinned MCP design is the source of signatures, mapping rules, limits, evidence and fixture profiles. No device, AI or execution adapter is on the critical path.
 

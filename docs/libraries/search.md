@@ -1,6 +1,6 @@
 # SEARCH-01 · Implement version-safe search
 
-[Design input 6a97c9289a326db2edd87b15c5d76604336d81b8](https://github.com/IzuLoom/Korda-Design/blob/6a97c9289a326db2edd87b15c5d76604336d81b8/docs/libraries/search.md) · H1 candidate · No implementation or publication.
+[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/search.md) · H1 candidate · No implementation or publication.
 
 Revision 1 · planned candidate · optional. Use the pinned SEARCH-01 and DOC-01 inputs. Activate when a named consumer shows a shared retrieval or permission gap. Pick SQLite for offline lexical queries, Lucene for measured scale or ranking needs and PostgreSQL for an authorized embedding corpus. Each engine can be selected independently. A consumer with no gap should use its engine's existing APIs. No provisioned secrets, live services or implementation are part of this packet.
 

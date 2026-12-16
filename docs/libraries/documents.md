@@ -1,6 +1,6 @@
 # DOC-01 · Implement the headless extraction family
 
-[Design input 182e619521cf01c44b4d833f6d4b1306f1b42082](https://github.com/IzuLoom/Korda-Design/blob/182e619521cf01c44b4d833f6d4b1306f1b42082/docs/libraries/documents.md) · H1 candidate · No implementation or publication.
+[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/documents.md) · H1 candidate · No implementation or publication.
 
 Revision 1 · planned candidate. No product or publication authority. Use the immutable DOC-01 revision 1 Design input pinned by this plan. Read the parsing boundary and the selected format's section before writing files. Activate the locator API when two independent consumers require matching citation semantics. Activate each external format only on documented demand. Record the triggering consumer and sample class in the handoff. Do not create empty packages for disabled formats.
 
@@ -20,7 +20,7 @@ Each team may derive independent test fixtures from this pinned input now. Withi
 | --- | --- | --- |
 | DOC-01A | Domain east, ID d1, revision 1, strict UTF-8 `A😀中\r\nB` where escapes denote CR and LF. Parse, locate [1,3), split size 3 overlap 1. | Eleven input bytes. One block `A😀中\nB` of five scalars. Quote `😀中`, prefix `A`, suffix LF followed by B. Chunks [0,3) and [2,5). Match the four golden hashes below. |
 | DOC-01B | Reuse the saved quote on identical bytes. Then target revision 2 containing `Z😀中`. Next try `😀中😀中`, then `Z`, then denied access. | EXACT, CHANGED at [1,3), AMBIGUOUS, MISSING, FORBIDDEN in order. Last three carry no candidate. Original locator never changes. Same revision with altered raw hash fails CONFLICT. |
-| DOC-01C | Save `aa` from `baac` then look in `bAAc|baac|aaa` and in `aaa`. Tamper saved suffix against the original version. | Unique matching context selects [6,8) with CHANGED. Two overlapping matches in the second case produce AMBIGUOUS. Tampered suffix yields MISSING. |
+| DOC-01C | Save `aa` from `baac` then look in `bAAc\|baac\|aaa` and in `aaa`. Tamper saved suffix against the original version. | Unique matching context selects [6,8) with CHANGED. Two overlapping matches in the second case produce AMBIGUOUS. Tampered suffix yields MISSING. |
 | DOC-01D | Empty block, BOM, decomposed `e` plus U+0301, lone CR, invalid bytes C3 28, U+0000, lone UTF-16 surrogate, end beyond block, overlap equal to size. | No chunks for empty. Strip BOM once. Preserve two decomposed scalars. LF for CR. MALFORMED for bad bytes or NUL. Invalid constructor, selection and split each fail synchronously. |
 | DOC-01E | Limit 10 bytes on case A, then limit 11 with one wrong digest nibble. Run 65,537 scalars with size 1. | LIMIT after at most 11 bytes read, then DIGEST_MISMATCH before parsing. Oversized split fails LIMIT. Exactly one close per opened stream. |
 | DOC-01F | Deny before open, revoke after final read, cancel halfway, advance clock to deadline, reject executor and fail close after valid input. | FORBIDDEN with zero opens, FORBIDDEN with no snapshot, CANCELLED, DEADLINE, UNAVAILABLE and CLEANUP. Failure plus close failure preserves the first failure. Borrowed executor stays usable. |

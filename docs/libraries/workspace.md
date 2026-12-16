@@ -1,6 +1,6 @@
 # Implement deterministic workspace leases
 
-[Design input 182e619521cf01c44b4d833f6d4b1306f1b42082](https://github.com/IzuLoom/Korda-Design/blob/182e619521cf01c44b4d833f6d4b1306f1b42082/docs/libraries/workspace.md) · H1 candidate · No implementation or publication.
+[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/workspace.md) · H1 candidate · No implementation or publication.
 
 ## workspace
 

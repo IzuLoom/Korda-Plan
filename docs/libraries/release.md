@@ -1,6 +1,6 @@
 # Build the three release verification products
 
-[Design input 18637eb4c20b6e90c7b3eb3886f233025ae99199](https://github.com/IzuLoom/Korda-Design/blob/18637eb4c20b6e90c7b3eb3886f233025ae99199/docs/libraries/release.md) · H1 candidate · No implementation or publication.
+[Design input 6f2b99264221dde3273da1d8b39dfed967061eeb](https://github.com/IzuLoom/Korda-Design/blob/6f2b99264221dde3273da1d8b39dfed967061eeb/docs/libraries/release.md) · H1 candidate · No implementation or publication.
 
 **Packet REL-1 · candidate.** Use the Design revision and hashes in the Plan binding. Work under `modules/<artifactId>/` in the future product repository. Start with independent tests, use only the public Maven dependencies specified by REL-1 and record their resolved hashes. Every command below is a future acceptance command. Use a unique, disposable working directory for each verification lane. No publication, product edits or production secrets are required to read or validate this packet.
 

@@ -81,3 +81,14 @@ for graph in INDEPENDENT_GRAPHS:
     TYPES["design-inputs"] = DocumentType(binding.checks, binding.affects + (links_type,))
     tooling = TYPES["ci-tooling"]
     TYPES["ci-tooling"] = DocumentType(tooling.checks, tooling.affects + (nodes_type,))
+
+
+# H1 library documents have one shared structural consumer in this repository.
+CHECKS["library-graph"] = Check(("python3", "eng/ci/libraries.py"), ("jsonschema==4.23.0",))
+TYPES["library-graph"] = DocumentType(("library-graph",))
+REGISTRATIONS += (
+    Registration(("docs/libraries/*", "schemas/library-graph-v1.schema.json", "ledger/libraries/handoff.md"),
+                 ("library-graph",)),
+)
+_ci = TYPES["ci-tooling"]
+TYPES["ci-tooling"] = DocumentType(_ci.checks, _ci.affects + ("library-graph",))

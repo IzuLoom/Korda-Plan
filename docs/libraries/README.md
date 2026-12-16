@@ -14,22 +14,83 @@ Read the [handoff](../../ledger/libraries/handoff.md) first. A Design checkpoint
 
 The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and Windows x64. Use the single published `io.github.izuloom.korda:mxc:0.2.0`. Only new consumer behavior, host admission and integration are in scope.
 
-## Packets
+## Packet index
 
-- [Implement deterministic workspace leases](workspace.md)
-- [Build skills and harness-api independently](harness.md)
-- [Build the three release verification products](release.md)
-- [DOC-01 · Implement the headless extraction family](documents.md)
-- [Implement isolation and the stable MXC adapter](sandbox.md)
-- [Device implementation and acceptance](device.md)
-- [First product checkout and shared build owner](engineering.md)
-- [Implement capacity, capture and recovery](usage.md)
-- [Build and qualify independent MCP libraries](mcp.md)
-- [Assemble the Google ADK runtime](adk.md)
-- [SEARCH-01 · Implement version-safe search](search.md)
-- [Build a replayable execution contract and two independent runners](execution.md)
-- [Build and qualify the job executor and GitLab driver](ci.md)
-- [Deliver authorized MCP adapters independently](mcp-bridges.md)
-- [Implement the remote execution bridge](execution-device.md)
-- [Ship the three optional agent bridges](harness-tools.md)
-- [Join external consumers and decide release readiness](qualification.md)
+| Family | Read | Coverage |
+| --- | --- | --- |
+| Build and release | [engineering](engineering.md) · [release](release.md) · [qualification](qualification.md) | Independent coordinates, verification, Gradle marker, BOM, external consumers |
+| Execution | [workspace](workspace.md) · [sandbox](sandbox.md) · [execution](execution.md) | Leases, MXC adapter, trusted and isolated launch, transfer and receipts |
+| Connectivity | [device](device.md) · [execution-device](execution-device.md) · [mcp](mcp.md) · [mcp-bridges](mcp-bridges.md) | WSS gateway, remote jobs, MCP client, server and adapters |
+| Agents | [harness](harness.md) · [usage](usage.md) · [adk](adk.md) · [harness-tools](harness-tools.md) | Skills, recovery, context and provider facts, model and tool adapters |
+| CI jobs | [ci](ci.md) | Single job executor and replaceable GitLab Runner driver |
+| Optional data | [documents](documents.md) · [search](search.md) | Versioned extraction, citations, indexes and retrieval |
+
+## Assign one worker
+
+Read one record in [graph.json](graph.json) with its packets, [engineering](engineering.md) and [qualification](qualification.md). For example `execution-sandbox` can compile after `execution-api`, `workspace` and `sandbox` are public. Its integration proof waits for `sandbox-mxc`. It does not need to wait for the device gateway, Google SDK, GitLab or any UI.
+
+Run from the Plan repository with the pinned documentation dependencies installed. Use a local Design checkout with the PR commit fetched. `--public` is a planning simulation over **already verified** public artifact IDs, never a publisher or network check. List the complete transitive set and never use a simulated output as promotion evidence.
+
+```bash
+python3 eng/ci/libraries.py --design ../Korda-Design
+python3 eng/ci/libraries.py --waves --optional
+python3 eng/ci/libraries.py --public mxc
+python3 eng/ci/libraries.py --public mxc,workspace,sandbox,execution-api
+```
+
+Start when `compileMissing` is empty and all actual inputs and launch prerequisites in the packet are available. Finish only when `acceptMissing` is empty and every validation, review and host gate passes. A frozen candidate cannot satisfy another node. Only after readback of the authorized publication add its ID to the input set. Absent evidence blocks exactly the affected cells. `--optional` displays the nine conditional nodes. It cannot activate them.
+
+### Parallel publication example
+
+This is one conservative schedule from an empty new catalog. Run independent nodes and host cells concurrently. Dispatch immediately when an individual predecessor becomes public, including halfway through a row. Do not wait for every entry in the previous row.
+
+| Step | Standard | Only if triggered |
+| --- | --- | --- |
+| 1 | `device-contracts`, `harness-api`, `mcp-core`, `release-verification`, `skills`, `workspace` | `documents-api` |
+| 2 | `device-client-jdk`, `device-spring-boot-starter`, `execution-api`, `harness-adk`, `mcp-client`, `mcp-device`, `mcp-server`, `release-verification-junit`, `sandbox` | `documents-html`, `documents-pdf`, `documents-tika`, `search-api` |
+| 3 | `execution-local`, `harness-mcp`, `harness-spring-boot-starter`, `mcp-execution`, `release-gradle-plugin`, `sandbox-mxc` | `bom`, `search-lucene`, `search-pgvector`, `search-sqlite` |
+| 4 | `execution-sandbox` | None |
+| 5 | `ci-executor`, `execution-device`, `harness-execution` | None |
+| 6 | `ci-gitlab` | None |
+
+### Direct public prerequisites
+
+Every artifact owns `modules/<id>/`. Each link leads to the plan for that artifact. A second linked packet supplies its additional cases. The third column adds only external acceptance hosts. All artifact IDs below share `io.github.izuloom.korda`. Use the approved version inventory, proposed 0.1.0 for initial new coordinates and published 0.2.0 for MXC. Resolve exact versions after publication. The graph names Korda edges only. Third-party prerequisites remain in the packets.
+
+| Artifact | Start after | Also require at acceptance | Profile |
+| --- | --- | --- | --- |
+| [workspace](workspace.md#workspace) | None | None | native |
+| [sandbox](sandbox.md#sandbox) | `workspace` | None | native |
+| [sandbox-mxc](sandbox.md#sandbox-mxc) | `workspace`, `sandbox`, `mxc` | None | native |
+| [execution-api](execution.md#execution-api) | `workspace` | None | native |
+| [execution-local](execution.md#execution-local) | `execution-api`, `workspace` | None | native |
+| [execution-sandbox](execution.md#execution-sandbox) | `execution-api`, `workspace`, `sandbox` | `sandbox-mxc` | native |
+| [device-contracts](device.md#device-contracts) | None | None | native |
+| [device-client-jdk](device.md#device-client-jdk) | `device-contracts` | None | native |
+| [device-spring-boot-starter](device.md#device-spring-boot-starter) | `device-contracts` | None | spring-native |
+| [execution-device](execution-device.md#execution-device) | `device-contracts`, `execution-api`, `workspace` | `execution-sandbox`, `sandbox-mxc`, `device-client-jdk`, `device-spring-boot-starter` | native |
+| [mcp-core](mcp.md#mcp-core) | None | None | native |
+| [mcp-client](mcp.md#mcp-client) | `mcp-core` | None | native |
+| [mcp-server](mcp.md#mcp-server) | `mcp-core` | None | native |
+| [mcp-device](mcp-bridges.md#mcp-device) | `mcp-core`, `device-contracts` | None | native |
+| [mcp-execution](mcp-bridges.md#mcp-execution) | `mcp-core`, `execution-api`, `workspace` | None | native |
+| [skills](harness.md#skills) | None | None | native |
+| [harness-api](harness.md#harness-api) + [usage](usage.md) | None | None | native |
+| [harness-adk](adk.md#harness-adk) + [usage](usage.md) | `harness-api`, `skills` | None | ai-jvm |
+| [harness-mcp](harness-tools.md#harness-mcp) | `harness-api`, `mcp-client`, `mcp-core` | `mcp-server` | native |
+| [harness-execution](harness-tools.md#harness-execution) | `harness-api`, `execution-api`, `workspace` | `execution-sandbox`, `sandbox-mxc` | native |
+| [harness-spring-boot-starter](harness-tools.md#harness-spring-boot-starter) | `harness-api`, `harness-adk` | None | ai-jvm |
+| [ci-executor](ci.md#ci-executor) | `execution-api`, `execution-sandbox`, `sandbox`, `workspace` | `sandbox-mxc` | native |
+| [ci-gitlab](ci.md#ci-gitlab) | `ci-executor`, `sandbox-mxc`, `sandbox`, `execution-sandbox`, `workspace`, `execution-api` | None | native |
+| [release-verification](release.md#release-verification) | None | None | native |
+| [release-verification-junit](release.md#release-verification-junit) | `release-verification` | None | junit-native |
+| [release-gradle-plugin](release.md#release-gradle-plugin) | `release-verification` | `release-verification-junit` | gradle-host |
+| [documents-api](documents.md#documents-api) | None | None | native |
+| [documents-html](documents.md#documents-html) | `documents-api` | None | native |
+| [documents-pdf](documents.md#documents-pdf) | `documents-api` | None | native |
+| [documents-tika](documents.md#documents-tika) | `documents-api` | None | native |
+| [search-api](search.md#search-api) | `documents-api` | None | native |
+| [search-sqlite](search.md#search-sqlite) | `documents-api`, `search-api` | None | native |
+| [search-lucene](search.md#search-lucene) | `documents-api`, `search-api` | None | native |
+| [search-pgvector](search.md#search-pgvector) | `documents-api`, `search-api` | None | native |
+| [bom](engineering.md#bom) | `workspace`, `execution-api` | None | platform |
