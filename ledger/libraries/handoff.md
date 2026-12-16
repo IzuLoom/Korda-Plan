@@ -64,3 +64,43 @@ Mechanism probes use controlled fixtures. They do not establish product behavior
 | [execution-device](../../docs/libraries/execution-device.md) | [caa669f0c14d](https://github.com/IzuLoom/Korda-Design/blob/caa669f0c14d2bb4fae0558e332471e62dabc9cd/docs/libraries/execution-device.md) | Candidate packet pushed | Use current snapshot above |
 | [harness-tools](../../docs/libraries/harness-tools.md) | [3a6498b95917](https://github.com/IzuLoom/Korda-Design/blob/3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7/docs/libraries/harness-tools.md) | Reviewed packet | Use current snapshot above |
 | [qualification](../../docs/libraries/qualification.md) | [49d6720f878e](https://github.com/IzuLoom/Korda-Design/blob/49d6720f878e7b7af14d032be8dd4d138b51521b/docs/libraries/qualification.md) | Candidate packet pushed | Use current snapshot above |
+
+## Task-01 · Shared build, parallel CI and local packaging
+
+- **Tasks completed**: `E1` (shared headless library build conventions and local packaging), `E2` (parallel CI workflows and Kotlin scope/matrix verifiers), `E3` (bootstrap fixture contract vectors), and `E4` (joint verification suite) per [engineering.md](../../docs/libraries/engineering.md).
+- **Korda repository & commits**:
+  - Task branch: `task/shared-build-ci` (base `next` `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`)
+  - Phased commits: `bd06fec` (E1 shared build), `9f701f3` (E2 parallel CI), `89725df` (E3 vectors & E4 joint verification; head `89725df1fbf08c897261e831d1b6cb95cb23d3eb`)
+  - Pull request: [Korda PR 50](https://github.com/IzuLoom/Korda/pull/50) (`base: next`, merged `2026-12-16T17:22:15Z`)
+  - Merge commit on `IzuLoom/Korda` `next`: `438fd06d21c144bc93bf620cb2aab5983d967a29`
+  - PR CI verdict (`CI / Verification` PASS): [Run 49851924143](https://github.com/IzuLoom/Korda/actions/runs/49851924143) (`Read PR scopes` 51s, `Check CI` 2m0s, `Check shared Gradle build logic` 26m33s, `Secret scan` 10s, `Dependency review` 11s, `CodeQL (actions)` 41s, `CodeQL (java-kotlin)` 2m13s, `CI / Verification` 2s)
+  - Post-merge CI verdict (`CI / Verification` PASS): [Run 49858215795](https://github.com/IzuLoom/Korda/actions/runs/49858215795) (`Read PR scopes` 1m0s, `Check CI` 2m1s, `Check shared Gradle build logic` 24m34s, `Secret scan` 11s, `Dependency review` 11s, `CodeQL (actions)` 43s, `CodeQL (java-kotlin)` 1m46s, `CI / Verification` 4s)
+- **Bootstrap registry state**: `gradle/korda-libraries.json` remains `{"schema": 1, "enabled": []}` at bootstrap with zero placeholder modules under `modules/`; `:mxc` behavior and wrapper files remain unchanged.
+- **Tested host & verified toolchains**:
+  - Host: `Linux x86_64` (local workstation + GitHub Actions `ubuntu-24.04`)
+  - Toolchains: Temurin JDK `27.0.1.1+4`, GraalVM CE `25.6.5.1` (JDK 25 + `native-image`), Temurin JDK `21.0.13.1+2`, Temurin JDK `17.0.21.1+2`, Gradle `9.8.1` (`gradle-wrapper.jar` SHA-256 `dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`), Maven `3.10.2`, Kotlin `2.5.0`, `actionlint` `1.7.12`, `gitleaks` `8.30.1`.
+- **Verified public baseline (`io.github.izuloom.korda:mxc:0.2.0` from Maven Central)**:
+  - Recorded in `gradle/korda-public-inventory.json`; JDK 27 `javap` ABI SHA-256 across 86 public classes: `bdc5b270a5c99b39ce6d1f698627fd31b0bc7dcde055558b5a9e549a0271daea`.
+  - `mxc-0.2.0.pom` (`1543` bytes): `b756fda38ecba81c429c6818a9489036c684256368b4e6fedfb55afba14dda3e`
+  - `mxc-0.2.0.jar` (`7705087` bytes): `f49b639cda41d3bf7cc335a08733bd819bb72e0c8c37274c084b3aec7d34d6e7`
+  - `mxc-0.2.0-sources.jar` (`266980` bytes): `c6d63ffce80306a9e9c806d0c6b7c23cef541d8422d3c392362e3fe9c80780b4`
+  - `mxc-0.2.0-javadoc.jar` (`4553944` bytes): `2415a702c98d1b7852bf2027cfea88a272e4a512be0bcb4f2dff6969dcd8a3d8`
+  - Independently resolved from Maven Central in an isolated external Gradle consumer and executed on JVM 25, JDK 27, and GraalVM 25.6.5.1 Native Image (`Mxc.create()` + `runtimeInfo()` + `ContainerRequest`).
+- **Bootstrap fixture packaging, digests & readback verification**:
+  - REL-1 canonical manifest test vector digests (`CandidateReadersTest`): 5-payload library digest `3863eda233f4aa6bc8e0619c7b7e53a5d29110369bc365445c908557d423ab5f`; 2-payload BOM digest `12c900694f158e1cc41b66c61c63c9e95f3c8db325fb09b29be3920b56d2a493`.
+  - Isolated E4 bootstrap fixtures (`io.github.izuloom.korda:workspace:0.1.0`, `io.github.izuloom.korda:sandbox:0.1.0`, `io.github.izuloom.korda:bom:0.1.0`): staged once outside `build/`, verified by 4 concurrent sealed readers (`checkConsumers`, `checkCompatibility`, `checkExamples`, `integrationTest`) without rebuilding (with EB-10 live Gradle task-graph guard rejecting producer tasks in sealed mode), signed with a disposable `rsa3072` GPG key, verified across `.asc` + `.md5`/`.sha1`/`.sha256`/`.sha512`, unpacked into a clean readback Maven repository, and consumed by fresh cold-cache Maven, Gradle-module, Gradle-POM, and Kotlin 2.5.0 consumers.
+  - Transitive local upstream chain (`workspace:0.1.0` -> `sandbox:0.1.0` -> source-free external consumer with producer source trees deleted) verified with resolver parity, fault controls (deleted upstream JAR, 1-byte tampered JAR, wrong cache/inventory digest all failed as required), and clean cold-cache + warm-cache recovery.
+  - E9 Native Image verified with spaces/non-ASCII paths, runtime-only config reload after moving the binary without an ambient JDK, and negative stripped-resource failure preserving the original candidate digest.
+  - BOM (`io.github.izuloom.korda:bom:0.1.0`) verified to stage only `.pom` and `.module` (2 payloads, zero JARs) and pass sealed `alignmentTest`.
+- **Verification commands & results**:
+  - `node --test .github/ci/*.test.mjs`: PASS (24/24)
+  - `node .github/ci/docs.mjs`: PASS (3 Markdown files, zero new `.md` files in Korda)
+  - `actionlint` (1.7.12): PASS (0 errors)
+  - `gitleaks git . --redact --no-banner --log-opts="origin/next..HEAD --diff-merges=first-parent"`: PASS (3 commits scanned, 0 leaks)
+  - `./gradlew --no-daemon -p .github/ci check`: PASS (4/4 Kotlin CI tests covering E7, EB-04, EB-06, rename/delete/retirement/missing-base)
+  - `./gradlew --no-daemon -Dorg.gradle.java.installations.paths=... -p build-logic check --rerun-tasks`: PASS (53 tests: 52 passed, 0 failed, 1 Windows-only `NativeCleanupTest` skipped; covers E5–E10, EB-01–03, EB-07, EB-10, parallel readers, E9 Native Image, GPG readback, transitive fault controls, `mxc:0.2.0` Central integration, and BOM staging)
+  - `./gradlew --no-daemon help projects :mxc:tasks --all` + `node .github/ci/title.mjs --check-tasks`: PASS
+  - Clean local clone verification with isolated empty Gradle user home: PASS
+- **Remaining items for downstream tasks**:
+  - Downstream module owners add their real Java implementation under `modules/<id>/`, register `<id>` in `gradle/korda-libraries.json`, and run module qualification with `[lib-<id>]` / `[lib-all]` across all three real OS hosts (`ubuntu-24.04`, `macos-15` arm64, `windows-2025` x64) in `.github/workflows/libraries.yml`.
+  - No Maven Central publication, formal tag, or production signing credential was used; official releases and Central readback remain separate.
