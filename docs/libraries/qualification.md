@@ -1,8 +1,8 @@
 # Join external consumers and decide release readiness
 
-[Design input 7c0872831ed93218f4a39d246b379e751f4ede9c](https://github.com/IzuLoom/Korda-Design/blob/7c0872831ed93218f4a39d246b379e751f4ede9c/docs/libraries/qualification.md) · H1 candidate · No implementation or publication.
+[Design input 58196849c3908dd878c4ce35ba446fd36166c61d](https://github.com/IzuLoom/Korda-Design/blob/58196849c3908dd878c4ce35ba446fd36166c61d/docs/libraries/qualification.md) · H1 candidate · No implementation or publication.
 
-API input · [Declaration inventory](https://github.com/IzuLoom/Korda-Design/blob/7c0872831ed93218f4a39d246b379e751f4ede9c/docs/api/README.md)
+API input · [Declaration inventory](https://github.com/IzuLoom/Korda-Design/blob/58196849c3908dd878c4ce35ba446fd36166c61d/docs/api/README.md)
 
 INT-01 · Planned candidate. The product integration owner controls only `acceptance/headless/` with one namespace per case below. Each case owns a standalone consumer, local settings, dependency baseline, replay vectors, verifier, test documentation and restrictive fake trust material under its own namespace. E1 owns shared task plumbing. No library imports the harness for these tests. Pure Maven/Gradle consumers must work when the Korda product checkout is absent.
 
