@@ -1,8 +1,8 @@
 # Implement the remote execution bridge
 
-[Design input 6729cc4bbac9ec6ef29fbfe571b802cace594c2b](https://github.com/IzuLoom/Korda-Design/blob/6729cc4bbac9ec6ef29fbfe571b802cace594c2b/docs/libraries/execution-device.md) · H1 candidate · No implementation or publication.
+[Design input 317746be6e68a3310ad65ee38ffae599444c885b](https://github.com/IzuLoom/Korda-Design/blob/317746be6e68a3310ad65ee38ffae599444c885b/docs/libraries/execution-device.md) · H1 candidate · No implementation or publication.
 
-API input · [execution-device declarations](https://github.com/IzuLoom/Korda-Design/blob/6729cc4bbac9ec6ef29fbfe571b802cace594c2b/docs/api/execution-device.md)
+API input · [execution-device declarations](https://github.com/IzuLoom/Korda-Design/blob/317746be6e68a3310ad65ee38ffae599444c885b/docs/api/execution-device.md)
 
 EXD-C01 revision 1 · planned_candidate · implementation_authorized: false.
 
