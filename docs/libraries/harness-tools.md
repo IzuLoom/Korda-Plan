@@ -1,10 +1,10 @@
 # Ship the three optional agent bridges
 
-[Design input 209079f7c67e81ebfff037bf7cdb8e7d4638c601](https://github.com/IzuLoom/Korda-Design/blob/209079f7c67e81ebfff037bf7cdb8e7d4638c601/docs/libraries/harness-tools.md) · H1 candidate · No implementation or publication.
+[Design input bd683302e583d69dca7e4bfae673be6238665e1e](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/libraries/harness-tools.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-mcp declarations](https://github.com/IzuLoom/Korda-Design/blob/209079f7c67e81ebfff037bf7cdb8e7d4638c601/docs/api/harness-mcp.md) · [harness-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/209079f7c67e81ebfff037bf7cdb8e7d4638c601/docs/api/harness-execution.md) · [harness-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/209079f7c67e81ebfff037bf7cdb8e7d4638c601/docs/api/harness-spring-boot-starter.md)
+API input · [harness-mcp declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/harness-mcp.md) · [harness-execution declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/harness-execution.md) · [harness-spring-boot-starter declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/harness-spring-boot-starter.md)
 
-HBT-01 revision 2 · planned candidate. Execute the three workstreams concurrently once their own public Maven inputs are available. They do not wait for one another. The host-level joint matrix is separate and never adds a sibling build dependency. All paths below start at `modules/<artifact>/` with production sources beneath `src/main/java/io/github/izuloom/korda/harness/` and mirrored test packages. Every owner supplies its build file, README, standalone consumer, declared negative tests and handoff.
+HBT-01 revision 3 · planned candidate. Execute the three workstreams concurrently once their own public Maven inputs are available. They do not wait for one another. The host-level joint matrix is separate and never adds a sibling build dependency. All paths below start at `modules/<artifact>/` with production sources beneath `src/main/java/io/github/izuloom/korda/harness/` and mirrored test packages. Every owner supplies its build file, README, standalone consumer, declared negative tests and handoff.
 
 ## harness-mcp
 
@@ -74,3 +74,71 @@ Preserve per-case process and package versions, grant epoch, target identity, di
 ### HE-T07 · Preparation persistence
 
 The HE binding owner implements PreparationKey, PreparationRow, PreparationStore and registration before wiring the handler. Add `PreparationRaceTest` and `PreparedRestartTest`. Barrier-start 32 reserves, use one winning ID, commit one plan, restart the owner and require the same ID and original fingerprint. Race two incompatible plans at revision 1. Exactly one can commit. Rotate authority or generation, change arguments and replay an approval without an observed receipt. Reject all unauthorized replays. No invoke before trusted consumption, at most one submit afterwards and zero submits from reconciliation. Run this section in `:harness-execution:check` and `:harness-execution:nativeTest`.
+
+## Execution and verification
+
+### 1. Independent work and producer bindings
+
+Assign one owner per public artifact. HM can implement discovery and invocation in parallel once McpBinding and the grant interface compile. HE can implement the journal contract suite and receipt projection while the planner is being built. HB can bind configuration against synthetic Boot settings before a real provider assembly is legally consumable. A public declaration's Java filename follows the top-level type. The table names the integration point responsible for behavior and acceptance. The host provides the durable PreparationStore, exercised through a shared conformance test within this module. Do not make the public MCP server, local sandbox provider or device host part of a production bridge POM.
+
+| Artifact | Public top-level types | Owned source or test file | Case | Observable requirement |
+|---|---|---|---|---|
+| DEC-harness-mcp | McpSelection, McpBinding | src/main/java/io/github/izuloom/korda/harness/mcp/internal/Discovery.java | HM-D01 | Stable schema and name digests across page orders. No stale directory. |
+| DEC-harness-mcp | McpGrantGate, McpTools | src/main/java/io/github/izuloom/korda/harness/mcp/internal/Invocation.java | HM-D02 | Atomic guarded call, bounded projection and one cancel request. |
+| DEC-harness-execution | ExecutionTemplate, GrantMapper | src/main/java/io/github/izuloom/korda/harness/execution/internal/Planner.java | HE-D01 | Exact workspace and spec digest, no widening or launch during plan. |
+| DEC-harness-execution | PreparationKey, PreparationRow, PreparationStore, PreparedExecution | src/main/java/io/github/izuloom/korda/harness/execution/internal/GrantBinding.java | HE-D02 | One reservation, one winning immutable plan, no ID reuse. |
+| DEC-harness-execution | ExecutionTools, ExecutionBinding | src/main/java/io/github/izuloom/korda/harness/execution/internal/BoundHandler.java | HE-D03 | One terminal projection and zero repeated effects across restart. |
+| DEC-harness-spring-boot-starter | HarnessProperties | src/main/java/io/github/izuloom/korda/harness/spring/HarnessProperties.java | HB-D01 | Defaults, overrides, unknown-key denial and safe diagnostics. |
+| DEC-harness-spring-boot-starter | HarnessAutoConfiguration | src/main/java/io/github/izuloom/korda/harness/spring/HarnessAutoConfiguration.java | HB-D02 | One owned lifecycle, no startup charge, no control of host-owned instances. |
+
+### 2. Exact MCP vectors
+
+Implement `src/test/java/io/github/izuloom/korda/harness/mcp/DiscoveryVectorsTest.java` and `InvocationRaceTest.java`. Independently construct the following fixtures without invoking a production name or digest helper. Preserve exact byte order, UTF-8 and no newline.
+
+- Input schema `{"type":"object","properties":{},"additionalProperties":false}` and absent output schema. Using 32-bit big-endian length prefixes, schemaDigest must be `4345d7ec6fc88319d755fd35af2a1db065124e9e91c1827235f17b4ead6fe274`.
+- Key (fixture,echo,1) maps to `mcp_549d13c3e99e07c581e79ab5307fe001b51a9229`. Key (fixture2,echo,1) maps to `mcp_8a234105363edb26c3e16084deb25c5715ad168f`. Reverse page order and require identical mapping. Change one schema byte and require a different digest and an invalidated binding.
+- Use `{}` with argument SHA-256 `44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a`. Submit an extra field, duplicate key, invalid Unicode and boundary-plus-one payload independently. Require zero writes. Verify one real call for the valid case.
+
+HM-D01 exercises empty allowed set, exact origin, expired grant, duplicate schema, conflicting schema, 32-page maximum, 33rd page, repeated cursor, 513th entry and byte budget exceeded by one. Count remote work before filtering. Hold the final page, rotate the peer revision and release. Expect VERSION with no partial result. Hold an authorization callback, rotate the revision after approval but before the guarded send, and require no transport write. Repeat with a public record rebuilt from visible fields. Assert the registry rejects a binding without issuer provenance.
+
+HM-D02 spins two concurrent invocations for different scopes and changes one epoch. The unaffected scope completes. The revoked result is withheld. Inject duplicate progress and nonmonotonic data, then race two cancellations against a terminal reply. Verify at most one cancellation transmission and one externally effective result. Receive 16,383 ASCII bytes followed by a supplementary scalar at a 16,384-byte limit. Preserve the prefix, emit no malformed suffix, mark truncation and return only an authorized reference. A resource link must cause zero HTTP or file reads. Recreate the peer after a dropped accepted write and assert the effect counter stays at one.
+
+### 3. Real protocol host acceptance
+
+HM-D03 extends HM-6. Run a clean external process using the reviewed public mcp-server version fetched directly from Central and an independently staged target bridge consumer. Bind to a disposable loopback endpoint with isolated test trust and an explicit grant. Register one no-argument echo returning a single text block `ok`. Exercise the modern profile and the traditional initialization handshake separately. Probe both approved transports, with a separately supervised child for stdio. Assert one advertised echo, one schema-validated invocation, exact bounded response, original correlation and a single server-side handler count. Revoke the tool while an old listing is held. The stale call cannot increase the counter. Stop and verify listener, child, stream and credential owner counts return to baseline. A package with no downloadable public server still permits independent HM-D01/02 research. Its live acceptance remains blocked.
+
+Require `:harness-mcp:nativeTest` with the public client, caller API and MCP core on every target. Verify actual guarded dispatch in the native consumer, including the stale-revision refusal and cancellation race. A successful Java fixture alone is insufficient. For G0 keep the tool worker separate. For M1 run the one-version graph, both protocols and the ADK test suite in a disposable compatibility consumer. A graph mismatch prohibits that host combination without weakening the independent bridge gate.
+
+### 4. Execution preflight and intent durability
+
+HE-D01 owns `src/test/java/io/github/izuloom/korda/harness/execution/PlanIdentityTest.java`. Recreate the execution producer's documented WS-A neutral binary vector literally within this module's fixture. Before selecting production resource limits, cross-check the framing oracle with ExecutionDigests.spec. Use ID e9, the producer's exact workspace and tool hash, arguments one and 二, one input mapped to the three bytes abc, CLOSED input, GAP output policy and one required result artifact. The base framing is 570 bytes and `1a5bae8e934e47f19683a0900553cf0d6e2496d6464a9a4c88d9bc4d13e57e38`. This is a codec probe only. The real controlled process fixture uses an approved actual binary, a newly measured digest and mandatory enforceable restrictions.
+
+Check grant mapping separately for changed subject, larger scope set, extended deadline, unrelated trace, substituted operation ID, target substitution and mutable files. Each must fail before submit. For an allowed request change the plan digest, policy, evidence, workspace generation and expiry independently between planning and approval. Verify a fresh decision is required and the old authorization cannot transfer.
+
+HE-D02 owns `PreparationStoreContractTest.java` and a test-only external database consumer. Create a table with the documented primary and unique keys. The independent baseline first inserts (run/call,e1,1,empty), then tries the same operation with e2, then installs p1 by revision-1 CAS and retries with p2. Require affected-row counts 1,0,1,0 and the stored winner (run/call,e1,2,p1). Repeat with 32 competing reservations, two valid plans and a process restart. All authorized equal requests recover one execution ID. One plan wins. Unauthorized or changed keys do not reveal the stored row. A lost commit ACK followed by identical commit returns the winner. A different plan cannot replace the existing row. Verify that an expired/tombstoned ID can never be reused.
+
+HE-D03 owns `IntentRecoveryTest.java`. Use an independent effect counter in the target process. Cut the owned driver at each barrier and reopen the same durable stores in a second process.
+
+| Last durable observation | Recovery procedure | Required proof |
+|---|---|---|
+| Reservation with no plan | Reload the immutable key and permit the side-effect-free preflight only. | Same execution ID and no launch. |
+| Stored plan without approval | Revalidate and present the exact original proposal if still current. | No automatic grant or process. |
+| Decision committed, no intent | Acquire latest authority before any consumption. Revoke in one trial. | Revocation consumes zero uses. A valid handoff consumes one use at most. |
+| Intent written, submit unobserved | Reconcile using the original ID. Simulate target unreachable. | Explicit unresolved ID. Never send a speculative retry. |
+| Target accepted, submit ACK missing | Reopen target observation and attach or inspect. | One target effect and original execution identity. |
+| Terminal receipt persisted, model handoff missing | Rebuild bounded projection from stored proof. | No second effect, one durable result. |
+| Cleanup pending, stale receipt after newer revision | Reconcile under current permission and compare receipt identity. | Newest valid revision prevails. Outstanding references clear only on actual cleanup proof. |
+
+HE-D04 runs the independent external host against public execution-sandbox and sandbox-mxc. On each admitted platform record actual provider, backend, native resource digest, enforced restrictions and execution identity. Use one fixed benign synthetic workload that reads authorized bytes abc and publishes exactly those three bytes through the approved artifact directory. Verify the resulting bytes and SHA-256 `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`. Revoke transfer before retrieval and observe zero leaked bytes. Request an unavailable mandatory capability and verify no process. Compare JVM and Native Image outcomes and release resources. A local provider that cannot enforce a mandatory policy cannot pass the successful real case. Keep remote execution in the separate post-publication placement matrix.
+
+### 5. Boot binding, wiring and lifetime
+
+HB-D01 owns `src/test/java/io/github/izuloom/korda/harness/spring/BindingContractTest.java`. Reproduce the independent Boot 4.2.0 Binder observation with MapConfigurationPropertySource, Bindable, a record with enabled, runTimeout and maxParallelTools and NoUnboundElementsBindHandler. Verify the four results recorded in Design before testing the complete starter properties. Test defaults, explicit 1500ms timeout, 7 parallel tools within a limit of 32, zero duration, malformed duration, 33 parallel tools, unknown property and credential-shaped input separately. The synthetic binder probe tests Boot behavior only. The production property constructor must also enforce the declared application bounds.
+
+HB-D02 owns `ManagedContextTest.java` and `src/integrationTest/java/io/github/izuloom/korda/harness/spring/ManagedRestartTest.java`. Use a non-web ApplicationContextRunner and a filtered loader. Missing classes, disabled settings and a preexisting host Harness yield zero starter-owned beans. A valid enabled configuration creates exactly one each of kordaHarnessBindings, kordaHarnessFactory, kordaHarness and kordaHarnessLifecycle. Remove required beans individually, inject competing unqualified identities and incompatible schema heads. All fail before the first provider send. Validate per-call ceiling reduction and the absence of automatically discovered tools.
+
+Launch a second actual non-web Boot JVM from the frozen candidate with the supported AI graph. Script one synthetic exchange and checkpoint. Force stop during startup, then independently at a pending tool and a pending usage delivery. On reopen, verify the same durable authority, no repeated side effect, one pending reference until settlement, no startup generation and no borrowed executor shutdown. Count lifecycle callbacks and owned close operations. Exactly one completion per callback, no inferred second close, no HTTP listener. Scan diagnostics, configuration failures and condition reports for synthetic secret canaries. No credential or message content may appear.
+
+### 6. Promotion decision
+
+Run each independent artifact's ENG-01 candidate verification and external-consumer matrix. Collect stable dispatch, effect, receipt, cancellation, drain and resource counts. Repeat each deterministic race at least 100 times with an isolated process, database or owner namespace. Use the protected ai-jvm lane only for the real Boot composition. A platform without an admitted backend must be explicitly unqualified. Hold promotion for any missing mandatory case, unverifiable receipt, leaked transfer, stale authority success or inconsistent resolved graph. Publish no artifact as part of this documentation task.
