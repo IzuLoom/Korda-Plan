@@ -1,8 +1,8 @@
 # First product checkout and shared build owner
 
-[Design input bb0117fa097db0dab5439686cbbf476d1d9f5128](https://github.com/IzuLoom/Korda-Design/blob/bb0117fa097db0dab5439686cbbf476d1d9f5128/docs/libraries/engineering.md) · H1 candidate · No implementation or publication.
+[Design input 6729cc4bbac9ec6ef29fbfe571b802cace594c2b](https://github.com/IzuLoom/Korda-Design/blob/6729cc4bbac9ec6ef29fbfe571b802cace594c2b/docs/libraries/engineering.md) · H1 candidate · No implementation or publication.
 
-API input · [Declaration inventory](https://github.com/IzuLoom/Korda-Design/blob/bb0117fa097db0dab5439686cbbf476d1d9f5128/docs/api/README.md)
+API input · [Declaration inventory](https://github.com/IzuLoom/Korda-Design/blob/6729cc4bbac9ec6ef29fbfe571b802cace594c2b/docs/api/README.md)
 
 **ENG-01** · Candidate. Execute in the future product checkout only. The files and commands below describe deliverables. The two documentation PRs do not run these product tasks.
 
