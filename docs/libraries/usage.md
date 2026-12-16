@@ -1,8 +1,8 @@
 # Implement capacity, capture and recovery
 
-[Design input 182d2d818b97918e38fabdeb7cfc1b16b570857d](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
+[Design input 9738dd486ea601e5e9d01553d2a2ba7996dc658b](https://github.com/IzuLoom/Korda-Design/blob/9738dd486ea601e5e9d01553d2a2ba7996dc658b/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/api/harness-api.md) · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/api/harness-adk.md)
+API input · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/9738dd486ea601e5e9d01553d2a2ba7996dc658b/docs/api/harness-api.md) · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/9738dd486ea601e5e9d01553d2a2ba7996dc658b/docs/api/harness-adk.md)
 
 USG-01 revision 2 · candidate. These packets contribute to existing publications. No usage JAR, separate build file or product billing integration. Follow the bound harness and usage contracts. The two artifact owners retain assembly and release responsibility. All vectors below are synthetic and have no monetary meaning.
 
