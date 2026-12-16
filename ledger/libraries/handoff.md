@@ -25,8 +25,10 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 
 ## Revision and recovery
 
-Design snapshot `6f2b99264221dde3273da1d8b39dfed967061eeb`. The [task graph](../../docs/libraries/graph.json) and [index](../../docs/libraries/README.md) have one active pin for all contracts. Prior checkpoint links record the earlier handoffs. Use the snapshot and packets for active inputs. The graph is ready for review. Declaration-by-declaration public catalogs are the next refinement starting from the independent base libraries.
+Design snapshot `6f2b99264221dde3273da1d8b39dfed967061eeb`. The [task graph](../../docs/libraries/graph.json) and [index](../../docs/libraries/README.md) have one active pin for all contracts. Prior checkpoint links record the earlier handoffs. Use the snapshot and packets for active inputs. The graph is ready for review. Freeze upstream declarations before each adapter.
 
+
+**API checkpoint** · [Reviewed declarations](https://github.com/IzuLoom/Korda-Design/tree/3cd2d918d3c36aef0ddfc3f2903bca01111d0ec4/docs/api) · 491 public types across 25 artifacts passed the isolated declaration check under JDK 27.0.1.1. These inputs supplement the behavior pin pending a final combined snapshot. No runtime qualification.
 
 Fetch both PR heads, inspect their base and head with gh, and compare the Design input to the recorded commit. Check out clean worktrees, run Python 3 with eng/ci/requirements.txt and run **python3 eng/ci/run.py --all** in each. Check the latest PR-specific CI / Verification separately. Do not trust the branch push check as a substitute. Read the last completed row before assigning unfinished work. Reconcile Design-only checkpoints by reviewing the new immutable input and attaching its Plan packet. Never force-push.
 
