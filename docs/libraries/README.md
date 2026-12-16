@@ -22,3 +22,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 - [DOC-01 · Implement the headless extraction family](documents.md)
 - [Implement isolation and the stable MXC adapter](sandbox.md)
 - [Device implementation and acceptance](device.md)
+- [First product checkout and shared build owner](engineering.md)
