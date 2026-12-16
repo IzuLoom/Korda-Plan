@@ -4,13 +4,13 @@
 
 ## Revision and recovery
 
-Design snapshot `3125eb4d2088e9a796622a7786d2d698a6dfdd95`. API inventory `3085c62288ffcdfc1e92c95c1c1730b94a6b8e02b8a8450ba18f5044e6198b16`.
+Design snapshot `553133052ba229002574f999f59ad1889d0341bd`. API inventory `f5ac529f1c3bb1ca78e6ad051c08a299e8f17aed7929c6e3b4baf3ca774f4618`.
 
-[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/3125eb4d2088e9a796622a7786d2d698a6dfdd95/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/3125eb4d2088e9a796622a7786d2d698a6dfdd95/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
+[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
 
 **Delivered** · 17 packet pairs, 35 planned artifacts including 9 conditional, 34 Java catalogs with 578 public top-level types. The BOM has no Java API. The existing MXC 0.2.0 is solely a public input, with all three platforms previously tested by the maintainer. The API review added typed preparation, immutable dispatch bindings and recovery of the same sandbox operation after loss of an approval response. ADK owns the agent loop. No model or release credential was used.
 
-**Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 614 class files including nested types, 4,208 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
+**Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 615 class files including nested types, 4,213 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
 
 **Decision review** · 17/17 packets with detailed design and test instructions. Completed packets in this pass: engineering, workspace, release, sandbox, execution, ci, device, execution-device, mcp, mcp-bridges, harness, usage, adk, harness-tools, documents, search, qualification. Next: compare both PR heads and run the cross-repository check below. Keep runtime gates pending.
 

@@ -1,8 +1,8 @@
 # Build a replayable execution contract and two independent runners
 
-[Design input 3125eb4d2088e9a796622a7786d2d698a6dfdd95](https://github.com/IzuLoom/Korda-Design/blob/3125eb4d2088e9a796622a7786d2d698a6dfdd95/docs/libraries/execution.md) · H1 candidate · No implementation or publication.
+[Design input 553133052ba229002574f999f59ad1889d0341bd](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/libraries/execution.md) · H1 candidate · No implementation or publication.
 
-API input · [execution-api declarations](https://github.com/IzuLoom/Korda-Design/blob/3125eb4d2088e9a796622a7786d2d698a6dfdd95/docs/api/execution-api.md) · [execution-local declarations](https://github.com/IzuLoom/Korda-Design/blob/3125eb4d2088e9a796622a7786d2d698a6dfdd95/docs/api/execution-local.md) · [execution-sandbox declarations](https://github.com/IzuLoom/Korda-Design/blob/3125eb4d2088e9a796622a7786d2d698a6dfdd95/docs/api/execution-sandbox.md)
+API input · [execution-api declarations](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/api/execution-api.md) · [execution-local declarations](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/api/execution-local.md) · [execution-sandbox declarations](https://github.com/IzuLoom/Korda-Design/blob/553133052ba229002574f999f59ad1889d0341bd/docs/api/execution-sandbox.md)
 
 Candidate work only. Read the pinned Execution contract and its Workspace inputs. Add the Sandbox input only for the isolated runner. Product ownership is `modules/<artifact>/`. Java file names below refer to one class per file in `src/main/java/io/github/izuloom/korda/execution/` with the stated package suffix. Tests mirror each package under `src/test/java/`. Each artifact's first lane owns its `build.gradle.kts`, package documentation, baseline, module guide and `src/consumerTest/`. The shared build owner alone registers projects and CI. Do not share test sources, provider internals, class directories or candidate JARs between artifacts.
 
