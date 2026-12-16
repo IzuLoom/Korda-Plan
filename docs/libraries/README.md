@@ -19,3 +19,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 - [Implement deterministic workspace leases](workspace.md)
 - [Build skills and harness-api independently](harness.md)
 - [Build the three release verification products](release.md)
+- [DOC-01 · Implement the headless extraction family](documents.md)
