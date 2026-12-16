@@ -1,6 +1,6 @@
 # Device implementation and acceptance
 
-[Design input f26916438b38c467c6e18bade0ab6cc9f357e093](https://github.com/IzuLoom/Korda-Design/blob/f26916438b38c467c6e18bade0ab6cc9f357e093/docs/libraries/device.md) · H1 candidate · No implementation or publication.
+[Design input fbf5013b0200085176387671cf4e0eb2a2f69e9a](https://github.com/IzuLoom/Korda-Design/blob/fbf5013b0200085176387671cf4e0eb2a2f69e9a/docs/libraries/device.md) · H1 candidate · No implementation or publication.
 
 DEV-C01 revision 1 · planned_candidate · implementation_authorized: false.
 
@@ -27,7 +27,7 @@ The first claim is `io.github.izuloom.korda:device-contracts:0.1.0`. Recheck Cen
 
 ## device-client-jdk
 
-**DEV-CLIENT** owns `modules/device-client-jdk/`. Start compiled work after `device-contracts:0.1.0` becomes available on Central and its POM, JAR and metadata match the approved hashes. Independently preflight Jackson Core 3.1.8 and the JDK WebSocket test peer. Use `--release 25`.
+**DEV-CLIENT** owns `modules/device-client-jdk/`. Start compiled work after `device-contracts:0.1.0` becomes available on Central and its POM, JAR and metadata match the approved hashes. Independently preflight Jackson Core 3.3.0 and the JDK WebSocket test peer. Use `--release 25`.
 
 1. Under `src/main/java/io/github/izuloom/korda/device/jdk/` write the connector, profile, connection, events and credential interfaces. Add `internal/JdkListener.java` and `internal/EnvelopeCodec.java`. Copy all callbacks, enforce UTF-8 byte limits across fragments, validate schema before allocating handlers and request one callback at a time. Make a second work lane own `internal/SerialWriter.java`, `Waiters.java` and `Reconnect.java` and test scheduler boundaries under a deterministic clock and random seed.
 2. Connect the two lanes in `DeviceConnector.java`. Do credential renewal, registration, heartbeats and one bounded writer before enabling the handler worker pool. Connect journal and inbox to real durable test ports for restart tests. Put an outbound and reverse demo in `consumers/jdk/`. It must obtain the candidate through metadata. No Boot on its compile or runtime path.
@@ -64,6 +64,6 @@ The first claim is `io.github.izuloom.korda:device-contracts:0.1.0`. Recheck Cen
 
 **DEV-NATIVE** runs on every designated OS/architecture on matching hosts. Build external consumers with GraalVM for JDK 25 or compatible locked newer release, no fallback. For the gateway use Boot native build tools 1.1.18 with separate clean enabled/disabled build-time graphs. Verify image identity in the running process. Exercise WSS trust, echo, authorization denial, disconnect/reconnect, resource close and every applicable negative test through the actual image. Missing reachability metadata, unavailable runners or unexecuted requests cannot be marked passed.
 
-**DEV-INTEROP** is a downstream qualification exercise using two machines, two gateway processes and the published coordinates in independent applications. No build edge between the adapters. Run JVM↔native, native↔JVM and native↔native with a real TLS proxy. Repeat the P and G cases over both directions with 250 ms latency and one 35s partition. Verify every durable key, cursor and permit, and no unexpected service or connection after drain. Keep the last compatible release pair available. On rollout regression disable admission, drain, preserve journals/epochs, restore the prior pair and re-run authorization, old-event and stale-lease cases. Do not lower the wire version without negotiation.
+**DEV-INTEROP** is a downstream qualification exercise using two machines, two gateway processes and the published coordinates in independent applications. No build edge between the adapters. Keep the Boot 3.1.8 and connector 3.3.0 Jackson graphs in separate processes. Validate wire bytes in both directions. Run JVM↔native, native↔JVM and native↔native with a real TLS proxy. Repeat the P and G cases over both directions with 250 ms latency and one 35s partition. Verify every durable key, cursor and permit, and no unexpected service or connection after drain. Keep the last compatible release pair available. On rollout regression disable admission, drain, preserve journals/epochs, restore the prior pair and re-run authorization, old-event and stale-lease cases. Do not lower the wire version without negotiation.
 
 Record scope, Design pin, resolved hashes, actual commands, platform, system and native tool versions, peer matrix, assertion counts, unexpected outcomes and next blocked cases in the sole handoff. No product acceptance can be claimed from documentation checks.
