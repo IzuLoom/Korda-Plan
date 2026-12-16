@@ -22,6 +22,20 @@ Fetch both PR heads, inspect their base and head with gh, and compare the Design
 
 On 2026-12-16 the effective rules for next returned no required checks. Rulesets 28739749 (Design) and 28739755 (Plan) target main and mxc only. The workflow runs on PRs to next. Passing CI and remote enforcement are distinct. No rule settings were changed.
 
+## Detailed review record
+
+The seven acceptance layers are in [IQ-01 through IQ-11](../../docs/libraries/qualification.md#execution-and-verification). The current binding has 205 case rows and 327 distinct artifact and scenario pairs. A scenario can exercise multiple types. These numbers count planned obligations, not test passes. Follow the [member extraction steps](../../docs/libraries/README.md#resolve-every-member) for exact JVM descriptors and line references. No generated listings belong in Git.
+
+| Review area | Decisions now bound | Recovery check |
+| --- | --- | --- |
+| Workspaces and execution | Leases, durable reservation, transfer and output watermarks, recovery pagination, explicit writer loss | Interrupt before/after launch, block the oldest delivery, reverse cursor ordering and reopen twice |
+| Device and tools | Authenticated relay, attenuated grants, typed progress/cancel, protocol and intent correlation | Lose route ownership, deliver obsolete progress or ACK, never send a second effect |
+| Sessions and usage | Encrypted slots, append with writer lease, original state per event, confirmed projection, key rotation, ancestor-aware usage | Reopen after lost ACK, deny scope drift, replay a partial provider stream and correct the same fact |
+| Documents and indexes | Byte and scalar positions, deterministic Unicode inputs, isolation, per-backend ranking and migration | Change version during citation, revoke grant before return and interrupt index swap |
+| Delivery | Resolver parity, candidate identity, Runner status independent of cleanup, complete matrix and mutation controls | Withhold a mandatory case, mutate evidence, restart verification and refuse an unconfirmed release |
+
+Mechanism probes use controlled fixtures. They do not establish product behavior. Recheck the 54-state one-effect abstraction in Design and its negative self-tests. Then run the full documentation suites in both checkouts and the immutable cross-repository check. For each work order use the same listing fingerprint and bind every member to actual tests before considering runtime evidence. Retain independent host blockers for PostgreSQL, physical OS families, trusted external services, real provider and native consumers. An incomplete or unavailable host is never a passing result.
+
 ## Previous PR checkpoints
 
 | Checkpoint | Design input | Result | Next work |
