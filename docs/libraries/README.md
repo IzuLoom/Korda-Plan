@@ -29,3 +29,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 - [SEARCH-01 · Implement version-safe search](search.md)
 - [Build a replayable execution contract and two independent runners](execution.md)
 - [Build and qualify the job executor and GitLab driver](ci.md)
+- [Deliver authorized MCP adapters independently](mcp-bridges.md)
