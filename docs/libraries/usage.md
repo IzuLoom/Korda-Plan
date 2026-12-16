@@ -1,10 +1,10 @@
 # Implement capacity, capture and recovery
 
-[Design input f27c1ab20ef914ceb8e28ddec097816be41583cd](https://github.com/IzuLoom/Korda-Design/blob/f27c1ab20ef914ceb8e28ddec097816be41583cd/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
+[Design input 819a2bec1e0245e6bc3d6b8fe03c2a1e8a628c6b](https://github.com/IzuLoom/Korda-Design/blob/819a2bec1e0245e6bc3d6b8fe03c2a1e8a628c6b/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/f27c1ab20ef914ceb8e28ddec097816be41583cd/docs/api/harness-api.md) · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/f27c1ab20ef914ceb8e28ddec097816be41583cd/docs/api/harness-adk.md)
+API input · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/819a2bec1e0245e6bc3d6b8fe03c2a1e8a628c6b/docs/api/harness-api.md) · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/819a2bec1e0245e6bc3d6b8fe03c2a1e8a628c6b/docs/api/harness-adk.md)
 
-USG-01 revision 1 · candidate. These packets contribute to existing publications. No usage JAR, separate build file or product billing integration. Follow the bound harness and usage contracts. The two artifact owners retain assembly and release responsibility. All vectors below are synthetic and have no monetary meaning.
+USG-01 revision 2 · candidate. These packets contribute to existing publications. No usage JAR, separate build file or product billing integration. Follow the bound harness and usage contracts. The two artifact owners retain assembly and release responsibility. All vectors below are synthetic and have no monetary meaning.
 
 ## harness-api
 
@@ -61,3 +61,68 @@ Own `modules/harness-adk/src/main/java/io/github/izuloom/korda/harness/adk/usage
 | UA-T05 | Send oversized tool output and overlapping parallel tools. Rotate the raw-access grant before reading the report. | Bounded context contains only authorized references. Tool statistics remain separate. No cross-scope raw material or unredacted logs. |
 
 Run `./gradlew :harness-adk:check` and the adapter's separately named fixture and cloud suites. Record tested POM graph, model operation, fixture version, observed sends, confirmed attempts and unresolved coverage by ID. A successful JVM fixture is insufficient evidence for production billing or real model support. No Native Image gate applies to the unsupported full ADK runtime. Pure arithmetic, APIs and ledger fixtures remain mandatory native checks.
+
+## Execution and verification
+
+### 1. Declare the slice once
+
+Implement USG-01 under the existing harness-api package and its usage subpackage. The API owner creates the public ID records in the parent package. The following table owns each usage declaration and names the coordinating file for its observable contract. Keep each actual type in its named Java file. The public UsageLedger remains an interface. Its package-private implementation lives in DefaultUsageLedger.java. No Google types are admitted to this publication.
+
+| Artifact | Public top-level types | Owned source or test file | Case | Observable requirement |
+|---|---|---|---|---|
+| DEC-harness-api | Count, CountState, Confidence, ContextBudget, BudgetInput, BudgetCalculator, ContextComponent, ConfirmedPrompt | src/main/java/io/github/izuloom/korda/harness/usage/BudgetCalculator.java | US-D01 | Checked reserves, exact digest, hard refusal and explicit uncertainty. |
+| DEC-harness-api | AttemptStatus, AttemptUsage, CallTimings, CaptureKind, Operation, Purpose, RawUsageRef, TokenVector | src/main/java/io/github/izuloom/korda/harness/usage/AttemptProjection.java | US-D02 | Failure, cache and metadata-only cases retain individual field presence. |
+| DEC-harness-api | UsageFactId, UsageObservation, StreamMode, IngestResult, IngestStatus, UsageSink | src/main/java/io/github/izuloom/korda/harness/usage/ObservationReducer.java | US-D03 | One physical send per fact, no inferred retry or duplicate adoption. |
+| DEC-harness-api | UsageCorrection, CorrectionReceipt, StoreHead, StoreEntry, StoreCommit, UsageStore | src/main/java/io/github/izuloom/korda/harness/usage/UsageLedger.java | US-D04 | Immutable corrected revisions, duplicate-before-CAS and replayable commits. |
+| DEC-harness-api | UsageEvent, UsageKind, UsageScope, UsageAccess, UsageService, UsageQuery | src/main/java/io/github/izuloom/korda/harness/usage/UsagePublisher.java | US-D05 | Scoped resume cursor, backpressure and revocation leave capture intact. |
+| DEC-harness-api | FieldSubtotal, Coverage, Grouping, UsageBreakdown, UsageSummary, UsageTotals, CallUsage, RollupOptions | src/main/java/io/github/izuloom/korda/harness/usage/UsageQueries.java | US-D06 | Stable group projections and exact rollup at a fixed watermark. |
+| DEC-harness-api | UsageLedger, UsageLedgers | src/main/java/io/github/izuloom/korda/harness/usage/UsageLedgers.java | US-D07 | Reopen preserves sequence, projections, unresolved IDs and pending delivery. |
+
+### 2. Capacity and normalized evidence
+
+US-D01 owns `src/test/java/io/github/izuloom/korda/harness/usage/BudgetCases.java`. Feed literal values to the public calculator. Use a fixed clock and freeze expected inputs before implementing. Run the same vectors through a consumer compiled independently of test sources.
+
+| I | W | P | R | M | Extra precondition | Required observable result |
+|---|---|---|---|---|---|---|
+| 8192 | absent | 1900 | 1024 | 192 | Independent, O=2048 | B=8000, remaining=6100, overflow=0, EXACT. |
+| 8192 | 8192 | 1900 | 1024 | 192 | Shared, O=2048 | B=6976, remaining=5076, overflow=0. |
+| 8192 | 8192 | 7000 | 1024 | 192 | Shared and exact | B=6976, remaining=0, overflow=24. No send until a fresh admissible count. |
+| absent | 8192 | 1900 | 1024 | 192 | Soft preview | Remaining upper bound 5076. Hard admission refuses. |
+| 8192 | absent | 1900 | 1024 | 192 | Shared evidence required | Upper bound 6100 for a preview only. COUNT_INCOMPLETE on hard admission. |
+| 8192 | absent | 1900 | 1024 | 192 | O=512 | INVALID_RESERVE, no count or generation retry. |
+| 100 | absent | 0 | 0 | 100 | Independent | Exact zero remaining and overflow. Margin 101 is invalid. |
+| 8192 | 8192 | 1900 | 1024 | 192 | Stale digest or incomplete input | UNKNOWN or hard COUNT_INCOMPLETE. Prior confirmed prompt is unchanged. |
+
+Add negative counts, omitted measured fields, zero input denominators, Long.MAX_VALUE and an overflowing combined subtraction. No wrapped signed quantities. Compare a preview against an unchanged request and a changed skill digest. Neither case creates a generation fact.
+
+US-D02 owns `AttemptProjectionTest.java`. Normalize A, B and B revision 2 from the arithmetic matrix above. Independently omit each raw field, first one at a time and then in pairs. Confirm cache omission leaves uncachedInput unknown. Confirm explicit zero remains present, derived-only totals are separated, cache conflict preserves a validated total and total conflict retains the provider proof without promoting the amount. Submit a no-text blocked response and a cancelled attempt with valid final usage. Both contribute only observed amounts. A status change cannot supply missing values. Validate that one COUNT, EMBED or CACHE operation has no effect on known GENERATE providerTotal.
+
+### 3. Ingestion and durable uniqueness
+
+US-D03 owns `ObservationReducerTest.java`. Use the compact UTF-8 array `["unit","cloud","a","GENERATE"]`. Its SHA-256 hexadecimal representation is `f879c1a2b8e7833fa6cdd0e3c0b9d177ef2fcaaf546f2a32555c755ff00ff8c2`. Apply snapshot order 900, 1300, 900-late, 1300-confirmed, then an ADK echo and two complete replays. Require one confirmed A=1300. Repeat in DELTA mode with numbered chunks (1,900), (3,100), (1,900), (2,300) and terminal index 3. Preview stays incomplete until gap closure. Inject a conflicting chunk (2,301) and verify quarantine without a second confirmed amount. Remove one chunk and close. No exact terminal claim.
+
+For the same logical request use physical attempts A1 failed with 12 observed and A2 succeeded with 18 observed. Select A2 once and replay the selection notification. Require known physical total 30, selectedResult=A2, two observed attempts and no new amount from the selection. Attempt to select A1 next. Expect conflict and no second selected value. Send a separate gap with a provider subtotal but no physical attempt. The known 30 remains, coverage is downgraded and no fictitious attempt is created.
+
+US-D04 owns `UsageStoreContractTest.java`. Race 32 independent writers using the same expectedSeq from the same head, then race duplicate source deliveries with different expectedSeq. One committed sequence per unique source. Duplicate source returns the original commit even if its expected sequence became stale. Changed bytes with the same ID must fail. Pause exactly after storage commit and before the callback. Reopen, resubmit identical evidence and assert a single pending event with an empty persisted cursor. Fail a stale correction before insertion. Confirm +10 exactly once when replacing B and a negative delta when a later valid revision decreases one field. Flip known to unavailable and require a coverage event and re-read in place of a fabricated negative amount.
+
+### 4. Read paths and fault injection
+
+US-D05 owns `UsagePublisherTest.java`. Use an empty cursor to subscribe. Persist an event, an eventless corroboration and another event while a snapshot reader is between pages. Subscribe again with the first issued cursor. Require only the later event. Compare identity and payload, never opaque token bytes. Request 0 and verify one terminal error. Hold a subscriber without demand while recording 300 changes. Bounded memory, no new model work, no dropped durable change or acknowledgment by that watcher. Revoke a subject between batches and replay a cursor under another subject and scope. Deny both. For a viewer, auditor and expired object compare authorized summary access, protected raw lookup and GONE.
+
+US-D06 owns `UsageQueriesTest.java`. Build independent child attempts with ancestor paths [], [r0], [r0,r1], including a middle node with no direct model call. For roots r0 and descendant r2 with totals 7 and 11, r0 inclusive=18, r0 direct-only=7, r1 inclusive=11 and session inclusive=18. Fork history without a request. Totals stay unchanged. Contradict the prefix, insert a cycle or assign a different session. Every invalid ancestry fails before storage. Repeat with 32 children and range queries at the exact inclusive lower and exclusive upper boundaries. Validate MODEL, OPERATION, PURPOSE, AGENT and STATUS groups against a fresh set-union oracle. No partially authorized group count. Sum Long.MAX_VALUE and 1 in one field. The subtotal exposes ARITHMETIC_OVERFLOW while independent fields are preserved.
+
+Use an independent SQL window oracle with input (fact,seq,revision,amount) = (A,1,1,1300), (B,2,1,1750), (B,3,2,1760). Filter seq ≤ watermark inside the subquery, use row_number partitioned by fact ordered by descending revision, and sum rank 1 only. At 1,2,3 require 1300,3050,3060. A variant filtering only after selecting latest revisions must fail at watermark 2. Preserve this negative control.
+
+US-D07 owns `UsageRecoveryProcessTest.java`. Start a clean ephemeral ledger and a durable consumer in separate runs. Before recovery, block writes. Stop the owned child immediately before source insert, between source and outbox writes, just after commit before notification, after first projection before ACK and after ACK. Reopen in another JVM. The first two lose the whole uncommitted mutation. The remaining cuts recover one committed entry, no duplicate delta and at most one externally effective projection. A repeated run-event delivery carries the original fact and revision. Interrupt flush and verify committed evidence still exists. Delete a required sequence in a disposable copy and fail with STORE_GAP. Disable old schema readers on migration until projection totals and outstanding ACKs match. Never copy production payloads into tests.
+
+### 5. Real SDK parser experiment and adapter ownership
+
+The adapter owner works under `modules/harness-adk/src/test/java/io/github/izuloom/korda/harness/adk/usage/`. Execute UA-D01 independently of model transport. In two clean JVMs load one pinned Gen AI JAR per process plus Jackson core, databind, datatype-jdk8 and datatype-jsr310 2.20.2 and annotations 2.20. The inspected JAR hashes were `1f13aeacc77c7d5428f1c824592fc9b797dec7dc9231eb019e42382e29b3e675` and `582520dfa94be016a151409b8e540ed37f4323edc7129eca071e74453dfec976`. Use the seven inputs from the Design parser matrix, inspect totalTokenCount, toolUsePromptTokenCount, firstHopPromptTokenCount and initialPromptTokenCount, then serialize and compare normalized keys. This is a controlled parser probe and does not replace effective G0, G1 or M1 dependency acceptance.
+
+UA-D02 in `StrictUsageInputTest.java` feeds the same raw usage subtrees through the bounded strict decoder. Duplicate, negative, fractional, too-large integers or malformed JSON must never enter a confirmed projection. Verify supplemental unknown fields can be retained only in an authorized raw subtree. Repeat with just the SDK object and require SDK_SNAPSHOT plus an explicit honesty check on unavailable raw input. No HTTP retry, secondary generation or use of a raw response body. Test 64 KiB plus one and a nested field at depth 33. Observe safe failures with no raw data in reports.
+
+### 6. Cross-owner handoff and qualification
+
+When revising declarations, compile the explicit ancestorRunIds, selectedResult and delivery cursor record constructors. Verify the prior v1 constructor fixture fails until migrated and mark the revision as a pre-publication design change. No binary compatibility claim for a previously released API. Migrate a trusted old fixture with known parentage and another with ambiguous lineage. Only the first may answer exact descendant queries. Rebind the immutable design commit and usage slice before accepting an ADK consumer.
+
+Run all US-D cases with the published JDK-only API and candidate consumer flags under ENG-01, independently of the Google runtime. Use fresh Maven and Gradle trees. Native Image must run the in-process deterministic ledger, admission, replay and cursor vectors on all supported hosts. Compare exact IDs under fixed inputs, deltas, revisions, error codes and grant outcomes. The JDBC provider process and Google parser suites keep their separate host and dependency qualifications. The full ADK runtime remains ai-jvm. Compare all actual profile results to the explicit expected-case inventory. Reject a skipped native exercise, missing durable restart evidence for a claimed provider, mismatched hashes, silent count substitution, hidden retry promoted to exact or any extra model send.
