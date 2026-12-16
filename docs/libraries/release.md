@@ -1,0 +1,58 @@
+# Build the three release verification products
+
+[Design input 18637eb4c20b6e90c7b3eb3886f233025ae99199](https://github.com/IzuLoom/Korda-Design/blob/18637eb4c20b6e90c7b3eb3886f233025ae99199/docs/libraries/release.md) · H1 candidate · No implementation or publication.
+
+**Packet REL-1 · candidate.** Use the Design revision and hashes in the Plan binding. Work under `modules/<artifactId>/` in the future product repository. Start with independent tests, use only the public Maven dependencies specified by REL-1 and record their resolved hashes. Every command below is a future acceptance command. Use a unique, disposable working directory for each verification lane. No publication, product edits or production secrets are required to read or validate this packet.
+
+## release-verification
+
+**Start** with no Korda product dependency. One owner creates the build file, versioned public declarations, package documentation, `src/test/resources/release/v1/` golden data and registered task names. The owner of shared product files handles the inclusion and convention changes. Use Java 21 bytecode, JUnit 6.1.3 tests and explicit Jackson streaming codecs. Confirm the runtime tree excludes Jupiter, Gradle and CI libraries.
+
+After those declarations are frozen, assign these disjoint work areas concurrently under `src/main/java/io/github/izuloom/korda/release/internal/`. Mirror each in the test tree. Each owner writes failing assertions before implementing the specified behavior. Only the public surface owner edits the public package.
+
+| ID and files | Ordered work | Required assertions |
+| --- | --- | --- |
+| REL-A · `plan/Resolver.java`, `FloorValidator.java` | Parse each setting, retain origins, normalize mode, validate ranges, compute budget and hash. | R01 and R02 |
+| REL-B · `run/Coordinator.java`, `PermitSet.java`, `BucketClock.java`, `ReplayReader.java` | Use injectable monotonic clock and bounded worker pool. Reserve indices, enforce global permits and deadlines, persist terminal counts and close. | R03–R06 |
+| REL-C · `integrity/Snapshot.java`, `CanonicalDigest.java`, `SecureFiles.java` | Validate inventory and root, open once, stream sizes and hashes, seal exact candidate. | R07 and R08 |
+| REL-D · `report/V1Codec.java`, `JUnitXmlReader.java`, `JmhReader.java`, `Writers.java` | Parse bounded external input, validate oracles, emit JSON, XML, summary atomically with redaction. | R09 and R10 |
+| REL-E · `gate/Matrix.java`, `Evaluator.java` | Recompute bindings then full coverage, apply failure precedence, sort findings, seal decision. | R11 and R12 |
+
+Run `./gradlew :release-verification:check` and `./gradlew :release-verification:nativeTest` in separate output roots. Run the external Java consumer against exactly the staged JAR and its public dependencies in each JVM and native lane. Send `R01–R12` both ways except JVM-only tooling. Compare normalized plan, counts, decision and error codes, excluding machine timestamps. Exercise all supported hosts. Validate closed-world JSON, XML, file and cryptography paths with no runtime configuration supplied by the test project for library internals.
+
+### Deterministic gate fixtures
+
+Use a virtual clock for exact deadlines. Add a real fork for cancellation and wall-clock rate validation. Real performance numbers must stay separate from virtual-time results.
+
+| ID | Input and operation | Expected result |
+| --- | --- | --- |
+| R01 | Enumerate levels in order. Override NORMAL with 17 at profile then 19 locally under a floor of 12. Submit zero and duplicate IDs. | 5000, 10000, 50000, 100000, 1000000. Effective 19 with override origin. Reject both malformed inputs and any formal override. |
+| R02 | COUNT 50,000 at 100/s across four workers, deadlines 300 s then 510 s. Pass negatives, overflow, unknown setting, weakened floor. | First plan fails before any worker. Second succeeds after 500 simulated seconds, 500 full buckets at 100. Reject each malformed plan. |
+| R03 | `bytes.roundtrip`, target `linux-x64`, root seed 0, four workers. Repeat with one worker. | Indices 0, 1 and 49999 yield -8222312744659368422, -6768895540768714820 and 4584092223501195950 under both schedules. Exactly 50,000 unique indices. |
+| R04 | DURATION 30 s at 60/s, each operation completes in 1 ms. Stall coordinator through second 7. BOTH minimum 3 over 5 s at 1/s. ONCE. | Baseline 1,800. Stalled run fails with missed slots, no burst. BOTH starts 5, completes 5 and waits until 5 s. ONCE starts 1. |
+| R05 | Fail index 7 then replay successfully. Swallow assertion at method boundary. Supply stale fixture hash. Hang one callback past deadline and separately interrupt caller. | Original failure and index preserved. Bad replay denied. No new admissions after failure, permits released or process marked for reap. |
+| R06 | Two contexts request same resource in reversed list order, then two disjoint sets. Run 1,000,000 no-op checks under 128 MiB JVM heap with streaming sink. | Shared resource peak 1, disjoint contexts overlap under two permits, no deadlock. Correct count, no allocation proportional to queued operation count. |
+| R07 | Single file bytes `abc`. Reorder inventory and map keys. Replace payload by `abd`, alter classifier, or drop marker. | SHA-256 `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad`. Equivalent order stable. Each mutation blocks. |
+| R08 | Race file swap with snapshot. Include absolute path, link, alias or oversized entry. | No bytes outside the root, no sealed successful result, no partial publication. |
+| R09 | XML declares one test and zero failures but contains a failed case with exit 0. Add empty XML, external entity, and JMH data with wrong unit in separate runs. | Assertion fails gate. Invalid inputs block without external fetch. Wrong unit cannot supply passing evidence. |
+| R10 | Attach a synthetic secret in exception text. Simulate interrupted rename, malformed JSON and unknown schema. | No leak in any report, no partial official result, trusted verifier blocks on missing output. |
+| R11 | Two required targets, all records fresh within a 60 s TTL. Omit one, age one to 61 s, skip one, or withhold a cleanup receipt. | Baseline PASS. Each variant INCOMPLETE. No cross-target credits. |
+| R12 | Duplicate evidence, mismatch job/attempt/plan, assertion failure plus missing target, or a failed attempt followed by success. | FAIL in every case. Report identifies both the failure and all missing cells. |
+
+The first release uses ordinary JUnit, external consumers, a separately controlled verifier and the mock portal. Never require the candidate plugin to certify its own prerequisites. Once the core has an approved public version, both extension and plugin development may proceed. Their consumption of the core must resolve the locked public coordinate in a clean cache.
+
+## release-verification-junit
+
+1. Under `src/main/java/io/github/izuloom/korda/release/junit/`, assign annotation, `ScenarioManifest` and `ScenarioDiscovery` to the discovery owner. The second owner implements `ReleaseExtension`, context lifecycle and worker integration after the annotation shape is fixed. Use the official Launcher and Jupiter engine. Keep fixture sources in `src/testFixtures/` or a dedicated consumer under this module.
+2. Run `./gradlew :release-verification-junit:check`. **R13** discovers one release ID alongside an ordinary untagged test. Assert a single setup/teardown and descriptor for one million operations. **R14** runs filtered, duplicate, disabled, aborted, dynamic, malformed signature, foreign resolver, teardown failure, swallowed error and zero-callback variants. Assert discovery or reconciliation failure and zero promotion in every invalid variant. Ordinary test resolution must be untouched.
+3. Run `./gradlew :release-verification-junit:nativeTest`. Use GraalVM Native Build Tools 1.1.21 and a clean consumer against the staged extension and public core. **R15** compares the recorded JVM manifest to the native executed descriptor set, assertions, operation count and results. Remove one selected method from the image in a negative fixture. Require blocked evidence. Verify actual native process execution and manual registration only for application-owned reflected members.
+
+## release-gradle-plugin
+
+1. Under `src/main/java/io/github/izuloom/korda/release/gradle/` the plugin owner implements plugin, extension, registration, classloader isolation, exact marker and implementation publications. In parallel after public task names freeze, task owners implement `tasks/{StageCandidates,VerifyCandidateResolution,CollectEvidence,ReleaseGateTask}.java` and test owners build fixtures in `src/functionalTest/`. Keep upload authority outside the plugin. A public Jupiter extension is required for final integration. Use an artifact-only fixture to develop independently while waiting.
+2. Run `./gradlew :release-gradle-plugin:validatePlugins :release-gradle-plugin:check :release-gradle-plugin:functionalTest`. **R16** uses Maven and Gradle with fresh caches and explicit pluginManagement on isolated single and multi-project builds. Never use TestKit plugin classpath injection in the marker test. Verify the exact implementation version from the marker, worker dependency isolation and stage-once execution. Delete the marker, alter implementation version and attempt sibling substitution. All must block.
+3. **R17** run a clean fixture twice with `--configuration-cache --parallel releaseGate` and unique output locations. Also run with configuration cache disabled. Compare decisions and task input ownership. Reuse configuration with identical non-secret inputs separately and assert a fresh execution of live gates. Test direct publication tasks, missing producer, `-x releaseGate`, custom upload task, bad policy and branch claims. Observe the mock upload endpoint, require zero authorized calls. Staging alone must still succeed and never invoke the final gate.
+4. Run `./gradlew :release-gradle-plugin:nativeTest`. **R18** applies the staged marker on JVM daemon 21 with the pinned wrapper and daemon 27 with reviewed compatible Gradle, then drives a real native consumer of the public core and extension. Require one PASS and one deliberately blocked native assertion. The plugin remains in the daemon. Compare readback hashes. Capture TestKit version, target JVM, toolchain, native executable digest and selected scenario IDs.
+5. **R19** implement the protected verifier rehearsal under the module's `src/functionalTest/` using disposable keys and local-only recording endpoints. Mutate the final bundle, replay expired evidence, replace the signer, use a nonce twice, change a protected tag and withhold a cleanup receipt. Each must yield zero authorized uploads. **R20** simulate VALIDATING → VALIDATED → PUBLISHING → PUBLISHED with one upload, one confirmation and public digest readback. Repeat with FAILED, missing deployment ID, accepted POST followed by transport loss, delayed readback and immutable mismatch. Assert no automatic promotion, duplicate transmission or replacement build. An unresolved readback after PUBLISHED opens an incident.
+
+**Stop and hand off** per public coordinate. Record independently verified input GAVs, POM and Gradle graphs, exact task commands, host identities, candidate digests, passed and blocked test IDs, fresh decision and cleanup receipts, unresolved risks and next consumer. Redact all logs. The mock endpoint proves control flow only. Actual signing and release require a separately authorized trusted run. A missing platform or public dependency blocks only its dependent lanes.

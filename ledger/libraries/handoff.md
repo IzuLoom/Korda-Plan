@@ -7,6 +7,7 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 | Architecture | [754c56f69f59fd096ea16ad07100af2ede2f4a6e](https://github.com/IzuLoom/Korda-Design/blob/754c56f69f59fd096ea16ad07100af2ede2f4a6e/docs/libraries/README.md) | Candidate scope and [dispatch order](../../docs/libraries/README.md) | Independent producer contracts, evidence and graph |
 | [workspace](../../docs/libraries/workspace.md) | [caf607d4cffa](https://github.com/IzuLoom/Korda-Design/blob/caf607d4cffab9dc5abe3c6b641a3b041c568a0c/docs/libraries/workspace.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [harness](../../docs/libraries/harness.md) | [a565c15d2c55](https://github.com/IzuLoom/Korda-Design/blob/a565c15d2c55a95d65d5f26aa21a5c415496eede/docs/libraries/harness.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
+| [release](../../docs/libraries/release.md) | [18637eb4c20b](https://github.com/IzuLoom/Korda-Design/blob/18637eb4c20b6e90c7b3eb3886f233025ae99199/docs/libraries/release.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
 ## Recovery
 
