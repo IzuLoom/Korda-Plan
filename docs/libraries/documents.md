@@ -1,8 +1,8 @@
 # DOC-01 · Implement the headless extraction family
 
-[Design input f3c5d39cb00b5faad0fd3a109b3591c85e51d0da](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/libraries/documents.md) · H1 candidate · No implementation or publication.
+[Design input a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/libraries/documents.md) · H1 candidate · No implementation or publication.
 
-API input · [documents-api declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/documents-api.md) · [documents-html declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/documents-html.md) · [documents-pdf declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/documents-pdf.md) · [documents-tika declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/documents-tika.md)
+API input · [documents-api declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/documents-api.md) · [documents-html declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/documents-html.md) · [documents-pdf declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/documents-pdf.md) · [documents-tika declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/documents-tika.md)
 
 Revision 2 · planned candidate. No product or publication authority. Use the immutable DOC-01 revision 1 Design input pinned by this plan. Read the parsing boundary and the selected format's section before writing files. Activate the locator API when two independent consumers require matching citation semantics. Activate each external format only on documented demand. Record the triggering consumer and sample class in the handoff. Do not create empty packages for disabled formats.
 

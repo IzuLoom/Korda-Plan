@@ -1,8 +1,8 @@
 # Build the three release verification products
 
-[Design input f3c5d39cb00b5faad0fd3a109b3591c85e51d0da](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/libraries/release.md) · H1 candidate · No implementation or publication.
+[Design input a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/libraries/release.md) · H1 candidate · No implementation or publication.
 
-API input · [release-verification declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/release-verification.md) · [release-verification-junit declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/release-verification-junit.md) · [release-gradle-plugin declarations](https://github.com/IzuLoom/Korda-Design/blob/f3c5d39cb00b5faad0fd3a109b3591c85e51d0da/docs/api/release-gradle-plugin.md)
+API input · [release-verification declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/release-verification.md) · [release-verification-junit declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/release-verification-junit.md) · [release-gradle-plugin declarations](https://github.com/IzuLoom/Korda-Design/blob/a4aa7cecaef8140ff0edcf07f93bdfa28e6bd6a2/docs/api/release-gradle-plugin.md)
 
 **Packet REL-1 · candidate.** Use the Design revision and hashes in the Plan binding. Work under `modules/<artifactId>/` in the future product repository. Start with independent tests, use only the public Maven dependencies specified by REL-1 and record their resolved hashes. Every command below is a future acceptance command. Use a unique, disposable working directory for each verification lane. No publication, product edits or production secrets are required to read or validate this packet.
 
