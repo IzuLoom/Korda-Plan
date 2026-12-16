@@ -4,15 +4,15 @@
 
 ## Revision and recovery
 
-Design snapshot `5e35fdf8b7e71d8558f600f61aee2fd9b8f0e4e2`. API inventory `fdf7f077ea5c95012e1992502dae87115c7c51bd6f37058e9771c66ae98d79e4`.
+Design snapshot `1a7b208cc8a335dea0706e5a644b9b12ee0b3f2f`. API inventory `fdf7f077ea5c95012e1992502dae87115c7c51bd6f37058e9771c66ae98d79e4`.
 
-[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/5e35fdf8b7e71d8558f600f61aee2fd9b8f0e4e2/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/5e35fdf8b7e71d8558f600f61aee2fd9b8f0e4e2/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
+[Behavior index](https://github.com/IzuLoom/Korda-Design/blob/1a7b208cc8a335dea0706e5a644b9b12ee0b3f2f/docs/libraries/README.md) · [Java surface](https://github.com/IzuLoom/Korda-Design/blob/1a7b208cc8a335dea0706e5a644b9b12ee0b3f2f/docs/api/README.md) · [Implementation packets](../../docs/libraries/README.md) · [Execution graph](../../docs/libraries/graph.json)
 
 **Delivered** · 17 packet pairs, 35 planned artifacts including 9 conditional, 34 Java catalogs with 583 public top-level types. The BOM has no Java API. The existing MXC 0.2.0 is solely a public input, with all three platforms previously tested by the maintainer. The API review added typed preparation, immutable dispatch bindings and recovery of the same sandbox operation after loss of an approval response. ADK owns the agent loop. No model or release credential was used.
 
 **Verified scope** · Linux x64, OpenJDK 27.0.1.1, per-artifact target 17/21/25, 34 independent declaration compilations, 620 class files including nested types, 4,251 descriptors verified with javap. Compiler inputs and reproduction appear in the API index. These are documentation checks. No product JAR, runtime scenario, cloud call, Native Image, marketplace upload or OS qualification was performed for the new modules. See each PR's latest CI / Verification for the current Actions result.
 
-**Decision review** · 17/17 packets with detailed design and test instructions. Completed packets in this pass: engineering, workspace, release, sandbox, execution, ci, device, execution-device, mcp, mcp-bridges, harness, usage, adk, harness-tools, documents, search, qualification. Next: compare both PR heads and run the cross-repository check below. Keep runtime gates pending.
+**Implementation rehearsal** · 1/17 paired addenda on this snapshot. Reviewed packets include workspace. Next independent checks include engineering, release, sandbox, device, mcp, harness, documents.
 
 **Next action** · Review the immutable design and graph together. In Plan run `python3 eng/ci/libraries.py --design ../Korda-Design`. Before an authorized implementation fetch the integrated Design history and add `--integrated`. A nonzero result while Design is pending is expected. If the merged SHA differs, compare trees and rebind the snapshot, manifest, all packet links and graph before dispatch. No mutable branch or superseded checkpoint can substitute.
 
@@ -24,7 +24,7 @@ On 2026-12-16 the effective rules for next returned no required checks. Rulesets
 
 ## Detailed review record
 
-The seven acceptance layers are in [IQ-01 through IQ-11](../../docs/libraries/qualification.md#execution-and-verification). The current binding has 205 case rows and 327 distinct artifact and scenario pairs. A scenario can exercise multiple types. These numbers count planned obligations, not test passes. Follow the [member extraction steps](../../docs/libraries/README.md#resolve-every-member) for exact JVM descriptors and line references. No generated listings belong in Git.
+The seven acceptance layers are in [IQ-01 through IQ-11](../../docs/libraries/qualification.md#execution-and-verification). The current binding has 208 case rows and 330 distinct artifact and scenario pairs. A scenario can exercise multiple types. These numbers count planned obligations, not test passes. Follow the [member extraction steps](../../docs/libraries/README.md#resolve-every-member) for exact JVM descriptors and line references. No generated listings belong in Git.
 
 | Review area | Decisions now bound | Recovery check |
 | --- | --- | --- |
