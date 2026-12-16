@@ -1,10 +1,10 @@
 # Assemble the Google ADK runtime
 
-[Design input 958c7fcd9b69451687872f8e07867dcd8da5cf4a](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
+[Design input 280e6461e1cdfc64771fd85107aa38b4cae169ac](https://github.com/IzuLoom/Korda-Design/blob/280e6461e1cdfc64771fd85107aa38b4cae169ac/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/harness-adk.md)
+API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/280e6461e1cdfc64771fd85107aa38b4cae169ac/docs/api/harness-adk.md)
 
-ADK-01 revision 3 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
+ADK-01 revision 4 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
 
 ## harness-adk
 
@@ -20,7 +20,7 @@ Own `modules/harness-adk/` including build script, README, `src/main/java/io/git
 
 | Owner | Inputs and exclusive paths beneath the adapter package | Steps and exit |
 |---|---|---|
-| AD-2 | AD-1, `cloud/` and `catalog/` | Build immutable profile validation, identity renewal, explicit Cloud client, catalog expiry and check reasons. Stub credentials with a sentinel. Confirm startup sends no generation and never uses an unrelated API key. |
+| AD-2 | AD-1, `cloud/` and `catalog/` | Build immutable profile validation, identity renewal, explicit Cloud client, catalog expiry and check reasons. Provide a scoped InstructionSource and stub credentials with a sentinel. Confirm startup sends no generation and never uses an unrelated API key. |
 | AD-3 | AD-1, `session/` and `recovery/` | Implement the journal codec, BaseSessionService adapter, outbox, fenced resume and migration reader. Supply a faulting in-memory fixture and a persistent test-only store reopened in an independent JVM. Prove checkpoint continuity without replaying effects. |
 | AD-4 | AD-1 and UA-1, `model/` and `context/` | Implement one metered BaseLlm decorator with explicit run and agent linkage, capacity check, no live path and controlled compaction. Pass metadata once to UA-2. Test reactive resubscription and cancellation with a counting transport. |
 | AD-5 | AD-1, `tool/` and `skill/` | Convert verified skill manifests into context and typed handlers into BaseTool adapters. Force expiry, changed input, denied and positive confirmation races. No direct ADK executor or implicit network tool. |
@@ -114,3 +114,17 @@ AD-J11 · Add `CheckpointOnlyEventTest` to integrationTest and aiJvmTest. Feed a
 | Binding | Public types | File | Cases | Observation |
 | --- | --- | --- | --- | --- |
 | DEC-harness-adk | JournalEvent, SessionJournal | src/main/java/io/github/izuloom/korda/harness/adk/ProtectedCodec.java | AD-J11 | Checkpoint-only events preserve the invocation and explicit terminal evidence. Unqualified state never triggers a new model call. |
+
+## Rehearsal cases
+
+1. AD-R01 · Compile an external module without project substitutions. Build with root worker, version 1 and a required InstructionSource. Test absent, duplicate, rejected and late source results. No lookup at construction or start. Resolve the UTF-8 bytes of `Read only.` without newline under `sha256:8403a3ab2c731506d50ec38764a1d009d44d8d24b7ddbe56a2d4dc2123ca6170`. Require one owned-buffer close and byte-for-byte text. Append LF under the original reference, inject invalid UTF-8 or exceed 65536 bytes. All return INSTRUCTION_INVALID and provider sends remain zero. With a separately hashed instruction containing literal braces and a sentinel state key, require the SDK's canonicalInstruction flag true and identical text.
+2. AD-R02 · Alias ToolKey(n,list,1) as `k_5043d1b794f04315b64b3e670f0b0a087a7f04f92931604ed53f25ec1007`. Verify a fresh alias for version 2, a reversed descriptor order, a forced hash collision under a test seam and a response using the original human name. Reversal changes nothing. Collision fails registration. An unknown alias has no resolver or effect. Register agent name user, repeated child name and incompatible selected leaf region separately. Zero model sends for each invalid tree.
+3. AD-R03 · Record a deterministic four-argument fresh Runner call with history [u1,a1,u2]. SDK prefix is [u1,a1], newMessage=u2. Confirm tool f1 with generated request c9 under invocation i7. Interpose an unrelated USER message or supply the wrong branch in separate negative fixtures. Neither may invoke the tool. Valid continuation correlates exactly once, invokes the original handler once and never resends u2. For an approved cold resume capture all six positions and verify i7 at position three. A repeated completed-root resume makes zero sends.
+4. AD-R04 · Record one non-partial SDK event at source seq 1 and an internal checkpoint at 2. Deliver each once through append and twice through the subscriber. Require two source receipts, a single visible projection and one committed terminal message. Crash between journal append and projection, then before ACK in separate runs. Require the same public result and no new physical attempt. Reject a RunFinished returned from a component callback. At stop the borrowed source, store and executor remain usable.
+
+AD-R01/02 run under check using the pinned SDK classes. AD-R03/04 run under integrationTest and the external aiJvmTest, using synthetic model outputs and real Runner/Session SPI wiring. Assert the ordered list of driver calls, not only totals. Use a protected provider smoke only under its separate authorization.
+
+| Binding | Public types | File | Cases | Observation |
+| --- | --- | --- | --- | --- |
+| DEC-harness-adk | HarnessBuilder, InstructionSource, AgentDefinition, Action, PolicyService | src/main/java/io/github/izuloom/korda/harness/adk/GoogleDriver.java | AD-R01, AD-R02 | Instruction bytes are explicit, aliases are stable and denied nodes send nothing. |
+| DEC-harness-adk | HarnessBuilder, JournalEvent, SessionJournal, Projection | src/main/java/io/github/izuloom/korda/harness/adk/JournalSessions.java | AD-R03, AD-R04 | A live turn, a cold continuation and a projection replay use distinct scheduler paths and one committed effect. |
