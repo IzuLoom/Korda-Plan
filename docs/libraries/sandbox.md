@@ -1,6 +1,6 @@
 # Implement isolation and the stable MXC adapter
 
-[Design input 05713d51df992e051937ca4979f185556d99e12f](https://github.com/IzuLoom/Korda-Design/blob/05713d51df992e051937ca4979f185556d99e12f/docs/libraries/sandbox.md) · H1 candidate · No implementation or publication.
+[Design input 182e619521cf01c44b4d833f6d4b1306f1b42082](https://github.com/IzuLoom/Korda-Design/blob/182e619521cf01c44b4d833f6d4b1306f1b42082/docs/libraries/sandbox.md) · H1 candidate · No implementation or publication.
 
 Candidate work on new libraries only. The public MXC package and project-tested platforms are baseline inputs. Do not rebuild the SDK, rerun its release program, add native classifiers or modify its sources. Read the pinned policy and adapter sections together. Scopes below are relative to `modules/<artifact>/` with class names denoting one file each beneath `src/main/java/io/github/izuloom/korda/sandbox/` and mirrored `src/test/java/`. The build owner alone registers shared CI. Each artifact lead owns its module script, API baseline, guide and external consumer.
 
@@ -9,7 +9,7 @@ Candidate work on new libraries only. The public MXC package and project-tested 
 **Start.** Require public workspace from Central for compilation. Parallel work on decision vectors and control simulations may start from the pinned specification. No MXC input for the policy artifact.
 
 1. **SB1** owns `build.gradle.kts`, package documentation, all public declarations and validation from the sandbox section except `Admission`, `SandboxDigests` and `Reaper`. Check canonical construction, immutability, caller-owned services, redacted diagnostics, no SDK names in signatures. Compile the host controls and lease journal test doubles. Keep simulated evidence visibly distinct.
-2. **SB2** after declaration freeze owns `Admission`, `SandboxDigests`, `NormalizedRequirements`, `AdmissionTest` and `DigestTest`. Encode the canonical hash vector with independent expected bytes in `src/test/resources/decisions/`. Exercise SB-A/B. The diagnostic result never contains a live ticket.
+2. **SB2** after declaration freeze owns `Admission`, `SandboxDigests`, `NormalizedRequirements`, `AdmissionTest` and `DigestTest`. Encode the canonical hash vector with independent expected bytes in `src/test/resources/decisions/`. Exercise SB-A/B. Match both SB-B framing vectors to the exact byte counts and lowercase SHA-256 values. From an independent package call `SandboxException.of` for an allowed code, then pass an unregistered native message and require rejection. The diagnostic result never contains a live ticket.
 3. **SB3** concurrently owns `Reaper`, `LeaseRecovery`, `ReaperTest` and `JournalCasTest`. Implement expiry scanning, heartbeat rules, externally fenced ownership, stop/empty/revoke order, receipts and quarantine. Inject a crash before and after each CAS boundary. Exercise SB-C. No signal by PID alone.
 4. **SB4** SB1 owner integrates the package, publishes reusable test *descriptions* in the module guide, runs external consumer acceptance with a fake backend and separately checks the absence of MXC, Spring, AI, native resources and runtime dependencies beyond workspace. The adapter is a separate later consumer. Policy publication must not wait on its own downstream artifact.
 

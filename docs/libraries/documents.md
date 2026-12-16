@@ -1,6 +1,6 @@
 # DOC-01 · Implement the headless extraction family
 
-[Design input 4cfbde5ed721415efd1a9243eadfe6743dfb5431](https://github.com/IzuLoom/Korda-Design/blob/4cfbde5ed721415efd1a9243eadfe6743dfb5431/docs/libraries/documents.md) · H1 candidate · No implementation or publication.
+[Design input 182e619521cf01c44b4d833f6d4b1306f1b42082](https://github.com/IzuLoom/Korda-Design/blob/182e619521cf01c44b4d833f6d4b1306f1b42082/docs/libraries/documents.md) · H1 candidate · No implementation or publication.
 
 Revision 1 · planned candidate. No product or publication authority. Use the immutable DOC-01 revision 1 Design input pinned by this plan. Read the parsing boundary and the selected format's section before writing files. Activate the locator API when two independent consumers require matching citation semantics. Activate each external format only on documented demand. Record the triggering consumer and sample class in the handoff. Do not create empty packages for disabled formats.
 
@@ -14,7 +14,7 @@ Each team may derive independent test fixtures from this pinned input now. Withi
 
 **DOC-A1 · Values.** No Korda dependency. In `main` add the public records/enums/interfaces from DOC-01, one type per file, plus `internal/Frame.java` and `internal/ScalarIndex.java`. Validate recursively on every construction, copy collections and redact record diagnostics. Build framing vectors before parser code. Check `test/ValueTest.java` and `test/PositionTest.java` first. Add `Positions.java` with quote lookup, explicit access checks and bounded split. Reject oversized split before constructing any chunk.
 
-**DOC-A2 · Text.** In the same package add `TextParser.java`, `DocumentException.java` and package-private `internal/BoundedRead.java`. Implement dispatch, deadline, grant and late publication checks before UTF-8 conversion. Use a monotonic fake clock behind a package-private test seam, blocking stream with a release latch and executor recording dispatch count. No public test hooks. `test/TextParserTest.java` and `test/ResourceTest.java` run the following contract cases. Put deterministic inputs under `cases/text/` or synthesize them using code points.
+**DOC-A2 · Text.** In the same package add `TextParser.java`, `DocumentException.java` and package-private `BoundedRead.java`. Implement dispatch, deadline, grant and late publication checks before UTF-8 conversion. Use a monotonic fake clock behind a package-private test seam, blocking stream with a release latch and executor recording dispatch count. No public test hooks. `test/TextParserTest.java` and `test/ResourceTest.java` run the following contract cases. Put deterministic inputs under `cases/text/` or synthesize them using code points.
 
 | ID | Input and action | Expected observable result |
 | --- | --- | --- |
