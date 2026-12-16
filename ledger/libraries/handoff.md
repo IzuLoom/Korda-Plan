@@ -20,6 +20,7 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 | [mcp-bridges](../../docs/libraries/mcp-bridges.md) | [80351f2c6a23](https://github.com/IzuLoom/Korda-Design/blob/80351f2c6a2395d217d46f62509c6477fdf905b8/docs/libraries/mcp-bridges.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [device](../../docs/libraries/device.md) | [64f89cb96b5f](https://github.com/IzuLoom/Korda-Design/blob/64f89cb96b5f6692daeb541738bf0241fa0aa21a/docs/libraries/device.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [execution-device](../../docs/libraries/execution-device.md) | [caa669f0c14d](https://github.com/IzuLoom/Korda-Design/blob/caa669f0c14d2bb4fae0558e332471e62dabc9cd/docs/libraries/execution-device.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
+| [harness-tools](../../docs/libraries/harness-tools.md) | [a6de4de9588b](https://github.com/IzuLoom/Korda-Design/blob/a6de4de9588b6c471eb3534feed6553f59b053b9/docs/libraries/harness-tools.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
 ## Recovery
 
