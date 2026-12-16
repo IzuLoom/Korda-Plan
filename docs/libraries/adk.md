@@ -1,6 +1,6 @@
 # Assemble the Google ADK runtime
 
-[Design input c91c8671f75c60094583068c3ba82c08d7801429](https://github.com/IzuLoom/Korda-Design/blob/c91c8671f75c60094583068c3ba82c08d7801429/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
+[Design input 3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7](https://github.com/IzuLoom/Korda-Design/blob/3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
 
 ADK-01 revision 1 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
 
@@ -11,7 +11,7 @@ Own `modules/harness-adk/` including build script, README, `src/main/java/io/git
 ### Freeze the graph
 
 1. AD-1 records the accepted public GAVs, Central hashes and verified dependency graph. Fetch Central POM and source JAR for each pinned SDK. Verify ADK Runner, App, BaseLlm, BaseSessionService, BaseTool and Gemini signatures against the Design fingerprints before coding. Inspect artifacts with `jar tf` and `javap -public`. Compare Gradle `:harness-adk:dependencies --configuration runtimeClasspath` to independent POM-only and Maven consumers. Record resolved Google auth, RxJava, Guava, protobuf, gRPC, Netty, Jackson 2/3, MCP, logging and optional provider paths. Run current CVE, notice and license checks. Never delete a dependency to conceal an incompatible tree.
-2. Freeze profile G0 = ADK 2.0.0, Gen AI 2.7.0 and upstream MCP 2.0.0. Profile G1 changes only Gen AI to 2.10.0, observed Central JAR SHA-256 `582520dfa94be016a151409b8e540ed37f4323edc7129eca071e74453dfec976`. Profile M1 changes only the G0 MCP graph to 2.2.1 for an isolated integration probe. Keep G1 and M1 separate, require an additional explicit combination test before considering both changes. A failed upgrade never silently changes G0. If baseline violates a security gate, block release and propose a reviewed update.
+2. Freeze profile G0 = ADK 2.0.0, Gen AI 2.7.0 and upstream MCP 2.0.0. Profile G1 changes only Gen AI to 2.10.0, observed Central JAR SHA-256 `582520dfa94be016a151409b8e540ed37f4323edc7129eca071e74453dfec976`. Profile M1 changes the G0 MCP family to 2.2.1 for an isolated integration probe, including its required NetworkNT closure with Jackson 3.2.1 core, databind and YAML and shared annotations 2.22. Audit the annotations change against the ADK Jackson 2 graph. Keep incompatible closures in separate processes. Keep G1 and M1 separate, require an additional explicit combination test before considering both changes. A failed upgrade never silently changes G0. If baseline violates a security gate, block release and propose a reviewed update.
 3. Record the absence or presence of native metadata in both SDKs and inspect official support statements for the exact version. Apply the ai-jvm profile per ADK-01. No custom compiler workaround. Keep the pure API and bridge native matrices intact. Never interpret a provider-only metadata entry as qualification of the ADK graph.
 
 ### Parallel implementation packets

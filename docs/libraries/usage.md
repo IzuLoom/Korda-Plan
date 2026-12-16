@@ -1,6 +1,6 @@
 # Implement capacity, capture and recovery
 
-[Design input 11b3e4ed9dda859f5018ef37b9d3ebe27c80e562](https://github.com/IzuLoom/Korda-Design/blob/11b3e4ed9dda859f5018ef37b9d3ebe27c80e562/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
+[Design input 3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7](https://github.com/IzuLoom/Korda-Design/blob/3a6498b959178de6a8c97d7b17b9bcc0f69e1ae7/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
 
 USG-01 revision 1 · candidate. These packets contribute to existing publications. No usage JAR, separate build file or product billing integration. Follow the bound harness and usage contracts. The two artifact owners retain assembly and release responsibility. All vectors below are synthetic and have no monetary meaning.
 
@@ -36,6 +36,7 @@ Create input and expected files separately under `src/test/resources/usage/`. St
 | US-T07 | Deliver identical observation IDs with conflicting bytes, unsorted cumulative chunks, a duplicated numbered delta and a missing delta. | Conflict quarantined. Old previews cannot regress terminal facts. Deltas counted once. Sequence gap stays provisional. |
 | US-T08 | Run 32 parallel child calls worth 10 each, place each in both child and root views and replay parent projection. Inject a crash before commit and after commit before ACK. | Union total 320, one fact per attempt, one authoritative outbox record per revision. Replay after restart is stable. |
 | US-T09 | Aggregate Long.MAX_VALUE and 1, then try -1. Use wall intervals [0,8) and [3,10). | Explicit overflow, invalid negative rejected. Elapsed time 10, worker sum 15. No wraparound or double-counted elapsed time. |
+| US-T11 | Compile an external host implementing all five UsageStore methods. Open schema 1 at (0,0). Race two different entries at expectedSeq=0, redeliver the winner, reopen the test store before ACK and replay its outbox. Advance ACK to 1, then attempt backward ACK and inject a sequence gap. | One commit and one STORE_CONFLICT. Duplicate returns seq 1. Same event ID after restart. One committed and acknowledged record. Invalid ACK and STORE_GAP fail. Durable startup rejects a memory-only store. Verify flush failure preserves pending work. |
 | US-T10 | Revoke raw access between pages, expire an object, replay a cursor under another tenant and corrupt the replay digest. | No unauthorized result, GONE for authorized expired lookup, no stale page data and no exact total from corrupted evidence. |
 
 Run `./gradlew :harness-api:check :harness-api:nativeTest` with at least 100 deterministic race permutations and compare every US-T assertion in an independent Java consumer. Missing assertions, skipped native runtime, any duplicate ledger mutation or a discrepancy hidden as zero blocks acceptance.
