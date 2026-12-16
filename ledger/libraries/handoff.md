@@ -19,6 +19,7 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 | [ci](../../docs/libraries/ci.md) | [d33425e35753](https://github.com/IzuLoom/Korda-Design/blob/d33425e3575348e140b8f14b40fefaaef0d07c73/docs/libraries/ci.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [mcp-bridges](../../docs/libraries/mcp-bridges.md) | [80351f2c6a23](https://github.com/IzuLoom/Korda-Design/blob/80351f2c6a2395d217d46f62509c6477fdf905b8/docs/libraries/mcp-bridges.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [device](../../docs/libraries/device.md) | [64f89cb96b5f](https://github.com/IzuLoom/Korda-Design/blob/64f89cb96b5f6692daeb541738bf0241fa0aa21a/docs/libraries/device.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
+| [execution-device](../../docs/libraries/execution-device.md) | [caa669f0c14d](https://github.com/IzuLoom/Korda-Design/blob/caa669f0c14d2bb4fae0558e332471e62dabc9cd/docs/libraries/execution-device.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
 ## Recovery
 
