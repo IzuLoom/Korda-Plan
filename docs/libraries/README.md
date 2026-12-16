@@ -32,3 +32,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 - [Deliver authorized MCP adapters independently](mcp-bridges.md)
 - [Implement the remote execution bridge](execution-device.md)
 - [Ship the three optional agent bridges](harness-tools.md)
+- [Join external consumers and decide release readiness](qualification.md)
