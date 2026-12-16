@@ -136,6 +136,15 @@ def name_fingerprint(names):
 def assignments(nodes, docs):
     """Parse only the five-column case bindings. A type can have multiple obligations."""
     results = {key: {} for key in nodes}
+    locations = {}
+    for packet, text in docs.items():
+        refs = {}
+        for number, line in enumerate(text.splitlines(), 1):
+            if line.startswith("| DEC-"):
+                continue
+            for label in set(re.findall(r"(?<![a-zA-Z0-9-])[A-Z][A-Z0-9-]*(?![a-zA-Z0-9-])", line)):
+                refs.setdefault(label, []).append(number)
+        locations[packet] = refs
     for packet, text in docs.items():
         require(text.count("\n## Execution and verification\n") == 1, f"{packet}: missing work order")
         for number, line in enumerate(text.splitlines(), 1):
@@ -153,9 +162,16 @@ def assignments(nodes, docs):
                     f"{at}: expected case ID, owned source and assertion")
             names = [name.strip() for name in owners.split(",")]
             require(len(names) == len(set(names)), f"{at}: repeated type")
+            case_refs = {}
+            for case in cases.split(","):
+                case = case.strip()
+                require(case not in case_refs, f"{at}: repeated case {case}")
+                case_refs[case] = {k: locations[k][case] for k in nodes[key]["packets"]
+                                   if case in locations[k]}
+                require(case_refs[case], f"{at}: no external test reference for {case}")
             for name in names:
                 require(re.fullmatch(r"[A-Za-z_$][\w$]*", name, re.ASCII), f"{at}: invalid type {name}")
-                entry = {"packet": packet, "file": path, "cases": cases, "assertion": assertion}
+                entry = {"packet": packet, "file": path, "caseLines": case_refs, "assertion": assertion}
                 rows = results[key].setdefault(name, [])
                 require(entry not in rows, f"{at}: duplicate assignment")
                 rows.append(entry)
@@ -341,7 +357,13 @@ if __name__ == "__main__":
     if args.integrated and not args.design:
         parser.error("--integrated requires --design")
     if args.design:
-        verify_design(result, args.design, args.integrated)
+        if args.task or args.waves or args.public is not None:
+            import contextlib
+            import sys
+            with contextlib.redirect_stdout(sys.stderr):
+                verify_design(result, args.design, args.integrated)
+        else:
+            verify_design(result, args.design, args.integrated)
     if args.waves:
         print(json.dumps(waves({n["id"]: n["acceptPublic"] for n in result["nodes"]
                                 if args.optional or n["activation"] == "standard"}, result["existing"])))

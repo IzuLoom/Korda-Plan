@@ -125,6 +125,7 @@ class Libraries(unittest.TestCase):
         binding = next(line for line in src.splitlines() if line.startswith("| DEC-workspace "))
         for bad in ("", binding.replace("TargetRef", "OtherRef"), binding + "\n" + binding,
                     binding.replace("DEC-workspace", "DEC-device-contracts"),
+                    binding.replace("WS-A", "WS-MISSING99"),
                     binding.replace("src/", "../src/"), binding.rsplit("|", 2)[0] + "|  |"):
             self.assertNotEqual(bad, binding)
             file.write_text(src.replace(binding, bad))

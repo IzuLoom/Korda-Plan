@@ -109,7 +109,7 @@ The output contains the sole owned directory, direct Central edges, acceptance-o
 
 ## Resolve every member
 
-The default assignment includes `typeCases` with one or more implementation files, exact scenario references and observable results per simple type. The graph holds an independent SHA-256 over the sorted simple names, ASCII with one LF per name. The immutable Design check recomputes it from the signature manifest. Documentation CI rejects moved, missing, duplicated or unowned rows. Each artifact has unique simple names. Usage contributes cases to harness-api. Platform alignment has only E11 and EB-05, no Java work items.
+The default assignment includes `typeCases` with one or more implementation files, exact scenario references and observable results per simple type. Each caseLines entry lists the Plan packet and all line numbers citing that scenario outside the mapping rows at this exact revision. Read the full scenario and associated tables. These references are checked for existence, not for runtime success. The graph holds an independent SHA-256 over the sorted simple names, ASCII with one LF per name. The immutable Design check recomputes it from the signature manifest. Documentation CI rejects moved, missing, duplicated or unowned rows. Each artifact has unique simple names. Usage contributes cases to harness-api. Platform alignment has only E11 and EB-05, no Java work items.
 
 For overload-by-overload work, check out the exact Design snapshot. Follow its API guide, adding `--listings ../fresh-abi` to the declaration check. Only after that command succeeds, run from Plan with the same sibling directory.
 
