@@ -1,8 +1,8 @@
 # Implement isolation and the stable MXC adapter
 
-[Design input bd683302e583d69dca7e4bfae673be6238665e1e](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/libraries/sandbox.md) · H1 candidate · No implementation or publication.
+[Design input dd2839fed7def6ba47783b3fb20d420a9030042b](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/libraries/sandbox.md) · H1 candidate · No implementation or publication.
 
-API input · [sandbox declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/sandbox.md) · [sandbox-mxc declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/sandbox-mxc.md)
+API input · [sandbox declarations](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/api/sandbox.md) · [sandbox-mxc declarations](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/api/sandbox-mxc.md)
 
 Candidate work on new libraries only. The public MXC package and project-tested platforms are baseline inputs. Do not rebuild the SDK, rerun its release program, add native classifiers or modify its sources. Read the pinned policy and adapter sections together. Scopes below are relative to `modules/<artifact>/` with class names denoting one file each beneath `src/main/java/io/github/izuloom/korda/sandbox/` and mirrored `src/test/java/`. The build owner alone registers shared CI. Each artifact lead owns its module script, API baseline, guide and external consumer.
 

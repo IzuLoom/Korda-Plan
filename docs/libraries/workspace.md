@@ -1,8 +1,8 @@
 # Implement deterministic workspace leases
 
-[Design input bd683302e583d69dca7e4bfae673be6238665e1e](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/libraries/workspace.md) · H1 candidate · No implementation or publication.
+[Design input dd2839fed7def6ba47783b3fb20d420a9030042b](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/libraries/workspace.md) · H1 candidate · No implementation or publication.
 
-API input · [workspace declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/workspace.md)
+API input · [workspace declarations](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/api/workspace.md)
 
 ## workspace
 

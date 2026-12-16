@@ -1,8 +1,8 @@
 # Assemble the Google ADK runtime
 
-[Design input bd683302e583d69dca7e4bfae673be6238665e1e](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
+[Design input dd2839fed7def6ba47783b3fb20d420a9030042b](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/bd683302e583d69dca7e4bfae673be6238665e1e/docs/api/harness-adk.md)
+API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/dd2839fed7def6ba47783b3fb20d420a9030042b/docs/api/harness-adk.md)
 
 ADK-01 revision 3 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
 
@@ -109,7 +109,7 @@ Use namespace n, subject u, app worker, userRef u1, sessionRef s1, session sess1
 
 Use `./gradlew :harness-adk:check :harness-adk:integrationTest :harness-adk:aiJvmTest` with ENG-01 inputs. Bind AD-J01/02/03/10 to check and AD-J03 through AD-J09 to integrationTest for both dialects. Run the entire set in the external JVM consumer on floor and JDK 27. Execute the real disconnection, independent SQL connections, OS process and restore scenarios. Report any unavailable database as INCOMPLETE. Capture dialect version, migration digest, ordered barrier IDs, row counts, pre/post digests, maximum outstanding work, handle counts and the diagnostic category. No raw protected content, SQL parameter values, wrapping material or cloud credentials in evidence. The separate cloudSmoke profile is never a substitute for these tests.
 
-AD-J11 · Add `CheckpointOnlyEventTest` to integrationTest and aiJvmTest. Feed a content-less checkpoint containing a valid invocation, nested immutable agent state, deleted artifact 2 and absent endOfAgent. Mutate the SDK input map after persistence, reopen in a fresh JVM and compare the canonical agent state, deletion and invocation byte-for-byte. Run separately with false, child true and completed root true. Only the verified completed root closes observation, with zero new provider or tool calls. Inject a class-bearing state value, depth 17, an unqualified compaction event and a synthetic requestedAuthConfigs marker in individual fixtures. Reject resume, never deserialize an arbitrary class and require no marker in the event, log or public error.
+AD-J11 · Add `CheckpointOnlyEventTest` to integrationTest and aiJvmTest. Feed a content-less checkpoint containing a valid invocation, nested immutable agent state, deleted artifact ID art2 and default endOfAgent=false. Mutate the SDK input map after persistence, reopen in a fresh JVM and compare the canonical agent state, deletion and invocation byte-for-byte. Run separately with false, child true and completed root true. Only the verified completed root closes observation, with zero new provider or tool calls. Inject a class-bearing state value, depth 17, an unqualified compaction event and a synthetic requestedAuthConfigs marker in individual fixtures. Reject resume, never deserialize an arbitrary class and require no marker in the event, log or public error.
 
 | Binding | Public types | File | Cases | Observation |
 | --- | --- | --- | --- | --- |
