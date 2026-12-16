@@ -1,10 +1,10 @@
 # H1 continuation
 
 Resume from the latest PR head targeting **next** in each repository. Work is limited to documentation and its validation. No product changes, merge or publication. Historical MXC permissions are out of scope.
-
 | Checkpoint | Design input | Result | Next work |
 | --- | --- | --- | --- |
 | Architecture | [754c56f69f59fd096ea16ad07100af2ede2f4a6e](https://github.com/IzuLoom/Korda-Design/blob/754c56f69f59fd096ea16ad07100af2ede2f4a6e/docs/libraries/README.md) | Candidate scope and [dispatch order](../../docs/libraries/README.md) | Independent producer contracts, evidence and graph |
+| [workspace](../../docs/libraries/workspace.md) | [caf607d4cffa](https://github.com/IzuLoom/Korda-Design/blob/caf607d4cffab9dc5abe3c6b641a3b041c568a0c/docs/libraries/workspace.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
 ## Recovery
 

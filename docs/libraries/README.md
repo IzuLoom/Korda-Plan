@@ -13,3 +13,7 @@ Read the [handoff](../../ledger/libraries/handoff.md) first. A Design checkpoint
 5. After each completed design or plan unit push the revision to its existing PR targeting `next`. Record the immutable design input, result, remaining blockers and next independent work in the canonical handoff. Do not store logs, probe code, binaries or credentials in either documentation repository.
 
 The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and Windows x64. Use the single published `io.github.izuloom.korda:mxc:0.2.0`. Only new consumer behavior, host admission and integration are in scope.
+
+## Packets
+
+- [Implement deterministic workspace leases](workspace.md)
