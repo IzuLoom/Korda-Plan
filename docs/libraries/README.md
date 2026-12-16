@@ -105,4 +105,4 @@ python3 eng/ci/libraries.py --task execution-sandbox --public mxc
 
 The output contains the sole owned directory, direct Central edges, acceptance-only hosts, exact API and behavior links, frozen API/ABI hashes, declaration counts, validation selectors and missing prerequisites. Read the linked E1–E4 and public surface sequence first. Run selectors from the future Korda checkout only. Task output has no approval or release authority.
 
-[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/f1ea193f990bfb7999030268205ec290a8c1b231/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/f1ea193f990bfb7999030268205ec290a8c1b231/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)
+[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/f27c1ab20ef914ceb8e28ddec097816be41583cd/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/f27c1ab20ef914ceb8e28ddec097816be41583cd/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)
