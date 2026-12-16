@@ -40,6 +40,15 @@ python3 eng/ci/libraries.py --public mxc,workspace,sandbox,execution-api
 
 Start when `compileMissing` is empty and all actual inputs and launch prerequisites in the packet are available. Finish only when `acceptMissing` is empty and every validation, review and host gate passes. A frozen candidate cannot satisfy another node. Only after readback of the authorized publication add its ID to the input set. Absent evidence blocks exactly the affected cells. `--optional` displays the nine conditional nodes. It cannot activate them.
 
+### Rehearse the entire schedule
+
+```bash
+python3 eng/ci/libraries.py --design ../Korda-Design --rehearse
+python3 eng/ci/libraries.py --design ../Korda-Design --rehearse --optional
+```
+
+These offline commands start from the existing MXC label. Each round names newly compilable artifacts, artifacts waiting for independent hosts, then hypothetical readbacks. They assume successful product checks and authorized publication **only inside the simulation**. Every required coordinate is individually removed as a negative control. Use `--task` for actual assignment. Its compileClosure and acceptClosure include transitive producer edges, even when a direct parent is already listed. Treat executionOrder as distinct invocations. Never concatenate producer and consumer selectors. A known public ID is a caller assertion, never evidence.
+
 ### Parallel publication example
 
 This is one conservative schedule from an empty new catalog. Run independent nodes and host cells concurrently. Dispatch immediately when an individual predecessor becomes public, including halfway through a row. Do not wait for every entry in the previous row.
@@ -105,7 +114,7 @@ python3 eng/ci/libraries.py --task execution-sandbox --public mxc
 
 The output contains the sole owned directory, direct Central edges, acceptance-only hosts, exact API and behavior links, frozen API/ABI hashes, declaration counts, validation selectors and missing prerequisites. Read the linked E1–E4 and public surface sequence first. Run selectors from the future Korda checkout only. Task output has no approval or release authority.
 
-[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/58196849c3908dd878c4ce35ba446fd36166c61d/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/58196849c3908dd878c4ce35ba446fd36166c61d/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)
+[Bound API inventory](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/api/README.md) · [Sandboxed ADK dispatch](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/libraries/adk.md#fixed-adk-integration-and-sandbox-routing)
 
 ## Resolve every member
 

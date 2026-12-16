@@ -1,8 +1,8 @@
 # First product checkout and shared build owner
 
-[Design input 58196849c3908dd878c4ce35ba446fd36166c61d](https://github.com/IzuLoom/Korda-Design/blob/58196849c3908dd878c4ce35ba446fd36166c61d/docs/libraries/engineering.md) · H1 candidate · No implementation or publication.
+[Design input 182d2d818b97918e38fabdeb7cfc1b16b570857d](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/libraries/engineering.md) · H1 candidate · No implementation or publication.
 
-API input · [Declaration inventory](https://github.com/IzuLoom/Korda-Design/blob/58196849c3908dd878c4ce35ba446fd36166c61d/docs/api/README.md)
+API input · [Declaration inventory](https://github.com/IzuLoom/Korda-Design/blob/182d2d818b97918e38fabdeb7cfc1b16b570857d/docs/api/README.md)
 
 **ENG-01** · Candidate. Execute in the future product checkout only. The files and commands below describe deliverables. The two documentation PRs do not run these product tasks.
 
@@ -76,3 +76,20 @@ All `DEC-` paths are relative to the assigned module unless explicitly rooted. T
 | Host SPI, default method, bridge | Drive through declared interface and concrete implementation with the same fixtures and test invalid downstream returns | No type erasure bypass, no duplicate action, no widened privileges. Every generated descriptor remains mapped to the observed case. |
 
 Collect observations as UTF-8 JSON lines in each isolated verification directory, one row per (artifact, declaration hash, binary owner, member, descriptor, case, profile, target). Fields `source,test,assertion,expected,observed,result` are required. Hash restricted payloads. Reject missing or duplicate keys, placeholder assertions, mismatched declaration hash, unrecognized results, skipped mandatory cases and values unequal after the permitted normalization. Compare with the full API member inventory before REL-1 evaluation. A documentation mapping alone never yields PASS. E4 tests a missing overload, wrong binary owner, absent bridge, unknown case, stale candidate and a correct count with one duplicate replacing another.
+
+## Rehearsal cases
+
+### Cold work order
+
+1. In fresh sibling checkouts run the documentation dependency install and both full checks. In Plan verify the Design pin, generate the task assignment and compare its two dependency closures. If this is a review run, continue with literal vectors and simulated inputs. Real implementation requires the integrated Design check, the approved source inventory and separate authority. The product build cannot begin in a documentation checkout.
+2. On the pinned product source record the wrapper digest, the enabled project list and baseline selector output. E1 registers `gradle/korda-libraries.json` and the build conventions. E2 implements the independent selector and required report join. E3 prepares vectors in parallel. Run the E4 fixture with no published sibling requirement first. For each activated product run `./gradlew projects`, `./gradlew :<id>:tasks --all` and `./gradlew checkAll --dry-run` before compiling. Missing checkAll, accidental task selection in another library or missing reader task is a build-convention defect.
+3. With C satisfied run the three pre-stage selectors from the assignment. Stage once. With Q satisfied use the five consumer selectors with a sealed candidate from a separate invocation. For each consumer, capture the task graph on the first invocation, then prove no producer or stale fixture ran. Never run the combined list as a release command. Aggregate only after every required cell closes. Actual publication is a separate protected action. Use the signed readback as the sole source of the next real availability input.
+4. If the candidate reader and producer share writable caches, the job is inconclusive even if bytes compare equal. Repeat from isolated directories after fixing the graph. An unavailable upstream stops only its precise closure. A single-platform result cannot satisfy a three-host gate. Keep assigned structures in the module directory and hand off the protected run manifest before reassignment.
+
+| Case | Input and action | Expected result and mutation control |
+| --- | --- | --- |
+| EB-06 | Registry enabled sandbox, workspace. Touch a workspace source and run `[mxc-aot][lib-workspace] Test`. Then touch both modules and repeat with lib-all. | First selection has the original :mxc:checkAot on Linux plus one workspace matrix. No :mxc:workspace task. The second has both module matrices once. A missing bracket, disabled ID or lib-workspace alone for both paths fails. Run the same cases against a rename, addition and deletion. |
+| EB-07 | Assign execution-device with only device-contracts, workspace, execution-api, execution-sandbox, sandbox-mxc, device-client-jdk and device-spring-boot-starter listed. Add sandbox, then mxc. Finally remove workspace. | Initially compileMissing is empty and acceptMissing is mxc,sandbox. Intermediate result misses only mxc. With both, neither lane is missing an ID. Removing workspace reblocks both. No network or staging fallback is allowed. |
+| EB-08 | Run the three BOM consumers against A0. Sort exact constraint triples by ASCII group and ID and emit each as group:artifact:version followed by one LF. | Two lines in order execution-api then workspace, SHA-256 `892ec4c5068c67e6061fc6040f0cb81e248ce10a65e671d134c92e54fe3bb7c1`. Missing final LF, changed constraint and runtime dependency all fail, the last by structural inspection even if the two-line hash matches. |
+| EB-09 | In an empty cache run the BOM javadoc selector, then change one documented version only. Substitute an empty selector or NO-SOURCE, then omit the module metadata payload on a regular module. | First run checks both rows. Each mutation fails independently. Missing metadata cannot be repaired by POM-only selection. |
+| EB-10 | After staging a valid candidate add a reader-to-jar dependency, switch a reader to the default build folder or mutate one staged file during the integration test. | Reject the first two before execution and detect the changed digest on final read in the third. No sign attempt, including after a zero exit. |

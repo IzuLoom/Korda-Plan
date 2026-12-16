@@ -325,8 +325,42 @@ def verify_design(data, folder, integrated=False):
     print(f"Verified {sha} against Git objects" + (" and origin/next ancestry" if integrated else " for review"))
 
 
+def inputs(nodes, row, phase):
+    """Only the first hop can introduce an acceptance-only host."""
+    found = set()
+    queue = list(row[phase])
+    while queue:
+        item = queue.pop()
+        require(item != row["id"], f"recursive input {item}")
+        if item not in found:
+            found.add(item)
+            if item in nodes:
+                queue.extend(nodes[item]["startPublic"])
+    return found
+
+
+def execution_order(node):
+    name = node["id"]
+    before = {"checkBoundaries", "check", "javadoc"}
+    return {
+        "beforeStage": [f":{name}:{t}" for t in node["validation"] if t in before],
+        "stageOnce": f":{name}:stageMaven",
+        "sealedReaders": [f":{name}:{t}" for t in node["validation"] if t not in before],
+        "protectedOnly": [":harness-adk:cloudSmoke"] if name == "harness-adk" else [],
+    }
+
+
+def public_ids(value):
+    if not value:
+        return set()
+    items = value.split(",")
+    require(len(items) == len(set(items)) and all(x and x == x.strip() for x in items),
+            "expected distinct comma-separated public IDs")
+    return set(items)
+
+
 def dispatch(data, known, optional):
-    """List exact prerequisites, without treating a computed wave as release evidence."""
+    """A supplied direct GAV cannot stand in for its transitive runtime inputs."""
     nodes = by_id(data["nodes"])
     require(set(known) <= set(nodes) | set(data["existing"]), "unknown public input")
     readiness = {}
@@ -334,10 +368,58 @@ def dispatch(data, known, optional):
         if name in known or (not optional and row["activation"] == "on-demand"):
             continue
         readiness[name] = {
-            "compileMissing": sorted(set(row["startPublic"]) - known),
-            "acceptMissing": sorted(set(row["acceptPublic"]) - known),
+            "compileMissing": sorted(inputs(nodes, row, "startPublic") - known),
+            "acceptMissing": sorted(inputs(nodes, row, "acceptPublic") - known),
         }
     return readiness
+
+
+def rehearse(data, optional, assignments_by_id):
+    """Advance a fictional publication set in memory only. No repository or product I/O."""
+    nodes = by_id(data["nodes"])
+    enabled = {k for k, v in nodes.items() if optional or v["activation"] == "standard"}
+    known = set(data["existing"])
+    trace = []
+    started = set()
+    controls = 0
+    while enabled - known:
+        missing = dispatch(data, known, optional)
+        compile_now = sorted(k for k in missing if k not in started and not missing[k]["compileMissing"])
+        started.update(compile_now)
+        join_now = sorted(k for k in missing if not missing[k]["acceptMissing"])
+        require(join_now and set(join_now) <= started, "stalled rehearsal or premature acceptance")
+        completed = []
+        for key in join_now:
+            row = nodes[key]
+            order = execution_order(row)
+            require(len(order["beforeStage"]) == 3 and len(order["sealedReaders"]) == 5,
+                    f"{key}: wrong stage split")
+            cases = {case for bindings in assignments_by_id[key].values()
+                     for binding in bindings for case in binding["caseLines"]}
+            if key == "bom":
+                cases = {"E11", "EB-05", "EB-08", "EB-09"}
+            require(cases, f"{key}: empty acceptance suite")
+            # Remove each required input in isolation, including every transitive leaf.
+            compile_set = inputs(nodes, row, "startPublic")
+            accept_set = inputs(nodes, row, "acceptPublic")
+            for absent in sorted(accept_set):
+                trial = dispatch(data, known - {absent}, optional)[key]
+                require(trial["acceptMissing"] == [absent] and
+                        trial["compileMissing"] == ([absent] if absent in compile_set else []),
+                        f"{key}: wrong phase for missing {absent}")
+                controls += 1
+            completed.append({"id": key, "profile": row["profile"], "order": order,
+                              "requiredInputs": sorted(accept_set), "cases": sorted(cases)})
+        # No consumer in this batch can borrow another candidate before its simulated readback.
+        trace.append({"round": len(trace) + 1, "start": compile_now,
+                      "awaitHosts": sorted(started - known - set(join_now)),
+                      "hypotheticalReadback": completed})
+        known.update(join_now)
+    require(enabled == started, "incomplete rehearsal")
+    return {"designPin": data["designPin"], "mode": "simulation-only",
+            "productExecuted": False, "releaseAuthorized": False,
+            "initial": sorted(data["existing"]), "count": len(started),
+            "missingInputControls": controls, "rounds": trace}
 
 
 if __name__ == "__main__":
@@ -350,20 +432,31 @@ if __name__ == "__main__":
     parser.add_argument("--task", choices=sorted(EXPECTED), help="print the packet and exact inputs")
     parser.add_argument("--members", type=Path,
                         help="add member work items for --task from Design's verified --listings folder")
+    parser.add_argument("--rehearse", action="store_true",
+                        help="simulate all start, acceptance and readback steps, no publication")
     args = parser.parse_args()
+    if args.rehearse and (args.waves or args.task or args.public is not None):
+        parser.error("--rehearse starts with existing inputs only and needs its own JSON stream")
+    if args.waves and (args.task or args.public is not None):
+        parser.error("--waves needs its own JSON stream")
     if args.members and (not args.task or args.task == "bom"):
         parser.error("--members requires a Java artifact selected with --task")
     result = validate()
     if args.integrated and not args.design:
         parser.error("--integrated requires --design")
     if args.design:
-        if args.task or args.waves or args.public is not None:
+        if args.rehearse or args.task or args.waves or args.public is not None:
             import contextlib
             import sys
             with contextlib.redirect_stdout(sys.stderr):
                 verify_design(result, args.design, args.integrated)
         else:
             verify_design(result, args.design, args.integrated)
+    if args.rehearse:
+        pages = {k: read(ROOT, AREA / (k + ".md")).decode() for k in result["inputs"]}
+        mapping = assignments(by_id(result["nodes"]), pages)
+        print(json.dumps(rehearse(result, args.optional, mapping), indent=2))
+        raise SystemExit(0)
     if args.waves:
         print(json.dumps(waves({n["id"]: n["acceptPublic"] for n in result["nodes"]
                                 if args.optional or n["activation"] == "standard"}, result["existing"])))
@@ -380,16 +473,23 @@ if __name__ == "__main__":
                 "gradleSelectors": [f":{args.task}:{t}" for t in node["validation"]]}
         packets = {k: read(ROOT, AREA / (k + ".md")).decode() for k in result["inputs"]}
         mapping = assignments(by_id(result["nodes"]), packets)[args.task]
+        nodes = by_id(result["nodes"])
         task["typeCases"] = mapping
+        task["compileClosure"] = sorted(inputs(nodes, node, "startPublic"))
+        task["acceptClosure"] = sorted(inputs(nodes, node, "acceptPublic"))
+        task["executionOrder"] = execution_order(node)
+        task["releaseAuthorized"] = False
+        if args.task == "bom":
+            task["platformCases"] = ["E11", "EB-05", "EB-08", "EB-09"]
         if args.members:
             listing = read(args.members.resolve(), Path(args.task + ".abi"))
             task["members"] = member_items(node, mapping, listing)
         if args.public is not None:
-            known = set(args.public.split(",")) if args.public else set()
+            known = public_ids(args.public)
             task["availability"] = dispatch(result, known, True).get(args.task, "already listed")
         print(json.dumps(task, indent=2))
     elif args.public is not None:
-        known = set(args.public.split(",")) if args.public else set()
+        known = public_ids(args.public)
         print(json.dumps(dispatch(result, known, args.optional), indent=2))
     elif not args.waves:
         print(f"Verified {len(result['inputs'])} packets and {len(result['nodes'])} artifact plans")

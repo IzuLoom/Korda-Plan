@@ -156,3 +156,44 @@ class Libraries(unittest.TestCase):
         proc = subprocess.run(command, cwd=self.base, text=True, capture_output=True)
         self.assertNotEqual(0, proc.returncode)
         self.assertIn("requires a Java artifact", proc.stderr)
+
+    def test_transitive_and_acceptance_only(self):
+        direct = set(self.rows["execution-device"]["acceptPublic"])
+        self.assertEqual(lib.dispatch(self.data, direct, False)["execution-device"],
+                         {"compileMissing": [], "acceptMissing": ["mxc", "sandbox"]})
+        complete = direct | {"mxc", "sandbox"}
+        self.assertEqual(lib.dispatch(self.data, complete, False)["execution-device"]["acceptMissing"], [])
+        self.assertEqual(lib.dispatch(self.data, complete - {"workspace"}, False)["execution-device"],
+                         {"compileMissing": ["workspace"], "acceptMissing": ["workspace"]})
+        self.assertEqual(lib.inputs(self.rows, self.rows["release-gradle-plugin"], "startPublic"),
+                         {"release-verification"})
+        self.assertEqual(lib.inputs(self.rows, self.rows["sandbox-mxc"], "startPublic"),
+                         {"workspace", "sandbox", "mxc"})
+        # A host's own acceptance gate is not part of the consumer closure.
+        self.rows["sandbox-mxc"]["acceptPublic"].append("skills")
+        self.assertNotIn("skills", lib.inputs(self.rows, self.rows["execution-device"], "acceptPublic"))
+
+    def test_rehearsal(self):
+        docs = {k: (self.base / lib.AREA / (k + ".md")).read_text() for k in self.data["inputs"]}
+        cases = lib.assignments(self.rows, docs)
+        for optional, size in [(False, 26), (True, 35)]:
+            report = lib.rehearse(self.data, optional, cases)
+            self.assertEqual(report["count"], size)
+            self.assertFalse(report["productExecuted"] or report["releaseAuthorized"])
+            self.assertEqual(len(report["rounds"]), 6)
+            self.assertGreater(report["missingInputControls"], 0)
+            groups = report["rounds"]
+            self.assertIn("execution-device", groups[2]["start"])
+            self.assertIn("execution-device", groups[3]["awaitHosts"])
+            self.assertIn("execution-device", [r["id"] for r in groups[4]["hypotheticalReadback"]])
+            all_ids = [r["id"] for g in groups for r in g["hypotheticalReadback"]]
+            self.assertEqual(len(set(all_ids)), size)
+            self.assertEqual("bom" in all_ids, optional)
+        cases["workspace"] = {}
+        with self.assertRaises(ValueError):
+            lib.rehearse(self.data, True, cases)
+
+    def test_reject_duplicate_inputs(self):
+        for value in ("workspace,workspace", "workspace,", ",mxc", " mxc"):
+            with self.assertRaises(ValueError):
+                lib.public_ids(value)
