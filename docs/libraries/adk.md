@@ -1,8 +1,8 @@
 # Assemble the Google ADK runtime
 
-[Design input a94793b4da0e09fab281b499bd933ce2397794ae](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
+[Design input 958c7fcd9b69451687872f8e07867dcd8da5cf4a](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/libraries/adk.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/harness-adk.md)
+API input · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/harness-adk.md)
 
 ADK-01 revision 3 · planned candidate. Use the pinned harness, usage and engineering contracts as inputs. This packet controls the orchestration adapter only. Model credentials, production releases and calls to paid services require separate authorization.
 

@@ -1,8 +1,8 @@
 # SEARCH-01 · Implement version-safe search
 
-[Design input a94793b4da0e09fab281b499bd933ce2397794ae](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/libraries/search.md) · H1 candidate · No implementation or publication.
+[Design input 958c7fcd9b69451687872f8e07867dcd8da5cf4a](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/libraries/search.md) · H1 candidate · No implementation or publication.
 
-API input · [search-api declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/search-api.md) · [search-sqlite declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/search-sqlite.md) · [search-lucene declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/search-lucene.md) · [search-pgvector declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/search-pgvector.md)
+API input · [search-api declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/search-api.md) · [search-sqlite declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/search-sqlite.md) · [search-lucene declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/search-lucene.md) · [search-pgvector declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/search-pgvector.md)
 
 Revision 2 · planned candidate · optional. Use the pinned SEARCH-01 and DOC-01 inputs. Activate when a named consumer shows a shared retrieval or permission gap. Pick SQLite for offline lexical queries, Lucene for measured scale or ranking needs and PostgreSQL for an authorized embedding corpus. Each engine can be selected independently. A consumer with no gap should use its engine's existing APIs. No provisioned secrets, live services or implementation are part of this packet.
 

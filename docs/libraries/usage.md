@@ -1,10 +1,10 @@
 # Implement capacity, capture and recovery
 
-[Design input a94793b4da0e09fab281b499bd933ce2397794ae](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
+[Design input 958c7fcd9b69451687872f8e07867dcd8da5cf4a](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/libraries/usage.md) · H1 candidate · No implementation or publication.
 
-API input · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/harness-api.md) · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/a94793b4da0e09fab281b499bd933ce2397794ae/docs/api/harness-adk.md)
+API input · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/harness-api.md) · [harness-adk declarations](https://github.com/IzuLoom/Korda-Design/blob/958c7fcd9b69451687872f8e07867dcd8da5cf4a/docs/api/harness-adk.md)
 
-USG-01 revision 2 · candidate. These packets contribute to existing publications. No usage JAR, separate build file or product billing integration. Follow the bound harness and usage contracts. The two artifact owners retain assembly and release responsibility. All vectors below are synthetic and have no monetary meaning.
+USG-01 revision 3 · candidate. These packets contribute to existing publications. No usage JAR, separate build file or product billing integration. Follow the bound harness and usage contracts. The two artifact owners retain assembly and release responsibility. All vectors below are synthetic and have no monetary meaning.
 
 ## harness-api
 
@@ -126,3 +126,18 @@ UA-D02 in `StrictUsageInputTest.java` feeds the same raw usage subtrees through 
 When revising declarations, compile the explicit ancestorRunIds, selectedResult and delivery cursor record constructors. Verify the prior v1 constructor fixture fails until migrated and mark the revision as a pre-publication design change. No binary compatibility claim for a previously released API. Migrate a trusted old fixture with known parentage and another with ambiguous lineage. Only the first may answer exact descendant queries. Rebind the immutable design commit and usage slice before accepting an ADK consumer.
 
 Run all US-D cases with the published JDK-only API and candidate consumer flags under ENG-01, independently of the Google runtime. Use fresh Maven and Gradle trees. Native Image must run the in-process deterministic ledger, admission, replay and cursor vectors on all supported hosts. Compare exact IDs under fixed inputs, deltas, revisions, error codes and grant outcomes. The JDBC provider process and Google parser suites keep their separate host and dependency qualifications. The full ADK runtime remains ai-jvm. Compare all actual profile results to the explicit expected-case inventory. Reject a skipped native exercise, missing durable restart evidence for a claimed provider, mismatched hashes, silent count substitution, hidden retry promoted to exact or any extra model send.
+
+
+## Rehearsal cases
+
+- US-R01 · Run the same three fixed positive indices with counts 2, 0 and 3 and terminal index 3 in each of the six permutations. Cut and reopen after every prefix, including an early terminal and a gap. All complete permutations yield one definitive revision, providerTotal=5 and one confirmation. Withhold index 2 entirely. No confirmation. Reinsert index 2 as explicit zero. Require confirmation without replacing terminal time. Duplicate index 2 under a second callback ID, then inject 1 at index 2. The former adds no amount, the latter is quarantined with unchanged known total. Try 257 unconsumed high indices and the exact 1 MiB boundary. No negative wrap or unbounded growth.
+- US-R02 · Use unit, cloud, a and b in the same generation rollup. Commit a=7 at submittedAt 10 ms, b=11 at 20 ms and a COUNT attempt g with counted input 41. At watermark 3 require known generation 18 and a separate COUNT.input=41. Correct a to 9 at commit 4. For [10,20) read 7 at watermark 3 and 9 at 4. Unbounded generation at 4 is 20. Group keys for models ("a","b:c","d") and ("a:b","c","d") must remain distinct. Confirm the exact fact keys for b and g are `3578216b28ab22f1186712db007ca405cb29e9912cc4edd7bb43de1bb9a366c8` and `f2b1b758b116d5f0f377579bee247ece557b716f3a16375bff4a2ccd1f018a63`. In a different session add only the blind spot for modelCallId c, observationId o1. Its key is `f5bac88d758324af1140748526b4d778630f3a45ef78f3e90102e644cc88213e`, with UNKNOWN coverage and zero physical attempts. A caller in another namespace or lacking the subject grant sees no counts.
+- UA-R03 · Commit a provisional observation at 1, confirmation at 2, eventless corroboration at 3 and coverage-only warning at 4. Kill after projecting entry 2 before ACK while an observer has watched through 4. Head remains (4,1). Restart at 2 with the same authority. One confirmed receipt, no reissued provider call, no projection for ordinal 3, one independent warning proof at 4, final head (4,4). Revoke authority at ordinal 2 on a fresh fixture. ACK stays 1 and later provider observations may still commit.
+
+Run US-R01/02 in the API's check and independent native consumer. Run UA-R03 under harness-adk:integrationTest and aiJvmTest in the guarded durable host. Include the input ordinals and expected effective watermark in the transcript, excluding raw provider objects.
+
+| Binding | Public types | File | Cases | Observation |
+| --- | --- | --- | --- | --- |
+| DEC-harness-api | UsageObservation, UsageStore, UsageSink, StoreEntry, TokenVector | src/main/java/io/github/izuloom/korda/harness/usage/ObservationReducer.java | US-R01 | All six orders and interrupted prefixes preserve terminal index, explicit zero and one confirmed amount. |
+| DEC-harness-api | UsageSummary, UsageScope, FieldSubtotal, UsageQuery, UsageBreakdown, UsageService | src/main/java/io/github/izuloom/korda/harness/usage/UsageQueries.java | US-R02 | Generation and count units remain separate, corrections respect exact query watermarks and original attempted-at. |
+| DEC-harness-adk | JournalCommit, HarnessBuilder | src/main/java/io/github/izuloom/korda/harness/adk/usage/UsageProjection.java | UA-R03 | An observer cannot advance the durable ACK and a coverage change cannot replace an authoritative proof. |
