@@ -1,8 +1,8 @@
 # Build and qualify independent MCP libraries
 
-[Design input 2548e6409f051aa12a16673724f078335c7f19a8](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/libraries/mcp.md) · H1 candidate · No implementation or publication.
+[Design input c208b7b536144fc0ee813ea6f45a0af10965b8ef](https://github.com/IzuLoom/Korda-Design/blob/c208b7b536144fc0ee813ea6f45a0af10965b8ef/docs/libraries/mcp.md) · H1 candidate · No implementation or publication.
 
-API input · [mcp-core declarations](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/api/mcp-core.md) · [mcp-client declarations](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/api/mcp-client.md) · [mcp-server declarations](https://github.com/IzuLoom/Korda-Design/blob/2548e6409f051aa12a16673724f078335c7f19a8/docs/api/mcp-server.md)
+API input · [mcp-core declarations](https://github.com/IzuLoom/Korda-Design/blob/c208b7b536144fc0ee813ea6f45a0af10965b8ef/docs/api/mcp-core.md) · [mcp-client declarations](https://github.com/IzuLoom/Korda-Design/blob/c208b7b536144fc0ee813ea6f45a0af10965b8ef/docs/api/mcp-client.md) · [mcp-server declarations](https://github.com/IzuLoom/Korda-Design/blob/c208b7b536144fc0ee813ea6f45a0af10965b8ef/docs/api/mcp-server.md)
 
 MCP-01 revision 3. Planned candidate. This packet covers three product coordinates and a cross-consumer qualification. No implementation, external account access, merge or publication is authorized. The pinned MCP design is the source of signatures, mapping rules, limits, evidence and fixture profiles. No device, AI or execution adapter is on the critical path.
 
