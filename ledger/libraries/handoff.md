@@ -13,6 +13,7 @@ Resume from the latest PR head targeting **next** in each repository. Work is li
 | [device](../../docs/libraries/device.md) | [f26916438b38](https://github.com/IzuLoom/Korda-Design/blob/f26916438b38c467c6e18bade0ab6cc9f357e093/docs/libraries/device.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [engineering](../../docs/libraries/engineering.md) | [dd371e9ee4e9](https://github.com/IzuLoom/Korda-Design/blob/dd371e9ee4e9f963cfdfaa189070ca1c698d3ea5/docs/libraries/engineering.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 | [usage](../../docs/libraries/usage.md) | [11b3e4ed9dda](https://github.com/IzuLoom/Korda-Design/blob/11b3e4ed9dda859f5018ef37b9d3ebe27c80e562/docs/libraries/usage.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
+| [mcp](../../docs/libraries/mcp.md) | [649969672327](https://github.com/IzuLoom/Korda-Design/blob/649969672327eef4ded6d51a63b896a025c8cba7/docs/libraries/mcp.md) | Candidate packet pushed | Verify pinned inputs and run the packet under separate implementation authority |
 
 ## Recovery
 

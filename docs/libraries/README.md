@@ -24,3 +24,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 - [Device implementation and acceptance](device.md)
 - [First product checkout and shared build owner](engineering.md)
 - [Implement capacity, capture and recovery](usage.md)
+- [Build and qualify independent MCP libraries](mcp.md)
