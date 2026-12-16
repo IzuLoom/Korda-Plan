@@ -17,3 +17,4 @@ The maintainer reports existing MXC tests complete on Linux x64, macOS arm64 and
 ## Packets
 
 - [Implement deterministic workspace leases](workspace.md)
+- [Build skills and harness-api independently](harness.md)
