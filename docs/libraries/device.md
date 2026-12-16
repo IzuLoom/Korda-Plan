@@ -1,6 +1,6 @@
 # Device implementation and acceptance
 
-[Design input fbf5013b0200085176387671cf4e0eb2a2f69e9a](https://github.com/IzuLoom/Korda-Design/blob/fbf5013b0200085176387671cf4e0eb2a2f69e9a/docs/libraries/device.md) · H1 candidate · No implementation or publication.
+[Design input 64f89cb96b5f6692daeb541738bf0241fa0aa21a](https://github.com/IzuLoom/Korda-Design/blob/64f89cb96b5f6692daeb541738bf0241fa0aa21a/docs/libraries/device.md) · H1 candidate · No implementation or publication.
 
 DEV-C01 revision 1 · planned_candidate · implementation_authorized: false.
 
