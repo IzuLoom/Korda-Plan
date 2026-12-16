@@ -1,8 +1,8 @@
 # Build skills and harness-api independently
 
-[Design input 70ee15d81d52f33637aac3d5881af3da378e0f9b](https://github.com/IzuLoom/Korda-Design/blob/70ee15d81d52f33637aac3d5881af3da378e0f9b/docs/libraries/harness.md) · H1 candidate · No implementation or publication.
+[Design input 2424c0f7c713156a7536a29d5e547c552a42deda](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/libraries/harness.md) · H1 candidate · No implementation or publication.
 
-API input · [skills declarations](https://github.com/IzuLoom/Korda-Design/blob/70ee15d81d52f33637aac3d5881af3da378e0f9b/docs/api/skills.md) · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/70ee15d81d52f33637aac3d5881af3da378e0f9b/docs/api/harness-api.md)
+API input · [skills declarations](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/skills.md) · [harness-api declarations](https://github.com/IzuLoom/Korda-Design/blob/2424c0f7c713156a7536a29d5e547c552a42deda/docs/api/harness-api.md)
 
 HNS-01 revision 4 · planned candidate. Inputs are the corresponding bound Design contracts, the usage slice for the API and the repository release gates. No cloud credential or live model belongs in these two builds. Public methods and constructors require declaration-level Javadoc, ownership notes and a matching consumer assertion.
 
