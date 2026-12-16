@@ -1,4 +1,13 @@
-# Korda.Mxc Plan
+# Korda library plans
+
+Start with the [headless library plans](docs/libraries/README.md) and [current phase](CURRENT-PHASE.md).
+Use one working PR per documentation repository targeting **`next`** only.
+English documentation and documentation CI are in scope. The earlier
+MXC records below remain available as a reference.
+
+[Resume the current batch](ledger/libraries/handoff.md)
+
+## Historical Korda.Mxc Plan
 
 This repository contains the Linux research program, pinned implementation
 specification and platform qualification plans for a Java 25 MXC SDK with FFM,
@@ -11,8 +20,7 @@ native runtime. Selection is internal; no separate product BOM, Dev/runtime
 artifact or native classifier is required.
 
 The current work qualifies Windows x64 against the upstream C ABI and exercises
-independent Maven consumers on the JVM and with GraalVM Native Image. Submit
-one PR per repository targeting **`mxc`**. The [current phase](CURRENT-PHASE.md)
+independent Maven consumers on the JVM and with GraalVM Native Image. This section describes the earlier MXC batch. The [current phase](CURRENT-PHASE.md)
 defines the scope and the [canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md)
 records execution and integration evidence.
 
@@ -30,7 +38,7 @@ records execution and integration evidence.
 5. [Independent integrated-plan review](docs/mxc/reviews/integrated-plan-review.md).
 
 Architecture and normative contracts live in
-[IzuLoom/Korda-Design `mxc`](https://github.com/IzuLoom/Korda-Design/tree/mxc).
+[IzuLoom/Korda-Design `mxc`](https://github.com/IzuLoom/Korda-Design/tree/next).
 The original Linux implementation graph pins one integrated Design commit.
 The [Design input index](docs/mxc/design-inputs.json) records the exact
 contract revisions and API, source and test bindings for its 29 task packets.
@@ -53,7 +61,7 @@ records its authorized scope and evidence and publishes no SDK.
 
 ```bash
 python3 eng/ci/run.py --all --install-dependencies
-python3 eng/ci/run.py --event pull_request --base origin/mxc --head HEAD --list
+python3 eng/ci/run.py --event pull_request --base origin/next --head HEAD --list
 ```
 
 [The CI registry](eng/ci/registry.py) owns document types and check dependencies.

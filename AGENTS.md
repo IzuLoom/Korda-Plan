@@ -9,8 +9,8 @@ authority. Planning status does not grant implementation or release authority.
 
 ## Integration
 
-Start from the current remote integration tip in an isolated task branch/worktree.
-Submit this integration as one PR per repository against `mxc`. Verify its base
+Start from the current remote `next` tip in an isolated task branch/worktree.
+Submit this integration as one PR per repository against `next`. Verify its `next` base
 before opening it. Integrate after review and applicable checks under existing
 authorization. Preserve published history and review the staged diff.
 
