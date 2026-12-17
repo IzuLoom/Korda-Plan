@@ -104,3 +104,39 @@ Mechanism probes use controlled fixtures. They do not establish product behavior
 - **Remaining items for downstream tasks**:
   - Downstream module owners add their real Java implementation under `modules/<id>/`, register `<id>` in `gradle/korda-libraries.json`, and run module qualification with `[lib-<id>]` / `[lib-all]` across all three real OS hosts (`ubuntu-24.04`, `macos-15` arm64, `windows-2025` x64) in `.github/workflows/libraries.yml`.
   - No Maven Central publication, formal tag, or production signing credential was used; official releases and Central readback remain separate.
+
+## Task-01 follow-up · E1–E4 review
+
+The review of [Korda PR 50](https://github.com/IzuLoom/Korda/pull/50) found that the integration task could finish without launching a Java program. A receipt could also use a different module's digest. The fixes on `fix/task-01-verification` target `next` from `438fd06d21c144bc93bf620cb2aab5983d967a29`.
+
+- **E1** · `0e1ba79` binds the requested GAV, profile, commit, descriptor contents and payload roster on each open. It activates strict Gradle locks, requires reviewed third-party pins, checks the runtime closure and both classpath scopes, and authenticates local resolver inputs before execution. Each mandatory Java probe needs an entry point and both required JVMs.
+- **E2** · `146b523` partitions the enabled catalog by module, checks both paths of copies and moves, and rejects skipped selectors, stale candidates and cross-module receipts. `96fc010` adds separate checks of the E4 candidate on real runners under `[build]`. `4bb0390` checks the complete set of 15 post-cleanup receipts against the catalog. `7085050` verifies retirement against the base public inventory and the ABI at its source revision. `4713256` runs the Windows-only read-only Git pack cleanup test with the native reader. The activation registry stays empty. This fixture cannot qualify a product.
+- **E3 / E4** · `0e1ba79` and `96fc010` keep the build and CI tests in Kotlin and the standalone applications in Java. The fixture checks the API listing, generated Javadoc, changed lock, Kotlin source rejection, failure propagation, binary linkage and behavior changes, and corruption of actual Maven and Gradle caches.
+
+### Evidence corrections
+
+The previous entry confused the Gradle 9.8.1 distribution digest (`dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`) with the wrapper JAR digest (`3b8a25775a69158b5ad2b1d17a80a88dc7b40a352a73eb27d06c612a7ce68e98`). Both match the publisher's checksums. The two REL-1 golden cases in `CandidateReadersTest` each describe one synthetic entry. Their hashes do not identify a library or BOM. Use the run-specific fixture manifests below.
+
+### Local verification
+
+Linux x86_64, Temurin 27.0.1.1+4, GraalVM CE 25.6.5.1, Gradle 9.8.1 and Maven 3.10.2. The four public MXC 0.2.0 payloads fetched from Maven Central matched every length and SHA-256 in `gradle/korda-public-inventory.json`. Ten test dependencies matched independent Central downloads. Local fixture GAVs were kept out of the public inventory.
+
+- In Design, run `python3 eng/ci/declarations.py --javac "$JAVA_HOME/bin/javac" --jobs 3 --listings ../fresh-abi` with the host paths from the API index. In Plan, run `python3 eng/ci/libraries.py --design ../Korda-Design --integrated --rehearse --optional --members ../fresh-abi`. Verified the Design ancestry, 34 rosters, 4,395 descriptors and 11,132 case links. These are declaration checks.
+- Run `python3 eng/ci/run.py --all` in each documentation checkout. Plan passed 5 checks and Design passed 9 checks.
+- Run `node --test .github/ci/*.test.mjs`, `node .github/ci/docs.mjs`, `actionlint`, `gitleaks git . --redact --no-banner --log-opts="origin/next..HEAD --diff-merges=first-parent"` and `./gradlew --no-daemon -p .github/ci check writeClasspath`. Passed 24 Node tests, 9 Kotlin CI tests, documentation links, workflow lint and secret scanning. The retirement test used a temporary Git history. It rejected an absent prior inventory, a mismatched ABI and an unknown public version. A real Gradle project passed the task execution gate and failed when its Javadoc selector was disabled.
+- A clean checkout with a new Gradle home passed `./gradlew --no-daemon help projects :mxc:tasks --all` and `node .github/ci/title.mjs --check-tasks <report>`.
+- In a separate checkout of `4bb0390a3226f4268a22b7ad76142b27e809ae5d`, run `./gradlew --no-daemon -p build-logic check --no-build-cache --continue` with JDK paths configured, an empty Gradle home, private Maven and temporary directories, and `KORDA_BOOTSTRAP_OUT` pointing to a fresh path. Passed in 21m15s with 58 successes and one Windows-only test excluded by its platform assumption. The two following commits changed only CI selection, its tests and the Windows workflow. The build and fixture sources matched the PR head.
+- Set `KORDA_BOOTSTRAP_IN` to a separate copy, `KORDA_BOOTSTRAP_DIGEST` to the producer digest and `KORDA_BOOTSTRAP_TASK` to each selector. Run `./gradlew --no-daemon -p build-logic verifyBootstrapHost` for `checkConsumers`, `checkCompatibility`, `checkExamples`, `integrationTest` and `nativeTest`. All five Linux receipts matched the export, including after cleanup. The E4 suite also ran four separate Gradle readers concurrently.
+- E9 ran the original and relocated binary with different trust files and rejected the stripped resource. E10 caught independent linkage and behavior mutations in the fixture. The external Java application exercised Central MXC 0.2.0 on JVM 25, JDK 27 and Native Image with runtime ID `linux-x86_64`. The initial JVM run correctly rejected a group-writable cache ancestor. The retest used private ancestors and restored their previous modes afterward.
+
+### Isolated E4 publications
+
+Each row gives the SHA-256 of the complete local candidate manifest at `4bb0390`. The source commit is part of that manifest. Other revisions produce their own digests.
+
+| Fixture GAV | Files | Manifest SHA-256 | Verification |
+| --- | ---: | --- | --- |
+| `io.github.izuloom.korda:workspace:0.1.0` | 5 | `5af7f55013eb315ed721861246ca114a693719c9d04a264874feabd7dbb918cc` | Verified disposable signatures, checksums and bytes after extraction. Fresh Java consumers used Maven, Gradle metadata and Gradle POM-only resolution. |
+| `io.github.izuloom.korda:sandbox:0.1.0` | 5 | `5156dc10506c34f3bd8cb3669c3ea9f876831a285c395a23b6fc850c913728ed` | Resolved the local workspace readback transitively without producer sources. Missing files, modified bytes, wrong inventory and corrupt caches failed. Cold and warm recovery passed. |
+| `io.github.izuloom.korda:bom:0.1.0` | 2 | `101c6014da0c1d7ee2cf18917a8555c52561a9a138d53101dcc23c1c46f099a8` | Only the POM and module metadata were staged. The three bare platform imports added no runtime JARs. |
+
+The sandbox and BOM checks cover fixture resolution and alignment. Only the workspace signing rehearsal is claimed here. Product qualification, live removal of a previously published library, E11, production signing and public release remain separate. No formal tag or upload to Maven Central occurred.
