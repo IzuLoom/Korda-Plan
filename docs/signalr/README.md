@@ -2,7 +2,7 @@
 
 The product checkout is [Korda](https://github.com/IzuLoom/Korda/tree/SignalR).
 All paths in task write scopes are relative to its root. The
-[Design index](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/index.json)
+[Design index](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/index.json)
 fixes the architecture. Test against the existing Microsoft protocol and
 clients. No Java UI, device agent, alternate RPC protocol or C# production
 server belongs to this batch.

@@ -5,8 +5,8 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "SignalR",
-    "commit": "07c7798234b10a14c1d8bace16970843af16d057",
-    "state": "candidate",
+    "commit": "d16fe4fe38708b95a9270cee854c8828fc9cceea",
+    "state": "integrated",
     "contracts": [
       {
         "id": "SR-ARCH",

@@ -1,13 +1,17 @@
 # SignalR-Java-01 handoff
 
-Design commit `07c7798234b10a14c1d8bace16970843af16d057`
+Design commit `d16fe4fe38708b95a9270cee854c8828fc9cceea`
 
 ## Current state
 
-The [Java server plan](../../../../docs/signalr/README.md) is a planning
-candidate against [Design PR 17](https://github.com/IzuLoom/Korda-Design/pull/17)
-targeting `SignalR`. The [graph](../../../../docs/signalr/implementation-graph.json)
-pins revision 2 of all eight contracts with exact SHA-256 hashes.
+The [Java server plan](../../../../docs/signalr/README.md) is integrated on
+`SignalR` via [Plan PR 42](https://github.com/IzuLoom/Korda-Plan/pull/42)
+(`b5348d202f2decea0bfe2527f9995323560ae061`) and bound to the integrated
+[Design PR 17](https://github.com/IzuLoom/Korda-Design/pull/17) merge commit
+`d16fe4fe38708b95a9270cee854c8828fc9cceea` on `IzuLoom/Korda-Design:SignalR`.
+The [graph](../../../../docs/signalr/implementation-graph.json)
+pins revision 2 of all eight contracts with exact SHA-256 hashes (`state: "integrated"`,
+`implementation_authorized: false`).
 Use JDK 27 only, with `--release 27` and class-file version 71.0.
 The Korda baseline is `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`.
 The Plan base is `6fab7e339dd5f4cc46f0c93d3353109b5bbe6881`.
@@ -16,7 +20,7 @@ No Java implementation, binary, deployment or publication was performed.
 
 ## Evidence
 
-The [baseline](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/research/baseline.md)
+The [baseline](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/research/baseline.md)
 records five successful Microsoft-to-Microsoft smoke pairs. On macOS arm64,
 Homebrew OpenJDK 27.0.1.1 ran the temporary Gradle packaging, declaration,
 token and Servlet probes. Both Spring host modes passed the probe checks.
@@ -50,10 +54,13 @@ Do not replace those live rulesets with repository examples.
 
 ## Review checkpoint
 
-[Plan PR 42](https://github.com/IzuLoom/Korda-Plan/pull/42) targets SignalR.
-Its [initial verification](https://github.com/IzuLoom/Korda-Plan/actions/runs/50328721892)
-passed. [Post-PR findings](../../../../docs/signalr/reviews/executor.md)
-are incorporated in the follow-up. Read the latest check suite on the PR
-before merging. The document run checked all eight Design blobs. The separate
-ancestry guard rejected the still-unmerged Design head as intended. There
-is no authorization to publish a library from a documentation change.
+[Design PR 17](https://github.com/IzuLoom/Korda-Design/pull/17) merged into
+`IzuLoom/Korda-Design:SignalR` at `d16fe4fe38708b95a9270cee854c8828fc9cceea`
+with push [Branch verification](https://github.com/IzuLoom/Korda-Design/actions/runs/50341648149)
+passing. [Plan PR 42](https://github.com/IzuLoom/Korda-Plan/pull/42) merged into
+`IzuLoom/Korda-Plan:SignalR` at `b5348d202f2decea0bfe2527f9995323560ae061`
+with push [Branch verification](https://github.com/IzuLoom/Korda-Plan/actions/runs/50341657647)
+passing. [Post-PR findings](../../../../docs/signalr/reviews/executor.md)
+are incorporated. This follow-up binds the plan to the integrated Design merge
+commit and passes `eng/ci/signalr.py --design ../Korda-Design --require-integrated`.
+There is no authorization to publish a library from a documentation change.
