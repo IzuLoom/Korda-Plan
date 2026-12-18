@@ -8,15 +8,20 @@ The [Java server plan](../../../../docs/signalr/README.md) is integrated on
 `SignalR` via [Plan PR 42](https://github.com/IzuLoom/Korda-Plan/pull/42)
 (`b5348d202f2decea0bfe2527f9995323560ae061`) and bound to the integrated
 [Design PR 17](https://github.com/IzuLoom/Korda-Design/pull/17) merge commit
-`d16fe4fe38708b95a9270cee854c8828fc9cceea` on `IzuLoom/Korda-Design:SignalR`.
+`d16fe4fe38708b95a9270cee854c8828fc9cceea` via
+[Plan PR 43](https://github.com/IzuLoom/Korda-Plan/pull/43)
+(`fb6e8d06b756641b90f4c4c9b66d1eafad84c230`).
 The [graph](../../../../docs/signalr/implementation-graph.json)
 pins revision 2 of all eight contracts with exact SHA-256 hashes (`state: "integrated"`,
 `implementation_authorized: false`).
+Task-01 (`SR-BUILD` and `SR-CI` build/CI wiring) landed on `IzuLoom/Korda:SignalR`
+via [Korda PR 57](https://github.com/IzuLoom/Korda/pull/57) at merge commit
+`770e9a94f9c03a2f392f407dd6fa89b3920460c2`.
 Use JDK 27 only, with `--release 27` and class-file version 71.0.
-The Korda baseline is `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`.
-The Plan base is `6fab7e339dd5f4cc46f0c93d3353109b5bbe6881`.
-The Design base is `c6a797f9c6f91b7e78790d856831b00fc8565667`.
-No Java implementation, binary, deployment or publication was performed.
+The Korda baseline before Task-01 was `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`.
+The Plan base before PR 42 was `6fab7e339dd5f4cc46f0c93d3353109b5bbe6881`.
+The Design base before PR 17 was `c6a797f9c6f91b7e78790d856831b00fc8565667`.
+No product SignalR server source, library publication or deployment was performed.
 
 ## Evidence
 
@@ -60,7 +65,29 @@ with push [Branch verification](https://github.com/IzuLoom/Korda-Design/actions/
 passing. [Plan PR 42](https://github.com/IzuLoom/Korda-Plan/pull/42) merged into
 `IzuLoom/Korda-Plan:SignalR` at `b5348d202f2decea0bfe2527f9995323560ae061`
 with push [Branch verification](https://github.com/IzuLoom/Korda-Plan/actions/runs/50341657647)
-passing. [Post-PR findings](../../../../docs/signalr/reviews/executor.md)
-are incorporated. This follow-up binds the plan to the integrated Design merge
-commit and passes `eng/ci/signalr.py --design ../Korda-Design --require-integrated`.
-There is no authorization to publish a library from a documentation change.
+passing. [Plan PR 43](https://github.com/IzuLoom/Korda-Plan/pull/43) merged into
+`IzuLoom/Korda-Plan:SignalR` at `fb6e8d06b756641b90f4c4c9b66d1eafad84c230`
+with push [Branch verification](https://github.com/IzuLoom/Korda-Plan/actions/runs/50342310010)
+passing, binding the plan to the integrated Design commit and passing
+`eng/ci/signalr.py --design ../Korda-Design --require-integrated`.
+[Post-PR findings](../../../../docs/signalr/reviews/executor.md) are incorporated.
+
+## Task-01 · SR-BUILD and SR-CI
+
+- **Branches and revisions**:
+  - `IzuLoom/Korda` `task/SR-BUILD`: `6cc48c96ff03a9e3f86ea4ba28e41780ac41b863` (19 files strictly inside `SR-BUILD` write scopes).
+  - `IzuLoom/Korda` `task/SR-CI`: Commit 1 `d8f63b4a9c3bcaaae38a920ee24735db419976f5` (7 runnable CI files), Commit 2 `6ebed41781fda2c867d0158df911ad3f35b7350d` (staged `.github/ci/scopes.json` entries preserved on `task/SR-CI` for progressive producer activation per `SR-B03`).
+  - Joint PR branch `task/signalr-task-01-build-ci`: `399d5fc7f91eeacb40b5b3a096baf5a1f4dda80e` (26 files combining `SR-BUILD` + `SR-CI` Commit 1).
+  - Integrated via [Korda PR 57](https://github.com/IzuLoom/Korda/pull/57) (`[ci][build]`) onto `IzuLoom/Korda:SignalR` at merge commit `770e9a94f9c03a2f392f407dd6fa89b3920460c2`.
+- **CI verification**:
+  - PR run [50348411629](https://github.com/IzuLoom/Korda/actions/runs/50348411629): `Read PR scopes`, `Check CI`, `Check shared Gradle build logic`, `security / CodeQL (actions)`, `security / CodeQL (java-kotlin)`, `security / Secret scan`, `security / Dependency review`, and `CI / Verification` all succeeded.
+  - Post-merge run [50349050094](https://github.com/IzuLoom/Korda/actions/runs/50349050094) on actual merge commit `770e9a94f9c03a2f392f407dd6fa89b3920460c2`: all selected checks and `CI / Verification` succeeded.
+- **Verified toolchains and local tests**:
+  - Linux x64 isolated toolchains: Temurin JDK 27 GA `27.0.1.1+4` (SHA-256 `005e57ee860978acfeeff1be2b30f770664fe2b941e9b803c61c76992086d107`), Temurin JDK 25 GA `25.0.5.1+2-LTS` (SHA-256 `760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0`), Apache Maven `3.10.2` (`bin@zip` SHA-256 `7d69999d218e025cf1c14691ba748a09706e47999bd505009403cef9d757c2df`), Gradle Wrapper `9.8.1` (SHA-256 `dce76f55f8e251a3a1f130eb120f30b3d271de2b76c9b0729d316b5a1b6dc01f`), and sparse `dotnet/aspnetcore` `v11.0.1` @ `eaa350d1b3433cb72cdc1c80529274914e73374e`.
+  - Cold `GRADLE_USER_HOME` verification passed for JDK 25 (`-p build-logic test`, `help :mxc:tasks --all` preserving 99/99 MXC tasks with 0 missing) and JDK 27 (`:signalr-lab:warmInputs :signalr-lab:check :signalr:assemble :signalr-spring:assemble`: 18 `lab.bootstrap` classes verified at 71.0, `DocumentedMethods` checked 111 methods/constructors with 0 gaps, `BootstrapSelfCheck` passed 39/39 positive/negative controls).
+  - Generated POMs and Gradle `.module` descriptors verified (`org.gradle.jvm.version=27`, external `io.github.izuloom.korda:signalr` API dependency, `tools.jackson.core:jackson-core:3.1.8` in MVC and Boot `dependencyInsight`); 12/12 Gradle negative controls failed closed (`missing-jdk27`, `reader-no-manifest`, `verifyVectors-no-tests`, `checkall-no-manifest`, `verifyrun-no-manifest`, `preparerun-no-srrun`, `empty-signalr-verifyBytecode`, `empty-signalr-checkAll`, `empty-signalr-test`, `missing-task`, `lock-drift`, `checksum-mismatch`).
+  - CI checks passed locally and in GitHub Actions: `node --test .github/ci/*.test.mjs` (29/29 PASS), `node .github/ci/docs.mjs`, pinned `actionlint 1.7.12` (0 errors), pinned `gitleaks 8.30.1` (0 leaks), and 4-module `title.mjs --check-tasks`.
+- **Evidence limitations and blockers**:
+  - `SR-BUILD` and `SR-CI` deliver build/lab bootstrap wiring and CI gating only; no product library Java sources, product unit tests, qualification suites, or artifact publications exist yet. Empty module JARs fail `verifyBytecode` and `checkAll` by design. `implementation_authorized` remains `false` and contract `status` remains `candidate`.
+- **Next runnable units**:
+  - Component and test owners (`SR-API`, `SR-FRAME`, `SR-JSON`, `SR-PACK`, `SR-HTTP`, `SR-HUB`, `SR-ACK`, `SR-MVC`, `SR-ORACLE`, `SR-DRIVER`, `SR-HOST`, `SR-PACKAGE`, plus `SR-ACCEPT` and optional `SR-NATIVE`) can now build against `IzuLoom/Korda:SignalR` @ `770e9a94f9c03a2f392f407dd6fa89b3920460c2`, activating the staged SignalR scopes from `task/SR-CI` Commit 2 (`6ebed41781fda2c867d0158df911ad3f35b7350d`) progressively alongside each runnable producer per `SR-B03`.
