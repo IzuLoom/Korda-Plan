@@ -80,7 +80,8 @@
         "modules/signalr-spring/build.gradle.kts",
         "modules/signalr-spring/gradle.lockfile",
         "tests/signalr/build.gradle.kts",
-        "tests/signalr/gradle.lockfile"
+        "tests/signalr/gradle.lockfile",
+        "tests/signalr/src/main/java/lab/bootstrap/**"
       ],
       "validation": [
         "SR-B01",
@@ -131,6 +132,8 @@
       "write_scopes": [
         "tests/signalr/vectors/**",
         "tests/signalr/dotnet/ReferenceHost/**",
+        "tests/signalr/dotnet/Codec/**",
+        "tests/signalr/src/test/java/lab/vectors/**",
         "tests/signalr/dotnet/global.json",
         "tests/signalr/dotnet/NuGet.Config"
       ],
@@ -223,7 +226,8 @@
         "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubFailure.java",
         "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/spi/**",
         "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/binding/**",
-        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/binding/**"
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/binding/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/spi/**"
       ],
       "validation": [
         "SR-C01",
@@ -430,7 +434,8 @@
         "SR-HUB",
         "SR-JSON",
         "SR-PACK",
-        "SR-DRIVER"
+        "SR-DRIVER",
+        "SR-PACKAGE"
       ],
       "contracts": [
         "SR-API",
@@ -441,7 +446,8 @@
       ],
       "packet": "docs/signalr/tasks/SR-HOST.md",
       "write_scopes": [
-        "tests/signalr/spring-host/**"
+        "tests/signalr/spring-host/**",
+        "tests/signalr/src/test/java/lab/host/**"
       ],
       "validation": [
         "SR-S01",
@@ -463,7 +469,9 @@
         "SR-MVC",
         "SR-HUB",
         "SR-JSON",
-        "SR-PACK"
+        "SR-PACK",
+        "SR-DRIVER",
+        "SR-HTTP"
       ],
       "contracts": [
         "SR-ARCH",
@@ -474,7 +482,8 @@
       "packet": "docs/signalr/tasks/SR-PACKAGE.md",
       "write_scopes": [
         "tests/signalr/consumers/**",
-        "tests/signalr/src/main/java/lab/stage/**"
+        "tests/signalr/src/main/java/lab/stage/**",
+        "tests/signalr/src/test/java/lab/packagecheck/**"
       ],
       "validation": [
         "SR-B02",
@@ -513,7 +522,7 @@
       "packet": "docs/signalr/tasks/SR-ACCEPT.md",
       "write_scopes": [
         "tests/signalr/src/main/java/lab/runner/**",
-        "tests/signalr/src/test/**",
+        "tests/signalr/src/test/java/lab/suite/**",
         "tests/signalr/src/testFixtures/**"
       ],
       "validation": [
@@ -576,7 +585,8 @@
       ],
       "packet": "docs/signalr/tasks/SR-NATIVE.md",
       "write_scopes": [
-        "tests/signalr/native/**"
+        "tests/signalr/native/**",
+        "tests/signalr/src/test/java/lab/nativecheck/**"
       ],
       "validation": [
         "SR-S03"

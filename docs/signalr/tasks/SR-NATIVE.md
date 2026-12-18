@@ -6,7 +6,7 @@ Start dependencies `SR-BUILD`
 
 Acceptance dependencies `SR-PACKAGE, SR-HOST`
 
-Write scopes `tests/signalr/native/**`
+Write scopes `tests/signalr/native/**, tests/signalr/src/test/java/lab/nativecheck/**`
 
 Validation `SR-S03`
 

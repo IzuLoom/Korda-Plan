@@ -11,8 +11,7 @@ Boot each side on a fresh loopback port with isolated scratch files, test identi
 Reuse the manifest staged once in [SR-P01](protocol.md). Set `RUN` to its absolute path. From the product checkout use the following selectors, each with independent output and cache roots. Capture actual test discovery and per-case outcomes. No production credentials or public listeners are needed.
 
 ```sh
-dotnet --version
-dotnet --list-runtimes
+(cd tests/signalr/dotnet && dotnet --version && dotnet --list-runtimes)
 ./gradlew :signalr-lab:interopTest "-PsrRun=$RUN" --rerun-tasks --no-build-cache
 ./gradlew :signalr-lab:tsInteropTest "-PsrRun=$RUN" --rerun-tasks --no-build-cache
 ```
@@ -34,6 +33,22 @@ Use the same route map on both sides. A, B and C denote distinct authenticated s
 | `/lab2` | Off, C | Register the three group operations and Echo separately. Membership in the same named group on `/lab` must never confer delivery here. |
 
 The [upstream TS startup](https://github.com/dotnet/aspnetcore/blob/eaa350d1b3433cb72cdc1c80529274914e73374e/src/SignalR/clients/ts/FunctionalTests/Startup.cs#L236) maps `/testhub` without enabling stateful reconnect. Deliberately enable it on the reference and both Java hosts. Align fixture access, expiry, the proxy fallback and safe-error settings on all hosts. Record these fixture changes in the manifest-bound roster. They do not describe the defaults of an unmodified upstream test site.
+
+Two Java-only fixtures cover SR-API and the HTTP policy differences. Keep
+them out of the differential denominator and require both on MVC and Boot.
+
+- `/chat` registers the exact Echo and Mirror example. Use an authenticated
+  caller with scope `chat`, push an ordered upload and cancel it. In a second
+  fresh host mode extend the example builder just before build with a
+  no-argument RequestName method delegating to requestName(call). Register
+  a client Name callback returning `Ada`. Expect exactly that result. Invoke
+  announce(server, connectionId) from the host control surface using the
+  actual caller connection. Only group members receive Notice("ready").
+  Deny the missing-scope case before a callback is observable.
+- `/anonymous` explicitly selects the anonymous resolver and a policy allowing
+  Echo alone. Disable refresh and replay. Exercise LP drain under v0 and v1
+  including denial on an invalid token. Keep `/authRefreshHub` authenticated
+  throughout. Never register these test capabilities in a published JAR.
 
 Allocate a new logical connection per independent trial and preserve it throughout that trial unless the case explicitly demands a new one. Bind every callback, application observation and frame to the run, attempt, peer, endpoint, owner, logical connection, physical attachment and invocation. For group cases keep a separate binding per participant. Capture the denominator of expected recipients before sending. A matching value from a different connection, earlier attempt, replacement handler or helper endpoint fails. Never open an auxiliary Hub connection to satisfy a missing method on the subject under test.
 

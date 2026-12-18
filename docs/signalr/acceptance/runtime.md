@@ -11,7 +11,7 @@ Use separate internal sources for monotonic time, UTC, scheduler delivery and ID
 Run API-01 through API-04 on JDK 25 with JUnit 6.1.3. Use the following module checks, then independent consumers of the staged core JAR.
 
 ```sh
-./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.binding.*' --rerun-tasks --no-build-cache
+./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.binding.*' --tests 'io.github.izuloom.korda.signalr.spi.*' --rerun-tasks --no-build-cache
 ./gradlew :signalr:javadoc --rerun-tasks --no-build-cache
 ```
 
@@ -61,10 +61,10 @@ Run HTTP-01 through HTTP-11 with JDK 25 and JUnit 6.1.3. A scripted peer control
 
 ## SR-C04 · Dispatch, streams, cancellation and lifecycle
 
-Run RUN-01 through RUN-16 on JDK 25 and JUnit 6.1.3. Use distinct application workers and a deterministic scheduler. Record thread, owner, identity revision, permit balance, demand, handler entry, terminal winner and callback releases at each barrier. This parent package selector also discovers replay tests. For isolated dispatch runs restrict it to the `Run*` test classes directly under `internal.runtime`.
+Run RUN-01 through RUN-16 on JDK 25 and JUnit 6.1.3. Use distinct application workers and a deterministic scheduler. Record thread, owner, identity revision, permit balance, demand, handler entry, terminal winner and callback releases at each barrier. Run both owned subpackages. SR-C05 selects replay independently.
 
 ```sh
-./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.runtime.*' --rerun-tasks --no-build-cache
+./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.runtime.session.*' --tests 'io.github.izuloom.korda.signalr.internal.runtime.routing.*' --rerun-tasks --no-build-cache
 ```
 
 | Cases | Execution and assertions |

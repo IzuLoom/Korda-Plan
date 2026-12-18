@@ -6,7 +6,7 @@ Start dependencies `SR-BUILD`
 
 Acceptance dependencies `SR-CI, SR-PACKAGE, SR-HOST, SR-DRIVER, SR-HTTP, SR-HUB, SR-ACK, SR-JSON, SR-PACK, SR-MVC`
 
-Write scopes `tests/signalr/src/main/java/lab/runner/**, tests/signalr/src/test/**, tests/signalr/src/testFixtures/**`
+Write scopes `tests/signalr/src/main/java/lab/runner/**, tests/signalr/src/test/java/lab/suite/**, tests/signalr/src/testFixtures/**`
 
 Validation `SR-P01, SR-P02, SR-P03, SR-P04, SR-P05, SR-P06, SR-P07, SR-P08, SR-P09, SR-P10, SR-P11, SR-P12, SR-I01, SR-I02, SR-I03, SR-I04, SR-I05, SR-I06, SR-I07, SR-I08, SR-I09, SR-I10, SR-I11, SR-I12, SR-C01, SR-C02, SR-C03, SR-C04, SR-C05, SR-C06, SR-S01, SR-S02, SR-B01, SR-B02, SR-B03, SR-G01, SR-G02, SR-G03`
 

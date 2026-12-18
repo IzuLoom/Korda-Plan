@@ -6,7 +6,7 @@ Start dependencies `none`
 
 Acceptance dependencies `none`
 
-Write scopes `settings.gradle.kts, gradle/libs.versions.toml, gradle/verification-metadata.xml, modules/signalr/build.gradle.kts, modules/signalr/gradle.lockfile, modules/signalr-spring/build.gradle.kts, modules/signalr-spring/gradle.lockfile, tests/signalr/build.gradle.kts, tests/signalr/gradle.lockfile`
+Write scopes `settings.gradle.kts, gradle/libs.versions.toml, gradle/verification-metadata.xml, modules/signalr/build.gradle.kts, modules/signalr/gradle.lockfile, modules/signalr-spring/build.gradle.kts, modules/signalr-spring/gradle.lockfile, tests/signalr/build.gradle.kts, tests/signalr/gradle.lockfile, tests/signalr/src/main/java/lab/bootstrap/**`
 
 Validation `SR-B01, SR-B02`
 
@@ -23,7 +23,7 @@ Read the [execution rules](../README.md) and the following acceptance cases befo
 
 1. First add a build fixture that asserts the three project paths, task names and the Java floor. Record the missing-project failure. Add the settings entries, catalog aliases and plain Java plugin configurations. Use the wrapper and keep the existing MXC settings, tasks and dependency versions unchanged.
 2. Define the module publication, source and Javadoc components and isolated repository URL. Wire the adapter to the core project for developer builds. Inspect the outgoing POM and Gradle module for an exact external API dependency instead of publishing a file dependency.
-3. Register lab tasks listed in SR-B02 with lazy inputs. Only prepareRun stages artifacts. Reader tasks require an existing manifest. Make the lab lifecycle understand checkAll without adding network installs to configuration. A missing required runner must fail an explicit request.
+3. Register lab tasks listed in SR-B02 with lazy inputs. Provide the common process launcher, private work-root validation, manifest reader and role challenge utility in lab.bootstrap so individual consumer tasks can execute without the aggregate comparator. Only prepareRun stages artifacts. Reader tasks require an existing manifest. Make the lab lifecycle understand checkAll without adding network installs to configuration. A missing required runner must fail an explicit request.
 4. Assign Java test forks distinct working directories. Feed the wrapper toolchains from explicit JDK homes. Generate dependency locks from resolved configurations and verify checksums independently. Revisit locks with the integrating owner when new inputs arrive.
 
 ## Exit

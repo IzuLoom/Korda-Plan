@@ -23,7 +23,7 @@ Read the [execution rules](../README.md) and the following acceptance cases befo
 
 ## Implementation sequence
 
-1. Create one driver per official client with an external URL, allowlisted transport, protocol, case key and private lab control pipe. Load no Java project files. Implement the case matrix and inventory integrity checks before opening a connection.
+1. Create one driver per official client with an external URL, allowlisted transport, protocol, case key and private lab control pipe. Load no Java project files. Implement the case matrix and inventory integrity checks before opening a connection. Delegate the codec command to the source-stage Codec project supplied by ORACLE.
 2. Build the raw peer and loopback relay for fragmentation, injected protocol faults, observation barriers, ordered half-close and ungraceful transport cuts. Keep the two directions and physical connection epochs distinct.
 3. Exercise every applicable official-client behavior against the Microsoft host. Run the injection controls against that host, including a missed barrier, a corrupt response and wrong endpoint. Record the detected failures separately from passing baselines.
 4. Run the TS driver independently with npm ci. Check the actual negotiated encoding and exact fixture member names. Deliver normalized observations and untouched input hashes to the comparison owner.

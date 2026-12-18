@@ -11,7 +11,7 @@ Cover SPR-01 with JUnit Jupiter and Platform Launcher from BOM 6.1.3. From the K
 ./gradlew :signalr-lab:hostTest "-PsrRun=$RUN" --rerun-tasks --no-build-cache
 ```
 
-Compile at release 17 on JDK 25. Create two standalone Gradle consumers under `tests/signalr/spring-host/`. Each resolves both `io.github.izuloom.korda:signalr` and `io.github.izuloom.korda:signalr-spring` at the exact manifest version exclusively from its sealed repository. Compare resolved and actually loaded JAR hashes before testing. Reject project substitution, duplicate API providers, application classes in either library and imports of Korda internals. Rehash the publication after each run. The following are distinct process classpaths.
+Compile at release 17 on JDK 25. Create two standalone Gradle consumers under `tests/signalr/spring-host/`. Each declares only the adapter from Korda. Resolve both `io.github.izuloom.korda:signalr` and `io.github.izuloom.korda:signalr-spring` at the exact manifest version exclusively from its sealed repository. Compare resolved and actually loaded JAR hashes before testing. Reject project substitution, duplicate API providers, application classes in either library and imports of Korda internals. Rehash the publication after each run. The following are distinct process classpaths.
 
 | Consumer | Bootstrap and controls |
 | --- | --- |

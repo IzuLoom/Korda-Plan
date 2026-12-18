@@ -62,6 +62,8 @@ class SignalRPlan(unittest.TestCase):
             (PACKET, "Acceptance dependencies `none`", "Acceptance dependencies `SR-BUILD`", "Acceptance dependencies"),
             (PACKET, "modules/core/src/", "modules/other/src/", "Write scopes"),
             (PACKET, "SR-B01", "SR-C99", "Validation"),
+            (PACKET, "acceptance/build.md", "acceptance/runtime.md", "acceptance links"),
+            (PACKET, "[SR-B01](../acceptance/build.md)", "", "acceptance links"),
             (HANDOFF, PIN, "0" * 40, "Design commit"),
             ("docs/signalr/reviews/review.md", "build.md", "missing.md", "broken link"),
             ("docs/signalr/reviews/review.md", "../acceptance/build.md", "%2Fetc/document.md", "unsafe link"),
@@ -73,6 +75,52 @@ class SignalRPlan(unittest.TestCase):
                 target = self.f.root / path
                 target.write_text(target.read_text().replace(old, new))
                 self.f.commit("document drift")
+                self.assertIn(reason, self.f.execute(expected=1).stderr)
+
+    def test_incomplete_qualification_with_consistent_packets(self):
+        """Keep graph, declarations and links consistent while weakening the verdict."""
+        for change, reason in (
+            ("drop mandatory case", "coverage differs"),
+            ("unowned case", "coverage differs"),
+            ("drop CI", "misses mandatory"),
+            ("start only", "misses mandatory"),
+            ("optional blocks JVM", "optional SR-NATIVE"),
+            ("mandatory owner of optional case", "belongs only"),
+            ("remove verdict", "Missing SR-ACCEPT"),
+        ):
+            with self.subTest(change=change):
+                self.f.git("reset", "--hard", self.f.base)
+                graph = json.loads((self.f.root / GRAPH).read_text())
+                nodes = {n["id"]: n for n in graph["nodes"]}
+                node = nodes["SR-ACCEPT"]
+                packet = self.f.root / node["packet"]
+                text = packet.read_text()
+                if change == "drop mandatory case":
+                    node["validation"].remove("SR-C06")
+                    text = text.replace(", SR-C06", "").replace("[SR-C06](../acceptance/runtime.md)", "")
+                elif change == "unowned case":
+                    self.f.write("docs/signalr/acceptance/new.md", "## SR-B04 · New control\n")
+                elif change in ("drop CI", "start only"):
+                    node["acceptance_dependencies"].remove("SR-CI")
+                    text = text.replace(", SR-CI", "")
+                    if change == "start only":
+                        node["start_dependencies"].append("SR-CI")
+                        text = text.replace("Start dependencies `none`", "Start dependencies `SR-CI`")
+                elif change == "optional blocks JVM":
+                    node["start_dependencies"].append("SR-NATIVE")
+                    text = text.replace("Start dependencies `none`", "Start dependencies `SR-NATIVE`")
+                elif change == "mandatory owner of optional case":
+                    nodes["SR-CORE"]["validation"].append("SR-S03")
+                    core = self.f.root / PACKET
+                    core.write_text(core.read_text().replace("Validation `SR-B01`", "Validation `SR-B01, SR-S03`")
+                                    + "[SR-S03](../acceptance/spring.md)\n")
+                elif change == "remove verdict":
+                    graph["nodes"].remove(node)
+                    packet.unlink()
+                if packet.exists():
+                    packet.write_text(text)
+                self.f.write(GRAPH, json.dumps(graph))
+                self.f.commit(change)
                 self.assertIn(reason, self.f.execute(expected=1).stderr)
 
     def test_deleted_or_renamed_inputs(self):

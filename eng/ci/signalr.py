@@ -31,6 +31,7 @@ FIELDS = {"Start dependencies": "start_dependencies", "Acceptance dependencies":
           "Write scopes": "write_scopes", "Validation": "validation"}
 LINK = re.compile(r"\[[^\]\n]*\]\(([^\s)]+)|^ {0,3}\[[^\]\n]+\]:\s+(\S+)", re.M)
 DESIGN_LINK = re.compile(r"https://github\.com/IzuLoom/Korda-Design/(?:blob|tree)/([^/\s)]+)")
+CASE_LINK = re.compile(r"\[(SR-[A-Z]+[0-9]+)\]\(([^)\n]+)\)")
 
 
 def read(root, path):
@@ -67,7 +68,7 @@ def validate_links(root, path, text, commit):
             require(target.is_relative_to(root) and target.exists(), f"{path}: broken link {href!r}")
 
 
-def packet(node, text, commit, contracts):
+def packet(node, text, commit, contracts, cases):
     name, path = node["id"], node["packet"]
     require(text.startswith(f"# {name} · "), f"{path}: wrong task heading")
     declaration(path, text, "Design commit", commit)
@@ -78,6 +79,32 @@ def packet(node, text, commit, contracts):
                 for key in node["contracts"]]
     found = [line.rstrip() for line in text.splitlines() if line.startswith("- [SR-") and " revision " in line]
     require(sorted(found) == sorted(expected), f"{path}: contract revisions or links differ from graph")
+    expected_cases = [(case, "../" + cases[case].relative_to(AREA).as_posix()) for case in node["validation"]]
+    require(sorted(CASE_LINK.findall(text)) == sorted(expected_cases),
+            f"{path}: acceptance links must match each validation ID and its defining document")
+
+
+def qualification(nodes, cases):
+    """Require complete mandatory sign-off, independent of the optional native trial."""
+    require({"SR-ACCEPT", "SR-NATIVE"} <= nodes.keys(), "Missing SR-ACCEPT or SR-NATIVE packet")
+    mandatory = set(cases) - {"SR-S03"}
+    difference = mandatory ^ set(nodes["SR-ACCEPT"]["validation"])
+    require(not difference, f"SR-ACCEPT coverage differs from mandatory cases: {sorted(difference)}")
+    require(nodes["SR-NATIVE"]["validation"] == ["SR-S03"], "SR-NATIVE requires exactly SR-S03")
+    for name, node in nodes.items():
+        if name != "SR-NATIVE":
+            require("SR-S03" not in node["validation"], f"{name}: SR-S03 belongs only to SR-NATIVE")
+            require("SR-NATIVE" not in node["start_dependencies"] + node["acceptance_dependencies"],
+                    f"{name}: optional SR-NATIVE must not block JVM qualification")
+    # A start edge allows work to begin. Only acceptance edges require integrated results.
+    pending, reached = ["SR-ACCEPT"], set()
+    while pending:
+        name = pending.pop()
+        if name not in reached:
+            reached.add(name)
+            pending.extend(nodes[name]["acceptance_dependencies"])
+    missing = nodes.keys() - reached - {"SR-NATIVE"}
+    require(not missing, f"SR-ACCEPT misses mandatory acceptance dependencies: {sorted(missing)}")
 
 
 def own_scope(owners, name, scope):
@@ -122,18 +149,19 @@ def validate(root):
     require(packets == {node["packet"] for node in nodes.values()}, "Missing or orphan task packet")
     paths.update((AREA / "README.md", AREA / "acceptance/README.md", HANDOFF))
     docs = {p: read(root, p) for p in sorted(paths)}
-    cases = set()
+    cases = {}
     for path, text in docs.items():
         validate_links(root, path, text, commit)
         if path.is_relative_to(AREA / "acceptance"):
             for case in re.findall(r"^## (SR-[A-Z]+[0-9]+)\b", text, re.M):
                 require(case not in cases, f"{path}: duplicate acceptance ID {case}")
-                cases.add(case)
+                cases[case] = path
     declaration(HANDOFF, docs[HANDOFF], "Design commit", commit)
     for name, node in nodes.items():
-        missing = set(node["validation"]) - cases
+        missing = set(node["validation"]) - cases.keys()
         require(not missing, f"{name}: unknown acceptance cases {missing}")
-        packet(node, docs[Path(node["packet"])], commit, contracts)
+        packet(node, docs[Path(node["packet"])], commit, contracts, cases)
+    qualification(nodes, cases)
     print(f"SignalR plan: {len(nodes)} packets, {len(contracts)} contracts, {len(cases)} cases, "
           f"{design['state']} Design {commit}")
     return design

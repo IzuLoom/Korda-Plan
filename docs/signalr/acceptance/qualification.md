@@ -20,10 +20,16 @@ A missing Korda artifact must fail even if the same coordinate exists elsewhere.
 | `kotlin/` | Kotlin compiler 2.5.0 as an external caller targeting JVM 17. Compile and run the SR-API Kotlin example and a SAM call against the sealed core. No Kotlin plugin or Kotlin runtime in either library. |
 
 1. Verify Maven's distribution checksum against the [pinned catalog](https://github.com/IzuLoom/Korda/blob/4f124b9ea4c0015abdfe4a4ec412b696699fccd1/gradle/libs.versions.toml).
-   Set exact versions on the consumer compiler and test plugins, dependency
-   locks and wrapper. Generate a settings file with a run-private repository,
-   no snapshots, release checksum policy fail and a Central mirror for external
-   groups only. Deny outbound Korda group resolution outside the file root.
+   Pin maven-compiler-plugin 3.16.0, maven-surefire-plugin 3.7.0,
+   maven-dependency-plugin 3.11.0, release 17 and JUnit 6.1.3. Pin Gradle
+   dependencies with locks and the wrapper with its recorded checksum. Generate a settings file with a run-private repository,
+   no snapshots and release checksum policy fail. Route external Maven
+   repositories through a run-private loopback mirror with an allowlisted
+   Central upstream. Exclude the sealed file repository ID from that mirror.
+   Deny the normalized prefix `/io/github/izuloom/korda/` before forwarding
+   a request. Reject path escapes and redirects. Use Gradle exclusiveContent
+   for the same group. Remove a Korda JAR in a disposable run and require
+   resolution failure with zero Korda requests reaching any external server.
    Recheck the resolver's origin and all bytes independently.
 2. Execute both Java launchers (17 and 25) for Java consumers. Use
    `mvn -B -s <settings> -Dmaven.repo.local=<empty> -f <pom> verify` or
@@ -44,7 +50,7 @@ A missing Korda artifact must fail even if the same coordinate exists elsewhere.
 ## SR-G02 · Reproduction and parallel work
 
 Start with the clean, authorized Korda checkout, the actual host JVM pair,
-tool versions in SR-LAB, current signatures and a new run directory. For a
+tool versions in SR-LAB, checked input hashes and a new run directory. For a
 local run use the following sequence from the Korda root. In CI substitute
 the runner's private temp root for the local scratch directory. These are
 future selectors to implement, not commands expected on today's MXC baseline.
@@ -60,12 +66,20 @@ git -C "$UPSTREAM" sparse-checkout set src/SignalR
 test "$(git -C "$UPSTREAM" rev-parse HEAD)" = eaa350d1b3433cb72cdc1c80529274914e73374e
 test -z "$(git status --porcelain)"
 ./gradlew --parallel --continue --no-build-cache --rerun-tasks :signalr:test :signalr-spring:test :signalr:javadoc :signalr-spring:javadoc
-./gradlew :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew :signalr-lab:warmInputs
+./gradlew --offline :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
 ./gradlew :signalr-lab:checkAll "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
 ```
 
-On the implementation CI runner use `node .github/ci/gradle.mjs` as the
-existing wrapper entry for the same Gradle arguments. Do not invoke a nested
+On CI use `node .github/ci/gradle.mjs :signalr-lab:warmInputs` for the
+retryable download step and the launcher for ordinary module checks. Resolve
+producer plugins, artifacts, Javadoc inputs and tools before any candidate
+path exists. Preserve the official Central and Google fallback logic.
+Use the wrapper directly exactly once for the offline producer and each
+qualification invocation. A retry of either creates a fresh run and records
+the failed attempt. The launcher detects publish-prefixed tasks, so a nested
+publication behind prepareRun must never be transparently retried. Consumer
+caches are independent and deliberately cold. Do not invoke a nested
 build against a shared writable project. Keep a separate scheduler task for
 the lab inside a single project. Gradle's project-level parallelism alone
 does not establish concurrent execution of same-project tasks. Use its

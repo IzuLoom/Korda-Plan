@@ -163,6 +163,10 @@ as `signalr-plan`. Start and acceptance edges together must form a DAG. Each
 packet declares its graph dependencies, write scopes, validation cases, Design
 commit and revision links. The check rejects overlapping write scopes, missing
 or orphan packets, unresolved local files, unknown case IDs and handoff drift.
+Every case link must point to the document defining that ID. The SR-ACCEPT
+packet must include every case except SR-S03 and reach every mandatory task
+through acceptance edges. A start dependency alone cannot prove sign-off.
+Only SR-NATIVE owns SR-S03 and no required task may wait for SR-NATIVE.
 
 Use an existing Design checkout containing the pinned commit to compare the
 contract inventory, revisions, paths and SHA-256 hashes with the Git objects.

@@ -43,3 +43,13 @@ Do not replace those live rulesets with repository examples.
 4. On each independently verified unit append the branch, revision, tests,
    result, evidence limitation, blocker and next runnable unit here. Keep
    transient work, raw traces and credentials outside the repositories.
+
+## Review checkpoint
+
+[Plan PR 42](https://github.com/IzuLoom/Korda-Plan/pull/42) targets SignalR.
+Its [initial verification](https://github.com/IzuLoom/Korda-Plan/actions/runs/50328721892)
+passed. [Post-PR findings](../../../../docs/signalr/reviews/executor.md)
+are incorporated in the follow-up. Read the latest check suite on the PR
+before merging. The document run checked all eight Design blobs. The separate
+ancestry guard rejected the still-unmerged Design head as intended. There
+is no authorization to publish a library from a documentation change.

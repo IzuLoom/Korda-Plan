@@ -20,7 +20,8 @@ logic against the pinned contracts. No start edge authorizes implementation
 during planning. No acceptance edge makes a producer wait for a downstream
 consumer. The contract and case IDs in each packet identify its test obligations.
 The first column is the independent starting set. Read rightward only for
-the integration prerequisites of that row.
+the integration prerequisites of that row. An owner may deliver an early
+interface or assembly for a dependent test while sign-off is still pending.
 
 | Parallel packet | First output | Requires before component sign-off |
 | --- | --- | --- |
@@ -36,8 +37,8 @@ the integration prerequisites of that row.
 | [ACK](tasks/SR-ACK.md) | Two-direction recovery model and replay pump | FRAME |
 | [HUB](tasks/SR-HUB.md) | Session, routing, callbacks and stream demand | API, FRAME, ACK |
 | [MVC](tasks/SR-MVC.md) | Spring adapter and container tests | API, HTTP |
-| [HOST](tasks/SR-HOST.md) | Boot and plain MVC acceptance applications | MVC, HUB, JSON, PACK, DRIVER |
-| [PACKAGE](tasks/SR-PACKAGE.md) | Isolated publication, consumers and tamper tests | BUILD, API, MVC, HUB, JSON, PACK |
+| [HOST](tasks/SR-HOST.md) | Boot and plain MVC acceptance applications | MVC, HUB, JSON, PACK, DRIVER, PACKAGE |
+| [PACKAGE](tasks/SR-PACKAGE.md) | Isolated publication, consumers and tamper tests | BUILD, API, MVC, HUB, JSON, PACK, DRIVER, HTTP |
 
 Once BUILD supplies the lab selectors, start [ACCEPT](tasks/SR-ACCEPT.md)
 and the optional [NATIVE](tasks/SR-NATIVE.md) concurrently. ACCEPT integrates

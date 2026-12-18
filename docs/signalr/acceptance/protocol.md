@@ -1,16 +1,39 @@
 # Wire compatibility and hostile input
 
-SR-P01 through SR-P12 are future acceptance cases for the Korda implementation. Inputs are the assigned Design revisions of SR-WIRE, SR-HTTP, SR-ACK, SR-RUN and SR-LAB, plus [.NET v11.0.1 at eaa350d1b3433cb72cdc1c80529274914e73374e](https://github.com/dotnet/aspnetcore/tree/eaa350d1b3433cb72cdc1c80529274914e73374e/src/SignalR). All upstream paths below start at `src/SignalR/`. All product paths start at the Korda root. Only the lab owner writes `tests/signalr/vectors/` and `tests/signalr/raw/`. Module owners run the resulting fixtures against their real APIs. The [external consumer](interop.md) independently checks behavior through sockets.
+SR-P01 through SR-P12 are future acceptance cases for the Korda implementation. Inputs are the assigned Design revisions of SR-WIRE, SR-HTTP, SR-ACK, SR-RUN and SR-LAB, plus [.NET v11.0.1 at eaa350d1b3433cb72cdc1c80529274914e73374e](https://github.com/dotnet/aspnetcore/tree/eaa350d1b3433cb72cdc1c80529274914e73374e/src/SignalR). All upstream paths below start at `src/SignalR/`. All product paths start at the Korda root. ORACLE owns `tests/signalr/vectors/`. DRIVER owns `tests/signalr/raw/`. Module owners run the resulting fixtures against their real APIs. The [external consumer](interop.md) independently checks behavior through sockets.
 
 ## SR-P01 · Freeze an independent test inventory
 
-Use an immutable source checkout and a private run tree outside every repository. From the Korda root, export `UPSTREAM` pointing to that checkout and set `RUN` to the absolute path of the SR-LAB run manifest. The following commands specify the future lab interface. Use the wrapper and a separate output root for each host. The shared producer runs prepareRun exactly once for a new manifest. All readers reuse that manifest and omit the producer command. verifyVectors checks the data without a running Spring server. protocolTest exercises the implementations with the selected candidate inputs.
+**Source stage.** Before either product publication exists, ORACLE can run
+the following independent path. Set UPSTREAM to the verified checkout and
+use the same source manifest and checked-in NuGet locks as the later run.
+The ORACLE-owned `dotnet/Codec` project implements the codec command shared
+with Driver. It uses public Microsoft types and has no project reference
+to Driver, any Spring host or any candidate. Check source keys, byte lengths,
+body hashes, binding declarations, successful and expected-error cases and
+the F01–F16 paired wire probes. Print the observed count by family. A
+missing or extra row, changed hash or wrong disposition returns nonzero.
+
+```sh
+set -eu
+test "$(git -C "$UPSTREAM" rev-parse HEAD)" = eaa350d1b3433cb72cdc1c80529274914e73374e
+(
+  cd tests/signalr/dotnet
+  dotnet restore Codec/Codec.csproj --locked-mode
+  dotnet run --project Codec/Codec.csproj --no-restore -- verify --source "$UPSTREAM" --inventory ../vectors
+  dotnet restore ReferenceHost/ReferenceHost.csproj --locked-mode
+  dotnet build ReferenceHost/ReferenceHost.csproj --no-restore
+)
+```
+
+**Product stage.** Use an immutable source checkout and a private run tree outside every repository. From the Korda root, export `UPSTREAM` pointing to that checkout and set `RUN` to the absolute path of the SR-LAB run manifest. The following commands specify the future lab interface. Use the wrapper and a separate output root for each host. The shared producer runs prepareRun exactly once for a new manifest. All readers reuse that manifest and omit the producer command. verifyVectors checks the data without a running Spring server. protocolTest exercises the implementations with the selected candidate inputs.
 
 ```sh
 set -eu
 test "$(git -C "$UPSTREAM" rev-parse HEAD)" = eaa350d1b3433cb72cdc1c80529274914e73374e
 git -C "$UPSTREAM" ls-tree -r HEAD -- src/SignalR/common src/SignalR/server src/SignalR/clients
-./gradlew :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew :signalr-lab:warmInputs
+./gradlew --offline :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
 ./gradlew :signalr-lab:verifyVectors "-PsrRun=$RUN" --no-build-cache --rerun-tasks
 ./gradlew :signalr-lab:protocolTest "-PsrRun=$RUN" --no-build-cache --rerun-tasks
 ```
@@ -93,7 +116,7 @@ Use a fresh HTTP request on the **same** logical connection to POST a complete C
 **HTTP-11 · Single final LP read.** Negotiate v1 as A on `/authRefreshHub`, receive the first empty 200 and hold back the next GET. Run two separate trials. In the first POST a complete handshake with version 3. Require one JSON handshake error with RS and no Close. In the second POST a valid handshake, observe successful registration without polling and initiate a terminal Hub Close via the fixture's stored public connection handle. Preserve the queued handshake success followed by exactly one Close in the selected format. No application routes, credentials updates or live handlers may remain reachable through this final-read capability.
 
 * Start the 15 s drain window at logical retirement. A GET while the final batch is being sealed must see no transient lookup gap. Only the original endpoint, key, authenticated owner and still-admissible claims may claim it. Try B, a matching subject in another tenant, expired credentials and a foreign endpoint independently. None can read, consume or prolong the batch. POST, DELETE and refresh after retirement must see a removed connection. Check that no refresh callback runs.
-* In fresh trials at 14,999 ms, race two authorized new GETs. Exactly one receives 200, application/octet-stream, the precise length and the sealed bytes in order. Hold the first reader reserved behind a previous write. A competing GET while reserved gets 409. After the atomic claim all new reads return 404. Exercise both interleavings. Require renewed anonymous admission and the private v1 token for a new anonymous reader. Anonymous v0 can only finish a previously admitted poll. Test an already admitted empty poll separately. It takes priority and an admitted empty loser returns 204. Abort immediately after the winning claim. No replacement reader can collect the batch. Enforce the 10 s send deadline after a successful claim.
+* In fresh trials at 14,999 ms, race two authorized new GETs. Exactly one receives 200, application/octet-stream, the precise length and the sealed bytes in order. Hold the first reader reserved behind a previous write. A competing GET while reserved gets 409. After the atomic claim all new reads return 404. Exercise both interleavings. On the separate Java-only `/anonymous` fixture, require renewed anonymous admission and the private v1 token for a new anonymous reader. Anonymous v0 can only finish a previously admitted poll. Test an already admitted empty poll separately. It takes priority and an admitted empty loser returns 204. Abort immediately after the winning claim. No replacement reader can collect the batch. Enforce the 10 s send deadline after a successful claim.
 * Without a winner, GET exactly at 15,000 ms and later returns 404. Verify every retained slice, timer and capacity permit is released once. On live DELETE, revocation, expiration, shutdown or a failed physical write, no final-read capability may be created or retained. These bounded drain rules are Java policy. Record the upstream polling outcome independently.
 
 ## SR-P09 · Authentication refresh

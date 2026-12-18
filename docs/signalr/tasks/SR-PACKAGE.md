@@ -4,9 +4,9 @@ Design commit `79422d6408f6243f452c543d0160d9062a5ade42`
 
 Start dependencies `none`
 
-Acceptance dependencies `SR-BUILD, SR-API, SR-MVC, SR-HUB, SR-JSON, SR-PACK`
+Acceptance dependencies `SR-BUILD, SR-API, SR-MVC, SR-HUB, SR-JSON, SR-PACK, SR-DRIVER, SR-HTTP`
 
-Write scopes `tests/signalr/consumers/**, tests/signalr/src/main/java/lab/stage/**`
+Write scopes `tests/signalr/consumers/**, tests/signalr/src/main/java/lab/stage/**, tests/signalr/src/test/java/lab/packagecheck/**`
 
 Validation `SR-B02, SR-G01`
 

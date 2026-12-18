@@ -37,13 +37,14 @@ version 61 and UTF-8 throughout both published JARs. No preview flags.
 
 Implement these tasks in the lab subproject. Use typed Gradle inputs and
 outputs, explicit provider edges and disjoint run directories under SR-LAB.
-Only the first task may run publication actions. Selectors read the existing
+Only prepareRun may run publication actions. Reader tasks load the existing
 absolute `-PsrRun` file and fail on missing or changed inputs. Their test
 classes are in `tests/signalr/src/test/java/lab/` and map to non-overlapping
 JUnit tags named after each selector. Never silently pass a zero-test filter.
 
 | Selector | Behavior when explicitly invoked |
 | --- | --- |
+| `warmInputs` | Resolve all producer inputs without creating the candidate directory, compiling a product or publishing anything. Only this preparatory task may retry external downloads for the producer. |
 | `prepareRun` | Validate clean HEAD, UPSTREAM, tools, fixtures and locks. Bind both MavenPublication versions in the same invocation. Order core and adapter publication after both actual JARs are ready. Stage to the new repository, validate and atomically seal. |
 | `verifyVectors` | Check all source keys and calibration outcomes in SR-P01. No live host or Java product execution is needed to audit the source table. |
 | `protocolTest` | Replay SR-P02–P12, including raw exchanges, independently of the official functional driver. |
@@ -54,6 +55,17 @@ JUnit tags named after each selector. Never silently pass a zero-test filter.
 | `stressTest` | Run deterministic stress, timing and resource checks under SR-C06. |
 | `nativeTest` | Explicit, independent SR-S03. Never required by a JVM lifecycle task. |
 | `verifyRun` | Read every required result, compare expected inventory, tool, binary and attempt identities and recompute the final SR-G03 verdict. No producer trigger. |
+
+The build owner supplies the bootstrap launcher under `src/main/java/lab/bootstrap/`
+and the task registration. Under `src/test/java/lab/` the ORACLE owner
+supplies `vectors/`, PACKAGE supplies `packagecheck/`, HOST supplies `host/`
+and NATIVE supplies `nativecheck/`. ACCEPT owns `suite/`, the comparator and
+the final reduction. The DRIVER owner retains both external client entry
+points. Each test owner can run a focused selector through bootstrap
+without waiting on the final comparison implementation. Restrict JUnit
+discovery to the registered package and tag, fail zero tests and check the
+expected method inventory. Only prepareRun and readers require a run path.
+The warmup and SR-P01 source-only commands must never require a manifest.
 
 Use standard Gradle lifecycle `check` for fast JVM unit and fixture tests.
 Each project registers `checkAll` for its own checks. With a sealed input
@@ -100,9 +112,9 @@ checks can pass without empty tests or fake services.
 2. Add a single reusable SignalR workflow called from the existing title
    entry. Use the existing pinned checkout and JDK setup. Resolve the checked
    revision in the same manner as adjacent jobs. Run Linux JVM lanes in
-   parallel with each other and unrelated jobs. The lab runs one producer
+   parallel with each other and unrelated jobs. Set the lab job timeout to 240 minutes to allow both 65-minute sustained trials even on a serial host, cold builds and cleanup. The lab runs one producer
    inside one runner and uses local immutable outputs for all readers.
-   Use the existing Gradle launcher and its Maven Central then Google mirror
+   Use the existing Gradle launcher for the SR-G02 warmup and its Maven Central then Google mirror
    fallback. Never downgrade TLS, add credentials or change MXC runner policy.
 3. Extend the unconditional final job's needs and expected-result predicate.
    Require actual success on a selected lane and skipped only on an
