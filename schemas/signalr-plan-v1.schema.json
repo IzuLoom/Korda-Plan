@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SignalR Java server task graph and Design inputs",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "direction", "implementation_authorized", "design", "nodes"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "direction": {"const": "SignalR-Java-01"},
+    "implementation_authorized": {"const": false},
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "branch", "commit", "state", "contracts"],
+      "properties": {
+        "repository": {"const": "IzuLoom/Korda-Design"},
+        "branch": {"const": "SignalR"},
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$", "maxLength": 40},
+        "state": {"enum": ["candidate", "integrated"]},
+        "contracts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/contract"}}
+      }
+    },
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^SR-[A-Z0-9]+(-[A-Z0-9]+)*$"},
+    "references": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "revision", "spec_path", "sha256"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "revision": {"type": "integer", "minimum": 1},
+        "spec_path": {"type": "string", "pattern": "^docs/signalr/(api|contracts)/[a-z-]+\\.md$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$", "maxLength": 64}
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "status", "start_dependencies", "acceptance_dependencies",
+                   "contracts", "packet", "write_scopes", "validation"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "title": {"type": "string", "pattern": "\\S"},
+        "status": {"const": "planned_candidate"},
+        "start_dependencies": {"$ref": "#/$defs/references"},
+        "acceptance_dependencies": {"$ref": "#/$defs/references"},
+        "contracts": {"$ref": "#/$defs/references", "minItems": 1},
+        "packet": {"type": "string", "pattern": "^docs/signalr/tasks/SR-[A-Z0-9-]+\\.md$"},
+        "write_scopes": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "validation": {"$ref": "#/$defs/references", "minItems": 1}
+      }
+    }
+  }
+}

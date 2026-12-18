@@ -1,4 +1,17 @@
-# Windows x64 qualification on `mxc`
+# SignalR-Java-01
+
+The current deliverable is a candidate [Java server plan](docs/signalr/README.md)
+for ASP.NET Core SignalR interoperability, including ordinary Spring MVC
+integration and a Boot adapter. Target **`SignalR`** for this batch. The
+[handoff](ledger/evidence/batches/SignalR-Java-01/handoff.md)
+owns execution status. Product implementation and release are outside this
+documentation change. JVM behavior is required for eventual qualification.
+Native Image is an optional additional measurement.
+
+All material below preserves the earlier MXC decisions, targets and evidence.
+Its branch instructions and approvals apply only to that historical batch.
+
+## MXC historical phase record
 
 Compare the pinned upstream MXC, the original Korda `mxc` revision and the
 Windows x64 candidate on native Windows. Install the candidate Maven package

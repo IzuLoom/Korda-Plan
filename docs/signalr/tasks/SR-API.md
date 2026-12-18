@@ -1,0 +1,32 @@
+# SR-API · Define public declarations and explicit binding
+
+Design commit `79422d6408f6243f452c543d0160d9062a5ade42`
+
+Start dependencies `none`
+
+Acceptance dependencies `SR-BUILD`
+
+Write scopes `modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubValue.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubCodec.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubCodecs.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/ServerOptions.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/SignalRServer.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubEndpoint.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubIdentity.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubAccess.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubLifecycle.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubConnection.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubCall.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/Arguments.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubArguments.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubMethod.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubStream.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/CancellationToken.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/CancellationSource.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubAudience.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubClients.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubGroups.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubException.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubFailure.java, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/spi/**, modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/binding/**, modules/signalr/src/test/java/io/github/izuloom/korda/signalr/binding/**`
+
+Validation `SR-C01, SR-P06`
+
+## Inputs
+
+- [SR-ARCH revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/architecture.md)
+- [SR-API revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/api/java.md)
+- [SR-WIRE revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/wire.md)
+- [SR-RUN revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/runtime.md)
+
+Read the [execution rules](../README.md) and the following acceptance cases before coding.
+[SR-C01](../acceptance/runtime.md) · [SR-P06](../acceptance/protocol.md)
+
+## Implementation sequence
+
+1. Translate the SR-API examples and deliberate misuse cases to a consumer test before writing declarations. Check the full member list and package names. Keep exactly the public surface in SR-API.
+2. Implement immutable values, typed codecs, snapshots and validation precedence. Exercise byte mutation and redaction. Build the descriptor registry with duplicate and path checks. Bind mixed scalar and upload positions without relying on Java reflection.
+3. Supply identity, authorization, cancellation, lifecycle and SPI contracts. Implement the facade with a single package-internal server assembly delegated to the hub owner. Keep explicit products independent of Spring and Reactor.
+4. Hand off the compiled public surface and descriptor reader to wire, sessions, HTTP and MVC. The API owner integrates final facade wiring and protects the declaration snapshot.
+
+## Exit
+
+Run the binding package, negative compilation and public surface checks. Compile signatures and examples on 17 and 25. No fake server may satisfy an integration check. Gate facade behavior in SR-ACCEPT with the real assembly.

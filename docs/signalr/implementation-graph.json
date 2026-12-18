@@ -1,0 +1,586 @@
+{
+  "schema_version": 1,
+  "direction": "SignalR-Java-01",
+  "implementation_authorized": false,
+  "design": {
+    "repository": "IzuLoom/Korda-Design",
+    "branch": "SignalR",
+    "commit": "79422d6408f6243f452c543d0160d9062a5ade42",
+    "state": "candidate",
+    "contracts": [
+      {
+        "id": "SR-ARCH",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/architecture.md",
+        "sha256": "8792f09f00e3a19899d5fe1d52c0ac6e0c38fd3442d70a30242f380060a72f83"
+      },
+      {
+        "id": "SR-WIRE",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/wire.md",
+        "sha256": "126e6aa67c5e7385b6ee5b8ed47c43be2fc18af41daaca7eca8d716d371dd090"
+      },
+      {
+        "id": "SR-RUN",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/runtime.md",
+        "sha256": "63d0f1b6bea6679e62f4ed2e427dfc5148808e38c2cf6b6a33cdf492353e0572"
+      },
+      {
+        "id": "SR-ACK",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/reconnect.md",
+        "sha256": "ceeb44bc81ed441f3e8e1de6970a4309b6e026c823eea6716730c4d37895f29e"
+      },
+      {
+        "id": "SR-HTTP",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/transports.md",
+        "sha256": "c2838abcef2a1cf0522317e13ca19138d9ededda3f2f8f7b2274f8676477b888"
+      },
+      {
+        "id": "SR-SPRING",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/spring.md",
+        "sha256": "b32775c599f00c2e3aaee8c2bfb6dd6aa1102c888dccb0bc92d6ff20502836f6"
+      },
+      {
+        "id": "SR-LAB",
+        "revision": 1,
+        "spec_path": "docs/signalr/contracts/lab.md",
+        "sha256": "586413e606f9a7d96070545d38f0661563343fffcb0df1bc054aa0320e237bfa"
+      },
+      {
+        "id": "SR-API",
+        "revision": 1,
+        "spec_path": "docs/signalr/api/java.md",
+        "sha256": "a1939eb209a3870da87367ad8d40cb287a2883ac087c1508c0fb60437c83c70d"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "SR-BUILD",
+      "title": "Create the isolated library and lab builds",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [],
+      "contracts": [
+        "SR-ARCH",
+        "SR-LAB",
+        "SR-SPRING"
+      ],
+      "packet": "docs/signalr/tasks/SR-BUILD.md",
+      "write_scopes": [
+        "settings.gradle.kts",
+        "gradle/libs.versions.toml",
+        "gradle/verification-metadata.xml",
+        "modules/signalr/build.gradle.kts",
+        "modules/signalr/gradle.lockfile",
+        "modules/signalr-spring/build.gradle.kts",
+        "modules/signalr-spring/gradle.lockfile",
+        "tests/signalr/build.gradle.kts",
+        "tests/signalr/gradle.lockfile"
+      ],
+      "validation": [
+        "SR-B01",
+        "SR-B02"
+      ]
+    },
+    {
+      "id": "SR-CI",
+      "title": "Route the product checks through existing CI",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-BUILD"
+      ],
+      "contracts": [
+        "SR-ARCH",
+        "SR-LAB"
+      ],
+      "packet": "docs/signalr/tasks/SR-CI.md",
+      "write_scopes": [
+        ".github/ci/scopes.json",
+        ".github/ci/title.mjs",
+        ".github/ci/title.test.mjs",
+        ".github/ci/verification.test.mjs",
+        ".github/workflows/ci.yml",
+        ".github/workflows/signalr.yml"
+      ],
+      "validation": [
+        "SR-B03"
+      ]
+    },
+    {
+      "id": "SR-ORACLE",
+      "title": "Freeze the upstream inputs and build the independent peers",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-BUILD"
+      ],
+      "contracts": [
+        "SR-LAB",
+        "SR-WIRE",
+        "SR-HTTP",
+        "SR-ACK",
+        "SR-RUN"
+      ],
+      "packet": "docs/signalr/tasks/SR-ORACLE.md",
+      "write_scopes": [
+        "tests/signalr/vectors/**",
+        "tests/signalr/dotnet/ReferenceHost/**",
+        "tests/signalr/dotnet/global.json",
+        "tests/signalr/dotnet/NuGet.Config"
+      ],
+      "validation": [
+        "SR-P01",
+        "SR-P02",
+        "SR-P03",
+        "SR-P04",
+        "SR-P05",
+        "SR-P06",
+        "SR-I01"
+      ]
+    },
+    {
+      "id": "SR-DRIVER",
+      "title": "Drive reference clients and fault injection",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-ORACLE",
+        "SR-BUILD"
+      ],
+      "contracts": [
+        "SR-LAB",
+        "SR-WIRE",
+        "SR-RUN",
+        "SR-HTTP",
+        "SR-ACK"
+      ],
+      "packet": "docs/signalr/tasks/SR-DRIVER.md",
+      "write_scopes": [
+        "tests/signalr/dotnet/Driver/**",
+        "tests/signalr/ts/**",
+        "tests/signalr/raw/**"
+      ],
+      "validation": [
+        "SR-I01",
+        "SR-I02",
+        "SR-I03",
+        "SR-I04",
+        "SR-I05",
+        "SR-I06",
+        "SR-I07",
+        "SR-I08",
+        "SR-I09",
+        "SR-I10",
+        "SR-I11",
+        "SR-I12",
+        "SR-P10",
+        "SR-P12"
+      ]
+    },
+    {
+      "id": "SR-API",
+      "title": "Define public declarations and explicit binding",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-BUILD"
+      ],
+      "contracts": [
+        "SR-ARCH",
+        "SR-API",
+        "SR-WIRE",
+        "SR-RUN"
+      ],
+      "packet": "docs/signalr/tasks/SR-API.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubValue.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubCodec.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubCodecs.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/ServerOptions.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/SignalRServer.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubEndpoint.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubIdentity.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubAccess.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubLifecycle.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubConnection.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubCall.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/Arguments.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubArguments.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubMethod.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubStream.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/CancellationToken.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/CancellationSource.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubAudience.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubClients.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubGroups.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubException.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/HubFailure.java",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/spi/**",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/binding/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/binding/**"
+      ],
+      "validation": [
+        "SR-C01",
+        "SR-P06"
+      ]
+    },
+    {
+      "id": "SR-FRAME",
+      "title": "Implement handshake, message model and framing",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-API",
+        "SR-BUILD"
+      ],
+      "contracts": [
+        "SR-WIRE",
+        "SR-API",
+        "SR-HTTP"
+      ],
+      "packet": "docs/signalr/tasks/SR-FRAME.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/wire/frame/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/wire/frame/**"
+      ],
+      "validation": [
+        "SR-P02",
+        "SR-P03",
+        "SR-P11",
+        "SR-C02"
+      ]
+    },
+    {
+      "id": "SR-JSON",
+      "title": "Implement the JSON body codec",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-FRAME",
+        "SR-ORACLE"
+      ],
+      "contracts": [
+        "SR-WIRE",
+        "SR-API"
+      ],
+      "packet": "docs/signalr/tasks/SR-JSON.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/wire/json/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/wire/json/**"
+      ],
+      "validation": [
+        "SR-P04",
+        "SR-P06",
+        "SR-P11",
+        "SR-C02"
+      ]
+    },
+    {
+      "id": "SR-PACK",
+      "title": "Implement the MessagePack body codec",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-FRAME",
+        "SR-ORACLE"
+      ],
+      "contracts": [
+        "SR-WIRE",
+        "SR-API"
+      ],
+      "packet": "docs/signalr/tasks/SR-PACK.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/wire/pack/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/wire/pack/**"
+      ],
+      "validation": [
+        "SR-P05",
+        "SR-P06",
+        "SR-P11",
+        "SR-C02"
+      ]
+    },
+    {
+      "id": "SR-HTTP",
+      "title": "Serve negotiated and direct transports",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-API",
+        "SR-BUILD"
+      ],
+      "contracts": [
+        "SR-HTTP",
+        "SR-API",
+        "SR-RUN",
+        "SR-ACK",
+        "SR-WIRE"
+      ],
+      "packet": "docs/signalr/tasks/SR-HTTP.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/transport/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/transport/**"
+      ],
+      "validation": [
+        "SR-C03",
+        "SR-P07",
+        "SR-P08",
+        "SR-P09",
+        "SR-P11"
+      ]
+    },
+    {
+      "id": "SR-ACK",
+      "title": "Retain and replay unacknowledged frames",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-FRAME"
+      ],
+      "contracts": [
+        "SR-ACK",
+        "SR-RUN",
+        "SR-HTTP",
+        "SR-WIRE"
+      ],
+      "packet": "docs/signalr/tasks/SR-ACK.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/runtime/replay/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/runtime/replay/**"
+      ],
+      "validation": [
+        "SR-C05",
+        "SR-P10",
+        "SR-I09"
+      ]
+    },
+    {
+      "id": "SR-HUB",
+      "title": "Dispatch typed calls, flows and directed sends",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-API",
+        "SR-FRAME",
+        "SR-ACK"
+      ],
+      "contracts": [
+        "SR-RUN",
+        "SR-ACK",
+        "SR-API",
+        "SR-WIRE",
+        "SR-HTTP"
+      ],
+      "packet": "docs/signalr/tasks/SR-HUB.md",
+      "write_scopes": [
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/runtime/session/**",
+        "modules/signalr/src/main/java/io/github/izuloom/korda/signalr/internal/runtime/routing/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/runtime/session/**",
+        "modules/signalr/src/test/java/io/github/izuloom/korda/signalr/internal/runtime/routing/**"
+      ],
+      "validation": [
+        "SR-C04",
+        "SR-C05",
+        "SR-I03",
+        "SR-I04",
+        "SR-I05",
+        "SR-I06",
+        "SR-I07"
+      ]
+    },
+    {
+      "id": "SR-MVC",
+      "title": "Bridge Servlet and Spring Boot without leaking Boot into MVC",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-API",
+        "SR-HTTP"
+      ],
+      "contracts": [
+        "SR-API",
+        "SR-SPRING",
+        "SR-HTTP",
+        "SR-RUN"
+      ],
+      "packet": "docs/signalr/tasks/SR-MVC.md",
+      "write_scopes": [
+        "modules/signalr-spring/src/**"
+      ],
+      "validation": [
+        "SR-S01",
+        "SR-S02",
+        "SR-P08",
+        "SR-P09"
+      ]
+    },
+    {
+      "id": "SR-HOST",
+      "title": "Build Boot and plain MVC acceptance applications",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-MVC",
+        "SR-HUB",
+        "SR-JSON",
+        "SR-PACK",
+        "SR-DRIVER"
+      ],
+      "contracts": [
+        "SR-API",
+        "SR-SPRING",
+        "SR-HTTP",
+        "SR-RUN",
+        "SR-LAB"
+      ],
+      "packet": "docs/signalr/tasks/SR-HOST.md",
+      "write_scopes": [
+        "tests/signalr/spring-host/**"
+      ],
+      "validation": [
+        "SR-S01",
+        "SR-S02",
+        "SR-I01",
+        "SR-I02",
+        "SR-I04",
+        "SR-I10"
+      ]
+    },
+    {
+      "id": "SR-PACKAGE",
+      "title": "Seal the publications and check unrelated consumers",
+      "status": "planned_candidate",
+      "start_dependencies": [],
+      "acceptance_dependencies": [
+        "SR-BUILD",
+        "SR-API",
+        "SR-MVC",
+        "SR-HUB",
+        "SR-JSON",
+        "SR-PACK"
+      ],
+      "contracts": [
+        "SR-ARCH",
+        "SR-SPRING",
+        "SR-API",
+        "SR-LAB"
+      ],
+      "packet": "docs/signalr/tasks/SR-PACKAGE.md",
+      "write_scopes": [
+        "tests/signalr/consumers/**",
+        "tests/signalr/src/main/java/lab/stage/**"
+      ],
+      "validation": [
+        "SR-B02",
+        "SR-G01"
+      ]
+    },
+    {
+      "id": "SR-ACCEPT",
+      "title": "Compare the sealed server with the reference and close all JVM gates",
+      "status": "planned_candidate",
+      "start_dependencies": [
+        "SR-BUILD"
+      ],
+      "acceptance_dependencies": [
+        "SR-CI",
+        "SR-PACKAGE",
+        "SR-HOST",
+        "SR-DRIVER",
+        "SR-HTTP",
+        "SR-HUB",
+        "SR-ACK",
+        "SR-JSON",
+        "SR-PACK",
+        "SR-MVC"
+      ],
+      "contracts": [
+        "SR-ARCH",
+        "SR-LAB",
+        "SR-API",
+        "SR-SPRING",
+        "SR-HTTP",
+        "SR-RUN",
+        "SR-ACK",
+        "SR-WIRE"
+      ],
+      "packet": "docs/signalr/tasks/SR-ACCEPT.md",
+      "write_scopes": [
+        "tests/signalr/src/main/java/lab/runner/**",
+        "tests/signalr/src/test/**",
+        "tests/signalr/src/testFixtures/**"
+      ],
+      "validation": [
+        "SR-P01",
+        "SR-P02",
+        "SR-P03",
+        "SR-P04",
+        "SR-P05",
+        "SR-P06",
+        "SR-P07",
+        "SR-P08",
+        "SR-P09",
+        "SR-P10",
+        "SR-P11",
+        "SR-P12",
+        "SR-I01",
+        "SR-I02",
+        "SR-I03",
+        "SR-I04",
+        "SR-I05",
+        "SR-I06",
+        "SR-I07",
+        "SR-I08",
+        "SR-I09",
+        "SR-I10",
+        "SR-I11",
+        "SR-I12",
+        "SR-C01",
+        "SR-C02",
+        "SR-C03",
+        "SR-C04",
+        "SR-C05",
+        "SR-C06",
+        "SR-S01",
+        "SR-S02",
+        "SR-B01",
+        "SR-B02",
+        "SR-B03",
+        "SR-G01",
+        "SR-G02",
+        "SR-G03"
+      ]
+    },
+    {
+      "id": "SR-NATIVE",
+      "title": "Measure optional Spring AOT and Native Image reachability",
+      "status": "planned_candidate",
+      "start_dependencies": [
+        "SR-BUILD"
+      ],
+      "acceptance_dependencies": [
+        "SR-PACKAGE",
+        "SR-HOST"
+      ],
+      "contracts": [
+        "SR-ARCH",
+        "SR-SPRING",
+        "SR-API",
+        "SR-LAB"
+      ],
+      "packet": "docs/signalr/tasks/SR-NATIVE.md",
+      "write_scopes": [
+        "tests/signalr/native/**"
+      ],
+      "validation": [
+        "SR-S03"
+      ]
+    }
+  ]
+}

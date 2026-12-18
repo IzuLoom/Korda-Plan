@@ -1,4 +1,14 @@
-# Korda.Mxc Plan
+# Korda Plan
+
+The active work on this branch is the [Java SignalR server implementation plan](docs/signalr/README.md).
+Read the [current phase](CURRENT-PHASE.md), [repository instructions](AGENTS.md)
+and [document policy](documentation-policy.md).
+Open English pull requests against **`SignalR`**. The MXC material below belongs
+to its original batch only.
+
+[Task graph](docs/signalr/implementation-graph.json) · [Acceptance](docs/signalr/acceptance/README.md) · [Handoff](ledger/evidence/batches/SignalR-Java-01/handoff.md)
+
+## Historical Korda.Mxc Plan
 
 This repository contains the Linux research program, pinned implementation
 specification and platform qualification plans for a Java 25 MXC SDK with FFM,
@@ -10,13 +20,9 @@ contain Stable/Dev packages, automatic AOT metadata and every supported
 native runtime. Selection is internal; no separate product BOM, Dev/runtime
 artifact or native classifier is required.
 
-The current work qualifies Windows x64 against the upstream C ABI and exercises
-independent Maven consumers on the JVM and with GraalVM Native Image. Submit
-one PR per repository targeting **`mxc`**. The [current phase](CURRENT-PHASE.md)
-defines the scope and the [canonical handoff](ledger/evidence/batches/Korda-Mxc-01/handoff.md)
-records execution and integration evidence.
+The historical MXC handoff records execution and integration evidence.
 
-## Read in this order
+### Read in this order
 
 1. [Current phase](CURRENT-PHASE.md) and [contributor guidance](AGENTS.md).
 2. [Research plan](docs/mxc/research-plan.md) and the sole
@@ -49,7 +55,7 @@ and trust generation. The actual product repository and release were inspected
 read-only during research. Product source is implemented in Korda; this Plan
 records its authorized scope and evidence and publishes no SDK.
 
-## Documentation checks
+### Documentation checks
 
 ```bash
 python3 eng/ci/run.py --all --install-dependencies
