@@ -1,6 +1,6 @@
 # SR-JSON · Implement the JSON body codec
 
-Design commit `07c7798234b10a14c1d8bace16970843af16d057`
+Design commit `d16fe4fe38708b95a9270cee854c8828fc9cceea`
 
 Start dependencies `none`
 
@@ -12,8 +12,8 @@ Validation `SR-P04, SR-P06, SR-P11, SR-C02`
 
 ## Inputs
 
-- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/wire.md)
-- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/api/java.md)
+- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/wire.md)
+- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/api/java.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-P04](../acceptance/protocol.md) · [SR-P06](../acceptance/protocol.md) · [SR-P11](../acceptance/protocol.md) · [SR-C02](../acceptance/runtime.md)

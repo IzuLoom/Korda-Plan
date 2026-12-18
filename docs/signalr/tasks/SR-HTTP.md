@@ -1,6 +1,6 @@
 # SR-HTTP · Serve negotiated and direct transports
 
-Design commit `07c7798234b10a14c1d8bace16970843af16d057`
+Design commit `d16fe4fe38708b95a9270cee854c8828fc9cceea`
 
 Start dependencies `none`
 
@@ -12,11 +12,11 @@ Validation `SR-C03, SR-P07, SR-P08, SR-P09, SR-P11`
 
 ## Inputs
 
-- [SR-HTTP revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/transports.md)
-- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/api/java.md)
-- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/runtime.md)
-- [SR-ACK revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/reconnect.md)
-- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/wire.md)
+- [SR-HTTP revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/transports.md)
+- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/api/java.md)
+- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/runtime.md)
+- [SR-ACK revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/reconnect.md)
+- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/wire.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-C03](../acceptance/runtime.md) · [SR-P07](../acceptance/protocol.md) · [SR-P08](../acceptance/protocol.md) · [SR-P09](../acceptance/protocol.md) · [SR-P11](../acceptance/protocol.md)

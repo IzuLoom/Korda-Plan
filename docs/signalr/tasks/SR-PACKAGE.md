@@ -1,6 +1,6 @@
 # SR-PACKAGE · Seal the publications and check unrelated consumers
 
-Design commit `07c7798234b10a14c1d8bace16970843af16d057`
+Design commit `d16fe4fe38708b95a9270cee854c8828fc9cceea`
 
 Start dependencies `none`
 
@@ -12,10 +12,10 @@ Validation `SR-B02, SR-G01`
 
 ## Inputs
 
-- [SR-ARCH revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/architecture.md)
-- [SR-SPRING revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/spring.md)
-- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/api/java.md)
-- [SR-LAB revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/lab.md)
+- [SR-ARCH revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/architecture.md)
+- [SR-SPRING revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/spring.md)
+- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/api/java.md)
+- [SR-LAB revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/lab.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-B02](../acceptance/build.md) · [SR-G01](../acceptance/qualification.md)

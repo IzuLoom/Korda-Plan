@@ -1,6 +1,6 @@
 # SR-ACCEPT · Compare the sealed server with the reference and close all JVM gates
 
-Design commit `07c7798234b10a14c1d8bace16970843af16d057`
+Design commit `d16fe4fe38708b95a9270cee854c8828fc9cceea`
 
 Start dependencies `SR-BUILD`
 
@@ -12,14 +12,14 @@ Validation `SR-P01, SR-P02, SR-P03, SR-P04, SR-P05, SR-P06, SR-P07, SR-P08, SR-P
 
 ## Inputs
 
-- [SR-ARCH revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/architecture.md)
-- [SR-LAB revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/lab.md)
-- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/api/java.md)
-- [SR-SPRING revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/spring.md)
-- [SR-HTTP revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/transports.md)
-- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/runtime.md)
-- [SR-ACK revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/reconnect.md)
-- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/wire.md)
+- [SR-ARCH revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/architecture.md)
+- [SR-LAB revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/lab.md)
+- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/api/java.md)
+- [SR-SPRING revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/spring.md)
+- [SR-HTTP revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/transports.md)
+- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/runtime.md)
+- [SR-ACK revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/reconnect.md)
+- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/d16fe4fe38708b95a9270cee854c8828fc9cceea/docs/signalr/contracts/wire.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-P01](../acceptance/protocol.md) · [SR-P02](../acceptance/protocol.md) · [SR-P03](../acceptance/protocol.md) · [SR-P04](../acceptance/protocol.md) · [SR-P05](../acceptance/protocol.md) · [SR-P06](../acceptance/protocol.md) · [SR-P07](../acceptance/protocol.md) · [SR-P08](../acceptance/protocol.md) · [SR-P09](../acceptance/protocol.md) · [SR-P10](../acceptance/protocol.md) · [SR-P11](../acceptance/protocol.md) · [SR-P12](../acceptance/protocol.md) · [SR-I01](../acceptance/interop.md) · [SR-I02](../acceptance/interop.md) · [SR-I03](../acceptance/interop.md) · [SR-I04](../acceptance/interop.md) · [SR-I05](../acceptance/interop.md) · [SR-I06](../acceptance/interop.md) · [SR-I07](../acceptance/interop.md) · [SR-I08](../acceptance/interop.md) · [SR-I09](../acceptance/interop.md) · [SR-I10](../acceptance/interop.md) · [SR-I11](../acceptance/interop.md) · [SR-I12](../acceptance/interop.md) · [SR-C01](../acceptance/runtime.md) · [SR-C02](../acceptance/runtime.md) · [SR-C03](../acceptance/runtime.md) · [SR-C04](../acceptance/runtime.md) · [SR-C05](../acceptance/runtime.md) · [SR-C06](../acceptance/runtime.md) · [SR-S01](../acceptance/spring.md) · [SR-S02](../acceptance/spring.md) · [SR-B01](../acceptance/build.md) · [SR-B02](../acceptance/build.md) · [SR-B03](../acceptance/build.md) · [SR-G01](../acceptance/qualification.md) · [SR-G02](../acceptance/qualification.md) · [SR-G03](../acceptance/qualification.md)
