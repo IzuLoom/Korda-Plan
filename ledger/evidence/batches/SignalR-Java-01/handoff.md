@@ -17,6 +17,8 @@ pins revision 2 of all eight contracts with exact SHA-256 hashes (`state: "integ
 Task-01 (`SR-BUILD` and `SR-CI` build/CI wiring) landed on `IzuLoom/Korda:SignalR`
 via [Korda PR 57](https://github.com/IzuLoom/Korda/pull/57) at merge commit
 `770e9a94f9c03a2f392f407dd6fa89b3920460c2`.
+The [Task-01 review](https://github.com/IzuLoom/Korda/pull/58) updated the Korda baseline
+to [`a2752a91091bda24d29a937af8b1fe8e83931673`](https://github.com/IzuLoom/Korda/commit/a2752a91091bda24d29a937af8b1fe8e83931673).
 Use JDK 27 only, with `--release 27` and class-file version 71.0.
 The Korda baseline before Task-01 was `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`.
 The Plan base before PR 42 was `6fab7e339dd5f4cc46f0c93d3353109b5bbe6881`.
@@ -91,3 +93,64 @@ passing, binding the plan to the integrated Design commit and passing
   - `SR-BUILD` and `SR-CI` deliver build/lab bootstrap wiring and CI gating only; no product library Java sources, product unit tests, qualification suites, or artifact publications exist yet. Empty module JARs fail `verifyBytecode` and `checkAll` by design. `implementation_authorized` remains `false` and contract `status` remains `candidate`.
 - **Next runnable units**:
   - Component and test owners (`SR-API`, `SR-FRAME`, `SR-JSON`, `SR-PACK`, `SR-HTTP`, `SR-HUB`, `SR-ACK`, `SR-MVC`, `SR-ORACLE`, `SR-DRIVER`, `SR-HOST`, `SR-PACKAGE`, plus `SR-ACCEPT` and optional `SR-NATIVE`) can now build against `IzuLoom/Korda:SignalR` @ `770e9a94f9c03a2f392f407dd6fa89b3920460c2`, activating the staged SignalR scopes from `task/SR-CI` Commit 2 (`6ebed41781fda2c867d0158df911ad3f35b7350d`) progressively alongside each runnable producer per `SR-B03`.
+
+## Task-01 review · SR-BUILD and SR-CI
+
+Codex reviewed Korda `770e9a94f9c03a2f392f407dd6fa89b3920460c2` on
+Linux x64. [Korda PR 58](https://github.com/IzuLoom/Korda/pull/58) uses
+`task/SR-BUILD-SR-CI-review` at `eb68c5f29017f3dfc948c81d22ae0b412927e94a`.
+The Plan handoff uses the same branch name.
+The [PR run](https://github.com/IzuLoom/Korda/actions/runs/50353814128) passed
+all eight selected jobs, including `CI / Verification`. The integration
+commit `a2752a91091bda24d29a937af8b1fe8e83931673` on `SignalR` has the
+same tree as the tested merge. The [merged-commit run](https://github.com/IzuLoom/Korda/actions/runs/50354449163)
+verified that exact revision and passed all eight selected jobs, including
+`CI / Verification`.
+
+### First differences and fixes
+
+- **SR-BUILD**. A deliberately failing `@Tag("verifyVectors")` test under
+  `lab.vectors` compiled, but `:signalr-lab:verifyVectors` returned success
+  with `NO-SOURCE`. The ordinary test task also ran a native-only sentinel.
+  Each selector now has the actual test classes, runtime classpath and
+  exclusive tag. The fast suite excludes all eight selectors. A combined
+  replay waits for the vector audit.
+- **SR-BUILD**. A producer using .NET SDK 11.0.100 and Node 26.13.1 recorded
+  the pinned versions without probing them. Readers accepted stale inputs
+  and could count a worker's PASS after the suite failed. The producer now
+  checks tools and owns the only staging path. Readers bind the checkout,
+  reference, locks, fixtures, artifacts and original manifest digest to a
+  private attempt. A successful suite finalizes its receipt exactly once.
+- **SR-CI**. Reusing the core task report in the Spring position passed the
+  old validator. The selector now checks report ownership. Tests exercise
+  the real PowerShell version selection and independently activated scopes.
+
+### Reproduction and results
+
+- With Temurin 27.0.1.1+4, Gradle 9.8.1 and an empty Gradle home, run
+  `node .github/ci/gradle.mjs --no-build-cache --rerun-tasks :signalr-lab:warmInputs :signalr-lab:check :signalr:assemble :signalr-spring:assemble`.
+  All 76 bootstrap controls passed. All 19 bootstrap classes were 71.0 and
+  all 125 methods and constructors had documentation. Private lab Javadoc
+  passed `--release 27 -Xdoclint:all -Werror`. With Temurin 25.0.5.1+2-LTS,
+  `./gradlew -p build-logic test` passed 39 tests with one Windows-only skip.
+  All 99 MXC task names matched the original report.
+- Run `node --test .github/ci/*.test.mjs` with PowerShell available, then
+  `node .github/ci/docs.mjs`, `actionlint` 1.7.12, gitleaks 8.30.1 and
+  `node .github/ci/title.mjs --check-tasks` with separate MXC, core, Spring
+  and lab reports. All 30 Node tests and the remaining checks passed.
+- In a disposable Java fixture, use the [SR-G02 commands](../../../../docs/signalr/acceptance/qualification.md)
+  with the pinned ASP.NET Core checkout, .NET SDK 11.0.101, both 11.0.1
+  frameworks and Node 24.23.0. One offline producer staged 60 files for
+  two fixture publications. All seven tagged readers and the final verifier
+  ran. Separate controls rejected excluded tasks, partial suites, stale or
+  missing receipts, changed JARs and manifests, wrong SDK or revision,
+  redirected output, checksum failures and missing or stale locks.
+  The same checks rejected a missing JDK 27, library or task. In separate
+  Java build probes each Jakarta API had a single Tomcat provider.
+- The actual branch still has no product sources, qualification suites or
+  publishable candidate. Empty product checks and missing inputs failed as
+  required. There are no product coordinates or digests to accept. SR-ORACLE
+  and component owners supply the real inputs. SR-PACKAGE owns independent
+  consumption, and SR-ACCEPT owns scheduling, inventory and the final verdict.
+  Activate each SR-B03 scope with its runnable producer and include it in
+  `all`. No product interoperability or full qualification is claimed.
