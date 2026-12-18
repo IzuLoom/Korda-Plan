@@ -2,20 +2,20 @@
 
 These six gates apply to the future Korda checkout. Read the assigned Design revision for each case. Run every named Design row and its variants, including the negative controls. The procedures here define execution and what to observe. Results remain `not_run` until implementation. Module tests and Javadoc run independently of the lab. For external observations and packaged consumers use the sealed artifacts and run manifest from [SR-P01](protocol.md). Use [SR-I01](interop.md) for peer versions, routes, credentials and process isolation.
 
-Use the Gradle 9.8.1 wrapper, a JDK 25 toolchain with `--release 17`, JUnit Jupiter and Platform Launcher 6.1.3 and fresh test outputs. Confirm the actual launcher, compiler and worker versions. The selectors below are individually reproducible. For a combined core run pass the union of filters to one `:signalr:test` task. Gradle wildcards include subpackages. Deduplicate by JUnit unique ID, including parameterized rows, before execution. Require a nonempty exact match to the frozen case and variant inventory. Preserve the mapping from one execution to every covered obligation. Never count a skipped, aborted, undiscovered, cached or duplicated row as an observed pass.
+Use the Gradle 9.8.1 wrapper, a JDK 27 toolchain with `--release 27`, JUnit Jupiter and Platform Launcher 6.1.3 and fresh test outputs. Confirm the actual launcher, compiler and worker versions. The selectors below are individually reproducible. For a combined core run pass the union of filters to one `:signalr:test` task. Gradle wildcards include subpackages. Deduplicate by JUnit unique ID, including parameterized rows, before execution. Require a nonempty exact match to the frozen case and variant inventory. Preserve the mapping from one execution to every covered obligation. Never count a skipped, aborted, undiscovered, cached or duplicated row as an observed pass.
 
 Use separate internal sources for monotonic time, UTC, scheduler delivery and ID entropy. Hold each contested transition at a latch. Execute both orders, then replay stale completions after the owner changes. Advance one millisecond before, at and after each deadline in separate trials. Run overdue tasks after admitting a competing event. Verify expiry against elapsed time even when the scheduler is late. Use real sockets for the external cases. A scheduled callback, sleep or mock return alone proves no peer effect. For each variant retain the ordered observations, counters before and after, first divergence, source, seed, runtime and actual selector in its private run directory.
 
 ## SR-C01 · Public API, binding and host bridge
 
-Run API-01 through API-04 on JDK 25 with JUnit 6.1.3. Use the following module checks, then independent consumers of the staged core JAR.
+Run API-01 through API-04 on JDK 27 with JUnit 6.1.3. Use the following module checks, then independent consumers of the staged core JAR.
 
 ```sh
 ./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.binding.*' --tests 'io.github.izuloom.korda.signalr.spi.*' --rerun-tasks --no-build-cache
 ./gradlew :signalr:javadoc --rerun-tasks --no-build-cache
 ```
 
-1. **API-01 and API-03.** Derive a reviewed declaration roster from SR-API before inspecting the candidate. Cover all 28 public top-level types below and every nested and compiler-supplied public member. In a fresh directory use `jar tf "$CORE"` and `javap -classpath "$CORE" -public -s -v "$TYPE"` per binary name. Set `CORE` to the verified staged core JAR and `TYPE` to the qualified name, preserving nested `$` names. Compare descriptors, generic signatures, visibility, annotations, record order, enum constants, permitted subtypes and exceptions. Reject unexpected surface, missing members and class versions other than 61. Review Javadoc for all handwritten declarations, including constructor and method contracts, ownership and cancellation. Require zero doclint errors and warnings.
+1. **API-01 and API-03.** Derive a reviewed declaration roster from SR-API before inspecting the candidate. Cover all 28 public top-level types below and every nested and compiler-supplied public member. In a fresh directory use `jar tf "$CORE"` and `javap -classpath "$CORE" -public -s -v "$TYPE"` per binary name. Set `CORE` to the verified staged core JAR and `TYPE` to the qualified name, preserving nested `$` names. Compare descriptors, generic signatures, visibility, annotations, record order, enum constants, permitted subtypes and exceptions. Reject unexpected surface, missing members and class-file versions other than 71.0. Review Javadoc for all handwritten declarations, including constructor and method contracts, ownership and cancellation. Require zero doclint errors and warnings.
 
 | Package relative to `io.github.izuloom.korda.signalr` | Top-level inventory |
 | --- | --- |
@@ -24,13 +24,13 @@ Run API-01 through API-04 on JDK 25 with JUnit 6.1.3. Use the following module c
 | Root control and delivery | CancellationToken, CancellationSource, HubAudience, HubClients, HubGroups, HubException, HubFailure |
 | `spi` | TransportRequest, Exchange, Format, SocketListener, SocketWriter, BodyTooLargeException |
 
-2. Compile independent callers on Java 17 and 25 with `--release 17` and Kotlin 2.5.0 with JVM target 17. Run each on both JVMs with only the declared runtime dependencies. Compile an invalid generic handler separately and require a type error at the intended registration. Preserve source, binary and behavioral baselines independently. On an upgrade rerun the unchanged earlier binary and rebuild its sources separately. For the initial release compare to the reviewed declarations and fixtures.
+2. Compile independent callers on Java 27 with `--release 27` and Kotlin 2.5.0 with JVM target 27. Run both on the same JDK 27 with only the declared runtime dependencies. Compile an invalid generic handler separately and require a type error at the intended registration. Preserve source, binary and behavioral baselines independently. For library upgrades within this JDK release, run the prior caller binary and rebuild its sources separately. For the initial release compare to the reviewed declarations and fixtures.
 3. **API-02.** Execute Echo, Mirror, requestName and announce from SR-API with real JSON and MessagePack clients. Trace the exact upload, reverse response and group recipients. Repeat with denied claims, absent user, group removal, cancellation before subscription, stream failure, reconnect and delayed replies. Mutate input lists, byte arrays and claims after registration and after delivery. Require intact snapshots and redacted diagnostics. Exercise missing fields, fractional integers, nullable results, duplicate names and retained cursors. Require authorization before codec entry, exact argument and upload consumption and zero handler calls on rejection.
 4. **API-04.** Use a scripted Exchange with caller-thread assertions. Return an immediate failure, a reentrant open and a delayed completion in separate trials. Exactly one of rejection or upgrade must be chosen before handle returns. Race `cancelRead` twice against body delivery, disconnect and synchronous callback. Time out a partial POST at 10 s, require one empty 408 while writable, zero admitted bytes and a released permit. Force the stale reader to finish during a valid subsequent POST. Neither the new bytes nor its permit may change. Exercise borrowed buffers, zero-byte flush, slow send and close races. Verify one terminal stage and no retained request.
 
 ## SR-C02 · Frame readers, payloads and interoperable bytes
 
-Run W01 through W12 using JDK 25 and JUnit 6.1.3. Place the named SR-WIRE test methods under the corresponding frame, json or pack test package. Share fixture data read-only. Keep codec tests independent of Spring.
+Run W01 through W12 using JDK 27 and JUnit 6.1.3. Place the named SR-WIRE test methods under the corresponding frame, json or pack test package. Share fixture data read-only. Keep codec tests independent of Spring. Run the SR-WIRE token checks in two fresh JDK 27 processes, one with default JVM options and one with `--sun-misc-unsafe-memory-access=deny -Dmsgpack.universal-buffer=true`. Require identical output bytes and rejection categories. Capture diagnostics separately and verify that the library never changes global JVM properties.
 
 ```sh
 ./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.wire.frame.*' --tests 'io.github.izuloom.korda.signalr.internal.wire.json.*' --tests 'io.github.izuloom.korda.signalr.internal.wire.pack.*' --rerun-tasks --no-build-cache
@@ -47,7 +47,7 @@ Join these results to [SR-P01 through SR-P12](protocol.md). SR-P01 freezes input
 
 ## SR-C03 · HTTP ownership, timeouts and final polling response
 
-Run HTTP-01 through HTTP-11 with JDK 25 and JUnit 6.1.3. A scripted peer controls completion of each read, write and flush. Repeat the observable cases in SR-P07–P09 against real hosts.
+Run HTTP-01 through HTTP-11 with JDK 27 and JUnit 6.1.3. A scripted peer controls completion of each read, write and flush. Repeat the observable cases in SR-P07–P09 against real hosts.
 
 ```sh
 ./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.transport.*' --rerun-tasks --no-build-cache
@@ -61,7 +61,7 @@ Run HTTP-01 through HTTP-11 with JDK 25 and JUnit 6.1.3. A scripted peer control
 
 ## SR-C04 · Dispatch, streams, cancellation and lifecycle
 
-Run RUN-01 through RUN-16 on JDK 25 and JUnit 6.1.3. Use distinct application workers and a deterministic scheduler. Record thread, owner, identity revision, permit balance, demand, handler entry, terminal winner and callback releases at each barrier. Run both owned subpackages. SR-C05 selects replay independently.
+Run RUN-01 through RUN-16 on JDK 27 and JUnit 6.1.3. Use distinct application workers and a deterministic scheduler. Record thread, owner, identity revision, permit balance, demand, handler entry, terminal winner and callback releases at each barrier. Run both owned subpackages. SR-C05 selects replay independently.
 
 ```sh
 ./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.runtime.session.*' --tests 'io.github.izuloom.korda.signalr.internal.runtime.routing.*' --rerun-tasks --no-build-cache
@@ -80,7 +80,7 @@ Correlate external observations with [SR-I03 through SR-I10](interop.md). Retain
 
 ## SR-C05 · Stateful recovery and credit accounting
 
-Run ACK-01 through ACK-14 with JDK 25 and JUnit 6.1.3. Use independent send and receive models. Track the original framed byte arrays, delivery ordinals, successful flushes, missing acknowledgements, application effects and outstanding leases. Freeze each trial before comparison. Use [SR-P10](protocol.md) and [SR-I09](interop.md) for external observations.
+Run ACK-01 through ACK-14 with JDK 27 and JUnit 6.1.3. Use independent send and receive models. Track the original framed byte arrays, delivery ordinals, successful flushes, missing acknowledgements, application effects and outstanding leases. Freeze each trial before comparison. Use [SR-P10](protocol.md) and [SR-I09](interop.md) for external observations.
 
 ```sh
 ./gradlew :signalr:test --tests 'io.github.izuloom.korda.signalr.internal.runtime.replay.*' --rerun-tasks --no-build-cache
@@ -94,7 +94,7 @@ Run ACK-01 through ACK-14 with JDK 25 and JUnit 6.1.3. Use independent send and 
 
 ## SR-C06 · Cross-layer contention, sustained load and teardown
 
-Use JUnit 6.1.3 on Java 25. Run the internal capacity variants with the combined module selectors above. The separate lab task below reads the **existing** SR-P01 manifest. It must never invoke a producer or use a project classpath. Inspect actual loaded JAR digests and the run challenge before traffic and compare the manifest again after cleanup.
+Use JUnit 6.1.3 on Java 27. Run the internal capacity variants with the combined module selectors above. The separate lab task below reads the **existing** SR-P01 manifest. It must never invoke a producer or use a project classpath. Inspect actual loaded JAR digests and the run challenge before traffic and compare the manifest again after cleanup.
 
 ```sh
 ./gradlew :signalr-lab:stressTest "-PsrRun=$RUN" --rerun-tasks --no-build-cache

@@ -1,13 +1,14 @@
 # SignalR-Java-01 handoff
 
-Design commit `79422d6408f6243f452c543d0160d9062a5ade42`
+Design commit `07c7798234b10a14c1d8bace16970843af16d057`
 
 ## Current state
 
 The [Java server plan](../../../../docs/signalr/README.md) is a planning
 candidate against [Design PR 17](https://github.com/IzuLoom/Korda-Design/pull/17)
 targeting `SignalR`. The [graph](../../../../docs/signalr/implementation-graph.json)
-pins the reviewed candidate, including eight exact SHA-256 contract hashes.
+pins revision 2 of all eight contracts with exact SHA-256 hashes.
+Use JDK 27 only, with `--release 27` and class-file version 71.0.
 The Korda baseline is `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`.
 The Plan base is `6fab7e339dd5f4cc46f0c93d3353109b5bbe6881`.
 The Design base is `c6a797f9c6f91b7e78790d856831b00fc8565667`.
@@ -15,11 +16,14 @@ No Java implementation, binary, deployment or publication was performed.
 
 ## Evidence
 
-The [baseline](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/research/baseline.md)
-records five successful Microsoft-to-Microsoft smoke pairs. The separate wire,
-API and Spring records cover framing, temporary declarations and Servlet
-mechanisms. They do not establish a Java product result. Every product
-acceptance case remains unexecuted. The [Design verification](https://github.com/IzuLoom/Korda-Design/actions/runs/50328060571)
+The [baseline](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/research/baseline.md)
+records five successful Microsoft-to-Microsoft smoke pairs. On macOS arm64,
+Homebrew OpenJDK 27.0.1.1 ran the temporary Gradle packaging, declaration,
+token and Servlet probes. Both Spring host modes passed the probe checks.
+The 28 core and four adapter declarations produced 44 classes at 71.0.
+The declaration JARs and Gradle fixtures contained no production server.
+Every product acceptance case remains unexecuted, including optional JVM
+AOT and Native Image. The [Design verification](https://github.com/IzuLoom/Korda-Design/actions/runs/50331434410)
 covers the documentation head above.
 
 On 2026-12-18 the three existing PR rulesets were extended to include

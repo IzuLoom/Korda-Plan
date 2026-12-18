@@ -30,3 +30,14 @@ from that review.
 These checks concern the executability of the instructions and the correctness
 of the document bindings. A working implementation and acceptance run are
 still required to determine interoperability.
+
+## Revision 2 · JDK selection
+
+Traced task discovery, each setup retry, compile and test forks, the two
+published variants, each cold consumer and both host profiles. The existing
+setup action reads the MXC Java key. [SR-B03](../acceptance/build.md)
+assigns a separate selection to SR-CI, including tests of that action.
+[SR-G01](../acceptance/qualification.md) checks the same JDK 27 and bytecode
+in the sealed run. [SR-S03](../acceptance/spring.md) separates Spring JVM
+AOT from Native Image so a missing native tool never selects an older JDK.
+All 38 required groups remain in the acceptance decision.

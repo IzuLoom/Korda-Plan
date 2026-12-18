@@ -3,10 +3,20 @@
 ## SR-B01 · Checkout, dependencies and publication wiring
 
 The reference is [Korda at the branch point](https://github.com/IzuLoom/Korda/tree/4f124b9ea4c0015abdfe4a4ec412b696699fccd1).
-Use the checked-in Gradle 9.8.1 wrapper, a JDK 25 daemon and separate Java
-17 and 25 test launchers. Pin toolchain vendors and build identifiers in the
-run evidence. Verify the wrapper distribution checksum. Use Java 17 class
-version 61 and UTF-8 throughout both published JARs. No preview flags.
+Use the checked-in Gradle 9.8.1 wrapper and verify its distribution checksum.
+Set `signalrJava = "27"` in the existing version catalog. Use this value
+for the three new Gradle projects as specified in SR-ARCH. Keep the existing
+MXC version keys unchanged. Set `JAVA_HOME` to one patched GA JDK 27 and use
+its `bin` first on `PATH`. Confirm `./gradlew --version`, `javac -version`
+and the actual compiler, Javadoc, test worker and consumer JVM identities.
+Compare the vendor and full runtime version to the producer record.
+
+Compile all SignalR Java with UTF-8 and `--release 27`. Reject preview flags
+and early-access builds. Inspect the eight-byte header of every project class
+in both JARs, including nested classes. Require `ca fe ba be 00 00 00 47`
+(71.0) and `org.gradle.jvm.version=27` on both API and runtime variants.
+Test wrong Java feature, preview minor version and altered metadata in
+disposable fixtures. Each must fail even if the sample program would run.
 
 1. Record the original output of `./gradlew projects :mxc:tasks --all`. After
    registration run it again with `:signalr:tasks --all :signalr-spring:tasks
@@ -19,7 +29,7 @@ version 61 and UTF-8 throughout both published JARs. No preview flags.
    Spring, Kotlin runtime, agent library, MXC, native-image driver or client
    test dependency can appear in the core runtime. The adapter must expose
    core plus spring-webmvc. Boot, container and test APIs are host-only.
-   Compare dependencyInsight for jackson-core in both Java consumer modes.
+   Compare dependencyInsight for jackson-core in the MVC and Boot hosts.
 3. Run the two module tests, Javadoc and JAR tasks in parallel. Run
    `./gradlew :signalr:test :signalr-spring:test :signalr:javadoc
    :signalr-spring:javadoc --parallel --continue --no-build-cache --rerun-tasks`.
@@ -110,8 +120,15 @@ checks can pass without empty tests or fake services.
    Keep existing security checks and add all three flags to analysis. Keep
    existing performance, release and unrelated documentation behavior.
 2. Add a single reusable SignalR workflow called from the existing title
-   entry. Use the existing pinned checkout and JDK setup. Resolve the checked
-   revision in the same manner as adjacent jobs. Run Linux JVM lanes in
+   entry. Keep the pinned checkout and the retries in the existing
+   [JDK setup action](https://github.com/IzuLoom/Korda/blob/4f124b9ea4c0015abdfe4a4ec412b696699fccd1/.github/actions/setup-jdk/action.yml).
+   Give the action an opt-in `signalr` input defaulting to `false`. When
+   true, read the catalog's `signalrJava` key into the existing `java`
+   output for every Temurin attempt. Reject simultaneous `native-image`
+   selection. Leave other callers unchanged. Use this input for SignalR
+   task discovery and execution, including mixed titles. Keep MXC task
+   discovery separate. Resolve the checked revision like adjacent jobs.
+   Run Linux JVM lanes in
    parallel with each other and unrelated jobs. Set the lab job timeout to 240 minutes to allow both 65-minute sustained trials even on a serial host, cold builds and cleanup. The lab runs one producer
    inside one runner and uses local immutable outputs for all readers.
    Use the existing Gradle launcher for the SR-G02 warmup and its Maven Central then Google mirror
@@ -125,7 +142,9 @@ checks can pass without empty tests or fake services.
 4. Regression tests run `node --test .github/ci/*.test.mjs`, existing pinned
    actionlint 1.7.12, the task-name check and representative title events.
    Assert exact flags on each table row, duplicates, reversed order, mixed
-   MXC scope, `all`, existing non-SignalR titles and invalid names. Exercise
+   MXC scope, `all`, existing non-SignalR titles and invalid names. Verify
+   the selected JDK key on every attempt, missing or malformed values,
+   conflicting inputs and isolation of existing job defaults. Exercise
    PR open, synchronize, base edit, title edit, description-only reuse with
    same verified revision, close unmerged, merge group and closed merged.
    Invalidate prior verification on a different tested SHA or selection.

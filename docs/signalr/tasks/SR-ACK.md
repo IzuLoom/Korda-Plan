@@ -1,6 +1,6 @@
 # SR-ACK · Retain and replay unacknowledged frames
 
-Design commit `79422d6408f6243f452c543d0160d9062a5ade42`
+Design commit `07c7798234b10a14c1d8bace16970843af16d057`
 
 Start dependencies `none`
 
@@ -12,10 +12,10 @@ Validation `SR-C05, SR-P10, SR-I09`
 
 ## Inputs
 
-- [SR-ACK revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/reconnect.md)
-- [SR-RUN revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/runtime.md)
-- [SR-HTTP revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/transports.md)
-- [SR-WIRE revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/wire.md)
+- [SR-ACK revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/reconnect.md)
+- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/runtime.md)
+- [SR-HTTP revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/transports.md)
+- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/wire.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-C05](../acceptance/runtime.md) · [SR-P10](../acceptance/protocol.md) · [SR-I09](../acceptance/interop.md)

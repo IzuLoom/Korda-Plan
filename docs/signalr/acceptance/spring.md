@@ -11,7 +11,7 @@ Cover SPR-01 with JUnit Jupiter and Platform Launcher from BOM 6.1.3. From the K
 ./gradlew :signalr-lab:hostTest "-PsrRun=$RUN" --rerun-tasks --no-build-cache
 ```
 
-Compile at release 17 on JDK 25. Create two standalone Gradle consumers under `tests/signalr/spring-host/`. Each declares only the adapter from Korda. Resolve both `io.github.izuloom.korda:signalr` and `io.github.izuloom.korda:signalr-spring` at the exact manifest version exclusively from its sealed repository. Compare resolved and actually loaded JAR hashes before testing. Reject project substitution, duplicate API providers, application classes in either library and imports of Korda internals. Rehash the publication after each run. The following are distinct process classpaths.
+Compile with `--release 27` on JDK 27. Create two standalone Gradle consumers under `tests/signalr/spring-host/`. Each declares only the adapter from Korda. Resolve both `io.github.izuloom.korda:signalr` and `io.github.izuloom.korda:signalr-spring` at the exact manifest version exclusively from its sealed repository. Compare resolved and actually loaded JAR hashes before testing. Reject project substitution, duplicate API providers, application classes in either library and imports of Korda internals. Rehash the publication after each run. The following are distinct process classpaths.
 
 | Consumer | Bootstrap and controls |
 | --- | --- |
@@ -26,7 +26,7 @@ Run each context variant in isolation. Assert the bean counts, exact handler and
 3. Reject duplicate paths, an endpoint under a reserved child path, an exact MVC mapping collision, conflicting bean names and multiple beans of each optional options, security or resolver type. Test missing resolver, explicit anonymous admission and denial independently. Reject query credentials enabled without a custom resolver. Disable bean replacement. Demand reverse-order cleanup even on partial initialization.
 4. Verify owned application pool size `max(2,min(32,availableProcessors))` with queue 1,024, two scheduler threads and eight I/O threads with queue 256. Saturate each bounded queue behind barriers. Require rejection without caller execution, 503 before commitment or abort after commitment. During pending POST, poll, stream, socket send and detached recovery close the context twice. Stop admissions, observe one shutdown, allow 30 s for shutdown and five more total for pool termination. In a controlled module test inject an unresponsive worker and require forced cleanup and a reported failure. Keep this lifecycle clock separate from the lab process-stop deadline. Check host filters, executors and unrelated routes remain unaffected while the host is live.
 
-Attempt to substitute an incorrect host role, PID and challenge before test traffic. Reject each even if an Echo call would succeed. Run both consumers on Linux x64. On Java 17 use both official clients over WS JSON and WS MessagePack with Echo, streaming, denied authentication and orderly shutdown. On Java 25 run SR-S02 and the full SR-I01 through SR-I12 matrix on each host. Bind the results of the interop selectors to the same manifest. Context tests alone cannot satisfy the client rows.
+Attempt to substitute an incorrect host role, PID and challenge before test traffic. Reject each even if an Echo call would succeed. Run both consumers on Linux x64 with the same JDK 27 as the producer. Execute SR-S02 and the full SR-I01 through SR-I12 matrix on each host. Include both official clients over WS JSON and WS MessagePack with Echo, streaming, denied authentication and orderly shutdown. Bind the results of the interop selectors to the same manifest. Context tests alone cannot satisfy the client rows.
 
 ## SR-S02 · Servlet I/O, WebSocket and security boundaries
 
@@ -51,18 +51,64 @@ SPR-04 is separate from mandatory JVM qualification. Use Maven 3.10.2 and valida
 ./gradlew :signalr-lab:nativeTest "-PsrRun=$RUN" --rerun-tasks --no-build-cache
 ```
 
-1. Copy the application into an isolated run directory. Pin [Boot starter parent 4.2.0](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.2.0/spring-boot-starter-parent-4.2.0.pom), run Maven on GraalVM JDK 25 and set `java.version` and `maven.compiler.release` to 17 for the host. Declare `spring-boot-maven-plugin:4.2.0` and `org.graalvm.buildtools:native-maven-plugin:1.1.18`, the [Boot BOM](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-dependencies/4.2.0/spring-boot-dependencies-4.2.0.pom) version. Set final name and native image name to `signalr-host`. Feed the manifest version and sealed file repository into the consumer POM. Verify dependency hashes and Maven resolution provenance before compilation. Isolate local repository and settings. Record Maven, GraalVM JDK 25, native-image, C compiler, linker, OS, architecture, resources and reachability metadata versions.
-2. Run the following phases under the coordinator. `M2` names an empty private cache and `SETTINGS` its generated Maven settings. The staged POM already carries the exact candidate coordinates. Each launch uses a fresh challenge, assigned loopback port and private test configuration. Stop and reap the process after each suite before starting the next command.
+Use two isolated copies of the same host sources and POM. Pin the
+[Boot starter parent 4.2.0](https://repo.maven.apache.org/maven2/org/springframework/boot/spring-boot-starter-parent/4.2.0/spring-boot-starter-parent-4.2.0.pom).
+Set `java.version` and `maven.compiler.release` to 27. Declare
+`spring-boot-maven-plugin:4.2.0` and set the final name to `signalr-host`.
+Use the sealed file repository and candidate version from SR-G01. Recheck
+dependency provenance and hashes before each compilation. Each trial gets
+its own clean Maven repository `M2`, private `SETTINGS`, loopback port,
+challenge and process tree. Stop and reap each host after its tests.
+
+### JVM AOT
+
+Run on the same stock JDK 27 as SR-S01, even if Native Image is unavailable.
+Add a local `jvm-aot` Maven profile that binds the Boot plugin's
+[`process-aot` goal](https://docs.spring.io/spring-boot/4.2/maven-plugin/aot.html)
+and uses the parent's `repackage` execution. Keep native tooling out of this profile.
 
 ```sh
 mvn -v
-mvn -B -s "$SETTINGS" "-Dmaven.repo.local=$M2" -Pnative clean package
+mvn -B -s "$SETTINGS" "-Dmaven.repo.local=$M2" -Pjvm-aot clean package
 java -Dspring.aot.enabled=true -jar target/signalr-host.jar
+```
+
+Check that `process-aot` ran. Inspect generated initializers, bean registrations,
+proxy and resource hints. Require `AotDetector.useGeneratedArtifacts()` in
+the running process. Build distinct enabled and disabled contexts with
+properties fixed at processing time. Verify the disabled build exposes no
+SignalR routes. Limit added runtime hints to observed members, proxies and
+resources. Reject blanket reflection and fallback to ordinary startup.
+
+### Native Image
+
+Require a [GraalVM distribution](https://www.graalvm.org/downloads/) for
+JDK 27 capable of consuming the sealed 71.0 classes. If unavailable, record
+only this trial as `not_run`. Never recompile either library for another JDK.
+Set the native process tree's `JAVA_HOME` and `PATH` to that distribution.
+Use the parent's `native` profile, declare
+`org.graalvm.buildtools:native-maven-plugin:1.1.18` in that profile alone
+and set the image name to `signalr-host`. Record GraalVM, native-image, C
+compiler, linker, OS, architecture, resources and reachability metadata.
+
+```sh
+mvn -v
 native-image --version
-mvn -B -s "$SETTINGS" "-Dmaven.repo.local=$M2" -Pnative native:compile
+mvn -B -s "$SETTINGS" "-Dmaven.repo.local=$M2" -Pnative clean native:compile
 ./target/signalr-host
 ```
 
-3. Check the [native profile](https://docs.spring.io/spring-boot/4.2/maven-plugin/aot.html) executed `process-aot`. Inspect generated initializers, bean registrations, proxy and resource hints. Assert `AotDetector.useGeneratedArtifacts()` in the running JVM application. Build distinct enabled and disabled contexts with properties fixed during processing. Verify the disabled build exposes no SignalR routes. Inspect metadata from every dependency. Scope any added runtime hints to observed members, proxies and resources. Reject blanket reflection, unchecked generated metadata or fallback to ordinary startup.
-4. Build a [local native executable](https://docs.spring.io/spring-boot/4.2/how-to/native-image/developing-your-first-application.html) with the same inputs. Record the binary size and SHA-256 and verify the running PID, executable and `NativeDetector.inNativeImage()`. Bind the build-time library digests to the executable since loaded JAR URLs need not exist at runtime. On each enabled AOT and native process repeat the real SR-S02 transport, security, refusal, timeout, recovery and shutdown cases with the official clients and raw peer. Compare against the matching JVM host. Compilation, hint generation and process readiness alone never satisfy SPR-04.
-5. Record JVM AOT and native results independently. When an optional experiment cannot run, record `not_run` with the exact missing prerequisite, failed setup step and retry command. A tested mismatch is `failed`. Preserve completed results when another phase is unavailable. Neither optional result changes the mandatory JVM verdict. Claim only the actually tested process mode and platform.
+Verify the [local executable](https://docs.spring.io/spring-boot/4.2/how-to/native-image/developing-your-first-application.html)
+by PID, file identity and `NativeDetector.inNativeImage()`. Bind the binary
+size and SHA-256 to the build-time library digests since runtime JAR URLs
+may be absent.
+
+### Separate verdicts
+
+On each enabled AOT or native process repeat the real SR-S02 transport,
+security, refusal, timeout, recovery and shutdown cases with both official
+clients and the raw peer. Compare with the matching ordinary JVM host.
+Compilation, hints and readiness alone never satisfy SPR-04. For each mode
+record `passed`, `failed` for a tested mismatch, or `not_run` with the exact
+missing prerequisite, setup failure and retry command. Neither optional
+result changes the mandatory JVM verdict.

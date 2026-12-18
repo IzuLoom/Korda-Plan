@@ -5,56 +5,56 @@
   "design": {
     "repository": "IzuLoom/Korda-Design",
     "branch": "SignalR",
-    "commit": "79422d6408f6243f452c543d0160d9062a5ade42",
+    "commit": "07c7798234b10a14c1d8bace16970843af16d057",
     "state": "candidate",
     "contracts": [
       {
         "id": "SR-ARCH",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/architecture.md",
-        "sha256": "8792f09f00e3a19899d5fe1d52c0ac6e0c38fd3442d70a30242f380060a72f83"
+        "sha256": "4a604aa2a64e6bcf99b314cdfc06158c9ee7417eadbe3476c7d575d7d19fe073"
       },
       {
         "id": "SR-WIRE",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/wire.md",
-        "sha256": "126e6aa67c5e7385b6ee5b8ed47c43be2fc18af41daaca7eca8d716d371dd090"
+        "sha256": "342434c63875834d1cd52c0aea8df505151e428869104ff77f164a4693f2b1b5"
       },
       {
         "id": "SR-RUN",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/runtime.md",
-        "sha256": "63d0f1b6bea6679e62f4ed2e427dfc5148808e38c2cf6b6a33cdf492353e0572"
+        "sha256": "a01b13a58aa5fa7d3cc32628a621a0606b3fc62de01807566e112cf77e76905f"
       },
       {
         "id": "SR-ACK",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/reconnect.md",
-        "sha256": "ceeb44bc81ed441f3e8e1de6970a4309b6e026c823eea6716730c4d37895f29e"
+        "sha256": "716a979f4cb9b337d152a57cdb4f75d57653190cf551114d7b00137d9dfe0418"
       },
       {
         "id": "SR-HTTP",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/transports.md",
-        "sha256": "c2838abcef2a1cf0522317e13ca19138d9ededda3f2f8f7b2274f8676477b888"
+        "sha256": "2c0654cb8e9353364b1b02f0dad4f3b354e1a6976ee7109fbf8ab34165cf07fc"
       },
       {
         "id": "SR-SPRING",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/spring.md",
-        "sha256": "b32775c599f00c2e3aaee8c2bfb6dd6aa1102c888dccb0bc92d6ff20502836f6"
+        "sha256": "346bae6c83cc4785ca7d790189337f92686d5b90340ef14ccc38f5ad6a599566"
       },
       {
         "id": "SR-LAB",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/contracts/lab.md",
-        "sha256": "586413e606f9a7d96070545d38f0661563343fffcb0df1bc054aa0320e237bfa"
+        "sha256": "118362412e3c2b8f30c11ad5d8f5c7adf5c5f6a00fb03f7f7b40a0df26a9656d"
       },
       {
         "id": "SR-API",
-        "revision": 1,
+        "revision": 2,
         "spec_path": "docs/signalr/api/java.md",
-        "sha256": "a1939eb209a3870da87367ad8d40cb287a2883ac087c1508c0fb60437c83c70d"
+        "sha256": "e2c193d448f8b8d8be0ef6d6d21db5d2148bf7241d56e25859f5446481222a87"
       }
     ]
   },
@@ -102,6 +102,8 @@
       ],
       "packet": "docs/signalr/tasks/SR-CI.md",
       "write_scopes": [
+        ".github/actions/setup-jdk/action.yml",
+        ".github/ci/gradle.test.mjs",
         ".github/ci/scopes.json",
         ".github/ci/title.mjs",
         ".github/ci/title.test.mjs",

@@ -1,6 +1,6 @@
 # SR-ORACLE · Freeze the upstream inputs and build the independent peers
 
-Design commit `79422d6408f6243f452c543d0160d9062a5ade42`
+Design commit `07c7798234b10a14c1d8bace16970843af16d057`
 
 Start dependencies `none`
 
@@ -12,11 +12,11 @@ Validation `SR-P01, SR-P02, SR-P03, SR-P04, SR-P05, SR-P06, SR-I01`
 
 ## Inputs
 
-- [SR-LAB revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/lab.md)
-- [SR-WIRE revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/wire.md)
-- [SR-HTTP revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/transports.md)
-- [SR-ACK revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/reconnect.md)
-- [SR-RUN revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/runtime.md)
+- [SR-LAB revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/lab.md)
+- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/wire.md)
+- [SR-HTTP revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/transports.md)
+- [SR-ACK revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/reconnect.md)
+- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/runtime.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-P01](../acceptance/protocol.md) · [SR-P02](../acceptance/protocol.md) · [SR-P03](../acceptance/protocol.md) · [SR-P04](../acceptance/protocol.md) · [SR-P05](../acceptance/protocol.md) · [SR-P06](../acceptance/protocol.md) · [SR-I01](../acceptance/interop.md)

@@ -1,6 +1,6 @@
 # SR-API · Define public declarations and explicit binding
 
-Design commit `79422d6408f6243f452c543d0160d9062a5ade42`
+Design commit `07c7798234b10a14c1d8bace16970843af16d057`
 
 Start dependencies `none`
 
@@ -12,10 +12,10 @@ Validation `SR-C01, SR-P06`
 
 ## Inputs
 
-- [SR-ARCH revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/architecture.md)
-- [SR-API revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/api/java.md)
-- [SR-WIRE revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/wire.md)
-- [SR-RUN revision 1](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/runtime.md)
+- [SR-ARCH revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/architecture.md)
+- [SR-API revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/api/java.md)
+- [SR-WIRE revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/wire.md)
+- [SR-RUN revision 2](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/runtime.md)
 
 Read the [execution rules](../README.md) and the following acceptance cases before coding.
 [SR-C01](../acceptance/runtime.md) · [SR-P06](../acceptance/protocol.md)
@@ -29,4 +29,4 @@ Read the [execution rules](../README.md) and the following acceptance cases befo
 
 ## Exit
 
-Run the binding package, negative compilation and public surface checks. Compile signatures and examples on 17 and 25. No fake server may satisfy an integration check. Gate facade behavior in SR-ACCEPT with the real assembly.
+Run the binding package, negative compilation and public surface checks. Compile signatures and examples only on JDK 27 with `--release 27`. Check bytecode version 71.0 and the external Kotlin caller at JVM target 27. No fake server may satisfy an integration check. Gate facade behavior in SR-ACCEPT with the real assembly.

@@ -2,10 +2,16 @@
 
 The product checkout is [Korda](https://github.com/IzuLoom/Korda/tree/SignalR).
 All paths in task write scopes are relative to its root. The
-[Design index](https://github.com/IzuLoom/Korda-Design/blob/79422d6408f6243f452c543d0160d9062a5ade42/docs/signalr/contracts/index.json)
+[Design index](https://github.com/IzuLoom/Korda-Design/blob/07c7798234b10a14c1d8bace16970843af16d057/docs/signalr/contracts/index.json)
 fixes the architecture. Test against the existing Microsoft protocol and
 clients. No Java UI, device agent, alternate RPC protocol or C# production
 server belongs to this batch.
+
+Use **JDK 27 only**. [SR-B01](acceptance/build.md) fixes the current GA
+feature release for every SignalR build, test, host and consumer.
+The two Java host profiles are plain MVC and Boot on that same JDK.
+On a new GA, replace the pin after reviewing Design and requalify the
+entire release. Keep one Java target, with no early-access or legacy lane.
 
 Start at the [handoff](../../ledger/evidence/batches/SignalR-Java-01/handoff.md).
 Read the [acceptance matrix](acceptance/README.md) and one packet. The

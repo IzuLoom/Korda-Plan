@@ -17,11 +17,11 @@ A missing Korda artifact must fail even if the same coordinate exists elsewhere.
 | `adapter-maven/` | Declare only the adapter from Korda plus host APIs. Run a real ordinary MVC echo and check the exact core GAV through the effective POM and class origin. |
 | `core-gradle/` | Gradle 9.8.1 via the checked-in wrapper with an independent settings root. Select Gradle module metadata alone for the Korda group. Compile and execute the same API, negative, cancellation and close probes. |
 | `adapter-gradle/` | Consume only the adapter from Korda and the Boot starter. Activate exactly one mapping, echo both encodings, test denial and close the context. Verify no separate direct core dependency. |
-| `kotlin/` | Kotlin compiler 2.5.0 as an external caller targeting JVM 17. Compile and run the SR-API Kotlin example and a SAM call against the sealed core. No Kotlin plugin or Kotlin runtime in either library. |
+| `kotlin/` | Kotlin compiler 2.5.0 as an external caller with `-jvm-target 27`. Compile and run the SR-API Kotlin example and a SAM call against the sealed core. No Kotlin plugin or Kotlin runtime in either library. |
 
 1. Verify Maven's distribution checksum against the [pinned catalog](https://github.com/IzuLoom/Korda/blob/4f124b9ea4c0015abdfe4a4ec412b696699fccd1/gradle/libs.versions.toml).
    Pin maven-compiler-plugin 3.16.0, maven-surefire-plugin 3.7.0,
-   maven-dependency-plugin 3.11.0, release 17 and JUnit 6.1.3. Pin Gradle
+   maven-dependency-plugin 3.11.0, `maven.compiler.release=27` and JUnit 6.1.3. Pin Gradle
    dependencies with locks and the wrapper with its recorded checksum. Generate a settings file with a run-private repository,
    no snapshots and release checksum policy fail. Route external Maven
    repositories through a run-private loopback mirror with an allowlisted
@@ -31,13 +31,15 @@ A missing Korda artifact must fail even if the same coordinate exists elsewhere.
    for the same group. Remove a Korda JAR in a disposable run and require
    resolution failure with zero Korda requests reaching any external server.
    Recheck the resolver's origin and all bytes independently.
-2. Execute both Java launchers (17 and 25) for Java consumers. Use
+2. Use the producer's JDK 27 for every consumer. Check `mvn -v`, Gradle
+   launcher and daemon versions, and each application's reported runtime. Run
    `mvn -B -s <settings> -Dmaven.repo.local=<empty> -f <pom> verify` or
    `./gradlew --no-daemon --no-build-cache --rerun-tasks -g <empty> -p <copy> check`.
    Bind the sealed GAV and read-only URL from SR-LAB, compare cold resolution
    with a subsequent offline execution and record Java class origins.
 3. Require both main JARs, POMs, Gradle metadata, source and Javadoc classifiers.
-   Check ZIP paths, duplicate entries, target bytecode, public generic ABI,
+   Check ZIP paths, duplicate entries, 71.0 bytecode and JVM 27 metadata
+   as specified in SR-B01, public generic ABI,
    generated documentation, imports resource, dependency scopes and hashes.
    Reject credentials, repository paths, bundled hosts, test classes, metadata
    pointing at a snapshot or machine-specific native assets.
@@ -49,7 +51,7 @@ A missing Korda artifact must fail even if the same coordinate exists elsewhere.
 
 ## SR-G02 · Reproduction and parallel work
 
-Start with the clean, authorized Korda checkout, the actual host JVM pair,
+Start with the clean, authorized Korda checkout, the JDK 27 selected in SR-B01,
 tool versions in SR-LAB, checked input hashes and a new run directory. For a
 local run use the following sequence from the Korda root. In CI substitute
 the runner's private temp root for the local scratch directory. These are
@@ -57,6 +59,10 @@ future selectors to implement, not commands expected on today's MXC baseline.
 
 ```sh
 set -eu
+export PATH="${JAVA_HOME:?Set JAVA_HOME to the JDK 27 installation}/bin:$PATH"
+java -version
+javac -version
+./gradlew --version
 mkdir -p "$HOME/tmp"
 ROOT=$(mktemp -d "$HOME/tmp/signalr.XXXXXXXX")
 export UPSTREAM="$ROOT/aspnetcore"
@@ -109,7 +115,7 @@ to drop a cell. Use bounded deadlines and report all independent failures.
 
 1. From the graph collect all validation IDs except SR-S03 into one required
    set. Expand each ID into the applicable scenarios, roles, protocols,
-   transports, case variants, target VMs, deliberate errors and teardown
+   transports, case variants, host profiles, deliberate errors and teardown
    observations before the run. Require every SR-API, SR-WIRE, SR-HTTP,
    SR-RUN, SR-ACK and mandatory SR-SPRING gate to have an owner and a test.
    Bind a single fixture and lock digest. Compare scheduled, discovered and

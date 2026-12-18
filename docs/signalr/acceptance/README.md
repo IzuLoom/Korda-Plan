@@ -2,7 +2,8 @@
 
 A **case group** expands to all specified variants. One successful assertion
 cannot stand in for the remaining variants. Record a separate result per
-target, connection mode, input, fault and expected rejection.
+target, connection mode, input, fault and expected rejection. All mandatory
+Java work uses JDK 27 with `--release 27` and class-file version 71.0.
 
 | Group | Count | Evidence and owner |
 | --- | ---: | --- |
