@@ -17,6 +17,8 @@ pins revision 2 of all eight contracts with exact SHA-256 hashes (`state: "integ
 Task-01 (`SR-BUILD` and `SR-CI` build/CI wiring) landed on `IzuLoom/Korda:SignalR`
 via [Korda PR 57](https://github.com/IzuLoom/Korda/pull/57) at merge commit
 `770e9a94f9c03a2f392f407dd6fa89b3920460c2`.
+The [Task-01 review](https://github.com/IzuLoom/Korda/pull/58) updated the Korda baseline
+to [`a2752a91091bda24d29a937af8b1fe8e83931673`](https://github.com/IzuLoom/Korda/commit/a2752a91091bda24d29a937af8b1fe8e83931673).
 Use JDK 27 only, with `--release 27` and class-file version 71.0.
 The Korda baseline before Task-01 was `4f124b9ea4c0015abdfe4a4ec412b696699fccd1`.
 The Plan base before PR 42 was `6fab7e339dd5f4cc46f0c93d3353109b5bbe6881`.
@@ -98,6 +100,12 @@ Codex reviewed Korda `770e9a94f9c03a2f392f407dd6fa89b3920460c2` on
 Linux x64. [Korda PR 58](https://github.com/IzuLoom/Korda/pull/58) uses
 `task/SR-BUILD-SR-CI-review` at `eb68c5f29017f3dfc948c81d22ae0b412927e94a`.
 The Plan handoff uses the same branch name.
+The [PR run](https://github.com/IzuLoom/Korda/actions/runs/50353814128) passed
+all eight selected jobs, including `CI / Verification`. The integration
+commit `a2752a91091bda24d29a937af8b1fe8e83931673` on `SignalR` has the
+same tree as the tested merge. The [merged-commit run](https://github.com/IzuLoom/Korda/actions/runs/50354449163)
+verified that exact revision and passed all eight selected jobs, including
+`CI / Verification`.
 
 ### First differences and fixes
 
@@ -137,6 +145,8 @@ The Plan handoff uses the same branch name.
   ran. Separate controls rejected excluded tasks, partial suites, stale or
   missing receipts, changed JARs and manifests, wrong SDK or revision,
   redirected output, checksum failures and missing or stale locks.
+  The same checks rejected a missing JDK 27, library or task. In separate
+  Java build probes each Jakarta API had a single Tomcat provider.
 - The actual branch still has no product sources, qualification suites or
   publishable candidate. Empty product checks and missing inputs failed as
   required. There are no product coordinates or digests to accept. SR-ORACLE
