@@ -64,3 +64,13 @@ Formal reports retain concise conclusions, source commit links, experimental
 conditions and exact reproduction commands. Temporary material stays local and
 is regenerated. No Actions artifacts, copied archives, raw output, screenshots,
 probe source trees or private recovery ledgers are permitted.
+
+## SignalR-Java-01
+
+Under `docs/signalr/`, the roadmap and `implementation-graph.json` map each
+work package to one file under `tasks/`. Keep test procedures in `acceptance/`
+and findings in `reviews/`. The only progress record for this batch is
+`ledger/evidence/batches/SignalR-Java-01/handoff.md`. The MXC handoff remains
+historical. An open Design PR may supply an immutable candidate for planning.
+Verify the exact contract set, revision and bytes before integration. Product
+work requires an integrated Design binding and its own authority.

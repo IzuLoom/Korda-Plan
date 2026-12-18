@@ -12,7 +12,7 @@ SOURCE = Path(__file__).resolve().parents[3]
 MXC_GRAPH = "docs/mxc/implementation-graph.json"
 MXC_SCHEMA = "schemas/independent-graph-v1.schema.json"
 MXC_CHECKS = ["mxc-graph-schema", "mxc-task-links", "mxc-version-bindings"]
-ALL_CHECKS = ["ci-self-test", *MXC_CHECKS]
+ALL_CHECKS = ["ci-self-test", *MXC_CHECKS, "signalr-plan"]
 
 class DocumentCI(unittest.TestCase):
     def setUp(self):
@@ -44,7 +44,7 @@ class DocumentCI(unittest.TestCase):
             self.write(packet, f"# {task}: Fixture\n\nStatus: planned_candidate.\n")
         self.write(MXC_GRAPH, json.dumps(independent, indent=2) + "\n")
         (self.root / "eng/ci/tests").mkdir(parents=True)
-        for filename in ("run.py", "registry.py", "checks.py", "design_inputs.py", "requirements.txt"):
+        for filename in ("run.py", "registry.py", "checks.py", "design_inputs.py", "signalr.py", "requirements.txt"):
             shutil.copy2(SOURCE / "eng/ci" / filename, self.root / "eng/ci" / filename)
         # A fixture self-test writes a sentinel, avoiding recursive test discovery.
         (self.root / "eng/ci/tests/test_fixture.py").write_text(
@@ -410,6 +410,9 @@ class DocumentCI(unittest.TestCase):
 
 
     def test_ci_edit_revalidates_current_content_and_runs_self_test(self):
+        from signalr_fixture import write_plan
+        write_plan(self)
+        self.base = self.commit("independent SignalR plan")
         for filename in ("eng/ci/registry.py", "eng/ci/run.py"):
             with (self.root / filename).open("a") as stream:
                 stream.write("\n# CI maintenance\n")

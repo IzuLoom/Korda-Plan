@@ -15,6 +15,9 @@ GitHub Actions YAML contains no document classification or dependency logic.
 | `schemas/independent-graph-v1.schema.json` | Graph Schema | Revalidate current graph and references |
 | `docs/mxc/design-inputs.json` | Integrated Design inputs | Full pin, source counts, file identities, contract revision/path inputs, task/test ownership references and packet consumers |
 | `schemas/design-inputs-v1.schema.json` | Design input Schema | Revalidate the maintained input index |
+| `docs/signalr/implementation-graph.json`, `schemas/signalr-plan-v1.schema.json` | SignalR graph and schema | `signalr-plan` checks the graph, packets, contracts, acceptance cases, links and handoff |
+| `docs/signalr/README.md`, `docs/signalr/{tasks,acceptance,reviews}/*.md` | SignalR overview, task packets, acceptance cases and reviews | `signalr-plan` |
+| `ledger/evidence/batches/SignalR-Java-01/handoff.md` | SignalR handoff | `signalr-plan` |
 | `eng/ci/*.py`, requirements, merge ruleset, workflow | CI tooling | Self-tests and current structured checks |
 
 Patterns use Python `fnmatch`; `*` can match directory separators. Multiple rules
@@ -125,6 +128,7 @@ Read back the ruleset and its effective rules on individual branches:
 ```bash
 gh api "repos/$CI_REPOSITORY/rulesets/RULESET_ID"
 gh api "repos/$CI_REPOSITORY/rules/branches/mxc"
+gh api "repos/$CI_REPOSITORY/rules/branches/SignalR"
 gh api "repos/$CI_REPOSITORY/rules/branches/main"
 ```
 
@@ -141,8 +145,8 @@ Use Python 3.10+ and Git on macOS or Linux. The only nonstandard check dependenc
 ```bash
 python3 -m pip install -r eng/ci/requirements.txt
 python3 eng/ci/run.py --all
-python3 eng/ci/run.py --event pull_request --base origin/mxc --head HEAD --list
-python3 eng/ci/run.py --event pull_request --base origin/mxc --head HEAD
+python3 eng/ci/run.py --event pull_request --base origin/SignalR --head HEAD --list
+python3 eng/ci/run.py --event pull_request --base origin/SignalR --head HEAD
 python3 eng/ci/run.py --event push --base BEFORE_SHA --head HEAD
 NEEDS='{"documents":{"result":"success"}}' python3 eng/ci/verification.py
 ```
@@ -151,6 +155,33 @@ Alternatively, use `--install-dependencies` to install only dependencies of the
 selected checks into an automatically deleted temporary directory. A prose-only
 change installs nothing. `--list --json` emits the check plan without execution.
 Actions invokes this identical runner using its standard event environment.
+
+## SignalR plan verification
+
+Run `python3 eng/ci/signalr.py` from the Plan root for the same offline check
+as `signalr-plan`. Start and acceptance edges together must form a DAG. Each
+packet declares its graph dependencies, write scopes, validation cases, Design
+commit and revision links. The check rejects overlapping write scopes, missing
+or orphan packets, unresolved local files, unknown case IDs and handoff drift.
+Every case link must point to the document defining that ID. The SR-ACCEPT
+packet must include every case except SR-S03 and reach every mandatory task
+through acceptance edges. A start dependency alone cannot prove sign-off.
+Only SR-NATIVE owns SR-S03 and no required task may wait for SR-NATIVE.
+
+Use an existing Design checkout containing the pinned commit to compare the
+contract inventory, revisions, paths and SHA-256 hashes with the Git objects.
+The first command accepts a candidate. After integration, refresh the local
+remote-tracking branch and require the pin to be an ancestor of it.
+
+```bash
+python3 eng/ci/signalr.py --design ../Korda-Design
+git -C ../Korda-Design fetch origin SignalR
+python3 eng/ci/signalr.py --design ../Korda-Design --require-integrated
+```
+
+With `--design`, an `integrated` graph always requires ancestry. The verifier
+reads the pinned Git blobs even when the Design working tree has local edits.
+Self-tests exercise both ancestry outcomes in a temporary Git repository.
 
 `--all` validates registered tracked paths and all checks against the current
 working tree. Stage intended new files before this final local gate so they are
