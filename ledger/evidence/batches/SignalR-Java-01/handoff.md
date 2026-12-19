@@ -678,3 +678,66 @@ The first raw payload difference was the SR-P02 Unicode completion. Encoding the
   - `SR-PACKAGE` (`SR-B02`, `SR-G01`) is complete and unblocks final `SR-HOST` sign-off (both `packageTest` and `hostTest` passed against the same offline-sealed candidate).
   - Remaining batch work against `IzuLoom/Korda:SignalR` @ `501b083f101b61bd333d8948cd4ab1285ce268d4`: `SR-ACCEPT` (`lab.runner`, `lab.suite`, `protocolTest`, `interopTest`, `tsInteropTest`, `stressTest`, `verifyRun`, full 38-group qualification decision, and progressive activation of `[signalr-lab]` / `[signalr-all]` in `.github/ci/scopes.json`) and optional `SR-NATIVE` (`SR-S03` JVM AOT / GraalVM Native Image measurement).
   - No public release, tag, or full 38-group qualification verdict is claimed here; `implementation_authorized: false` in Plan and contract `status: "candidate"` in Design remain unchanged.
+
+### SR-PACKAGE review of Task-07
+
+Owner `deku2026` reviewed [Korda 69](https://github.com/IzuLoom/Korda/pull/69) and [Plan 56](https://github.com/IzuLoom/Korda-Plan/pull/56) on `task/SR-PACKAGE-review` in both repositories. The original run and receipt hashes match the retained files. The following qualifications supersede the original interpretation of the negative controls.
+
+* The first difference was the one-byte JAR control. The original Gradle log reported `zip END header not found` from javac. A file name alone satisfied the assertion. The new control changes a ZIP timestamp byte while retaining readable classes. Gradle verifies the sealed JAR and module SHA-256 values before compiling. Only the descriptor under test gets a new digest when a dependency is removed. The POM checksum control now preserves valid XML.
+* Ten previously accepted fixtures reproduced bad Gradle variant attributes, a profile dependency, a misplaced class and an adapter class bundled in core. All ten failed the new assertions before the fix. All 21 stage tests passed after it. The original 60-file publication also passed the stricter reader.
+* The original Maven subprocesses used the account home and system temporary directory. The JVM isolation test reproduced both values before the fix. The child JVMs now use private directories. `mvn verify` and Gradle `check` must produce the exact successful method inventory on a fresh output tree for each pass. Echo probes check complete responses. Missing JDK evidence, repeated Boot mappings and reflected MessagePack invocations fail.
+* The SR-BUILD producer still uses `lab.bootstrap.StagingVerifier` when sealing. The deeper `lab.stage` checks run in `packageTest`. A successful seal alone supplies no SR-G01 verdict.
+
+The review ran on Linux x64 with the same pinned tool versions and reference as Task-07. Use the [SR-G02 environment](../../../../docs/signalr/acceptance/qualification.md) and a new absolute `RUN` outside a clean checkout. Run the following in Korda with the producer JDK 27 on PATH.
+
+```sh
+node .github/ci/gradle.mjs --max-workers=3 :signalr:checkAll :signalr-spring:checkAll :signalr-lab:check :signalr-lab:warmInputs --parallel --continue --no-build-cache --rerun-tasks
+./gradlew --offline --max-workers=3 :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew --max-workers=3 :signalr-lab:packageTest :signalr-lab:verifyVectors :signalr-lab:hostTest "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+```
+
+The initial module rerun had two stderr differences caused by an inherited `JAVA_TOOL_OPTIONS` banner. Clearing that parent variable restored both clean-stderr assertions without source changes. Core passed 219/219 and Spring passed 49/49. The final lab check passed 46/46 plus 76 bootstrap controls. Private Javadoc passed with `--release 27 -Xdoclint:all -Werror`. All 30 CI routing tests passed with PowerShell available. The shared build logic tests passed on their separate JDK 25.
+
+The [review revision](https://github.com/IzuLoom/Korda/commit/5fafa28ca0e1752fc0d5e24894dce91d8f62ba61) used run `c3af0141-78be-4948-9c32-0a4f212fc320` and manifest SHA-256 `5a91a549c0813ba738248832a1ed0089d5d93a226130d2f3bfb77054bd0a48ba`. Recomputed sizes and SHA-256 values matched all 60 files. Both coordinates use group `io.github.izuloom.korda` and version `0.1.0-sr.5fafa28ca0e1752fc0d5e24894dce91d8f62ba61`. Both main JARs match the original Task-07 merge byte for byte.
+
+| Artifact | File | SHA-256 |
+| --- | --- | --- |
+| `signalr` | `.jar` | `52676fdf2d7fd6e8deba6450a63f76c8ba1623248563391a2ad7606682bdf4cc` |
+| `signalr` | `-sources.jar` | `f1b7bfe122367e12edfec6e46d435dc216c0a1558122f4169bcce3621c505c2b` |
+| `signalr` | `-javadoc.jar` | `a85d6e449367ee1079f9c573d8017f36cb7b20b94597acc7fed86a1bea3d0c13` |
+| `signalr` | `.pom` | `e379d9ee7b91d7c2c7fb74e042359a969940ea5ea365384d37984bbcc49e4dec` |
+| `signalr` | `.module` | `30201c01267d757639c810cf40dde4072a44a467815127276e3dfe954a4f5521` |
+| `signalr-spring` | `.jar` | `efa80bda371a3a038717aae44fe7e6c50273bade0fbe3af7de2662be0664a19d` |
+| `signalr-spring` | `-sources.jar` | `e60532af0baa672f7f3a86d028c5388b07d2359dc7aa967b3033856b43c3bf25` |
+| `signalr-spring` | `-javadoc.jar` | `8f798bb2f4936637df24c7c77df7dc09f3b3afad05950712a86dc1be37e227a0` |
+| `signalr-spring` | `.pom` | `e98c55dd8af761b2973a8448bb7e9d3bcdb6217976eb3ef86855948664e158cf` |
+| `signalr-spring` | `.module` | `a671e2061318ab75320eb84fdc98526828bec368c2ce7f4f9b2f3191a0ade02f` |
+
+The package reader passed 5/5. Maven core, Maven MVC, Gradle core and Gradle Boot produced 2, 2, 5 and 2 successful methods respectively in each mode. The Kotlin caller executed in both modes and the deliberately incorrect handler failed with a return type mismatch. All offline mirror deltas were zero. Eight controls rejected the defective inputs. Maven made three denied requests to the local mirror and no Korda request reached Central. The two single-byte controls failed on checksums. Removing core from the adapter failed the Maven compile and the Gradle compile classpath assertion. Removing MessagePack from core failed the Maven runtime dependency check and the Gradle runtime lock check.
+
+| Reader | Passed | Receipt SHA-256 |
+| --- | --- | --- |
+| `packageTest` | 5/5 | `22d6f33bb90c5a8a5f44065e1b2af0126193b1195fcb9d8bd609396a2be3c6d1` |
+| `verifyVectors` | 3/3 | `542aa69b00912d0ec2d390bcfeb9fa642c09aacc07f2d60c8acf5fb066a3997a` |
+| `hostTest` | 6/6 | `e8f9410bb3893c6b8287d455d03e324716b051d35434caea9a8fcd26f3b9a82c` |
+
+The three receipt digests and their manifest, commit, attempt, tool and fixture identities were independently verified. Each of MVC and Boot passed 58/58 raw checks, 56/56 .NET cases and 39/39 TypeScript cases. Both hosts reached zero active connections after the transport cuts. Each missing-core control failed for the expected immutable version.
+
+#### Integration and merged candidate
+
+[Korda PR 70](https://github.com/IzuLoom/Korda/pull/70) merged into `SignalR` at [`6858ee8b6485fec7a0d1b6147e7d865c8b5a7af7`](https://github.com/IzuLoom/Korda/commit/6858ee8b6485fec7a0d1b6147e7d865c8b5a7af7). All 11 [PR checks](https://github.com/IzuLoom/Korda/actions/runs/50548918047) passed. All ten active [merge jobs](https://github.com/IzuLoom/Korda/actions/runs/50549281486) passed, including `CI / Verification`. The [core](https://github.com/IzuLoom/Korda/actions/runs/50549281486/job/155974500140) and [Spring](https://github.com/IzuLoom/Korda/actions/runs/50549281486/job/155974500087) checkout logs show the merge SHA. The Git tree is identical to the reviewed revision.
+
+A separate clean checkout used the same producer cache, fresh consumer caches, `warmInputs`, one offline `prepareRun` and the reader command above with only `packageTest` and `verifyVectors`. The merged version is `0.1.0-sr.6858ee8b6485fec7a0d1b6147e7d865c8b5a7af7` for both coordinates. Run `6ab850d5-cbfb-4bde-b7d7-ea4d679d2b01` has manifest SHA-256 `779e3ff7db9d17364d4e16be06c09f65b3495fa949b57a20735815094405b6c3`. Main and source JAR digests match the table above. The following files have new SHA-256 values.
+
+| Artifact | File | SHA-256 |
+| --- | --- | --- |
+| `signalr` | `-javadoc.jar` | `aee1cc9b9505b5b9844bfc68f6d1398b7f46e540cf2bbab0a19e14cba6b21775` |
+| `signalr` | `.pom` | `25199b206ecdba5f8aaa4aa7263d2858ad40ded324c1a21efe1a23f0fe2dce19` |
+| `signalr` | `.module` | `159196b433a56497095ee8fb405f5fed80d78d156a35084f9b88d50217465f25` |
+| `signalr-spring` | `-javadoc.jar` | `a91019d8d47a3239a4b80dc64c59de301e8067a37c205f7a98fca3577b5e9f4b` |
+| `signalr-spring` | `.pom` | `d957b691472c6c8b80b367eed9fd0f3a1eb9eb752ca2faba0bf4e8a6497b5a19` |
+| `signalr-spring` | `.module` | `ec2d8b28b97e0ad93e59ce37b67a0f808b13421dedd87dfb6d9fe4fe458352e9` |
+
+The merged candidate passed `packageTest` 5/5 and `verifyVectors` 3/3 without skips. Their receipt SHA-256 values were `89643634b320dc345dfd3684940c6163360fd1d4099b57d7184b504869ccf108` and `759c293fb52602c5dbe85451f25cd1e27cb407d0851e3d902272257e114b9883`. All 60 staged files were verified again after the readers. All five consumers and eight mutation controls passed again. The host receipt above belongs to the reviewed revision.
+
+The active `[build][signalr-spring]` checks cover the shared build and library lanes. The sealed package, vector and host evidence is local. SR-ACCEPT still owns the 38-group verdict and pressure tests. SR-NATIVE remains optional. No public release was performed.
