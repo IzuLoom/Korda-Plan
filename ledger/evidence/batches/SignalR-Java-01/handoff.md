@@ -274,3 +274,40 @@ Each client passed five private-CA pairs and rejected the missing CA. Use `--sui
   - `SR-API` and `SR-FRAME` deliver the public Java API, explicit reflection-free binding, host SPI, `ServerBackend` seam, `WireMessage`/`WireValue`/`BodyCodec` seam, handshake codec, and incremental text/binary framing only. `SignalRServer.handle(Exchange)` fails closed asynchronously with `HubFailure(INTERNAL)` until `SR-HUB` delivers `internal.runtime.session.ServerAssembly`.
   - No sealed Maven candidate coordinates or digests exist yet (`SR-PACKAGE` requires `SR-MVC`, `SR-HUB`, `SR-JSON`, `SR-PACK`, and `SR-HTTP`). `signalr-spring`, `signalr-lab`, and `signalr-all` remain dormant in `.github/ci/scopes.json` until their producers land. `implementation_authorized` remains `false` and contract `status` remains `candidate`.
   - Next runnable units against `IzuLoom/Korda:SignalR` @ `8d25ecee207dce7a64e9572fa89f05a555e68475`: `SR-JSON`, `SR-PACK`, `SR-HTTP`, `SR-ACK`, `SR-HUB`, and `SR-MVC`, followed by `SR-HOST`, `SR-PACKAGE`, `SR-ACCEPT`, and optional `SR-NATIVE`.
+
+## Task-03 review · SR-API and SR-FRAME
+
+The review by `deku2026` started from Korda [PR 61](https://github.com/IzuLoom/Korda/pull/61) at `8d25ecee207dce7a64e9572fa89f05a555e68475` and Plan [PR 48](https://github.com/IzuLoom/Korda-Plan/pull/48) at `21883c3016dab525d109bee9acc5bf43c0ba7bf5`. Both task branches use `task/SR-API-SR-FRAME-review`. [Korda PR 62](https://github.com/IzuLoom/Korda/pull/62) used review head `a201d5b84c4268a48bb6c1facf7a2ef679e89a6e`. The integrated Design pin and both packet scopes are unchanged.
+
+### SR-API
+
+- `0c9528c` and `e1ddbac` cover identity, value and request snapshots. Equal string keys in an identity map previously overwrote a field or claim. Valid deep endpoint paths could exhaust the Java stack. Owner fields and opaque connection IDs now follow the scalar string rules, with separate limits for user and group routing keys. Malformed Base64 no longer exposes the offending input byte through a nested exception.
+- `2d98222` and `7f6beb0` cover invalid upgrade requests and header values. A marked upgrade must be an HTTP/1.1 GET regardless of container availability. Each reserved query parameter has one value. Ordered multi-value headers remain supported.
+- `7f08d86` and `c3e372b` cover binding and upload lifetime. A caught decoder exception could previously turn into successful binding. A cancelled upload could still deliver an item after its codec returned. The tests hold the codec at a barrier, cancel, resume and require zero signals and one release. A late codec failure cannot replace an earlier abort. The accepted subscriber's failure can now be reported to the owner without forwarding private exception details.
+- The binding and SPI selectors in [SR-C01](../../../../docs/signalr/acceptance/runtime.md) passed 38 tests. The 40 public class files matched the declaration inventory. Prior Java and Kotlin callers compiled against the original core JAR ran against the new JAR. Recompiled callers passed with `javac -proc:none --release 27 -Werror` and `kotlinc -jvm-target 27 -Werror`. The five Java and one Kotlin negative cases failed compilation as expected.
+
+### SR-FRAME
+
+- `206dc29` exposed 12 failing frame tests out of 25 against the original frame implementation. In particular, UTF-16 without a BOM could pass handshake parsing, a Ping could serve as a handshake reply, and a Close left the decoder able to consume another message.
+- `3cc7ad6` enforces UTF-8, envelope string and header checks, serialized decoder operations and termination on Close. A partial frame releases its storage on detach. A valid 80,000-byte field fits a configured 128 KiB inbound budget. Escaped error replies are bounded while encoding, including the record separator. Peer tokens and error text remain available for protocol handling and are omitted from diagnostics.
+- All 25 tests passed with the frame selector in [SR-C02](../../../../docs/signalr/acceptance/runtime.md). The default and `--sun-misc-unsafe-memory-access=deny -Dmsgpack.universal-buffer=true` JVMs returned identical framing bytes and rejection categories with digest `84be8116965052b587c21c834e8a1e5bdb94d5f5e9578a8a34c3021b6d97eb6a`. This probe uses a test body codec.
+
+### Local verification
+
+On Linux x64 with Temurin `27.0.1.1+4`, Gradle 9.8.1, Kotlin 2.5.0 and the pinned Microsoft checkout above, run the following in Korda.
+
+```sh
+node .github/ci/gradle.mjs --no-daemon :signalr-lab:warmInputs
+./gradlew --offline --max-workers=3 --no-build-cache --rerun-tasks \
+  :signalr:checkAll :signalr:assemble :signalr-lab:verifyVectors :signalr-lab:check --parallel --continue
+```
+
+After the Javadoc update in `a201d5b`, 63 distinct core tests, eight inventory tests, three vector audits and 76 bootstrap controls passed. No JUnit case was skipped. All 139 core classes were 71.0. Javadoc passed and the method audit covered 647 declarations with zero gaps. The audit tool itself emits an existing JDK removal warning at `DocumentedMethods.java` line 49. The local `signalr-0-SNAPSHOT.jar` SHA-256 was `e5c7db9985cfb434c962b5e9745451dc552000a75a4197d07396b9ed34b93c97`. All 30 Node CI tests, docs checks, actionlint and gitleaks passed.
+
+A second clean checkout with an empty Gradle home ran `node .github/ci/gradle.mjs --no-daemon --max-workers=2 --no-build-cache --rerun-tasks :signalr:checkAll`. All 63 core tests passed again and the resulting JAR matched byte for byte.
+
+### Integration and remaining work
+
+[Korda PR 62](https://github.com/IzuLoom/Korda/pull/62) passed [PR verification](https://github.com/IzuLoom/Korda/actions/runs/50471221400) and merged into `SignalR` at [`45a6c13b8d9b01951c5eb2095efa4c8a1881ca15`](https://github.com/IzuLoom/Korda/commit/45a6c13b8d9b01951c5eb2095efa4c8a1881ca15). The [merge-event workflow](https://github.com/IzuLoom/Korda/actions/runs/50471480915) checked out that revision in both scope selection and the core build. The core job, SignalR gate, security checks and `CI / Verification` passed.
+
+SR-HUB must supply `ServerAssembly` and connect the upload subscriber failure callback to the owning invocation. Until assembly, `SignalRServer.handle` fails with `INTERNAL` while open. SR-JSON, SR-PACK and SR-HTTP still own the real body readers and transport paths. Repeat [SR-C01 and SR-C02](../../../../docs/signalr/acceptance/runtime.md) with those components. SR-MVC and SR-HOST supply the two Spring profiles. No two-package candidate has been sealed. SR-PACKAGE and SR-ACCEPT must run [SR-G02](../../../../docs/signalr/acceptance/qualification.md) with those inputs and reconcile the full matrix.
