@@ -506,3 +506,35 @@ The [merge-event run](https://github.com/IzuLoom/Korda/actions/runs/50488250916)
   - Final `SR-HOST` sign-off remains gated by `SR-PACKAGE` (independent sealed two-package publication/consumption audit and [SR-G02](../../../../docs/signalr/acceptance/qualification.md) packaging verification). Full 38-group qualification reconciliation, `SR-C06` sustained workload/stress runs, and final release verdict remain owned by `SR-ACCEPT`, and optional Native Image (`SR-S03`) remains owned by `SR-NATIVE`; no full qualification or release verdict is claimed here.
   - `implementation_authorized` remains `false` in Plan and contract `status` remains `candidate` in Design.
   - Next runnable units against `IzuLoom/Korda:SignalR` @ `07d2040ba5e5031df284f0a0ce6d7efdebc8a643`: `SR-PACKAGE`, followed by `SR-ACCEPT` and optional `SR-NATIVE`.
+
+## Task-06 review · SR-MVC and SR-HOST
+
+`deku2026` reviewed [Korda PR 67](https://github.com/IzuLoom/Korda/pull/67) at `07d2040ba5e5031df284f0a0ce6d7efdebc8a643` and [Plan PR 54](https://github.com/IzuLoom/Korda-Plan/pull/54) at `d8bfdd238d3ab0176846b252bf530a015ebc293c`. Both follow-ups use `task/SR-MVC-SR-HOST-review` against `SignalR`. The integrated Design pin remains `d16fe4fe38708b95a9270cee854c8828fc9cceea`.
+
+### Reproduced failures and corrections
+
+- **SR-MVC** (`e843ace`, `a2ac71c`). When all I/O workers and queue slots were occupied, Tomcat returned 200 for a rejected opening SSE flush. The regression requires an empty 503 followed by a successful negotiation after capacity returns. Servlet operations retain the context until they return, recheck readiness against cancellation and preserve committed responses.
+- **SR-MVC** (`2e2c6a5`, `cd79fd1`, `a003e2d`). An early container failure could leave a default 200 or an unresolved upgrade. A close could strand an in-flight send and a late callback could advance another send. The adapter now settles the upgrade, forwards aborts and retires writes once. Expiry of the five-second close grace releases waiters while preserving queued native disposal.
+- **SR-MVC** (`06e5f25`, `1d0e34a`). A combined run denied the fixture's first WhoAmI invocation. Recomputing an expiry for each poll triggered three implicit refresh checks for the same credential. Stable fixture expirations fixed the race and the focused Tomcat test passed three consecutive runs. Nested template and wildcard routes ending in `/chat` now coexist with the hub. An exact nested `/chat/negotiate` still fails startup.
+- **SR-HOST** (`4b2beb9`, `8aeae87`, `1ee3ed0`, `6142101`). Both hosts lost cancellation and disposal observations for tokens cancelled before listener registration. A single terminal decision now records the winning outcome. The host reader requires the intended failure for missing core and identity substitution controls. The earlier reader selected subsets of the official suites. It now executes both complete suites, checks the sealed vector digest and reconciles each observation against the run, attempt, profile and expected steps.
+
+### Local verification
+
+The [reviewed head](https://github.com/IzuLoom/Korda/commit/1d0e34a55fcc27fc6d12101271b931e230b9a4c0) ran on Linux x64 with Temurin `27.0.1.1+4`, Gradle `9.8.1`, .NET SDK `11.0.101`, ASP.NET Core `11.0.1` at `eaa350d1b3433cb72cdc1c80529274914e73374e` and Node `24.23.0`. From Korda, set `UPSTREAM` to that reference checkout and `RUN` to a fresh absolute manifest path.
+
+```sh
+node .github/ci/gradle.mjs --max-workers=3 --parallel --continue --no-build-cache --rerun-tasks :signalr:checkAll :signalr-spring:checkAll :signalr-lab:check :signalr-lab:warmInputs
+./gradlew --offline --max-workers=3 :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew --max-workers=3 :signalr-lab:verifyVectors :signalr-lab:hostTest "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+```
+
+Core passed 219 tests, Spring passed 49 and the lab passed 15. All 76 bootstrap controls passed. Documentation audits covered 2,088 core, 443 Spring, 283 lab and 488 standalone host declarations with no gaps. Both library Javadocs passed.
+
+The single offline publication sealed run `dd711c00-6145-4a27-9877-0846614f4d2b` with manifest SHA-256 `19a62811305d69f1a1547ea550402a8ca0ae67b91f6fc8cdfd3fcccaf8f68e4f`. Both artifacts use group `io.github.izuloom.korda` and version `0.1.0-sr.1d0e34a55fcc27fc6d12101271b931e230b9a4c0`.
+
+| Artifact | Classes at 71.0 | Main JAR SHA-256 |
+| --- | ---: | --- |
+| `signalr` | 272 | `52676fdf2d7fd6e8deba6450a63f76c8ba1623248563391a2ad7606682bdf4cc` |
+| `signalr-spring` | 34 | `efa80bda371a3a038717aae44fe7e6c50273bade0fbe3af7de2662be0664a19d` |
+
+A clean checkout with empty Gradle and home directories passed both library checks and produced byte-identical main JARs. Both standalone consumers passed nine tests each on cold resolution. The three vector audits passed with receipt SHA-256 `553e0753a1ecb7f68f46ceec8acdae8b0ad790ffefa3b16d631c8e6e96dbba9a`.
