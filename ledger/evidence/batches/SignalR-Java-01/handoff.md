@@ -722,3 +722,22 @@ The package reader passed 5/5. Maven core, Maven MVC, Gradle core and Gradle Boo
 | `hostTest` | 6/6 | `e8f9410bb3893c6b8287d455d03e324716b051d35434caea9a8fcd26f3b9a82c` |
 
 The three receipt digests and their manifest, commit, attempt, tool and fixture identities were independently verified. Each of MVC and Boot passed 58/58 raw checks, 56/56 .NET cases and 39/39 TypeScript cases. Both hosts reached zero active connections after the transport cuts. Each missing-core control failed for the expected immutable version.
+
+#### Integration and merged candidate
+
+[Korda PR 70](https://github.com/IzuLoom/Korda/pull/70) merged into `SignalR` at [`6858ee8b6485fec7a0d1b6147e7d865c8b5a7af7`](https://github.com/IzuLoom/Korda/commit/6858ee8b6485fec7a0d1b6147e7d865c8b5a7af7). All 11 [PR checks](https://github.com/IzuLoom/Korda/actions/runs/50548918047) passed. All ten active [merge jobs](https://github.com/IzuLoom/Korda/actions/runs/50549281486) passed, including `CI / Verification`. The [core](https://github.com/IzuLoom/Korda/actions/runs/50549281486/job/155974500140) and [Spring](https://github.com/IzuLoom/Korda/actions/runs/50549281486/job/155974500087) checkout logs show the merge SHA. The Git tree is identical to the reviewed revision.
+
+A separate clean checkout used the same producer cache, fresh consumer caches, `warmInputs`, one offline `prepareRun` and the reader command above with only `packageTest` and `verifyVectors`. The merged version is `0.1.0-sr.6858ee8b6485fec7a0d1b6147e7d865c8b5a7af7` for both coordinates. Run `6ab850d5-cbfb-4bde-b7d7-ea4d679d2b01` has manifest SHA-256 `779e3ff7db9d17364d4e16be06c09f65b3495fa949b57a20735815094405b6c3`. Main and source JAR digests match the table above. The following files have new SHA-256 values.
+
+| Artifact | File | SHA-256 |
+| --- | --- | --- |
+| `signalr` | `-javadoc.jar` | `aee1cc9b9505b5b9844bfc68f6d1398b7f46e540cf2bbab0a19e14cba6b21775` |
+| `signalr` | `.pom` | `25199b206ecdba5f8aaa4aa7263d2858ad40ded324c1a21efe1a23f0fe2dce19` |
+| `signalr` | `.module` | `159196b433a56497095ee8fb405f5fed80d78d156a35084f9b88d50217465f25` |
+| `signalr-spring` | `-javadoc.jar` | `a91019d8d47a3239a4b80dc64c59de301e8067a37c205f7a98fca3577b5e9f4b` |
+| `signalr-spring` | `.pom` | `d957b691472c6c8b80b367eed9fd0f3a1eb9eb752ca2faba0bf4e8a6497b5a19` |
+| `signalr-spring` | `.module` | `ec2d8b28b97e0ad93e59ce37b67a0f808b13421dedd87dfb6d9fe4fe458352e9` |
+
+The merged candidate passed `packageTest` 5/5 and `verifyVectors` 3/3 without skips. Their receipt SHA-256 values were `89643634b320dc345dfd3684940c6163360fd1d4099b57d7184b504869ccf108` and `759c293fb52602c5dbe85451f25cd1e27cb407d0851e3d902272257e114b9883`. All 60 staged files were verified again after the readers. All five consumers and eight mutation controls passed again. The host receipt above belongs to the reviewed revision.
+
+The active `[build][signalr-spring]` checks cover the shared build and library lanes. The sealed package, vector and host evidence is local. SR-ACCEPT still owns the 38-group verdict and pressure tests. SR-NATIVE remains optional. No public release was performed.
