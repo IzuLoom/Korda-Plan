@@ -538,3 +538,27 @@ The single offline publication sealed run `dd711c00-6145-4a27-9877-0846614f4d2b`
 | `signalr-spring` | 34 | `efa80bda371a3a038717aae44fe7e6c50273bade0fbe3af7de2662be0664a19d` |
 
 A clean checkout with empty Gradle and home directories passed both library checks and produced byte-identical main JARs. Both standalone consumers passed nine tests each on cold resolution. The three vector audits passed with receipt SHA-256 `553e0753a1ecb7f68f46ceec8acdae8b0ad790ffefa3b16d631c8e6e96dbba9a`.
+
+### SR-HOST integration attempts and follow-up
+
+Each revision used a new checkout, a fresh manifest and exactly one offline publication. The two main JAR hashes above stayed unchanged. The new changes are confined to fixtures and tests.
+
+| Korda head | First discrepancy | Resolution |
+| --- | --- | --- |
+| `1d0e34a` | MVC passed 55/56 .NET cases. SR-I10 LongPolling JSON returned an unexpected invocation denial. | A delayed GET carrying the earlier scopes reproduced the denial when relative deadlines were rounded to the same second. Separate tests in both issuers reproduced the lost fraction. |
+| `f91b02f` | On two CPUs MVC passed 56/56 .NET cases. One connection was still live at the five-second assertion. | The relay deliberately interrupts transports. Observe the 15-second inactive window plus the five-second SR-LAB allowance for those suites. Keep ordinary cleanup checks at five seconds and process shutdown at ten. Require a valid observation map and zero live connections. |
+
+Two earlier two-CPU reference runs had timed out during the raw overlapping poll probe. The dedicated raw JVM now has two common-pool workers (`f91b02f`). Kestrel passed 58/58 raw checks, 56/56 .NET cases and 39/39 TypeScript cases. The reference used ASP.NET Core 11.0.1 with 28 pinned blobs and 579 vectors.
+
+The [next candidate](https://github.com/IzuLoom/Korda/commit/d01a7d843bd26af58b09e564b08e450d5433c56b) adds explicit poll ordering tests (`7e557e9`), preserves the fractional part of relative lifetimes in the private Java fixture (`ce1f6bc`) and checks retirement after forced disconnects (`d01a7d8`). Explicit Unix deadlines still support equal-expiration policy checks. Neither the core refresh policy nor the official client code changed.
+
+Repeat the warmup and one offline seal above with a new `RUN`, then start the readers from clean checkouts at the same head. For the two-CPU run, CPUs 2 and 3 were available.
+
+```sh
+taskset --cpu-list 2,3 ./gradlew --no-daemon --max-workers=2 :signalr-lab:verifyVectors :signalr-lab:hostTest "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+./gradlew --offline --max-workers=2 :signalr-lab:packageTest "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+```
+
+Run `ec38ff88-7eb7-479f-bfee-890a7d41f47a` has manifest SHA-256 `4de7d6999160e3b57812f4d69d1d01fa7df5295cbf68230d87db7ce907720365`. Both artifact families use `io.github.izuloom.korda` and version `0.1.0-sr.d01a7d843bd26af58b09e564b08e450d5433c56b`. The independent bytecode and cold JAR comparison passed again. The 219 core, 49 Spring and 15 lab tests, 76 bootstrap controls and 30 CI routing tests passed. The method audits covered 2,088 core, 443 Spring, 285 lab and 492 host declarations.
+
+**External dependency** — The concurrent `packageTest` preflight rejected the missing `lab.packagecheck.*` test classes before an attempt could start. This is the SR-PACKAGE write scope. Its owner must supply the reader and independent consumers, then rerun both commands above against a fresh candidate. Final SR-HOST sign-off depends on SR-PACKAGE.
