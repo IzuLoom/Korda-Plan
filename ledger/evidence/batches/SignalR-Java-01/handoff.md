@@ -509,6 +509,10 @@ The [merge-event run](https://github.com/IzuLoom/Korda/actions/runs/50488250916)
 
 ## Task-06 review · SR-MVC and SR-HOST
 
+[Korda PR 68](https://github.com/IzuLoom/Korda/pull/68) merged into `SignalR` as [`ced94d01c514518bda201e6b247ad8c74a421a68`](https://github.com/IzuLoom/Korda/commit/ced94d01c514518bda201e6b247ad8c74a421a68). The [PR checks](https://github.com/IzuLoom/Korda/actions/runs/50513162985) and [merged-event rerun](https://github.com/IzuLoom/Korda/actions/runs/50513489142) both passed `CI / Verification`. The merged tree matches the tested head `58464e1ec1369a55e3240965c4707e4abd65091e`.
+
+The [final candidate](#sr-driver-timing-fixes-and-final-task-06-candidate) passed the component checks and both Spring host matrices. It includes the related SR-DRIVER fixes. The preceding attempts below preserve the first discrepancies. SR-PACKAGE remains open and gates final SR-HOST sign-off.
+
 `deku2026` reviewed [Korda PR 67](https://github.com/IzuLoom/Korda/pull/67) at `07d2040ba5e5031df284f0a0ce6d7efdebc8a643` and [Plan PR 54](https://github.com/IzuLoom/Korda-Plan/pull/54) at `d8bfdd238d3ab0176846b252bf530a015ebc293c`. Both follow-ups use `task/SR-MVC-SR-HOST-review` against `SignalR`. The integrated Design pin remains `d16fe4fe38708b95a9270cee854c8828fc9cceea`.
 
 ### Reproduced failures and corrections
