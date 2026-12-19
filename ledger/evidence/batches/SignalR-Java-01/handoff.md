@@ -588,3 +588,38 @@ In separate diagnostic trials, the affected .NET case passed three times. The Ty
 Two pairs on two processors also violated the SR-G02 CPU reserve. The scheduling regression failed at two processors and passed after [the reader change](https://github.com/IzuLoom/Korda/commit/846ac0c06b9ef169d14229af24296093c6060e55). The reader now runs one live pair at a time on two CPUs and permits two on three or more. Both suites still run, with the full roster, separate processes and identical checks. The change does not establish a cause for either client observation.
 
 Revision `846ac0c06b9ef169d14229af24296093c6060e55` used the same commands on a fresh checkout and run `be7e3b49-c68b-426c-9908-bf6530ca27e2`. The manifest SHA-256 is `ba7636690cc571c2e25d8d58c101c96e47e31915b02c716a1a8dfd0a4bb65a96`. Both libraries have version `0.1.0-sr.846ac0c06b9ef169d14229af24296093c6060e55` and retain the group and main JAR hashes above. Core passed 219 tests, Spring passed 49, the lab passed 16 and the bootstrap checks passed 76. The lab audit now covers 291 declarations. The 30 CI routing tests passed. The 3/3 vector checks produced receipt SHA-256 `c6ab8cf76741840d39335376f164c26c92f6d71f5737e96fe66542fc730dfe0e`. The Maven cold, offline and three negative probes passed again. The concurrent package reader is still blocked at preflight by missing SR-PACKAGE classes.
+
+The two-CPU run on `846ac0c` passed all six host tests. Both profiles passed 58/58 raw, 56/56 .NET and 39/39 TypeScript checks and reached zero active connections. Receipt SHA-256 `0ee71fd1a0e06d5d385abcfd79e7c5893cf1b8cf249353ebf76d5aa275c4b6dd`. The separate timing regressions below were still reproducible on the earlier clients.
+
+### SR-DRIVER timing fixes and final Task-06 candidate
+
+The follow-up also covers the two client probes exercised by SR-HOST. Regression commit `0a6a6c7` exposed both issues.
+
+* In SR-I10 the old relay could inject a 502 and separately reset a different connection. Both long polling encodings failed the new sequencing assertion on the reference host. [The .NET driver](https://github.com/IzuLoom/Korda/commit/0a6fe39) holds a completed poll across each manual refresh and arms the next GET for exactly one 502. It checks that the fault precedes a fresh negotiation, that no second manual reset occurred and that the new connection ID differs. The targeted Kestrel run passed all five pairs.
+* In SR-I11 the previous stop POST could finish after the next negotiation. Three Node regressions exposed a late response consuming the next handshake, a failed-send accounting error and acceptance of malformed first sends. [The TypeScript probe](https://github.com/IzuLoom/Korda/commit/58464e1ec1369a55e3240965c4707e4abd65091e) binds each send to its negotiated transport before awaiting HTTP. Only a successful response publishes a validated handshake. A resolved 503 still counts as a completed send. The private transport ID stays out of observations.
+
+On isolated copies, run `npm ci --no-audit --no-fund`, `npm run check`, `npm run build` and `npm test` in `tests/signalr/ts`. Repeat `npm test` with `SR_DOTNET_DRIVER` pointing to the locked build's driver DLL. All ten Node checks and all seven shared CLI checks against .NET passed. The pinned reference self-check, Codec and Driver inventory verification passed. The full Kestrel runs below used separate hosts and relays and ended with zero active connections.
+
+For Korda head `58464e1ec1369a55e3240965c4707e4abd65091e`, use the same warmup, single offline seal and reader commands above, with `taskset --cpu-list 0,1,4,5` on the host and vector invocation. This allowed two simultaneous client processes on separate JVM hosts. The previous two-CPU run exercised the single-pair limit. Use `--suite all --transport All --protocol all --seed 114514` for both official clients.
+
+* Run `d3806e4b-e82e-4e31-b598-5c3ea6d46a3d` has manifest SHA-256 `99707a636966dc0b365367b48338bb9e26814872bc5dba4a9390de402e159f96`. Artifacts `io.github.izuloom.korda:signalr` and `io.github.izuloom.korda:signalr-spring` use version `0.1.0-sr.58464e1ec1369a55e3240965c4707e4abd65091e` and the main JAR hashes in the first table. Cold JARs and the four Spring public signatures matched.
+* Core 219/219, Spring 49/49, lab 16/16, bootstrap 76/76, CI routing 30/30 and all documentation checks passed. Both independent Maven runs passed 2/2 and the three invalid input probes failed as intended. The vector receipt SHA-256 is `a0f3e9294bf732d5de2b986ec08f1d351e75fcf3acac9c8e0ecdaed0a67e5d47`.
+* Each Gradle consumer passed 11/11 cold and offline. Both missing-core copies failed for the correct sealed JAR. The host reader passed 6/6 without skips. Its receipt SHA-256 is `0a30b660c0b07859c2da86f2be308500150a4a2f4d103f650e853fb018951512`. The final client runs drained to zero in at most 12.6 seconds. Process shutdown passed its separate ten-second deadline.
+
+| Profile | Peer | Passed | JSONL rows | Observation SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| kestrel | Raw | 58/58 | 23 | `8cc8d3498abf64a0e51c22739750382529eff9cac1eb4ab057224706b0fff0e7` |
+| kestrel | .NET | 56/56 | 57 | `d16f3f0250d4cefdec5e3e29e2e0732986af4fd16d48b6405ea273f243e1f63a` |
+| kestrel | TypeScript TLS | 39/39 | 140 | `da37f79870f0e2ac5b1bca2e4dbe0e569dfa43648e68208c5a3ed644e0daa7a8` |
+| mvc | Raw | 58/58 | 23 | `04376fdac5057f619769bda022afb51ff4f1ce14e83eb47ab3da333e7a70972a` |
+| mvc | .NET | 56/56 | 57 | `253e8e386e8e164930c7519e5796c649b94679f330faea6142784b1505e57bde` |
+| mvc | TypeScript TLS | 39/39 | 140 | `a6b32f6fd3e70a3f954838e159dc2d347e50f9c142f243b88750cd770b36afed` |
+| boot | Raw | 58/58 | 23 | `c52a5e51d98110ffb5d19780afd5711f3240f62cc9c2acb104e1fcacbdf4abc0` |
+| boot | .NET | 56/56 | 57 | `3cff6338f839660610a3d74500be18ec37cf62b04a6ab1a5e574b791ca8ab887` |
+| boot | TypeScript TLS | 39/39 | 140 | `d383a26ebeed7800396054c2ea6cf3c01c2d36d8b0954c930ec7bb3a931d250f` |
+
+Comparison uses case, variant and step in recorded order. Run and attempt IDs, profile names and elapsed times vary. On both Java hosts all .NET rows agreed on the remaining fields. TypeScript agreed apart from the five SR-I11 upload-error labels. The same invocation failed on all three hosts. The client classifier recognizes the Kestrel wording as `HubException` and treats the SR-RUN text `Hub invocation failed.` as `Error`. Retain the original labels for SR-ACCEPT.
+
+The first raw payload difference was the SR-P02 Unicode completion. Encoding the same moon character literally or as a JSON surrogate pair reproduced the Java and Kestrel digests respectively. The two SR-P03 handshakes at versions 0 and −1 returned the stricter Java errors while Kestrel accepted them. The SR-P10 connection ID varied across hosts. The probe verified the same ID and exact replay bytes within each session.
+
+**Remaining work** — SR-PACKAGE must provide the missing `lab.packagecheck.*` tests and complete SR-G01 before final SR-HOST sign-off. SR-ACCEPT owns full comparison, pressure tests and the 38-group decision. The active `[signalr-spring]` CI selector checks the core and adapter. Client and host results above are local. Plan authorization metadata and Design status are unchanged.
