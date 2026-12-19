@@ -277,7 +277,7 @@ Each client passed five private-CA pairs and rejected the missing CA. Use `--sui
 
 ## Task-03 review · SR-API and SR-FRAME
 
-The review by `deku2026` started from Korda [PR 61](https://github.com/IzuLoom/Korda/pull/61) at `8d25ecee207dce7a64e9572fa89f05a555e68475` and Plan [PR 48](https://github.com/IzuLoom/Korda-Plan/pull/48) at `21883c3016dab525d109bee9acc5bf43c0ba7bf5`. Both task branches use `task/SR-API-SR-FRAME-review`. [Korda PR 62](https://github.com/IzuLoom/Korda/pull/62) targets `SignalR` at review head `a201d5b84c4268a48bb6c1facf7a2ef679e89a6e`. The integrated Design pin and both packet scopes are unchanged.
+The review by `deku2026` started from Korda [PR 61](https://github.com/IzuLoom/Korda/pull/61) at `8d25ecee207dce7a64e9572fa89f05a555e68475` and Plan [PR 48](https://github.com/IzuLoom/Korda-Plan/pull/48) at `21883c3016dab525d109bee9acc5bf43c0ba7bf5`. Both task branches use `task/SR-API-SR-FRAME-review`. [Korda PR 62](https://github.com/IzuLoom/Korda/pull/62) used review head `a201d5b84c4268a48bb6c1facf7a2ef679e89a6e`. The integrated Design pin and both packet scopes are unchanged.
 
 ### SR-API
 
@@ -303,3 +303,11 @@ node .github/ci/gradle.mjs --no-daemon :signalr-lab:warmInputs
 ```
 
 After the Javadoc update in `a201d5b`, 63 distinct core tests, eight inventory tests, three vector audits and 76 bootstrap controls passed. No JUnit case was skipped. All 139 core classes were 71.0. Javadoc passed and the method audit covered 647 declarations with zero gaps. The audit tool itself emits an existing JDK removal warning at `DocumentedMethods.java` line 49. The local `signalr-0-SNAPSHOT.jar` SHA-256 was `e5c7db9985cfb434c962b5e9745451dc552000a75a4197d07396b9ed34b93c97`. All 30 Node CI tests, docs checks, actionlint and gitleaks passed.
+
+A second clean checkout with an empty Gradle home ran `node .github/ci/gradle.mjs --no-daemon --max-workers=2 --no-build-cache --rerun-tasks :signalr:checkAll`. All 63 core tests passed again and the resulting JAR matched byte for byte.
+
+### Integration and remaining work
+
+[Korda PR 62](https://github.com/IzuLoom/Korda/pull/62) passed [PR verification](https://github.com/IzuLoom/Korda/actions/runs/50471221400) and merged into `SignalR` at [`45a6c13b8d9b01951c5eb2095efa4c8a1881ca15`](https://github.com/IzuLoom/Korda/commit/45a6c13b8d9b01951c5eb2095efa4c8a1881ca15). The [merge-event workflow](https://github.com/IzuLoom/Korda/actions/runs/50471480915) checked out that revision in both scope selection and the core build. The core job, SignalR gate, security checks and `CI / Verification` passed.
+
+SR-HUB must supply `ServerAssembly` and connect the upload subscriber failure callback to the owning invocation. Until assembly, `SignalRServer.handle` fails with `INTERNAL` while open. SR-JSON, SR-PACK and SR-HTTP still own the real body readers and transport paths. Repeat [SR-C01 and SR-C02](../../../../docs/signalr/acceptance/runtime.md) with those components. SR-MVC and SR-HOST supply the two Spring profiles. No two-package candidate has been sealed. SR-PACKAGE and SR-ACCEPT must run [SR-G02](../../../../docs/signalr/acceptance/qualification.md) with those inputs and reconcile the full matrix.
