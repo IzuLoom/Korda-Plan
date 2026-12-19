@@ -562,3 +562,19 @@ taskset --cpu-list 2,3 ./gradlew --no-daemon --max-workers=2 :signalr-lab:verify
 Run `ec38ff88-7eb7-479f-bfee-890a7d41f47a` has manifest SHA-256 `4de7d6999160e3b57812f4d69d1d01fa7df5295cbf68230d87db7ce907720365`. Both artifact families use `io.github.izuloom.korda` and version `0.1.0-sr.d01a7d843bd26af58b09e564b08e450d5433c56b`. The independent bytecode and cold JAR comparison passed again. The 219 core, 49 Spring and 15 lab tests, 76 bootstrap controls and 30 CI routing tests passed. The method audits covered 2,088 core, 443 Spring, 285 lab and 492 host declarations.
 
 **External dependency** — The concurrent `packageTest` preflight rejected the missing `lab.packagecheck.*` test classes before an attempt could start. This is the SR-PACKAGE write scope. Its owner must supply the reader and independent consumers, then rerun both commands above against a fresh candidate. Final SR-HOST sign-off depends on SR-PACKAGE.
+
+### SR-HOST attached poll lifetime
+
+The `d01a7d8` run above passed the new delayed-poll checks on both profiles and all 56 MVC .NET cases. The live suite still failed with one active connection at 20 seconds. This attempt has no host PASS receipt.
+
+A separate diagnostic sampled route counts once per second during the same client suite. One `/authRefreshHub` connection from the Long Polling MessagePack reconnect was still present at 103.9 seconds of observed life and was gone at the next sample. An attached poll has a 90-second wait **before** the 15-second inactive deadline. The earlier five- and twenty-second checks both missed this case. The independent Boot TypeScript diagnostic passed 39/39 and drained to zero.
+
+[Revision 82b8380](https://github.com/IzuLoom/Korda/commit/82b8380df83dcba85a7d970a9bfc7fcbbb1b2d6c) applies the additional attached-poll budget only to the forced-cut routes `/authRefreshHub` and `/lab`. Ordinary cleanup retains the five-second check. Every live host must still reach zero and then exit within ten seconds. Separate host and relay processes run the clients concurrently. Failures from either client and both profiles are collected before the receipt decision.
+
+The same commands with a new offline seal produced run `350bed24-4ce2-41a3-b84e-ab76ecc524eb`, version `0.1.0-sr.82b8380df83dcba85a7d970a9bfc7fcbbb1b2d6c`, manifest SHA-256 `d9be17df8fa8a4d4eef78809c4759a62793c1fc98d189b63d115ecf2a9bf3573`. The artifact group and both main JAR digests match the table above. The code change since `d01a7d8` affects only `HostQualificationTest.java`. The component checks and all 30 CI routing tests passed again. The lab method audit now covers 289 declarations. The parallel SR-PACKAGE preflight still reports no tests in `lab.packagecheck.*`.
+
+### Independent consumption
+
+Each Gradle host declared only the sealed adapter from Korda. MVC and Boot passed cold and offline checks with 11 tests each, including a run without Spring Security. The sealed vector reader passed three checks with receipt SHA-256 `d9af22353669515d892cf7ce17a5a494b99611d52bf8f83ddfa8fb7dd43c671c`.
+
+A separate scratch Maven 3.10.2 project declared only `signalr-spring` from Korda. With the sealed file repository and an initially empty private cache, it ran `mvn -B -ntp -C -s settings.xml -Dmaven.repo.local=<private> -f pom.xml verify` and repeated with `-o` and fresh class output. Both runs passed 2/2 tests. The runtime code sources and SHA-256 values matched both main JARs, the core was transitive and plain MVC served a WebSocket JSON Echo with close code 1000 on Tomcat 11.0.27 without Boot. Missing core, corrupted adapter and unavailable version each failed in separate copies. The offline probe made zero requests to the mirror. All 60 sealed files remained unchanged. These supplemental checks leave the full SR-G01 consumer matrix with SR-PACKAGE.
