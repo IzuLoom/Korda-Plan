@@ -506,3 +506,124 @@ The [merge-event run](https://github.com/IzuLoom/Korda/actions/runs/50488250916)
   - Final `SR-HOST` sign-off remains gated by `SR-PACKAGE` (independent sealed two-package publication/consumption audit and [SR-G02](../../../../docs/signalr/acceptance/qualification.md) packaging verification). Full 38-group qualification reconciliation, `SR-C06` sustained workload/stress runs, and final release verdict remain owned by `SR-ACCEPT`, and optional Native Image (`SR-S03`) remains owned by `SR-NATIVE`; no full qualification or release verdict is claimed here.
   - `implementation_authorized` remains `false` in Plan and contract `status` remains `candidate` in Design.
   - Next runnable units against `IzuLoom/Korda:SignalR` @ `07d2040ba5e5031df284f0a0ce6d7efdebc8a643`: `SR-PACKAGE`, followed by `SR-ACCEPT` and optional `SR-NATIVE`.
+
+## Task-06 review · SR-MVC and SR-HOST
+
+[Korda PR 68](https://github.com/IzuLoom/Korda/pull/68) merged into `SignalR` as [`ced94d01c514518bda201e6b247ad8c74a421a68`](https://github.com/IzuLoom/Korda/commit/ced94d01c514518bda201e6b247ad8c74a421a68). The [PR checks](https://github.com/IzuLoom/Korda/actions/runs/50513162985) and [merged-event rerun](https://github.com/IzuLoom/Korda/actions/runs/50513489142) both passed `CI / Verification`. The merged tree matches the tested head `58464e1ec1369a55e3240965c4707e4abd65091e`.
+
+The [final candidate](#sr-driver-timing-fixes-and-final-task-06-candidate) passed the component checks and both Spring host matrices. It includes the related SR-DRIVER fixes. The preceding attempts below preserve the first discrepancies. SR-PACKAGE remains open and gates final SR-HOST sign-off.
+
+`deku2026` reviewed [Korda PR 67](https://github.com/IzuLoom/Korda/pull/67) at `07d2040ba5e5031df284f0a0ce6d7efdebc8a643` and [Plan PR 54](https://github.com/IzuLoom/Korda-Plan/pull/54) at `d8bfdd238d3ab0176846b252bf530a015ebc293c`. Both follow-ups use `task/SR-MVC-SR-HOST-review` against `SignalR`. The integrated Design pin remains `d16fe4fe38708b95a9270cee854c8828fc9cceea`.
+
+### Reproduced failures and corrections
+
+- **SR-MVC** (`e843ace`, `a2ac71c`). When all I/O workers and queue slots were occupied, Tomcat returned 200 for a rejected opening SSE flush. The regression requires an empty 503 followed by a successful negotiation after capacity returns. Servlet operations retain the context until they return, recheck readiness against cancellation and preserve committed responses.
+- **SR-MVC** (`2e2c6a5`, `cd79fd1`, `a003e2d`). An early container failure could leave a default 200 or an unresolved upgrade. A close could strand an in-flight send and a late callback could advance another send. The adapter now settles the upgrade, forwards aborts and retires writes once. Expiry of the five-second close grace releases waiters while preserving queued native disposal.
+- **SR-MVC** (`06e5f25`, `1d0e34a`). A combined run denied the fixture's first WhoAmI invocation. Recomputing an expiry for each poll triggered three implicit refresh checks for the same credential. Stable fixture expirations fixed the race and the focused Tomcat test passed three consecutive runs. Nested template and wildcard routes ending in `/chat` now coexist with the hub. An exact nested `/chat/negotiate` still fails startup.
+- **SR-HOST** (`4b2beb9`, `8aeae87`, `1ee3ed0`, `6142101`). Both hosts lost cancellation and disposal observations for tokens cancelled before listener registration. A single terminal decision now records the winning outcome. The host reader requires the intended failure for missing core and identity substitution controls. The earlier reader selected subsets of the official suites. It now executes both complete suites, checks the sealed vector digest and reconciles each observation against the run, attempt, profile and expected steps.
+
+### Local verification
+
+The [reviewed head](https://github.com/IzuLoom/Korda/commit/1d0e34a55fcc27fc6d12101271b931e230b9a4c0) ran on Linux x64 with Temurin `27.0.1.1+4`, Gradle `9.8.1`, .NET SDK `11.0.101`, ASP.NET Core `11.0.1` at `eaa350d1b3433cb72cdc1c80529274914e73374e` and Node `24.23.0`. From Korda, set `UPSTREAM` to that reference checkout and `RUN` to a fresh absolute manifest path.
+
+```sh
+node .github/ci/gradle.mjs --max-workers=3 --parallel --continue --no-build-cache --rerun-tasks :signalr:checkAll :signalr-spring:checkAll :signalr-lab:check :signalr-lab:warmInputs
+./gradlew --offline --max-workers=3 :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew --max-workers=3 :signalr-lab:verifyVectors :signalr-lab:hostTest "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+```
+
+Core passed 219 tests, Spring passed 49 and the lab passed 15. All 76 bootstrap controls passed. Documentation audits covered 2,088 core, 443 Spring, 283 lab and 488 standalone host declarations with no gaps. Both library Javadocs passed.
+
+The single offline publication sealed run `dd711c00-6145-4a27-9877-0846614f4d2b` with manifest SHA-256 `19a62811305d69f1a1547ea550402a8ca0ae67b91f6fc8cdfd3fcccaf8f68e4f`. Both artifacts use group `io.github.izuloom.korda` and version `0.1.0-sr.1d0e34a55fcc27fc6d12101271b931e230b9a4c0`.
+
+| Artifact | Classes at 71.0 | Main JAR SHA-256 |
+| --- | ---: | --- |
+| `signalr` | 272 | `52676fdf2d7fd6e8deba6450a63f76c8ba1623248563391a2ad7606682bdf4cc` |
+| `signalr-spring` | 34 | `efa80bda371a3a038717aae44fe7e6c50273bade0fbe3af7de2662be0664a19d` |
+
+A clean checkout with empty Gradle and home directories passed both library checks and produced byte-identical main JARs. Both standalone consumers passed nine tests each on cold resolution. The three vector audits passed with receipt SHA-256 `553e0753a1ecb7f68f46ceec8acdae8b0ad790ffefa3b16d631c8e6e96dbba9a`.
+
+### SR-HOST integration attempts and follow-up
+
+Each revision used a new checkout, a fresh manifest and exactly one offline publication. The two main JAR hashes above stayed unchanged. The new changes are confined to fixtures and tests.
+
+| Korda head | First discrepancy | Resolution |
+| --- | --- | --- |
+| `1d0e34a` | MVC passed 55/56 .NET cases. SR-I10 LongPolling JSON returned an unexpected invocation denial. | A delayed GET carrying the earlier scopes reproduced the denial when relative deadlines were rounded to the same second. Separate tests in both issuers reproduced the lost fraction. |
+| `f91b02f` | On two CPUs MVC passed 56/56 .NET cases. One connection was still live at the five-second assertion. | The relay deliberately interrupts transports. Observe the 15-second inactive window plus the five-second SR-LAB allowance for those suites. Keep ordinary cleanup checks at five seconds and process shutdown at ten. Require a valid observation map and zero live connections. |
+
+Two earlier two-CPU reference runs had timed out during the raw overlapping poll probe. The dedicated raw JVM now has two common-pool workers (`f91b02f`). Kestrel passed 58/58 raw checks, 56/56 .NET cases and 39/39 TypeScript cases. The reference used ASP.NET Core 11.0.1 with 28 pinned blobs and 579 vectors.
+
+The [next candidate](https://github.com/IzuLoom/Korda/commit/d01a7d843bd26af58b09e564b08e450d5433c56b) adds explicit poll ordering tests (`7e557e9`), preserves the fractional part of relative lifetimes in the private Java fixture (`ce1f6bc`) and checks retirement after forced disconnects (`d01a7d8`). Explicit Unix deadlines still support equal-expiration policy checks. Neither the core refresh policy nor the official client code changed.
+
+Repeat the warmup and one offline seal above with a new `RUN`, then start the readers from clean checkouts at the same head. For the two-CPU run, CPUs 2 and 3 were available.
+
+```sh
+taskset --cpu-list 2,3 ./gradlew --no-daemon --max-workers=2 :signalr-lab:verifyVectors :signalr-lab:hostTest "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+./gradlew --offline --max-workers=2 :signalr-lab:packageTest "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+```
+
+Run `ec38ff88-7eb7-479f-bfee-890a7d41f47a` has manifest SHA-256 `4de7d6999160e3b57812f4d69d1d01fa7df5295cbf68230d87db7ce907720365`. Both artifact families use `io.github.izuloom.korda` and version `0.1.0-sr.d01a7d843bd26af58b09e564b08e450d5433c56b`. The independent bytecode and cold JAR comparison passed again. The 219 core, 49 Spring and 15 lab tests, 76 bootstrap controls and 30 CI routing tests passed. The method audits covered 2,088 core, 443 Spring, 285 lab and 492 host declarations.
+
+**External dependency** — The concurrent `packageTest` preflight rejected the missing `lab.packagecheck.*` test classes before an attempt could start. This is the SR-PACKAGE write scope. Its owner must supply the reader and independent consumers, then rerun both commands above against a fresh candidate. Final SR-HOST sign-off depends on SR-PACKAGE.
+
+### SR-HOST attached poll lifetime
+
+The `d01a7d8` run above passed the new delayed-poll checks on both profiles and all 56 MVC .NET cases. The live suite still failed with one active connection at 20 seconds. This attempt has no host PASS receipt.
+
+A separate diagnostic sampled route counts once per second during the same client suite. One `/authRefreshHub` connection from the Long Polling MessagePack reconnect was still present at 103.9 seconds of observed life and was gone at the next sample. An attached poll has a 90-second wait **before** the 15-second inactive deadline. The earlier five- and twenty-second checks both missed this case. The independent Boot TypeScript diagnostic passed 39/39 and drained to zero.
+
+[Revision 82b8380](https://github.com/IzuLoom/Korda/commit/82b8380df83dcba85a7d970a9bfc7fcbbb1b2d6c) applies the additional attached-poll budget only to the forced-cut routes `/authRefreshHub` and `/lab`. Ordinary cleanup retains the five-second check. Every live host must still reach zero and then exit within ten seconds. Separate host and relay processes run the clients concurrently. Failures from either client and both profiles are collected before the receipt decision.
+
+The same commands with a new offline seal produced run `350bed24-4ce2-41a3-b84e-ab76ecc524eb`, version `0.1.0-sr.82b8380df83dcba85a7d970a9bfc7fcbbb1b2d6c`, manifest SHA-256 `d9be17df8fa8a4d4eef78809c4759a62793c1fc98d189b63d115ecf2a9bf3573`. The artifact group and both main JAR digests match the table above. The code change since `d01a7d8` affects only `HostQualificationTest.java`. The component checks and all 30 CI routing tests passed again. The lab method audit now covers 289 declarations. The parallel SR-PACKAGE preflight still reports no tests in `lab.packagecheck.*`.
+
+### Independent consumption
+
+Each Gradle host declared only the sealed adapter from Korda. MVC and Boot passed cold and offline checks with 11 tests each, including a run without Spring Security. The sealed vector reader passed three checks with receipt SHA-256 `d9af22353669515d892cf7ce17a5a494b99611d52bf8f83ddfa8fb7dd43c671c`.
+
+A separate scratch Maven 3.10.2 project declared only `signalr-spring` from Korda. With the sealed file repository and an initially empty private cache, it ran `mvn -B -ntp -C -s settings.xml -Dmaven.repo.local=<private> -f pom.xml verify` and repeated with `-o` and fresh class output. Both runs passed 2/2 tests. The runtime code sources and SHA-256 values matched both main JARs, the core was transitive and plain MVC served a WebSocket JSON Echo with close code 1000 on Tomcat 11.0.27 without Boot. Missing core, corrupted adapter and unavailable version each failed in separate copies. The offline probe made zero requests to the mirror. All 60 sealed files remained unchanged. These supplemental checks leave the full SR-G01 consumer matrix with SR-PACKAGE.
+
+### SR-HOST client scheduling
+
+The concurrent attempt `e71215e7-b3fd-4df0-94fb-d48108566f8b` on `82b8380` retained two failures. MVC passed 58 raw checks and 39/39 TypeScript cases. Its .NET driver passed 55/56 and reported HTTP 404 during SR-I10 Long Polling JSON. Boot passed 58 raw checks and 56/56 .NET cases, including a poll that retired after about 96 seconds of observation. Its TypeScript driver passed 38/39 and reported an undefined handshake protocol after the SR-I11 SSE stop/start. No host receipt was issued.
+
+In separate diagnostic trials, the affected .NET case passed three times. The TypeScript case passed twice and reproduced the same missing protocol once. The HTTP probe classifies POSTs after their responses, so the previous send can race the next negotiation. The .NET case arms a one-shot 502 and requests a relay reset with immediate reconnect enabled. The trace does not establish which request returned 404. The TypeScript host had already stopped before that 404. These diagnostic rows do not count as qualification results.
+
+Two pairs on two processors also violated the SR-G02 CPU reserve. The scheduling regression failed at two processors and passed after [the reader change](https://github.com/IzuLoom/Korda/commit/846ac0c06b9ef169d14229af24296093c6060e55). The reader now runs one live pair at a time on two CPUs and permits two on three or more. Both suites still run, with the full roster, separate processes and identical checks. The change does not establish a cause for either client observation.
+
+Revision `846ac0c06b9ef169d14229af24296093c6060e55` used the same commands on a fresh checkout and run `be7e3b49-c68b-426c-9908-bf6530ca27e2`. The manifest SHA-256 is `ba7636690cc571c2e25d8d58c101c96e47e31915b02c716a1a8dfd0a4bb65a96`. Both libraries have version `0.1.0-sr.846ac0c06b9ef169d14229af24296093c6060e55` and retain the group and main JAR hashes above. Core passed 219 tests, Spring passed 49, the lab passed 16 and the bootstrap checks passed 76. The lab audit now covers 291 declarations. The 30 CI routing tests passed. The 3/3 vector checks produced receipt SHA-256 `c6ab8cf76741840d39335376f164c26c92f6d71f5737e96fe66542fc730dfe0e`. The Maven cold, offline and three negative probes passed again. The concurrent package reader is still blocked at preflight by missing SR-PACKAGE classes.
+
+The two-CPU run on `846ac0c` passed all six host tests. Both profiles passed 58/58 raw, 56/56 .NET and 39/39 TypeScript checks and reached zero active connections. Receipt SHA-256 `0ee71fd1a0e06d5d385abcfd79e7c5893cf1b8cf249353ebf76d5aa275c4b6dd`. The separate timing regressions below were still reproducible on the earlier clients.
+
+### SR-DRIVER timing fixes and final Task-06 candidate
+
+The follow-up also covers the two client probes exercised by SR-HOST. Regression commit `0a6a6c7` exposed both issues.
+
+* In SR-I10 the old relay could inject a 502 and separately reset a different connection. Both long polling encodings failed the new sequencing assertion on the reference host. [The .NET driver](https://github.com/IzuLoom/Korda/commit/0a6fe39) holds a completed poll across each manual refresh and arms the next GET for exactly one 502. It checks that the fault precedes a fresh negotiation, that no second manual reset occurred and that the new connection ID differs. The targeted Kestrel run passed all five pairs.
+* In SR-I11 the previous stop POST could finish after the next negotiation. Three Node regressions exposed a late response consuming the next handshake, a failed-send accounting error and acceptance of malformed first sends. [The TypeScript probe](https://github.com/IzuLoom/Korda/commit/58464e1ec1369a55e3240965c4707e4abd65091e) binds each send to its negotiated transport before awaiting HTTP. Only a successful response publishes a validated handshake. A resolved 503 still counts as a completed send. The private transport ID stays out of observations.
+
+On isolated copies, run `npm ci --no-audit --no-fund`, `npm run check`, `npm run build` and `npm test` in `tests/signalr/ts`. Repeat `npm test` with `SR_DOTNET_DRIVER` pointing to the locked build's driver DLL. All ten Node checks and all seven shared CLI checks against .NET passed. The pinned reference self-check, Codec and Driver inventory verification passed. The full Kestrel runs below used separate hosts and relays and ended with zero active connections.
+
+For Korda head `58464e1ec1369a55e3240965c4707e4abd65091e`, use the same warmup, single offline seal and reader commands above, with `taskset --cpu-list 0,1,4,5` on the host and vector invocation. This allowed two simultaneous client processes on separate JVM hosts. The previous two-CPU run exercised the single-pair limit. Use `--suite all --transport All --protocol all --seed 114514` for both official clients.
+
+* Run `d3806e4b-e82e-4e31-b598-5c3ea6d46a3d` has manifest SHA-256 `99707a636966dc0b365367b48338bb9e26814872bc5dba4a9390de402e159f96`. Artifacts `io.github.izuloom.korda:signalr` and `io.github.izuloom.korda:signalr-spring` use version `0.1.0-sr.58464e1ec1369a55e3240965c4707e4abd65091e` and the main JAR hashes in the first table. Cold JARs and the four Spring public signatures matched.
+* Core 219/219, Spring 49/49, lab 16/16, bootstrap 76/76, CI routing 30/30 and all documentation checks passed. Both independent Maven runs passed 2/2 and the three invalid input probes failed as intended. The vector receipt SHA-256 is `a0f3e9294bf732d5de2b986ec08f1d351e75fcf3acac9c8e0ecdaed0a67e5d47`.
+* Each Gradle consumer passed 11/11 cold and offline. Both missing-core copies failed for the correct sealed JAR. The host reader passed 6/6 without skips. Its receipt SHA-256 is `0a30b660c0b07859c2da86f2be308500150a4a2f4d103f650e853fb018951512`. The final client runs drained to zero in at most 12.6 seconds. Process shutdown passed its separate ten-second deadline.
+
+| Profile | Peer | Passed | JSONL rows | Observation SHA-256 |
+| --- | --- | ---: | ---: | --- |
+| kestrel | Raw | 58/58 | 23 | `8cc8d3498abf64a0e51c22739750382529eff9cac1eb4ab057224706b0fff0e7` |
+| kestrel | .NET | 56/56 | 57 | `d16f3f0250d4cefdec5e3e29e2e0732986af4fd16d48b6405ea273f243e1f63a` |
+| kestrel | TypeScript TLS | 39/39 | 140 | `da37f79870f0e2ac5b1bca2e4dbe0e569dfa43648e68208c5a3ed644e0daa7a8` |
+| mvc | Raw | 58/58 | 23 | `04376fdac5057f619769bda022afb51ff4f1ce14e83eb47ab3da333e7a70972a` |
+| mvc | .NET | 56/56 | 57 | `253e8e386e8e164930c7519e5796c649b94679f330faea6142784b1505e57bde` |
+| mvc | TypeScript TLS | 39/39 | 140 | `a6b32f6fd3e70a3f954838e159dc2d347e50f9c142f243b88750cd770b36afed` |
+| boot | Raw | 58/58 | 23 | `c52a5e51d98110ffb5d19780afd5711f3240f62cc9c2acb104e1fcacbdf4abc0` |
+| boot | .NET | 56/56 | 57 | `3cff6338f839660610a3d74500be18ec37cf62b04a6ab1a5e574b791ca8ab887` |
+| boot | TypeScript TLS | 39/39 | 140 | `d383a26ebeed7800396054c2ea6cf3c01c2d36d8b0954c930ec7bb3a931d250f` |
+
+Comparison uses case, variant and step in recorded order. Run and attempt IDs, profile names and elapsed times vary. On both Java hosts all .NET rows agreed on the remaining fields. TypeScript agreed apart from the five SR-I11 upload-error labels. The same invocation failed on all three hosts. The client classifier recognizes the Kestrel wording as `HubException` and treats the SR-RUN text `Hub invocation failed.` as `Error`. Retain the original labels for SR-ACCEPT.
+
+The first raw payload difference was the SR-P02 Unicode completion. Encoding the same moon character literally or as a JSON surrogate pair reproduced the Java and Kestrel digests respectively. The two SR-P03 handshakes at versions 0 and −1 returned the stricter Java errors while Kestrel accepted them. The SR-P10 connection ID varied across hosts. The probe verified the same ID and exact replay bytes within each session.
+
+**Remaining work** — SR-PACKAGE must provide the missing `lab.packagecheck.*` tests and complete SR-G01 before final SR-HOST sign-off. SR-ACCEPT owns full comparison, pressure tests and the 38-group decision. The active `[signalr-spring]` CI selector checks the core and adapter. Client and host results above are local. Plan authorization metadata and Design status are unchanged.
