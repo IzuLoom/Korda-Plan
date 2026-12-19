@@ -198,7 +198,7 @@ verified that exact revision and passed all eight selected jobs, including
 
 ## Task-02 review · SR-ORACLE and SR-DRIVER
 
-The Task-02 review started from Korda PR 59 at `189ea50c9e65b22c27562c4796a26f94c51f7e66` and Plan PR 46 at `b10b70a6b62aea3f44c82c52760ec41301e1553e`. The review owner used `task/SR-ORACLE-SR-DRIVER-review` in both repositories. The Design pin, test inventory, fixture digest and dependency locks above are unchanged.
+The Task-02 review started from Korda PR 59 at `189ea50c9e65b22c27562c4796a26f94c51f7e66` and Plan PR 46 at `b10b70a6b62aea3f44c82c52760ec41301e1553e`. The review owner `deku2026` used `task/SR-ORACLE-SR-DRIVER-review` in both repositories. The Design pin, test inventory, fixture digest and dependency locks above are unchanged.
 
 ### SR-ORACLE
 
@@ -211,11 +211,34 @@ The Task-02 review started from Korda PR 59 at `189ea50c9e65b22c27562c4796a26f94
 - Korda `bd7ef64` and `469d250` hold split records until a fault can apply, count completed actions, preserve half-close ordering and check replay bytes and invocation IDs. An extra space in the second replayed completion previously passed and now fails at frame 2. The post-handshake long-poll DELETE could race a Hub Close into an empty-poll test. A separate pre-handshake trial requires an empty 204 with no Content-Length. The replacement poll must deliver the correlated Echo. All 25 repetitions of the isolated SR-P08 probe passed after the change.
 - Both clients previously reported clean negative controls against an unreachable endpoint. They now bind the selected endpoint to the spawned host and relay, check barrier acknowledgements and require the intended fault. An unrelated 401 cannot satisfy the binary SSE rejection. The .NET client previously reported its maximum protocol version for ordinary starts. The five forced pairs now report the observed v1 handshake. A stateful WebSocket resume preserves a single v2 handshake for each encoding.
 - Compile `tests/signalr/raw/src` with `javac --release 27 -parameters -Xlint:all -Werror` and run `lab.raw.RawSelfTest` and `lab.raw.RawPeerCli --mode live`. All 13 test groups passed. Direct, cleartext relay and private-CA TLS relay trials each passed 58 checks with 23 observations. The 42 class files were 71.0. Strict private Javadoc passed and the audit found zero gaps in 403 methods and constructors.
-- Build Driver after `dotnet restore Driver --locked-mode`. In `tests/signalr/ts`, run `npm ci && npm run build && npm test`, then `SR_DOTNET_DRIVER=../dotnet/Driver/bin/Debug/net11.0/Korda.SignalR.Driver.dll npm test`. Each CLI passed seven controls. For a full run use fresh loopback processes for ReferenceHost and `lab.raw.LoopbackRelayCli`. Pass both drivers `--suite all --base-url "$RELAY" --control-url "$HOST" --control-token-file "$HOST_FILE" --relay-control-url "$CONTROL" --relay-control-token-file "$RELAY_FILE" --expected-role reference-host --expected-profile kestrel --expected-pid "$PID" --expected-challenge "$CHALLENGE" --expected-run-nonce "$NONCE" --vectors-dir "$VECTORS" --expected-vectors-digest "$FIXTURES" --output "$OUTPUT"` with separate private files, the original process challenge and the frozen fixture digest above.
-- Seed `114514` with Microsoft Kestrel. .NET run `b5f7971e-3017-44c4-8a23-3bb64a4a9eba` passed 48 baseline and eight negative cases, with 57 rows and observation SHA-256 `14d10093debe163437d63c9d88e606ca0843aa1d727bcb19d8cd32a85569619e`. TypeScript run `9dc45df7-f72b-472c-8617-f4a648d6803d` passed 30 baseline and nine negative cases, with 140 rows and observation SHA-256 `bcc567e16e06169893973292bda7124785543642089997add3d1e95fb20e267b`. Local SHA-256 values were `6c0292672151bed1573f51dd6d276b84e4f3a7d997b0a3ad5cf8d6feaf3fcef0` for the Driver DLL, `717090561f1ac1561e7c01a17023494afb04a3c8b070e2c03c70e34ab9b93828` for ReferenceHost and `aa9d6d32e9af9372e6ee38ec12385703b41c20e2c51a6d9f7566b5032a15a658` for the TS entry point.
-- Each client passed five private-CA pairs and rejected the missing CA. Use `--suite interop --case SR-I02-forced` for .NET and `--suite interop --case SR-I11-testhub-core` for TypeScript with `--ca-cert` on direct HTTPS. Direct TS WebSockets have no independent handshake reader and leave that field null. The complete run checks WS handshakes through the relay. All 368 rows across the seven live runs passed the 26-field and secret checks. The hosts and relays returned to zero active connections before shutdown.
+- Build Driver after `dotnet restore Driver --locked-mode`. In `tests/signalr/ts`, run `npm ci && npm run build && npm test`, then `SR_DOTNET_DRIVER=../dotnet/Driver/bin/Debug/net11.0/Korda.SignalR.Driver.dll npm test`. Each CLI passed seven controls.
+
+For each full run, start fresh loopback instances of ReferenceHost and `lab.raw.LoopbackRelayCli`. Use the PID and challenge of the process you started, the two private control files and the fixture digest above. From `tests/signalr`, select `driver=(dotnet dotnet/Driver/bin/Debug/net11.0/Korda.SignalR.Driver.dll)` or `driver=(node ts/dist/index.js)`, then run the same Bash command with a fresh output file.
+
+```bash
+"${driver[@]}" --suite all --seed 114514 --base-url "$RELAY" \
+  --control-url "$HOST" --control-token-file "$HOST_FILE" \
+  --relay-control-url "$CONTROL" --relay-control-token-file "$RELAY_FILE" \
+  --expected-role reference-host --expected-profile kestrel --expected-pid "$PID" \
+  --expected-challenge "$CHALLENGE" --expected-run-nonce "$NONCE" \
+  --vectors-dir "$VECTORS" --expected-vectors-digest "$FIXTURES" --output "$OUTPUT"
+```
+
+| Kestrel run | Baseline | Negative | JSONL rows | Observation SHA-256 |
+| --- | --- | --- | --- | --- |
+| .NET `b5f7971e-3017-44c4-8a23-3bb64a4a9eba` | 48/48 | 8/8 | 57 | `14d10093debe163437d63c9d88e606ca0843aa1d727bcb19d8cd32a85569619e` |
+| TypeScript `9dc45df7-f72b-472c-8617-f4a648d6803d` | 30/30 | 9/9 | 140 | `bcc567e16e06169893973292bda7124785543642089997add3d1e95fb20e267b` |
+
+| Local build output | SHA-256 |
+| --- | --- |
+| Driver DLL | `6c0292672151bed1573f51dd6d276b84e4f3a7d997b0a3ad5cf8d6feaf3fcef0` |
+| ReferenceHost DLL | `717090561f1ac1561e7c01a17023494afb04a3c8b070e2c03c70e34ab9b93828` |
+| TypeScript entry point | `aa9d6d32e9af9372e6ee38ec12385703b41c20e2c51a6d9f7566b5032a15a658` |
+
+Each client passed five private-CA pairs and rejected the missing CA. Use `--suite interop --case SR-I02-forced` for .NET and `--suite interop --case SR-I11-testhub-core` for TypeScript with `--ca-cert` on direct HTTPS. Direct TS WebSockets have no independent handshake reader and leave that field null. The complete run checks WS handshakes through the relay. All 368 rows across the seven live runs passed the 26-field and secret checks. The hosts and relays returned to zero active connections before shutdown.
 
 ### Verification and scope
 
-- [Korda PR 60](https://github.com/IzuLoom/Korda/pull/60) uses `[ci][build]` at `469d250f77d4a31573e4fc600bbaa546a4e7459b`. The local SR-B02 build and `./gradlew --offline :signalr-lab:verifyVectors --no-build-cache --rerun-tasks` passed eight inventory tests, three audits with nine specific tamper rejections and 76 bootstrap checks. All 30 Node CI tests passed with PowerShell available. The shared build logic tests, four Gradle task lists, docs, actionlint and gitleaks checks passed.
+- [Korda PR 60](https://github.com/IzuLoom/Korda/pull/60) merged `469d250f77d4a31573e4fc600bbaa546a4e7459b` into `SignalR` at [`4e1b45bf36df74a976e35b898f0f9911acaa338b`](https://github.com/IzuLoom/Korda/commit/4e1b45bf36df74a976e35b898f0f9911acaa338b). All nine [PR checks](https://github.com/IzuLoom/Korda/actions/runs/50447491592) passed. The [merge-event workflow](https://github.com/IzuLoom/Korda/actions/runs/50447799594) checked out that exact merge revision and passed `CI / Verification`.
+- The local SR-B02 build and `./gradlew --offline :signalr-lab:verifyVectors --no-build-cache --rerun-tasks` passed eight inventory tests, three audits with nine specific tamper rejections and 76 bootstrap checks. All 30 Node CI tests passed with PowerShell available. The shared build logic tests, four Gradle task lists, docs, actionlint and gitleaks checks passed. On a second clean checkout of the merge with empty caches, `:signalr-lab:check`, `:signalr-lab:verifyVectors`, ReferenceHost self-verification, Driver codec verification and both seven-case CLI suites passed again.
 - This review covers the non-shipping Microsoft reference lab. No Java server sources are present in either product module at this revision, so there are no product coordinates or package verdicts. SR-PACKAGE and SR-ACCEPT must still consume the two sealed publications, run both Spring hosts, reconcile all required case variants, test missing cases and surviving processes, and verify cleanup. Use [SR-G02](../../../../docs/signalr/acceptance/qualification.md) after the product and host owners supply those inputs.
