@@ -712,3 +712,13 @@ The [review revision](https://github.com/IzuLoom/Korda/commit/5fafa28ca0e1752fc0
 | `signalr-spring` | `-javadoc.jar` | `8f798bb2f4936637df24c7c77df7dc09f3b3afad05950712a86dc1be37e227a0` |
 | `signalr-spring` | `.pom` | `e98c55dd8af761b2973a8448bb7e9d3bcdb6217976eb3ef86855948664e158cf` |
 | `signalr-spring` | `.module` | `a671e2061318ab75320eb84fdc98526828bec368c2ce7f4f9b2f3191a0ade02f` |
+
+The package reader passed 5/5. Maven core, Maven MVC, Gradle core and Gradle Boot produced 2, 2, 5 and 2 successful methods respectively in each mode. The Kotlin caller executed in both modes and the deliberately incorrect handler failed with a return type mismatch. All offline mirror deltas were zero. Eight controls rejected the defective inputs. Maven made three denied requests to the local mirror and no Korda request reached Central. The two single-byte controls failed on checksums. Removing core from the adapter failed the Maven compile and the Gradle compile classpath assertion. Removing MessagePack from core failed the Maven runtime dependency check and the Gradle runtime lock check.
+
+| Reader | Passed | Receipt SHA-256 |
+| --- | --- | --- |
+| `packageTest` | 5/5 | `22d6f33bb90c5a8a5f44065e1b2af0126193b1195fcb9d8bd609396a2be3c6d1` |
+| `verifyVectors` | 3/3 | `542aa69b00912d0ec2d390bcfeb9fa642c09aacc07f2d60c8acf5fb066a3997a` |
+| `hostTest` | 6/6 | `e8f9410bb3893c6b8287d455d03e324716b051d35434caea9a8fcd26f3b9a82c` |
+
+The three receipt digests and their manifest, commit, attempt, tool and fixture identities were independently verified. Each of MVC and Boot passed 58/58 raw checks, 56/56 .NET cases and 39/39 TypeScript cases. Both hosts reached zero active connections after the transport cuts. Each missing-core control failed for the expected immutable version.
