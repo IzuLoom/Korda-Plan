@@ -924,6 +924,106 @@ node .github/ci/gradle.mjs --no-daemon --parallel --max-workers=4 --continue --n
 java -cp tests/signalr/build/classes/java/main lab.runner.AcceptanceRunVerifier "$RUN" "$PWD"
 ```
 
-Qualification remains open pending the seven readers, `verifyRun`, review
-and the checks on the PR and its actual merge commit. SR-S03 remains
-optional and `not_run`.
+### Local review results
+
+The cumulative change covers 23 files. The Servlet exchange and regression
+test and the bootstrap entry point are the only files outside SR-ACCEPT.
+The submitted tree matches proposed merge `539006676dea0afcf3c6cd9f842dc49ed2aa6fd6`
+for [Korda PR 72](https://github.com/IzuLoom/Korda/pull/72).
+
+- **SR-B01–B03**. The title `[ci][build][signalr-all]` selected CI, shared
+  build, core, Spring and lab. The 31 Node CI tests, actionlint, relative
+  links and four Gradle task catalogs passed. Shared build logic on the
+  repository's JDK 25 passed 39 tests with one Windows-only cleanup test
+  skipped on Linux. All SignalR Java processes used the pinned JDK 27.
+- **SR-G01–G03**. The seven readers passed 27 tests with zero skips. The
+  full lab took 1 h 30 min 14 s. Gradle `verifyRun`, standalone reduction
+  and an explicit call to `AcceptanceRunVerifier.verify` with the actual
+  Plan graph all passed. The verifier accepted five reports with seven
+  matching receipts. Maven 3.10.2 and Gradle cold and offline consumption
+  passed, as did the isolated Kotlin 2.5.0 caller. Eight package controls
+  were rejected and no Korda lookup reached the upstream mirror.
+- **SR-P01–P12**. The sealed Java probe and Microsoft codec compared 32
+  vectors. Both Java hosts passed the raw live comparisons. All 11 live
+  and nine raw mutations were rejected. The suite checks the raw codec
+  output before producing the report. The final verifier checks the report
+  and probe records without rerunning the codecs.
+- **SR-I01–I12 and SR-S01–S02**. Each profile exercised both WebSocket
+  formats, both long-poll formats, SSE with JSON and the SSE binary denial.
+  Each .NET 11.0.1 Java comparison covered 48 baseline and eight negative
+  cases plus the integrity row. Each TypeScript 11.0.0 Java comparison
+  covered 30 baseline and nine negative cases. Both rejected all ten
+  comparator mutations. The first classified difference on both Java hosts
+  was the SR-I11 WebSockets JSON upload error label. The same documented
+  equivalence applies to all five pairs. No unclassified difference remained.
+  The fixture and lock digests were
+  `f751e61a6121d984b339b9ee65844a15c9fd5dd33b72d83f9249a91f8c7e46fd` and
+  `72cd01bec7d9864f3e31f9755682f6899873d0054b8a5c8e46f96722437dbbe5`.
+
+| Client | Lock file SHA-256 | Steps per endpoint |
+| --- | --- | --- |
+| .NET | `028573bfb6ab5fc773854813727b40ababc3d8304f9d1df428c5042eb21c2185` | 57 |
+| TypeScript | `bca26bfc37fd2a0d6b5d3cfd3dc4e67d1e4c8d088fb1dd90ec4dd783c4c51dec` | 140 |
+
+| Client | Endpoint | Observation SHA-256 |
+| --- | --- | --- |
+| .NET | Kestrel | `06392a6757e24b31a778d08d582c3a897cf764f8e9f23806af1762e78f96045d` |
+| .NET | MVC | `70814071ebaa8e82051b5504c8301e26a50190cc1cdda697dc3ee3b78a69108f` |
+| .NET | Boot | `d495908c05db7d9e5922b35c40d14a50ebf9d1a85781064bc4fc987c1ac9ddaa` |
+| TypeScript | Kestrel | `522d8e5886b948408b51b25c9060d91b78c38ac58451511faa3da0177082a679` |
+| TypeScript | MVC | `fa3d842dc260b7fe2f2de35b27501517c6d19659052b9d2d8f86fcf131f01d5a` |
+| TypeScript | Boot | `3b53019479f8945512a65da9febf8c00b051301ae2190cb0b6869106f205cf14` |
+
+### SR-C01–C06 measurements
+
+The sealed core probe reached 4,096 permits, passed 11 pressure checks and
+seven teardown checks without Spring. The Linux x64 host had eight CPUs and
+15 GiB RAM. Two host processes ran concurrently with seed `114514` and
+20 connections each. Each host completed 500 lifecycle cycles, 100 per pair.
+Each completed 6,000 operations in the five-minute warmup and 72,000 in the
+following hour. All 78,000 expected group receipts arrived per host. All
+60 WebSocket disruptions and 60 long-poll stalls fired on each host with
+minimum holds of 250 and 500 ms respectively. There were no lost schedules,
+operation failures, unexpected reconnects, duplicate deliveries or remaining
+active connections. MVC stopped in 130 ms and Boot in 104 ms.
+
+Each latency row covers 14,400 sustained operations. Times are milliseconds.
+
+| Host | Pair | p50 | p95 | p99 | Max |
+| --- | --- | --- | --- | --- | --- |
+| MVC | WebSockets-json | 1.737 | 2.597 | 3.172 | 289.545 |
+| MVC | WebSockets-messagepack | 1.811 | 2.661 | 3.127 | 265.84 |
+| MVC | ServerSentEvents-json | 2.446 | 3.838 | 4.376 | 9.506 |
+| MVC | LongPolling-json | 3.22 | 4.21 | 4.788 | 7.078 |
+| MVC | LongPolling-messagepack | 3.161 | 4.102 | 4.706 | 12.371 |
+| Boot | WebSockets-json | 2.247 | 3.772 | 4.577 | 280.151 |
+| Boot | WebSockets-messagepack | 2.123 | 3.573 | 4.361 | 262.964 |
+| Boot | ServerSentEvents-json | 2.941 | 4.704 | 5.479 | 9.493 |
+| Boot | LongPolling-json | 3.83 | 5.491 | 6.345 | 13.092 |
+| Boot | LongPolling-messagepack | 3.659 | 5.225 | 6.006 | 11.464 |
+
+Both hosts supplied 390 ten-second samples. Each sustained window covers
+12,000 operations. Descriptor and thread counts are peaks. Heap values are
+the last measured bytes per window. Neither process showed a sustained
+increase in owned resources.
+
+| Host | Window | p50 / p95 / p99 ms | FDs | Threads | Heap bytes |
+| --- | --- | --- | --- | --- | --- |
+| MVC | W1 | 2.396 / 4.043 / 4.748 | 68 | 61 | 33480704 |
+| MVC | W2 | 2.331 / 3.925 / 4.503 | 68 | 63 | 34501632 |
+| MVC | W3 | 2.416 / 3.997 / 4.586 | 68 | 63 | 44113920 |
+| MVC | W4 | 2.357 / 3.92 / 4.474 | 68 | 61 | 95390720 |
+| MVC | W5 | 2.299 / 3.821 / 4.415 | 68 | 61 | 33440768 |
+| MVC | W6 | 2.213 / 3.687 / 4.212 | 68 | 61 | 76128256 |
+| Boot | W1 | 3.133 / 5.219 / 6.154 | 97 | 62 | 106760192 |
+| Boot | W2 | 3.147 / 5.19 / 6.061 | 97 | 63 | 32070656 |
+| Boot | W3 | 2.98 / 4.983 / 5.911 | 97 | 64 | 48389120 |
+| Boot | W4 | 2.862 / 4.783 / 5.695 | 97 | 62 | 150126592 |
+| Boot | W5 | 2.784 / 4.645 / 5.503 | 97 | 62 | 41065472 |
+| Boot | W6 | 2.699 / 4.593 / 5.328 | 97 | 62 | 163701760 |
+
+### Integration
+
+[PR verification](https://github.com/IzuLoom/Korda/actions/runs/50758436026)
+is in progress. The remaining checks are the PR gate, review and validation
+of the actual merge commit. Optional SR-S03 remains `not_run`.
