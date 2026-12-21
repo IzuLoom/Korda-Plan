@@ -36,6 +36,7 @@ INDEPENDENT_GRAPHS = (
 )
 
 CHECKS = {
+    "signalr-plan": Check(("python3", "eng/ci/signalr.py"), ("jsonschema==4.23.0",)),
     "mxc-version-bindings": Check(("python3", "eng/ci/checks.py", "design-inputs"),
                                   ("jsonschema==4.23.0",)),
     "ci-self-test": Check(("python3", "-m", "unittest", "discover", "-s", "eng/ci/tests", "-v"),
@@ -46,9 +47,23 @@ TYPES = {
     "repository-metadata": DocumentType(),
     "design-inputs": DocumentType(("mxc-version-bindings",)),
     "design-input-schema": DocumentType((), ("design-inputs",)),
-    "ci-tooling": DocumentType(("ci-self-test",)),
+    "signalr-graph": DocumentType(("signalr-plan",)),
+    "signalr-schema": DocumentType(affects=("signalr-graph",)),
+    "signalr-roadmap": DocumentType(affects=("signalr-graph",)),
+    "signalr-task": DocumentType(affects=("signalr-graph",)),
+    "signalr-acceptance": DocumentType(affects=("signalr-graph",)),
+    "signalr-review": DocumentType(affects=("signalr-graph",)),
+    "signalr-handoff": DocumentType(affects=("signalr-graph",)),
+    "ci-tooling": DocumentType(("ci-self-test",), ("signalr-graph",)),
 }
 REGISTRATIONS = (
+    Registration(("docs/signalr/implementation-graph.json",), ("signalr-graph",)),
+    Registration(("schemas/signalr-plan-v1.schema.json",), ("signalr-schema",)),
+    Registration(("docs/signalr/README.md",), ("signalr-roadmap",)),
+    Registration(("docs/signalr/tasks/*.md",), ("signalr-task",)),
+    Registration(("docs/signalr/acceptance/*.md",), ("signalr-acceptance",)),
+    Registration(("docs/signalr/reviews/*.md",), ("signalr-review",)),
+    Registration(("ledger/evidence/batches/SignalR-Java-01/handoff.md",), ("signalr-handoff",)),
     Registration(("docs/mxc/design-inputs.json",), ("design-inputs",)),
     Registration(("schemas/design-inputs-v1.schema.json",), ("design-input-schema",)),
     Registration(("README.md", "AGENTS.md", "CURRENT-PHASE.md", "documentation-policy.md", "docs/*.md",
