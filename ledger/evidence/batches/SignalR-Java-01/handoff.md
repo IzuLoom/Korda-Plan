@@ -1025,5 +1025,19 @@ increase in owned resources.
 ### Integration
 
 [PR verification](https://github.com/IzuLoom/Korda/actions/runs/50758436026)
-is in progress. The remaining checks are the PR gate, review and validation
-of the actual merge commit. Optional SR-S03 remains `not_run`.
+passed all 12 selected jobs including
+[CI / Verification](https://github.com/IzuLoom/Korda/actions/runs/50758436026/job/156680578564).
+The [PR lab](https://github.com/IzuLoom/Korda/actions/runs/50758436026/job/156631639916)
+sealed proposed merge `539006676dea0afcf3c6cd9f842dc49ed2aa6fd6`
+and verified all seven readers on run `0b1fa557-72c7-435b-af7c-1d6e51da88a5`.
+Before integration the branch required that gate and zero approvals.
+The head matched the reviewed revision, with no requested reviews or
+unresolved threads. No check was bypassed.
+
+PR 72 merged into `SignalR` at
+[`e2ba6703effa0af1d09e885642bf511c55da3b5c`](https://github.com/IzuLoom/Korda/commit/e2ba6703effa0af1d09e885642bf511c55da3b5c).
+The local head, proposed merge and actual merge share tree
+`3e2c0261fb2867054f15399f8c0ef9b7f8580614`. The
+[merge workflow](https://github.com/IzuLoom/Korda/actions/runs/50773525735)
+checked out the actual commit. SR-G03 remains open until its verification
+job passes. Optional SR-S03 remains `not_run`.
