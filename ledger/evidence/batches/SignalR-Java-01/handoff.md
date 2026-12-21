@@ -1039,5 +1039,15 @@ PR 72 merged into `SignalR` at
 The local head, proposed merge and actual merge share tree
 `3e2c0261fb2867054f15399f8c0ef9b7f8580614`. The
 [merge workflow](https://github.com/IzuLoom/Korda/actions/runs/50773525735)
-checked out the actual commit. SR-G03 remains open until its verification
-job passes. Optional SR-S03 remains `not_run`.
+checked out the actual commit and passed all 12 selected jobs, including
+[CI / Verification](https://github.com/IzuLoom/Korda/actions/runs/50773525735/job/156735377931).
+The [merge lab](https://github.com/IzuLoom/Korda/actions/runs/50773525735/job/156681875370)
+confirmed the merge SHA in preflight, sealed 60 files at version
+`0.1.0-sr.e2ba6703effa0af1d09e885642bf511c55da3b5c` and verified all
+seven readers on run `4cbc9248-5255-4276-87e0-c389b4aa656a` in 1 h 29 min 55 s.
+
+The reviewed inventory, component checks, local qualification and both
+GitHub gates close all 38 mandatory JVM groups for this revision. Optional
+SR-S03 remains `not_run`. The recorded design commit, candidate status and
+Plan authorization flag are unchanged. No public publication, tag or
+deployment was performed.
