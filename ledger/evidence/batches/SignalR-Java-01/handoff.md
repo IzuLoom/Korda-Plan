@@ -883,24 +883,36 @@ The first review candidate at `0a5fed0`, run
 .NET interop readers passed. It predates both additional fixes. Preserve
 that incomplete attempt separately and exclude it from the verdict.
 
-The replacement at `6ee90bd2357512f12c6407dad5502b0330374c77` uses Temurin
+The second candidate at `6ee90bd`, run
+`05e5bf49-e1cb-4470-a30f-f89b63278a2c`, passed the host reader. A separate
+call to `AcceptanceMatrix.crossCheckImplementationGraph` on the integrated
+Plan's `docs/signalr/implementation-graph.json` failed with
+`Implementation graph lacks mandatoryValidationIds or tasks`. The synthetic
+inventory used a different JSON key. This attempt was retired and retained
+separately. [8cdaedc](https://github.com/IzuLoom/Korda/commit/8cdaedc9ff5d75973fa3c03d3c5e1403afe9fc96)
+reads the actual `nodes[].validation` lists across 16 owners. The regression
+failed before the change and now detects a missing SR-P12 even in the
+presence of a complete summary. The real graph matched the 38 mandatory
+IDs with only SR-S03 excluded.
+
+The replacement at `8cdaedc9ff5d75973fa3c03d3c5e1403afe9fc96` uses Temurin
 `27.0.1.1+4`, Gradle `9.8.1`, .NET SDK `11.0.101`, ASP.NET Core `11.0.1`
 at `eaa350d1b3433cb72cdc1c80529274914e73374e` and Node `24.23.0`.
-Core, Spring and lab passed 219, 52 and 69 unit tests respectively with
+Core, Spring and lab passed 219, 52 and 70 unit tests respectively with
 zero skips, failures or errors. The method documentation audits passed.
-Run `05e5bf49-e1cb-4470-a30f-f89b63278a2c` sealed 60 files in a fresh
+Run `fa9945a6-04e1-4fe0-bc38-fc83058d6678` sealed 60 files in a fresh
 local Maven repository. Its manifest SHA-256 is
-`b3a0b8a6d55b6b6a649ea8eaaeba85d402243a77035ef2d97aa694384b0870cf`.
+`a53e76b26910b3de6572d3835bc6f1f94c910a903e28d4a427fffdf03ce507db`.
 Both coordinates use group `io.github.izuloom.korda` and version
-`0.1.0-sr.6ee90bd2357512f12c6407dad5502b0330374c77`.
+`0.1.0-sr.8cdaedc9ff5d75973fa3c03d3c5e1403afe9fc96`.
 
 | File SHA-256 | `signalr` | `signalr-spring` |
 | --- | --- | --- |
 | Main JAR | `52676fdf2d7fd6e8deba6450a63f76c8ba1623248563391a2ad7606682bdf4cc` | `205ed7610aee4e3219fe6ed1de89ecb74bd9f56c51c8536383f965a2b4dd0e7c` |
 | Sources | `f1b7bfe122367e12edfec6e46d435dc216c0a1558122f4169bcce3621c505c2b` | `a52f3b345693355f1d1ea7683f7bb4c43daa480924f6b5625587e33c71494394` |
-| Javadoc | `b363a22687803484eaa97329edcfe12817ba7bb7b73822cf2d194cad0fe0fd06` | `337413b7eef8d0c2dc40c580ac297e86fa8f58a7ee2f2628adf5583558f36bca` |
-| POM | `f75836dc1bed27e865b25fe47179f5806e0dab6a7914da11f58fafec79a28cb8` | `0e7b25b0952f935ef5436fb06267702be20a3f3816bc85433ac936afd67ed1b8` |
-| Gradle metadata | `b7d3984612096f9ae7c5de87b460f53334983b275574227e66c44edbada38220` | `e667fb7a39cca8d789a777b319b27e431912d62359f2242911a38c347050bb81` |
+| Javadoc | `0f48b7e054708a67c41c1c2f74f393b5b7a6bcc4b3464b08a497708baaa3fda1` | `ab56150a55cad42b8da577be60464a02e1a7bd769464cf59b85f3208a1cb4cd5` |
+| POM | `2039891e15fe63a5cc3b7f77e1fbc5ff7e5a9ce622b748ff8b17557406cd4c5a` | `e67673f3c656ffd341dcb3d6d07982c8e0ad5a569fa246deab4d82b543718a21` |
+| Gradle metadata | `3da70828864fb040b9464da71d000c8415bada1f89d475255c71ab76eeb2e83c` | `1e279d20e3fb8350e05d37fb22a0bcc67287d6728575f1138f84d8d335f1028a` |
 
 Use a clean checkout, the pinned `UPSTREAM` and a new absolute `RUN`
 path for each reproduction. Execute the offline publisher once per candidate.
