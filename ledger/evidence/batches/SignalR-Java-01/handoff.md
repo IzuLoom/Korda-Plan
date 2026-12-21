@@ -819,3 +819,51 @@ java -cp tests/signalr/build/classes/java/main lab.runner.AcceptanceRunVerifier 
   - All `38/38` mandatory qualification groups pass across both local `run-03` (`540697f7f0f5b8502083b4a40b6ddcbb9fd8ec8e`) and CI PR + post-merge qualification on `816a87d3ddbef9c98901fe8a4f3d41263f978196`.
   - Optional group `SR-S03` (`SR-NATIVE` / JVM AOT & GraalVM Native Image measurement) remains `not_run`.
   - No public Maven Central publication, Git tag, or external release was performed; `Design commit d16fe4fe38708b95a9270cee854c8828fc9cceea`, `implementation_authorized: false` in Plan, and contract `status: "candidate"` in Design remain unchanged.
+
+## Task-08 review · SR-ACCEPT
+
+Owner `deku2026` on `task/SR-ACCEPT-review` in Korda and Plan. The review
+started from [Korda PR 71](https://github.com/IzuLoom/Korda/pull/71)
+(`816a87d3ddbef9c98901fe8a4f3d41263f978196`) and
+[Plan PR 58](https://github.com/IzuLoom/Korda-Plan/pull/58)
+(`7a388377eebeb6bb85b1d654077854409eadc634`). Both merged into `SignalR`.
+The [implementation](https://github.com/IzuLoom/Korda/actions/runs/50709444294)
+and [handoff](https://github.com/IzuLoom/Korda-Plan/actions/runs/50728824759)
+post-merge checks succeeded. The recorded `run-03` results above describe
+the original checks. The findings below reopen the affected acceptance claims.
+
+### Reproduction and changes
+
+- **SR-G03**. On a disposable copy of `run-03` at `540697f7`, delete the
+  stress report's `hosts`, `sealedCoreProbe`, `attemptId`, `manifestSha256`
+  and skip fields and set `partial=true`. The original
+  `lab.runner.AcceptanceRunVerifier` still returned `passed=true`. The
+  regression in `AcceptanceEvidenceTest` now requires the specific missing
+  field or host to fail and prevents a successful receipt. The four ACCEPT
+  readers check their reports before receipt emission. The independent
+  reducer additionally checks the package report, the sealed publication
+  digests and the recorded client transcripts.
+- **SR-P12 and SR-I12**. An unexecuted read with a failed result, a wrong
+  codec and two decoders agreeing on an incorrect semantic value could pass.
+  The codec comparison now uses frozen expectations and actual Microsoft
+  reads, including F07/F09 and F04/F05. Interchanging steps on a connection
+  or splicing another profile's row into a transcript must fail. Compare
+  driver identity, scenario order and alias relationships. For scenarios
+  summarized in a single client row, the Java comparator tests use paired
+  checkpoints. The separate official-client controls retain their own
+  network trials.
+- **SR-C06**. The old HTTP fault could hold a POST on a connected SSE
+  stream, and the evaluator could accept a lost scheduled operation or a
+  missing heap observation. The revised trial rotates through long-poll
+  GETs, records the actual holds, checks per-connection work and all 390
+  sampling intervals, and shuts down with a pending replay write and a
+  pending POST read. The old 77,981 operations per host do not meet the
+  new 78,000-operation schedule including warmup.
+- **Separate owner findings**. SR-MVC can reproduce one extra
+  `AsyncContext.complete()` in
+  `ServletExchangeDeterministicTest.containerErrorAndCompletionFenceInFlightIoPoolFlushBeforeContainerRecycle`
+  by asserting zero `completeHarness.asyncContext.completeCalls` at the end.
+  A standalone copy of the test failed with actual count 1. No real Tomcat
+  deadlock was observed in this review. SR-BUILD's Gradle `verifyRun` invokes
+  the bootstrap receipt check. Run the independent evidence reducer explicitly
+  after `checkAll` until the task invokes it directly.
