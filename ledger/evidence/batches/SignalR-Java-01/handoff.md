@@ -819,3 +819,235 @@ java -cp tests/signalr/build/classes/java/main lab.runner.AcceptanceRunVerifier 
   - All `38/38` mandatory qualification groups pass across both local `run-03` (`540697f7f0f5b8502083b4a40b6ddcbb9fd8ec8e`) and CI PR + post-merge qualification on `816a87d3ddbef9c98901fe8a4f3d41263f978196`.
   - Optional group `SR-S03` (`SR-NATIVE` / JVM AOT & GraalVM Native Image measurement) remains `not_run`.
   - No public Maven Central publication, Git tag, or external release was performed; `Design commit d16fe4fe38708b95a9270cee854c8828fc9cceea`, `implementation_authorized: false` in Plan, and contract `status: "candidate"` in Design remain unchanged.
+
+## Task-08 review · SR-ACCEPT
+
+Owner `deku2026` on `task/SR-ACCEPT-review` in Korda and Plan. The review
+started from [Korda PR 71](https://github.com/IzuLoom/Korda/pull/71)
+(`816a87d3ddbef9c98901fe8a4f3d41263f978196`) and
+[Plan PR 58](https://github.com/IzuLoom/Korda-Plan/pull/58)
+(`7a388377eebeb6bb85b1d654077854409eadc634`). Both merged into `SignalR`.
+The [implementation](https://github.com/IzuLoom/Korda/actions/runs/50709444294)
+and [handoff](https://github.com/IzuLoom/Korda-Plan/actions/runs/50728824759)
+post-merge checks succeeded. The recorded `run-03` results above describe
+the original checks. The findings below reopen the affected acceptance claims.
+
+### Reproduction and changes
+
+- **SR-G03**. On a disposable copy of `run-03` at `540697f7`, delete the
+  stress report's `hosts`, `sealedCoreProbe`, `attemptId`, `manifestSha256`
+  and skip fields and set `partial=true`. The original
+  `lab.runner.AcceptanceRunVerifier` still returned `passed=true`. The
+  regression in `AcceptanceEvidenceTest` now requires the specific missing
+  field or host to fail and prevents a successful receipt. The four ACCEPT
+  readers check their reports before receipt emission. The independent
+  reducer additionally checks the package report, the sealed publication
+  digests and the recorded client transcripts.
+- **SR-P12 and SR-I12**. An unexecuted read with a failed result, a wrong
+  codec and two decoders agreeing on an incorrect semantic value could pass.
+  The codec comparison now uses frozen expectations and actual Microsoft
+  reads, including F07/F09 and F04/F05. Interchanging steps on a connection
+  or splicing another profile's row into a transcript must fail. Compare
+  driver identity, scenario order and alias relationships. For scenarios
+  summarized in a single client row, the Java comparator tests use paired
+  checkpoints. The separate official-client controls retain their own
+  network trials.
+- **SR-C06**. The old HTTP fault could hold a POST on a connected SSE
+  stream, and the evaluator could accept a lost scheduled operation or a
+  missing heap observation. The revised trial rotates through long-poll
+  GETs, records the actual holds, checks per-connection work and all 390
+  sampling intervals, and shuts down with a pending replay write and a
+  pending POST read. The old 77,981 operations per host do not meet the
+  new 78,000-operation schedule including warmup.
+- **SR-MVC**. The deterministic regression in
+  `ServletExchangeDeterministicTest.containerErrorAndCompletionFenceInFlightIoPoolFlushBeforeContainerRecycle`
+  observed one extra `AsyncContext.complete()` during the final flush.
+  [1871bb6](https://github.com/IzuLoom/Korda/commit/1871bb62cb3f0c1310e272e014a583af0acda71e)
+  retires the completed context under the lifecycle lock before waiting for
+  active I/O. The callback still waits before releasing the request and
+  response. Extra calls and accesses after recycling both reached zero.
+  All 18 focused tests passed. No live Tomcat deadlock was observed.
+- **SR-BUILD**. Even after the SR-ACCEPT changes at
+  [0a5fed0](https://github.com/IzuLoom/Korda/commit/0a5fed03924247a062b9583c5647b4be3a39491e),
+  the Gradle entry point accepted the incomplete report above because it
+  stopped after checking receipts. The regression in
+  `AcceptanceEvidenceTest.rejectsIncompleteStressEvidence` reproduced this.
+  [6ee90bd](https://github.com/IzuLoom/Korda/commit/6ee90bd2357512f12c6407dad5502b0330374c77)
+  runs the full reducer from `verifyRun`. The entry point now rejects the
+  damaged copy with `EVIDENCE_INVALID` and identifies the stress report.
+
+### Local qualification on Linux x64
+
+The first review candidate at `0a5fed0`, run
+`5ef7f973-8c5c-4097-9a25-1fad58578041`, was retired after the host and
+.NET interop readers passed. It predates both additional fixes. Preserve
+that incomplete attempt separately and exclude it from the verdict.
+
+The second candidate at `6ee90bd`, run
+`05e5bf49-e1cb-4470-a30f-f89b63278a2c`, passed the host reader. A separate
+call to `AcceptanceMatrix.crossCheckImplementationGraph` on the integrated
+Plan's `docs/signalr/implementation-graph.json` failed with
+`Implementation graph lacks mandatoryValidationIds or tasks`. The synthetic
+inventory used a different JSON key. This attempt was retired and retained
+separately. [8cdaedc](https://github.com/IzuLoom/Korda/commit/8cdaedc9ff5d75973fa3c03d3c5e1403afe9fc96)
+reads the actual `nodes[].validation` lists across 16 owners. The regression
+failed before the change and now detects a missing SR-P12 even in the
+presence of a complete summary. The real graph matched the 38 mandatory
+IDs with only SR-S03 excluded.
+
+The replacement at `8cdaedc9ff5d75973fa3c03d3c5e1403afe9fc96` uses Temurin
+`27.0.1.1+4`, Gradle `9.8.1`, .NET SDK `11.0.101`, ASP.NET Core `11.0.1`
+at `eaa350d1b3433cb72cdc1c80529274914e73374e` and Node `24.23.0`.
+Core, Spring and lab passed 219, 52 and 70 unit tests respectively with
+zero skips, failures or errors. The method documentation audits passed.
+Run `fa9945a6-04e1-4fe0-bc38-fc83058d6678` sealed 60 files in a fresh
+local Maven repository. Its manifest SHA-256 is
+`a53e76b26910b3de6572d3835bc6f1f94c910a903e28d4a427fffdf03ce507db`.
+Both coordinates use group `io.github.izuloom.korda` and version
+`0.1.0-sr.8cdaedc9ff5d75973fa3c03d3c5e1403afe9fc96`.
+
+| File SHA-256 | `signalr` | `signalr-spring` |
+| --- | --- | --- |
+| Main JAR | `52676fdf2d7fd6e8deba6450a63f76c8ba1623248563391a2ad7606682bdf4cc` | `205ed7610aee4e3219fe6ed1de89ecb74bd9f56c51c8536383f965a2b4dd0e7c` |
+| Sources | `f1b7bfe122367e12edfec6e46d435dc216c0a1558122f4169bcce3621c505c2b` | `a52f3b345693355f1d1ea7683f7bb4c43daa480924f6b5625587e33c71494394` |
+| Javadoc | `0f48b7e054708a67c41c1c2f74f393b5b7a6bcc4b3464b08a497708baaa3fda1` | `ab56150a55cad42b8da577be60464a02e1a7bd769464cf59b85f3208a1cb4cd5` |
+| POM | `2039891e15fe63a5cc3b7f77e1fbc5ff7e5a9ce622b748ff8b17557406cd4c5a` | `e67673f3c656ffd341dcb3d6d07982c8e0ad5a569fa246deab4d82b543718a21` |
+| Gradle metadata | `3da70828864fb040b9464da71d000c8415bada1f89d475255c71ab76eeb2e83c` | `1e279d20e3fb8350e05d37fb22a0bcc67287d6728575f1138f84d8d335f1028a` |
+
+Use a clean checkout, the pinned `UPSTREAM` and a new absolute `RUN`
+path for each reproduction. Execute the offline publisher once per candidate.
+
+```sh
+node .github/ci/gradle.mjs --no-daemon --parallel --max-workers=4 --continue --no-build-cache --rerun-tasks :signalr:checkAll :signalr-spring:checkAll :signalr-lab:check :signalr-lab:warmInputs
+./gradlew --no-daemon --offline :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew --no-daemon :signalr-lab:checkAll "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+java -cp tests/signalr/build/classes/java/main lab.runner.AcceptanceRunVerifier "$RUN" "$PWD"
+```
+
+### Local review results
+
+The cumulative change covers 23 files. The Servlet exchange and regression
+test and the bootstrap entry point are the only files outside SR-ACCEPT.
+The submitted tree matches proposed merge `539006676dea0afcf3c6cd9f842dc49ed2aa6fd6`
+for [Korda PR 72](https://github.com/IzuLoom/Korda/pull/72).
+
+- **SR-B01–B03**. The title `[ci][build][signalr-all]` selected CI, shared
+  build, core, Spring and lab. The 31 Node CI tests, actionlint, relative
+  links and four Gradle task catalogs passed. Shared build logic on the
+  repository's JDK 25 passed 39 tests with one Windows-only cleanup test
+  skipped on Linux. All SignalR Java processes used the pinned JDK 27.
+- **SR-G01–G03**. The seven readers passed 27 tests with zero skips. The
+  full lab took 1 h 30 min 14 s. Gradle `verifyRun`, standalone reduction
+  and an explicit call to `AcceptanceRunVerifier.verify` with the actual
+  Plan graph all passed. The verifier accepted five reports with seven
+  matching receipts. Maven 3.10.2 and Gradle cold and offline consumption
+  passed, as did the isolated Kotlin 2.5.0 caller. Eight package controls
+  were rejected and no Korda lookup reached the upstream mirror.
+- **SR-P01–P12**. The sealed Java probe and Microsoft codec compared 32
+  vectors. Both Java hosts passed the raw live comparisons. All 11 live
+  and nine raw mutations were rejected. The suite checks the raw codec
+  output before producing the report. The final verifier checks the report
+  and probe records without rerunning the codecs.
+- **SR-I01–I12 and SR-S01–S02**. Each profile exercised both WebSocket
+  formats, both long-poll formats, SSE with JSON and the SSE binary denial.
+  Each .NET 11.0.1 Java comparison covered 48 baseline and eight negative
+  cases plus the integrity row. Each TypeScript 11.0.0 Java comparison
+  covered 30 baseline and nine negative cases. Both rejected all ten
+  comparator mutations. The first classified difference on both Java hosts
+  was the SR-I11 WebSockets JSON upload error label. The same documented
+  equivalence applies to all five pairs. No unclassified difference remained.
+  The fixture and lock digests were
+  `f751e61a6121d984b339b9ee65844a15c9fd5dd33b72d83f9249a91f8c7e46fd` and
+  `72cd01bec7d9864f3e31f9755682f6899873d0054b8a5c8e46f96722437dbbe5`.
+
+| Client | Lock file SHA-256 | Steps per endpoint |
+| --- | --- | --- |
+| .NET | `028573bfb6ab5fc773854813727b40ababc3d8304f9d1df428c5042eb21c2185` | 57 |
+| TypeScript | `bca26bfc37fd2a0d6b5d3cfd3dc4e67d1e4c8d088fb1dd90ec4dd783c4c51dec` | 140 |
+
+| Client | Endpoint | Observation SHA-256 |
+| --- | --- | --- |
+| .NET | Kestrel | `06392a6757e24b31a778d08d582c3a897cf764f8e9f23806af1762e78f96045d` |
+| .NET | MVC | `70814071ebaa8e82051b5504c8301e26a50190cc1cdda697dc3ee3b78a69108f` |
+| .NET | Boot | `d495908c05db7d9e5922b35c40d14a50ebf9d1a85781064bc4fc987c1ac9ddaa` |
+| TypeScript | Kestrel | `522d8e5886b948408b51b25c9060d91b78c38ac58451511faa3da0177082a679` |
+| TypeScript | MVC | `fa3d842dc260b7fe2f2de35b27501517c6d19659052b9d2d8f86fcf131f01d5a` |
+| TypeScript | Boot | `3b53019479f8945512a65da9febf8c00b051301ae2190cb0b6869106f205cf14` |
+
+### SR-C01–C06 measurements
+
+The sealed core probe reached 4,096 permits, passed 11 pressure checks and
+seven teardown checks without Spring. The Linux x64 host had eight CPUs and
+15 GiB RAM. Two host processes ran concurrently with seed `114514` and
+20 connections each. Each host completed 500 lifecycle cycles, 100 per pair.
+Each completed 6,000 operations in the five-minute warmup and 72,000 in the
+following hour. All 78,000 expected group receipts arrived per host. All
+60 WebSocket disruptions and 60 long-poll stalls fired on each host with
+minimum holds of 250 and 500 ms respectively. There were no lost schedules,
+operation failures, unexpected reconnects, duplicate deliveries or remaining
+active connections. MVC stopped in 130 ms and Boot in 104 ms.
+
+Each latency row covers 14,400 sustained operations. Times are milliseconds.
+
+| Host | Pair | p50 | p95 | p99 | Max |
+| --- | --- | --- | --- | --- | --- |
+| MVC | WebSockets-json | 1.737 | 2.597 | 3.172 | 289.545 |
+| MVC | WebSockets-messagepack | 1.811 | 2.661 | 3.127 | 265.84 |
+| MVC | ServerSentEvents-json | 2.446 | 3.838 | 4.376 | 9.506 |
+| MVC | LongPolling-json | 3.22 | 4.21 | 4.788 | 7.078 |
+| MVC | LongPolling-messagepack | 3.161 | 4.102 | 4.706 | 12.371 |
+| Boot | WebSockets-json | 2.247 | 3.772 | 4.577 | 280.151 |
+| Boot | WebSockets-messagepack | 2.123 | 3.573 | 4.361 | 262.964 |
+| Boot | ServerSentEvents-json | 2.941 | 4.704 | 5.479 | 9.493 |
+| Boot | LongPolling-json | 3.83 | 5.491 | 6.345 | 13.092 |
+| Boot | LongPolling-messagepack | 3.659 | 5.225 | 6.006 | 11.464 |
+
+Both hosts supplied 390 ten-second samples. Each sustained window covers
+12,000 operations. Descriptor and thread counts are peaks. Heap values are
+the last measured bytes per window. Neither process showed a sustained
+increase in owned resources.
+
+| Host | Window | p50 / p95 / p99 ms | FDs | Threads | Heap bytes |
+| --- | --- | --- | --- | --- | --- |
+| MVC | W1 | 2.396 / 4.043 / 4.748 | 68 | 61 | 33480704 |
+| MVC | W2 | 2.331 / 3.925 / 4.503 | 68 | 63 | 34501632 |
+| MVC | W3 | 2.416 / 3.997 / 4.586 | 68 | 63 | 44113920 |
+| MVC | W4 | 2.357 / 3.92 / 4.474 | 68 | 61 | 95390720 |
+| MVC | W5 | 2.299 / 3.821 / 4.415 | 68 | 61 | 33440768 |
+| MVC | W6 | 2.213 / 3.687 / 4.212 | 68 | 61 | 76128256 |
+| Boot | W1 | 3.133 / 5.219 / 6.154 | 97 | 62 | 106760192 |
+| Boot | W2 | 3.147 / 5.19 / 6.061 | 97 | 63 | 32070656 |
+| Boot | W3 | 2.98 / 4.983 / 5.911 | 97 | 64 | 48389120 |
+| Boot | W4 | 2.862 / 4.783 / 5.695 | 97 | 62 | 150126592 |
+| Boot | W5 | 2.784 / 4.645 / 5.503 | 97 | 62 | 41065472 |
+| Boot | W6 | 2.699 / 4.593 / 5.328 | 97 | 62 | 163701760 |
+
+### Integration
+
+[PR verification](https://github.com/IzuLoom/Korda/actions/runs/50758436026)
+passed all 12 selected jobs including
+[CI / Verification](https://github.com/IzuLoom/Korda/actions/runs/50758436026/job/156680578564).
+The [PR lab](https://github.com/IzuLoom/Korda/actions/runs/50758436026/job/156631639916)
+sealed proposed merge `539006676dea0afcf3c6cd9f842dc49ed2aa6fd6`
+and verified all seven readers on run `0b1fa557-72c7-435b-af7c-1d6e51da88a5`.
+Before integration the branch required that gate and zero approvals.
+The head matched the reviewed revision, with no requested reviews or
+unresolved threads. No check was bypassed.
+
+PR 72 merged into `SignalR` at
+[`e2ba6703effa0af1d09e885642bf511c55da3b5c`](https://github.com/IzuLoom/Korda/commit/e2ba6703effa0af1d09e885642bf511c55da3b5c).
+The local head, proposed merge and actual merge share tree
+`3e2c0261fb2867054f15399f8c0ef9b7f8580614`. The
+[merge workflow](https://github.com/IzuLoom/Korda/actions/runs/50773525735)
+checked out the actual commit and passed all 12 selected jobs, including
+[CI / Verification](https://github.com/IzuLoom/Korda/actions/runs/50773525735/job/156735377931).
+The [merge lab](https://github.com/IzuLoom/Korda/actions/runs/50773525735/job/156681875370)
+confirmed the merge SHA in preflight, sealed 60 files at version
+`0.1.0-sr.e2ba6703effa0af1d09e885642bf511c55da3b5c` and verified all
+seven readers on run `4cbc9248-5255-4276-87e0-c389b4aa656a` in 1 h 29 min 55 s.
+
+The reviewed inventory, component checks, local qualification and both
+GitHub gates close all 38 mandatory JVM groups for this revision. Optional
+SR-S03 remains `not_run`. The recorded design commit, candidate status and
+Plan authorization flag are unchanged. No public publication, tag or
+deployment was performed.
