@@ -859,11 +859,59 @@ the original checks. The findings below reopen the affected acceptance claims.
   sampling intervals, and shuts down with a pending replay write and a
   pending POST read. The old 77,981 operations per host do not meet the
   new 78,000-operation schedule including warmup.
-- **Separate owner findings**. SR-MVC can reproduce one extra
-  `AsyncContext.complete()` in
+- **SR-MVC**. The deterministic regression in
   `ServletExchangeDeterministicTest.containerErrorAndCompletionFenceInFlightIoPoolFlushBeforeContainerRecycle`
-  by asserting zero `completeHarness.asyncContext.completeCalls` at the end.
-  A standalone copy of the test failed with actual count 1. No real Tomcat
-  deadlock was observed in this review. SR-BUILD's Gradle `verifyRun` invokes
-  the bootstrap receipt check. Run the independent evidence reducer explicitly
-  after `checkAll` until the task invokes it directly.
+  observed one extra `AsyncContext.complete()` during the final flush.
+  [1871bb6](https://github.com/IzuLoom/Korda/commit/1871bb62cb3f0c1310e272e014a583af0acda71e)
+  retires the completed context under the lifecycle lock before waiting for
+  active I/O. The callback still waits before releasing the request and
+  response. Extra calls and accesses after recycling both reached zero.
+  All 18 focused tests passed. No live Tomcat deadlock was observed.
+- **SR-BUILD**. Even after the SR-ACCEPT changes at
+  [0a5fed0](https://github.com/IzuLoom/Korda/commit/0a5fed03924247a062b9583c5647b4be3a39491e),
+  the Gradle entry point accepted the incomplete report above because it
+  stopped after checking receipts. The regression in
+  `AcceptanceEvidenceTest.rejectsIncompleteStressEvidence` reproduced this.
+  [6ee90bd](https://github.com/IzuLoom/Korda/commit/6ee90bd2357512f12c6407dad5502b0330374c77)
+  runs the full reducer from `verifyRun`. The entry point now rejects the
+  damaged copy with `EVIDENCE_INVALID` and identifies the stress report.
+
+### Local qualification on Linux x64
+
+The first review candidate at `0a5fed0`, run
+`5ef7f973-8c5c-4097-9a25-1fad58578041`, was retired after the host and
+.NET interop readers passed. It predates both additional fixes. Preserve
+that incomplete attempt separately and exclude it from the verdict.
+
+The replacement at `6ee90bd2357512f12c6407dad5502b0330374c77` uses Temurin
+`27.0.1.1+4`, Gradle `9.8.1`, .NET SDK `11.0.101`, ASP.NET Core `11.0.1`
+at `eaa350d1b3433cb72cdc1c80529274914e73374e` and Node `24.23.0`.
+Core, Spring and lab passed 219, 52 and 69 unit tests respectively with
+zero skips, failures or errors. The method documentation audits passed.
+Run `05e5bf49-e1cb-4470-a30f-f89b63278a2c` sealed 60 files in a fresh
+local Maven repository. Its manifest SHA-256 is
+`b3a0b8a6d55b6b6a649ea8eaaeba85d402243a77035ef2d97aa694384b0870cf`.
+Both coordinates use group `io.github.izuloom.korda` and version
+`0.1.0-sr.6ee90bd2357512f12c6407dad5502b0330374c77`.
+
+| File SHA-256 | `signalr` | `signalr-spring` |
+| --- | --- | --- |
+| Main JAR | `52676fdf2d7fd6e8deba6450a63f76c8ba1623248563391a2ad7606682bdf4cc` | `205ed7610aee4e3219fe6ed1de89ecb74bd9f56c51c8536383f965a2b4dd0e7c` |
+| Sources | `f1b7bfe122367e12edfec6e46d435dc216c0a1558122f4169bcce3621c505c2b` | `a52f3b345693355f1d1ea7683f7bb4c43daa480924f6b5625587e33c71494394` |
+| Javadoc | `b363a22687803484eaa97329edcfe12817ba7bb7b73822cf2d194cad0fe0fd06` | `337413b7eef8d0c2dc40c580ac297e86fa8f58a7ee2f2628adf5583558f36bca` |
+| POM | `f75836dc1bed27e865b25fe47179f5806e0dab6a7914da11f58fafec79a28cb8` | `0e7b25b0952f935ef5436fb06267702be20a3f3816bc85433ac936afd67ed1b8` |
+| Gradle metadata | `b7d3984612096f9ae7c5de87b460f53334983b275574227e66c44edbada38220` | `e667fb7a39cca8d789a777b319b27e431912d62359f2242911a38c347050bb81` |
+
+Use a clean checkout, the pinned `UPSTREAM` and a new absolute `RUN`
+path for each reproduction. Execute the offline publisher once per candidate.
+
+```sh
+node .github/ci/gradle.mjs --no-daemon --parallel --max-workers=4 --continue --no-build-cache --rerun-tasks :signalr:checkAll :signalr-spring:checkAll :signalr-lab:check :signalr-lab:warmInputs
+./gradlew --no-daemon --offline :signalr-lab:prepareRun "-PsrRun=$RUN" --no-build-cache --rerun-tasks
+./gradlew --no-daemon :signalr-lab:checkAll "-PsrRun=$RUN" --parallel --continue --no-build-cache --rerun-tasks
+java -cp tests/signalr/build/classes/java/main lab.runner.AcceptanceRunVerifier "$RUN" "$PWD"
+```
+
+Qualification remains open pending the seven readers, `verifyRun`, review
+and the checks on the PR and its actual merge commit. SR-S03 remains
+optional and `not_run`.
